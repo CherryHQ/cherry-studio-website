@@ -33,6 +33,8 @@
 
 ![Cherry Studio 智能体生成的 PPT 在右侧预览面板里直接打开](/images/compare/ai-office-assistant-zh-2.webp)
 
+[看看如何用智能体生成可编辑的 PPT](/resources/use-cases/ai-ppt)。
+
 ## 每周都做的事，让它定时自动跑
 
 周报、日报这类固定的活，跑通一次以后可以设成定时任务：每周五下午自动从笔记汇总周报，每天早上整理昨天的消息。还可以接上频道，结果直接发到你常用的聊天工具里。（详见[笔记生成周报](/docs/zh-cn/advanced-basic/cases/notes-weekly-report/)、[定时任务](/docs/zh-cn/advanced-basic/automation/scheduled-heartbeat/)）

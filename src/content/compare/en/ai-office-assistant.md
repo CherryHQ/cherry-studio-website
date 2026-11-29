@@ -33,6 +33,8 @@ Word, PDF, PowerPoint, image and Excel files from an agent open in a preview pan
 
 ![A slide deck made by a Cherry Studio agent, open in the preview panel next to the chat](/images/compare/ai-office-assistant-en-2.webp)
 
+[See how to make an editable PowerPoint deck with an AI agent](/resources/use-cases/ai-ppt).
+
 ## Put weekly chores on a schedule
 
 Once a weekly report works, make it a scheduled task: every Friday afternoon the agent compiles the report from your notes, or every morning it summarizes yesterday's messages. Connect a channel and the results arrive in the chat app you already use. (See [Weekly report from notes](/docs/en/advanced-basic/cases/notes-weekly-report/) and [Scheduled tasks](/docs/en/advanced-basic/automation/scheduled-heartbeat/).)
