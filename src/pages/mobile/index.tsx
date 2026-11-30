@@ -32,7 +32,7 @@ export default function MobilePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
-        <section className="site-page-top relative isolate overflow-hidden border-b border-border pb-12 sm:pb-20">
+        <section className="site-page-top relative isolate overflow-hidden pb-16 sm:pb-24">
           <HeroBackdrop className="inset-x-0 top-0 -z-10 h-full" fade={72} />
           <div className="site-container site-split lg:items-center">
             <div className="max-w-xl">
@@ -71,14 +71,15 @@ export default function MobilePage() {
           </div>
         </section>
 
-        <section className="border-b border-border py-12 sm:py-20">
+        {/* Sections are separated by space, not rules; full-width sections centre their intro, split ones zigzag. */}
+        <section className="py-16 sm:py-24">
           <div className="site-container">
-            <div className="max-w-3xl">
+            <div className="mx-auto max-w-3xl text-center">
               <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.mobile_first.eyebrow')}</p>
               <h2 className="text-4xl leading-tight font-display text-balance sm:text-6xl">
-                {t('mobile_site.mobile_first.title')}
+                <Phrases text={t('mobile_site.mobile_first.title')} />
               </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+              <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
                 {t('mobile_site.mobile_first.description')}
               </p>
             </div>
@@ -95,48 +96,51 @@ export default function MobilePage() {
             />
             <a
               href={mobileDocsUrl}
-              className="mt-10 inline-flex items-center gap-2 rounded-sm text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
+              className="mx-auto mt-10 flex w-fit items-center gap-2 rounded-sm text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
               {t('mobile_site.mobile_first.docs')}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden border-b border-border py-16 sm:py-24">
+        <section className="relative isolate overflow-hidden py-16 sm:py-24">
           <div className="site-container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="min-w-0">
               <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.picker.eyebrow')}</p>
               <h2 className="text-4xl leading-tight font-display text-balance sm:text-6xl">
-                {t('mobile_site.picker.title')}
+                <Phrases text={t('mobile_site.picker.title')} />
               </h2>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">{t('mobile_site.picker.description')}</p>
             </div>
             <DemoMount
               load={() => import('@/components/demos/mobile/ModelPickerScrollerDemo')}
-              className="flex min-h-[700px] justify-center"
+              className="flex min-h-[700px] justify-center lg:order-first"
             />
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden border-b border-border py-16 sm:py-24">
+        <section className="relative isolate overflow-hidden py-16 sm:py-24">
           <div className="site-container">
             <div className="mx-auto mb-12 max-w-3xl text-center">
               <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.pairing.eyebrow')}</p>
               <h2 className="text-4xl leading-tight font-display text-balance sm:text-6xl">
-                {t('mobile_site.pairing.title')}
+                <Phrases text={t('mobile_site.pairing.title')} />
               </h2>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">{t('mobile_site.pairing.description')}</p>
             </div>
-            <DemoMount load={() => import('@/components/demos/mobile/PairingDemo')} className="min-h-[760px]" />
+            <DemoMount
+              load={() => import('@/components/demos/mobile/PairingDemo')}
+              className="mx-auto min-h-[760px] max-w-6xl"
+            />
           </div>
         </section>
 
-        <section className="border-b border-border py-12 sm:py-16">
+        <section className="py-16 sm:py-24">
           <div className="site-container grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <div className="min-w-0">
               <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.workflows.eyebrow')}</p>
               <h2 className="text-4xl leading-tight font-display text-balance sm:text-6xl">
-                {t('mobile_site.workflows.title')}
+                <Phrases text={t('mobile_site.workflows.title')} />
               </h2>
               <p className="mt-6 text-lg leading-8 text-muted-foreground">{t('mobile_site.workflows.description')}</p>
               <ul className="mt-8 space-y-6">
@@ -164,12 +168,12 @@ export default function MobilePage() {
           </div>
         </section>
 
-        <section className="border-b border-border py-12 sm:py-20">
+        <section className="py-16 sm:py-24">
           <div className="site-container">
             <div className="mx-auto max-w-3xl text-center">
               <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.tablet.eyebrow')}</p>
               <h2 className="text-4xl leading-tight font-display text-balance sm:text-6xl">
-                {t('mobile_site.tablet.title')}
+                <Phrases text={t('mobile_site.tablet.title')} />
               </h2>
               <p className="mt-5 text-lg leading-8 text-muted-foreground">{t('mobile_site.tablet.description')}</p>
             </div>
@@ -181,11 +185,11 @@ export default function MobilePage() {
           </div>
         </section>
 
-        <section className="py-12 sm:py-16">
+        <section className="py-16 sm:py-24">
           <div className="site-container text-center">
             <p className="text-sm font-medium text-muted-foreground">{t('mobile_site.cta.eyebrow')}</p>
             <h2 className="mx-auto mt-4 max-w-3xl text-4xl font-display text-balance sm:text-6xl">
-              {t('mobile_site.cta.title')}
+              <Phrases text={t('mobile_site.cta.title')} />
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               {t('mobile_site.cta.description')}

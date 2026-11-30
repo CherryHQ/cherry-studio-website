@@ -436,7 +436,7 @@ export default function ModelPickerScrollerDemo() {
 
       <fieldset className="flex flex-wrap items-center justify-center gap-1.5">
         <legend className="sr-only">{copy.detentLabel}</legend>
-        <span aria-hidden="true" className="me-1 font-mono text-[11px] text-muted-foreground">
+        <span aria-hidden="true" className="me-1 text-xs text-muted-foreground">
           {copy.detentLabel}
         </span>
         {DETENTS.map((item) => (
@@ -446,7 +446,7 @@ export default function ModelPickerScrollerDemo() {
             aria-pressed={item === detent}
             onClick={() => setDetent(item)}
             className={cn(
-              'cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+              'cursor-pointer rounded-full border px-3 py-1 text-xs transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
               item === detent
                 ? 'border-foreground/30 bg-foreground/10 text-foreground'
                 : 'border-border text-muted-foreground hover:border-hairline-strong hover:text-foreground'
