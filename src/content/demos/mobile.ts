@@ -34,6 +34,13 @@ const chrome: Record<DemoLocale, MobileChromeCopy> = {
   }
 }
 
+/** A web result as WebSourceCard draws it; `site` also supplies the favicon fallback initial. */
+export interface MobileWebSource {
+  site: string
+  title: string
+  snippet: string
+}
+
 export interface MobileComposerCopy extends MobileChromeCopy {
   region: string
   greeting: string
@@ -44,10 +51,25 @@ export interface MobileComposerCopy extends MobileChromeCopy {
   modelProvider: string
   time: string
   prompt: string
-  thinking: string
-  took: (seconds: number) => string
-  reasoning: string
-  answer: { title: string; body: string }[]
+  waiting: string
+  /** chat.builtinTool.* titles of the three tool calls. */
+  toolNames: { webSearch: string; generateImage: string; writeFile: string }
+  process: {
+    took: (seconds: number) => string
+    elapsed: (seconds: number) => string
+    activity: string
+    awaitingApproval: string
+    searching: string
+    resultCount: string
+    approvalRequested: string
+    fileCreated: string
+  }
+  approval: { arguments: string; copyFullText: string; deny: string; approve: string; input: string }
+  generating: string
+  image: string
+  answer: { heading: string; items: string[] }[]
+  sources: { count: string; detailTitle: string; items: MobileWebSource[] }
+  file: { name: string; meta: string }
   actions: { copy: string; readAloud: string; regenerate: string; answerWith: string; fork: string; more: string }
   usage: string
 }
@@ -62,26 +84,69 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
     closeSheet: 'Close',
     model: 'MiniMax: MiniMax-M3',
     modelProvider: 'minimax',
-    time: '09/15 19:58',
-    prompt: 'I have a free afternoon. Suggest three small creative projects I can finish today. Keep it short.',
-    thinking: 'Thinking',
-    took: (seconds) => `Took ${seconds}s`,
-    reasoning:
-      'Three projects, each doable in an afternoon with things already at home. Mix paper, sound and play so they feel different.',
+    time: '11/24 09:12',
+    prompt: 'Plan a two-day Kyoto weekend for me and make a cover image.',
+    waiting: 'Waiting for response',
+    toolNames: { webSearch: 'Web search', generateImage: 'Generate image', writeFile: 'Write file' },
+    process: {
+      took: (seconds) => `Took ${seconds}s`,
+      elapsed: (seconds) => `Elapsed ${seconds}s`,
+      activity: 'Tool activity',
+      awaitingApproval: '1 awaiting approval',
+      searching: 'Searching',
+      resultCount: '4 results',
+      approvalRequested: 'Approval requested',
+      fileCreated: 'File created'
+    },
+    approval: {
+      arguments: 'Arguments',
+      copyFullText: 'Copy full text',
+      deny: 'Deny',
+      approve: 'Continue',
+      input: `{
+  "prompt": "Film photo of a traveler at a train window, golden hour, on the way to Kyoto in autumn",
+  "aspectRatio": "16:9"
+}`
+    },
+    generating: 'Generating image',
+    image: 'kyoto-cover.png',
     answer: [
       {
-        title: 'Create a micro zine',
-        body: 'Fold a single sheet of paper into an 8-page mini booklet. Fill it with doodles, a short story, or whatever is on your mind.'
+        heading: 'Day 1 · Higashiyama',
+        items: ['Kiyomizu-dera at opening, then stroll Sannenzaka', 'Hanamikoji in Gion at dusk']
       },
       {
-        title: 'Set up a "sound diary"',
-        body: 'Record 3–5 short audio clips and trim them into a tiny podcast episode.'
-      },
-      {
-        title: 'Design a one-page board game',
-        body: 'Sketch a simple game on an index card using dice or a coin, then test it with whoever is around.'
+        heading: 'Day 2 · Arashiyama',
+        items: ['Bamboo grove before 8 am', 'Tenryū-ji garden, then Togetsukyō bridge']
       }
     ],
+    sources: {
+      count: '4 sources',
+      detailTitle: 'Search web · 4',
+      items: [
+        {
+          site: 'Kyoto City Official Travel Guide',
+          title: 'Kiyomizu-dera Temple',
+          snippet: 'Open from 6:00 all year. Arrive early to have the wooden stage before the tour groups.'
+        },
+        {
+          site: 'Japan Guide',
+          title: "Gion: Kyoto's geisha district",
+          snippet: 'Hanamikoji is at its most atmospheric in the early evening, as the teahouse lanterns come on.'
+        },
+        {
+          site: 'Arashiyama Visitor Guide',
+          title: 'Arashiyama Bamboo Grove',
+          snippet: 'Open around the clock. Before 8 am you can walk the path almost alone.'
+        },
+        {
+          site: 'Tenryu-ji Temple',
+          title: 'Sogenchi Garden',
+          snippet: 'A World Heritage garden by Musō Soseki that borrows the Arashiyama hills as its backdrop.'
+        }
+      ]
+    },
+    file: { name: 'kyoto-itinerary', meta: 'Document · HTML' },
     actions: {
       copy: 'Copy',
       readAloud: 'Read aloud',
@@ -90,7 +155,7 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
       fork: 'Branch in new chat',
       more: 'More'
     },
-    usage: '8.1k Tokens · 7s'
+    usage: '9.6k Tokens · 6s'
   },
   zh: {
     ...chrome.zh,
@@ -101,16 +166,63 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
     closeSheet: '关闭',
     model: 'MiniMax: MiniMax-M3',
     modelProvider: 'minimax',
-    time: '09/15 19:58',
-    prompt: '下午有空，推荐三个今天就能做完的小创意项目，简短一点。',
-    thinking: '思考中',
-    took: (seconds) => `用时 ${seconds}秒`,
-    reasoning: '挑三个在家就能动手、一个下午做得完的项目，纸、声音和游戏各一个，彼此不重样。',
+    time: '11/24 09:12',
+    prompt: '帮我规划一个京都周末两日游，再做一张封面图。',
+    waiting: '等待回复',
+    toolNames: { webSearch: '网页搜索', generateImage: '生成图片', writeFile: '写入文件' },
+    process: {
+      took: (seconds) => `用时 ${seconds}秒`,
+      elapsed: (seconds) => `已用时 ${seconds} 秒`,
+      activity: '工具操作',
+      awaitingApproval: '1 项待确认',
+      searching: '搜索中',
+      resultCount: '4 条结果',
+      approvalRequested: '请求审批',
+      fileCreated: '文件已创建'
+    },
+    approval: {
+      arguments: '参数',
+      copyFullText: '复制完整文本',
+      deny: '拒绝',
+      approve: '继续',
+      input: `{
+  "prompt": "胶片质感，旅人倚在火车车窗边，金色夕阳，秋天前往京都的路上",
+  "aspectRatio": "16:9"
+}`
+    },
+    generating: '正在生成图片',
+    image: '京都封面.png',
     answer: [
-      { title: '做一本迷你小志', body: '把一张纸折成 8 页小册子，画点涂鸦、写个小故事，想到什么就放什么。' },
-      { title: '开一本“声音日记”', body: '录 3–5 段短音频，剪成一期迷你播客。' },
-      { title: '设计一页桌游', body: '在一张卡片上画出用骰子或硬币玩的小游戏，找身边的人试玩一局。' }
+      { heading: '第一天 · 东山', items: ['开门就去清水寺，再逛三年坂', '傍晚漫步祇园花见小路'] },
+      { heading: '第二天 · 岚山', items: ['8 点前走竹林小径', '天龙寺庭园，再到渡月桥'] }
     ],
+    sources: {
+      count: '4 个来源',
+      detailTitle: '搜索网页 4',
+      items: [
+        {
+          site: '京都市观光协会',
+          title: '清水寺',
+          snippet: '全年 6:00 开门，早点到可以赶在旅行团之前登上清水舞台。'
+        },
+        {
+          site: '日本国家旅游局',
+          title: '祇园：京都的艺伎街区',
+          snippet: '花见小路在傍晚最有味道，茶屋的灯笼会陆续亮起。'
+        },
+        {
+          site: '岚山观光指南',
+          title: '岚山竹林小径',
+          snippet: '全天开放；8 点前到，几乎可以独享整条小路。'
+        },
+        {
+          site: '天龙寺',
+          title: '曹源池庭园',
+          snippet: '梦窗疏石设计的世界遗产庭园，以岚山为借景。'
+        }
+      ]
+    },
+    file: { name: '京都行程', meta: '文档 · HTML' },
     actions: {
       copy: '复制',
       readAloud: '朗读',
@@ -119,7 +231,7 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
       fork: '在新聊天中创建分支对话',
       more: '更多'
     },
-    usage: '8.1k Tokens · 7秒'
+    usage: '9.6k Tokens · 6秒'
   }
 }
 
@@ -727,7 +839,7 @@ export const tabletLayoutDemo: Record<DemoLocale, TabletLayoutCopy> = {
     sessionsView: 'Sessions',
     sessions: [
       'Train window at golden hour',
-      'Three creative projects',
+      'Weekly report draft',
       'Kyoto trip plan',
       'Q3 review summary',
       'Fix the sync test'
@@ -792,7 +904,7 @@ export const tabletLayoutDemo: Record<DemoLocale, TabletLayoutCopy> = {
     switchAgent: '切换智能体',
     search: '搜索对话',
     sessionsView: '会话',
-    sessions: ['黄昏的火车车窗', '三个小创意项目', '京都行程规划', '三季度复盘总结', '修复同步测试'],
+    sessions: ['黄昏的火车车窗', '周报初稿', '京都行程规划', '三季度复盘总结', '修复同步测试'],
     chat: {
       time: '11/25 09:12',
       prompt: '画一扇黄昏时分安静的火车车窗，带一点胶片颗粒，不要文字。',
