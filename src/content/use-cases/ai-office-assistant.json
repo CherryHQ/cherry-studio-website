@@ -1,0 +1,453 @@
+{
+  "_comment": "/resources/articles/ai-office-assistant 落地页。hero.tasks 是首屏「提示词 → 读文件 → 交付文件」动画，output.kind 决定右侧预览的样子：list 待办清单、doc 周报、review 审阅意见、sheet 表格。",
+  "zh": {
+    "h1": { "lead": "", "highlight": "AI 办公助手", "tail": "：\n文档、表格交给 AI" },
+    "intro": "整理会议纪要、写周报、审一份几十页的方案、把数据做成表格，这些活不难，但很耗时间。Cherry Studio 的智能体可以直接打开你电脑上的文件夹干活：读材料、改文档、生成 Word、Excel 和 PPT，做完的文件就放在你指定的目录里。",
+    "hero": {
+      "tasksTitle": "试试这几段提示词",
+      "tasksLabel": "办公任务",
+      "pasteHint": "在 Cherry Studio 的智能体里粘贴这段话",
+      "copy": "复制提示词",
+      "copied": "已复制",
+      "window": "Cherry Studio · 智能体",
+      "readFiles": "读取了工作目录里的 {count} 个文件",
+      "working": "正在处理",
+      "done": "已完成，生成了 1 个文件",
+      "fileNote": "原始文件没有改动 · 已保存到工作目录",
+      "replay": "重播",
+      "replayLabel": "重新播放处理过程",
+      "tasks": [
+        {
+          "id": "meeting",
+          "label": "会议纪要",
+          "short": "整理会议记录，列出决策和待办",
+          "prompt": "阅读当前目录中的会议记录，整理出决策、负责人和截止时间，生成 action-items.md。不要修改原始文件。",
+          "files": ["11-24 周会记录.md", "产品评审-转写.txt"],
+          "output": {
+            "file": "action-items.md",
+            "kind": "list",
+            "title": "待办事项",
+            "lines": [
+              "官网改版延期到 12 月 8 日上线 · 设计组 · 12/01",
+              "补齐英文文案 · 内容组 · 11/28",
+              "确认 PDF 导出的崩溃修复 · 客户端 · 11/27",
+              "下周评审改到周四 · 项目经理 · 11/26"
+            ]
+          }
+        },
+        {
+          "id": "weekly",
+          "label": "周报",
+          "short": "从这周的笔记里汇总一份周报",
+          "prompt": "汇总我这周 notes 目录里的工作记录，写一份周报：本周完成、进行中、风险和下周计划，每部分不超过 4 条，保存为 weekly-W48.docx。",
+          "files": ["周一.md", "周二.md", "周三.md", "周四.md", "周五.md"],
+          "output": {
+            "file": "weekly-W48.docx",
+            "kind": "doc",
+            "title": "第 48 周周报",
+            "lines": [
+              "本周完成：上线新版帮助中心；完成 3 场客户访谈",
+              "进行中：Q4 活动方案",
+              "风险：外部设计资源要等到下周",
+              "下周计划：发布活动预热文章"
+            ]
+          }
+        },
+        {
+          "id": "review",
+          "label": "文档审阅",
+          "short": "按章节审一份方案，给出修改意见",
+          "prompt": "逐章阅读目录里的「渠道合作方案.docx」，检查逻辑、数据和表述问题，按章节列出修改意见，再生成一份修订稿，原文件不要改。",
+          "files": ["渠道合作方案.docx", "去年合作数据.xlsx"],
+          "output": {
+            "file": "修改意见.md",
+            "kind": "review",
+            "title": "审阅意见 · 共 6 条",
+            "lines": [
+              "第 2 章：转化率写的是 12%，和数据表里的 9.6% 对不上",
+              "第 3 章：目标和预算放在两处，建议合并成一张表",
+              "第 4 章：「尽快」改成具体日期",
+              "第 5 章：缺少风险和退出条款"
+            ]
+          }
+        },
+        {
+          "id": "data",
+          "label": "数据整理",
+          "short": "把几张表合成一份带图表的 Excel",
+          "prompt": "把目录里三个月的销售表合并成一个 Excel：统一列名，去掉重复行，按区域汇总，再加一张月度趋势图，保存为 sales-Q3.xlsx。",
+          "files": ["7月销售.csv", "8月销售.xlsx", "9月销售.xlsx"],
+          "output": {
+            "file": "sales-Q3.xlsx",
+            "kind": "sheet",
+            "title": "按区域汇总",
+            "lines": [
+              "区域|7月|8月|9月",
+              "华东|412|455|498",
+              "华南|318|302|341",
+              "华北|276|290|315",
+              "合计|1006|1047|1154"
+            ]
+          }
+        }
+      ]
+    },
+    "steps": {
+      "title": "三步交出去一件活",
+      "items": [
+        {
+          "title": "选一个工作目录",
+          "body": "给智能体单独建一个文件夹，把要用的资料放进去。它只在这个目录里读写文件，不要直接指向整个文档文件夹。"
+        },
+        {
+          "title": "用一句话说清要什么",
+          "body": "写明要交付什么文件、什么格式，再加一句「不要修改原始文件」，让它把结果另存为新文件。"
+        },
+        {
+          "title": "预览，确认再交付",
+          "body": "生成的 Word、Excel、PPT 和 PDF 都能在右侧直接预览，Excel 能看到每个工作表、公式结果和图表，没问题再下载。"
+        }
+      ]
+    },
+    "showcase": {
+      "title": "它能帮你做哪些办公的活",
+      "hint": "和普通聊天不同，智能体直接处理你的文件：不用复制进去，也不用复制出来",
+      "give": "交给它",
+      "get": "拿回来",
+      "items": [
+        { "title": "会议纪要", "give": "把录音转写或记录放进工作目录", "get": "决策、负责人、截止时间清单" },
+        { "title": "周报、日报", "give": "这周的笔记和记录", "get": "可以直接发出的周报草稿" },
+        { "title": "长文档审阅", "give": "一份方案或合同，按章节检查", "get": "修改意见和修订稿" },
+        { "title": "数据整理", "give": "一批表格或数据文件", "get": "整理好的 Excel 和图表" },
+        { "title": "汇报材料", "give": "提纲和资料", "get": "PPT 或 HTML 页面" },
+        { "title": "多语言资料", "give": "一整套文档加术语表", "get": "术语统一的译文" }
+      ]
+    },
+    "screenshots": {
+      "title": "真实界面",
+      "items": [
+        {
+          "label": "在工作目录里干活",
+          "src": "/images/compare/ai-office-assistant-zh-1.webp",
+          "alt": "Cherry Studio 智能体在本地工作目录里处理任务，正在整理待办",
+          "caption": "智能体在本地工作目录里处理任务，做了什么在右侧面板都看得到"
+        },
+        {
+          "label": "预览生成的文件",
+          "src": "/images/compare/ai-office-assistant-zh-2.webp",
+          "alt": "Cherry Studio 智能体生成的 PPT 在右侧预览面板里直接打开",
+          "caption": "生成的文件在右侧直接预览，确认后再下载"
+        },
+        {
+          "label": "定时任务",
+          "src": "/images/compare/ai-office-assistant-zh-3.webp",
+          "alt": "Cherry Studio 新建定时任务：设置名称、提示词、工作目录和每周执行时间",
+          "caption": "新建定时任务：设好提示词、工作目录和每周执行时间"
+        }
+      ]
+    },
+    "features": {
+      "title": "为什么用 Cherry Studio 处理办公的活",
+      "items": [
+        {
+          "title": "直接处理你的文件",
+          "body": "选一个本地文件夹，智能体就能读里面的文件、生成新文件，可以同时处理多个文件、跨文档整理信息。"
+        },
+        {
+          "title": "先预览，再交付",
+          "body": "Word、PDF、PPT、图片和 Excel 都能在应用里预览，确认数字没问题再下载或交给同事。"
+        },
+        {
+          "title": "每周的活，定时自动跑",
+          "body": "周报跑通一次就能设成定时任务：每周五下午自动汇总，每天早上整理昨天的消息，结果还能发到常用的聊天工具。"
+        },
+        {
+          "title": "随手可用的小工具",
+          "body": "划词助手在任何应用里一键翻译、总结或改写；快捷助手全局快捷键呼出；截图 OCR 能识别表格和报错信息。"
+        }
+      ]
+    },
+    "tips": {
+      "title": "用之前注意几点",
+      "items": [
+        "给智能体单独建一个工作目录，不要直接指向整个文档文件夹。",
+        "涉及删除、覆盖文件的操作，保持需要确认后再执行。",
+        "合同、财务数据这类内容，AI 的结果要人再核对一遍。"
+      ]
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "q": "AI 办公助手会不会改坏我的文件？",
+          "a": "智能体只能处理你选的工作目录，敏感操作可以设成每次都要你确认。建议在提示词里写明「不要修改原始文件」，让它把结果另存为新文件。"
+        },
+        {
+          "q": "能生成 Word 和 Excel 吗？",
+          "a": "能。智能体可以生成 Word、Excel、PPT、PDF 和 HTML 等文件，并在应用里直接预览，确认后再下载。"
+        },
+        {
+          "q": "需要很强的电脑吗？",
+          "a": "不需要。用云端模型时，电脑只负责运行应用和读写文件。想用本地模型处理敏感资料时，才需要配置好一点的电脑。"
+        },
+        {
+          "q": "和 Office 里的 AI 功能有什么不同？",
+          "a": "Office 的 AI 主要在单个文档里帮你写和改。Cherry Studio 的智能体可以同时处理一个文件夹里的多个文件，跨文档整理信息，模型也可以自己选。"
+        }
+      ]
+    },
+    "more": {
+      "title": "更多应用场景",
+      "items": [
+        { "to": "/resources/use-cases/ai-ppt", "title": "AI 生成 PPT", "body": "一句话做好整套幻灯片" },
+        { "to": "/resources/articles/ai-translation", "title": "AI 翻译", "body": "划词翻译、PDF 保留版式翻译" },
+        { "to": "/resources/articles/ai-knowledge-base", "title": "AI 知识库", "body": "用自己的资料回答问题" }
+      ]
+    },
+    "cta": {
+      "title": "把重复的办公活交给 AI",
+      "body": "支持 Windows、macOS 和 Linux，免费开源。智能体直接处理你电脑上的文件，能生成 Word、Excel、PPT，还能定时自动运行。",
+      "links": [
+        { "to": "/docs/zh-cn/advanced-basic/agent-workspace/", "label": "智能体工作区教程" },
+        { "to": "/docs/zh-cn/advanced-basic/cases/notes-weekly-report/", "label": "笔记生成周报" }
+      ]
+    }
+  },
+  "en": {
+    "h1": { "lead": "", "highlight": "AI Office Assistant", "tail": " for Documents, Spreadsheets and Reports" },
+    "intro": "Meeting notes, weekly reports, reviewing a 40-page proposal, turning data into a spreadsheet: none of it is hard, but it all takes time. Cherry Studio's agents work directly in a folder on your computer. They read your materials, edit documents and produce Word, Excel and PowerPoint files, saved in the folder you choose.",
+    "hero": {
+      "tasksTitle": "Try one of these prompts",
+      "tasksLabel": "Office tasks",
+      "pasteHint": "Paste this into a Cherry Studio agent",
+      "copy": "Copy prompt",
+      "copied": "Copied",
+      "window": "Cherry Studio · Agent",
+      "readFiles": "Read {count} files in the working folder",
+      "working": "Working on it",
+      "done": "Done: 1 file created",
+      "fileNote": "Originals untouched · Saved to the working folder",
+      "replay": "Replay",
+      "replayLabel": "Replay the task",
+      "tasks": [
+        {
+          "id": "meeting",
+          "label": "Meeting notes",
+          "short": "Turn meeting notes into action items",
+          "prompt": "Read the meeting notes in this folder, list the decisions, owners and deadlines, and save them as action-items.md. Don't change the original files.",
+          "files": ["weekly-sync-11-24.md", "product-review-transcript.txt"],
+          "output": {
+            "file": "action-items.md",
+            "kind": "list",
+            "title": "Action items",
+            "lines": [
+              "Website redesign moves to Dec 8 · Design · 12/01",
+              "Finish English copy · Content · 11/28",
+              "Verify the PDF export crash fix · Desktop · 11/27",
+              "Next review moves to Thursday · PM · 11/26"
+            ]
+          }
+        },
+        {
+          "id": "weekly",
+          "label": "Weekly report",
+          "short": "Write this week's report from my notes",
+          "prompt": "Summarize this week's notes in the notes folder into a weekly report: done, in progress, risks and next week, at most four points each. Save it as weekly-W48.docx.",
+          "files": ["monday.md", "tuesday.md", "wednesday.md", "thursday.md", "friday.md"],
+          "output": {
+            "file": "weekly-W48.docx",
+            "kind": "doc",
+            "title": "Week 48 report",
+            "lines": [
+              "Done: launched the new help center; ran 3 customer interviews",
+              "In progress: Q4 campaign plan",
+              "Risk: outside design help is only free next week",
+              "Next week: publish the campaign teaser post"
+            ]
+          }
+        },
+        {
+          "id": "review",
+          "label": "Document review",
+          "short": "Review a proposal chapter by chapter",
+          "prompt": "Read partnership-proposal.docx chapter by chapter, check logic, numbers and wording, list comments by chapter and produce a revised draft. Don't change the original.",
+          "files": ["partnership-proposal.docx", "last-year-data.xlsx"],
+          "output": {
+            "file": "review-comments.md",
+            "kind": "review",
+            "title": "Review · 6 comments",
+            "lines": [
+              "Ch. 2: conversion is 12% here but 9.6% in the data sheet",
+              "Ch. 3: goals and budget appear twice; merge into one table",
+              "Ch. 4: replace \"as soon as possible\" with a date",
+              "Ch. 5: risks and exit terms are missing"
+            ]
+          }
+        },
+        {
+          "id": "data",
+          "label": "Data cleanup",
+          "short": "Merge sheets into one Excel file with a chart",
+          "prompt": "Merge the three monthly sales sheets in this folder into one Excel file: align column names, remove duplicate rows, total by region and add a monthly trend chart. Save it as sales-Q3.xlsx.",
+          "files": ["sales-july.csv", "sales-august.xlsx", "sales-september.xlsx"],
+          "output": {
+            "file": "sales-Q3.xlsx",
+            "kind": "sheet",
+            "title": "Totals by region",
+            "lines": [
+              "Region|Jul|Aug|Sep",
+              "East|412|455|498",
+              "South|318|302|341",
+              "North|276|290|315",
+              "Total|1006|1047|1154"
+            ]
+          }
+        }
+      ]
+    },
+    "steps": {
+      "title": "Hand off a task in three steps",
+      "items": [
+        {
+          "title": "Pick a working folder",
+          "body": "Give the agent its own folder with the material it needs. It only reads and writes there, so don't point it at your whole Documents folder."
+        },
+        {
+          "title": "Say what you need",
+          "body": "Name the file and format you want back, and add \"don't change the original files\" so results are saved as new files."
+        },
+        {
+          "title": "Preview, then deliver",
+          "body": "Word, Excel, PowerPoint and PDF files open in the preview panel. For Excel you can check every sheet, formula and chart before downloading."
+        }
+      ]
+    },
+    "showcase": {
+      "title": "What it can take off your plate",
+      "hint": "Unlike a chat window, an agent works on your files directly: no pasting in, no copying out",
+      "give": "You give",
+      "get": "You get",
+      "items": [
+        {
+          "title": "Meeting notes",
+          "give": "Transcripts or notes in the working folder",
+          "get": "Decisions, owners and deadlines"
+        },
+        { "title": "Weekly reports", "give": "This week's notes", "get": "A report draft ready to send" },
+        {
+          "title": "Long document review",
+          "give": "A proposal or contract, section by section",
+          "get": "Comments and a revised draft"
+        },
+        {
+          "title": "Data cleanup",
+          "give": "A batch of spreadsheets or data files",
+          "get": "A tidy Excel file with charts"
+        },
+        { "title": "Presentations", "give": "An outline and source material", "get": "Slides or an HTML page" },
+        {
+          "title": "Multilingual material",
+          "give": "A document set and a glossary",
+          "get": "Translations with consistent terms"
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "The real app",
+      "items": [
+        {
+          "label": "Working in a folder",
+          "src": "/images/compare/ai-office-assistant-en-1.webp",
+          "alt": "Cherry Studio agent working on a task in a local working folder",
+          "caption": "An agent working in a local folder, with every step shown in the side panel"
+        },
+        {
+          "label": "File preview",
+          "src": "/images/compare/ai-office-assistant-en-2.webp",
+          "alt": "A slide deck made by a Cherry Studio agent, open in the preview panel next to the chat",
+          "caption": "Generated files open in the preview panel before you download them"
+        },
+        {
+          "label": "Scheduled tasks",
+          "src": "/images/compare/ai-office-assistant-en-3.webp",
+          "alt": "Cherry Studio New scheduled task dialog with name, prompt, working folder and a weekly schedule",
+          "caption": "A scheduled task with a prompt, working folder and weekly time"
+        }
+      ]
+    },
+    "features": {
+      "title": "Why hand office work to Cherry Studio",
+      "items": [
+        {
+          "title": "Works on your files",
+          "body": "Pick a local folder and the agent reads what's there and writes new files, pulling information together across many documents."
+        },
+        {
+          "title": "Preview before you send",
+          "body": "Word, PDF, PowerPoint, image and Excel files open in the app, so you can check the numbers before downloading or sharing."
+        },
+        {
+          "title": "Weekly chores on a schedule",
+          "body": "Once a weekly report works, schedule it for Friday afternoons, or summarize yesterday's messages every morning, and send results to your chat app."
+        },
+        {
+          "title": "Small tools at hand",
+          "body": "Selection Assistant translates, summarizes or polishes text in any app; Quick Assistant opens with a shortcut; screenshot OCR reads tables and error messages."
+        }
+      ]
+    },
+    "tips": {
+      "title": "Before you start",
+      "items": [
+        "Give the agent its own working folder instead of pointing it at your entire Documents folder.",
+        "Keep confirmation on for actions that delete or overwrite files.",
+        "Have a person check contracts and financial figures."
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "Could the agent damage my files?",
+          "a": "The agent can only work in the folder you choose, and you can require confirmation for sensitive actions. It also helps to say \"don't change the original files\" in your request so it saves results as new files."
+        },
+        {
+          "q": "Can it create Word and Excel files?",
+          "a": "Yes. Agents can produce Word, Excel, PowerPoint, PDF and HTML files, and you can preview them in the app before downloading."
+        },
+        {
+          "q": "Do I need a powerful computer?",
+          "a": "No. With cloud models, your computer only runs the app and reads and writes files. You only need stronger hardware if you want local models for sensitive material."
+        },
+        {
+          "q": "How is this different from the AI built into Office?",
+          "a": "Office's AI mostly helps you write and edit inside one document. A Cherry Studio agent can work across all the files in a folder and pull information together, and you choose the model."
+        }
+      ]
+    },
+    "more": {
+      "title": "More use cases",
+      "items": [
+        { "to": "/resources/use-cases/ai-ppt", "title": "AI PPT generator", "body": "A full deck from one sentence" },
+        {
+          "to": "/resources/articles/ai-translation",
+          "title": "AI translation",
+          "body": "Selected text and layout-preserving PDFs"
+        },
+        {
+          "to": "/resources/articles/ai-knowledge-base",
+          "title": "AI knowledge base",
+          "body": "Answers from your own documents"
+        }
+      ]
+    },
+    "cta": {
+      "title": "Hand repetitive office work to AI",
+      "body": "Free and open source for Windows, macOS and Linux. Agents work on files on your computer, produce Word, Excel and PowerPoint files, and can run on a schedule.",
+      "links": [
+        { "to": "/docs/en/advanced-basic/agent-workspace/", "label": "Agent workspace guide" },
+        { "to": "/docs/en/advanced-basic/cases/notes-weekly-report/", "label": "Weekly report from notes" }
+      ]
+    }
+  }
+}

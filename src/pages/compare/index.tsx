@@ -17,8 +17,10 @@ import {
   splitArticleHtml
 } from '@/content/compare'
 import style from '@/content/compare/article-style.json'
+import { hasLanding, isLandingSlug } from '@/content/use-cases/landing'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import NotFoundPage from '@/pages/not-found'
+import UseCaseLanding from '@/pages/resources/use-cases/landing'
 import { isEnglishSite } from '@/utils/urls'
 
 const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: string }> = ({
@@ -92,8 +94,10 @@ const ComparePage: FC = () => {
   const { slug } = useParams()
   const { i18n } = useTranslation()
   const locale: CompareLocale = isEnglishSite(i18n.resolvedLanguage || i18n.language) ? 'en' : 'zh'
-  const markdown = isCompareSlug(slug) ? getCompareMarkdown(locale, slug) : undefined
+  if (slug && isLandingSlug(slug) && hasLanding(locale, slug))
+    return <UseCaseLanding key={slug} slug={slug} locale={locale} />
 
+  const markdown = isCompareSlug(slug) ? getCompareMarkdown(locale, slug) : undefined
   if (!isCompareSlug(slug) || !markdown) return <NotFoundPage />
 
   return <CompareArticle key={slug} slug={slug} locale={locale} markdown={markdown} />

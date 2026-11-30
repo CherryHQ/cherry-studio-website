@@ -1,5 +1,6 @@
 import { marked } from 'marked'
 
+import { hasLanding } from '@/content/use-cases/landing'
 import catalog from './catalog.json'
 
 // 文章正文：每种语言一个 Markdown 文件，文件名就是 URL slug（/resources/articles/<slug>）。
@@ -36,8 +37,9 @@ export function getCompareMarkdown(locale: CompareLocale, slug: CompareSlug): st
   return files[`./${locale}/${slug}.md`]
 }
 
+// 文章有 Markdown 正文，或者是 src/content/use-cases 下的应用场景落地页
 export function hasCompare(locale: CompareLocale, slug: CompareSlug): boolean {
-  return getCompareMarkdown(locale, slug) !== undefined
+  return getCompareMarkdown(locale, slug) !== undefined || hasLanding(locale, slug)
 }
 
 type ArticleMeta = { category: ArticleCategory; lastmod: string }

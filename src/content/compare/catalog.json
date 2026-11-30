@@ -9,10 +9,10 @@
     "claude-code": { "category": "compare", "lastmod": "2026-11-06" },
     "claude-desktop-app": { "category": "compare", "lastmod": "2026-11-06" },
     "deepseek-local": { "category": "tutorials", "lastmod": "2026-11-06" },
-    "ai-translation": { "category": "use-cases", "lastmod": "2026-11-12" },
-    "mcp": { "category": "use-cases", "lastmod": "2026-11-12" },
-    "ai-knowledge-base": { "category": "use-cases", "lastmod": "2026-11-12" },
-    "ai-office-assistant": { "category": "use-cases", "lastmod": "2026-11-12" }
+    "ai-translation": { "category": "use-cases", "lastmod": "2026-11-30" },
+    "mcp": { "category": "use-cases", "lastmod": "2026-11-30" },
+    "ai-knowledge-base": { "category": "use-cases", "lastmod": "2026-11-30" },
+    "ai-office-assistant": { "category": "use-cases", "lastmod": "2026-11-30" }
   },
   "_pages_comment": "不是 Markdown 文章的独立页面（如应用场景页）：在列表页对应分类里排在文章前面。卡片标题在 i18n 的 articles.pages.<id>，描述用 page_description.<key>。",
   "pages": {
