@@ -930,7 +930,8 @@
       "first_month": "First month",
       "original_price": "Original price",
       "renewal": "Then CNY 19.9 / month",
-      "ends_on": "Offer ends:"
+      "ends_on": "Offer ends:",
+      "includes": "Included models"
     },
     "subscribe": "Subscribe to Plus",
     "fine_print": "Cancel anytime · No hidden fees",

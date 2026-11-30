@@ -1,4 +1,4 @@
-import { ArrowRight, Clock3, Gauge, MessageCircle, Wallet, X } from 'lucide-react'
+import { ArrowRight, Clock3, Gauge, MessageCircle, Sparkles, Wallet, X } from 'lucide-react'
 import { useRef } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -9,7 +9,7 @@ import HeroBackdrop from '@/components/website/HeroBackdrop'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
-import { ModelMark, PLAN_BUTTON, PLAN_SURFACE, TABLE_LABEL, USAGE_GRID } from './planStyles'
+import { ModelMark, PLAN_BUTTON, PLAN_SURFACE, TABLE_LABEL } from './planStyles'
 
 const SUBSCRIPTION_URL = 'https://cloud.cherryai.com.cn/account/plans'
 const SUPPORT_EMAIL = 'support@cherry-ai.com'
@@ -44,63 +44,97 @@ export default function ChinaPricingPage() {
       </a>
       <main id="plus-main" className="relative isolate overflow-hidden bg-background text-foreground">
         <HeroBackdrop className="inset-x-0 top-0 -z-10 h-[760px] sm:h-[860px]" fade={62} />
-        <section aria-labelledby="plus-title" className="site-container site-page-top pb-16 text-center sm:pb-24">
-          <h1 id="plus-title" className="on-silk font-display text-6xl leading-none text-balance sm:text-8xl">
-            <span>Cherry</span> <span className="font-accent text-muted-foreground">Plus</span>
-          </h1>
-          <p className="mx-auto mt-6 on-silk max-w-xl text-lg text-pretty text-muted-foreground">
-            {t('plus_page.subtitle')}
-          </p>
-
-          <section aria-label={t('plus_page.pricing_label')} className="relative mx-auto mt-12 max-w-md">
-            <div className="rounded-[28px] bg-card p-8 text-left shadow-[inset_0_0_0_1px_var(--color-border),var(--shadow-float)] sm:p-10">
-              <p className="text-sm font-medium text-muted-foreground">{t('plus_page.offer.title')}</p>
-              <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <strong className="font-display text-8xl leading-none font-normal tabular-nums">¥9.9</strong>
-                <span className="sr-only">{t('plus_page.offer.original_price')}</span>
-                <del className="text-2xl text-muted-foreground tabular-nums decoration-1">¥19.9</del>
-                <span className="text-lg text-muted-foreground">/ {t('plus_page.offer.first_month')}</span>
-              </div>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                {t('plus_page.offer.renewal')} · {t('plus_page.offer.ends_on')}{' '}
-                <time dateTime="2026-11-30">2026/11/30</time>
-              </p>
-              <a
-                href={SUBSCRIPTION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(PLAN_BUTTON, 'mt-8 flex w-full')}>
-                {t('plus_page.subscribe')}
-              </a>
-              <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">{t('plus_page.fine_print')}</p>
+        <section aria-labelledby="plus-title" className="site-container site-page-top pb-20 sm:pb-28">
+          {/* Title, then the price card, then the benefits on a phone; on wide screens the card spans both rows. */}
+          <div className="grid items-center gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+            <div className="on-silk text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
+              <h1 id="plus-title" className="font-display text-6xl leading-none text-balance sm:text-8xl">
+                <span>Cherry</span> <span className="font-accent text-muted-foreground">Plus</span>
+              </h1>
+              <p className="mt-6 text-lg text-pretty text-muted-foreground">{t('plus_page.subtitle')}</p>
             </div>
-          </section>
-
-          <ul
-            aria-label={t('plus_page.benefits_label')}
-            className="mx-auto mt-14 grid max-w-5xl gap-4 text-left md:grid-cols-3">
-            {benefits.map(({ key, icon: Icon }) => (
-              <li key={key} className={cn(PLAN_SURFACE, 'p-6')}>
-                <span className="flex size-10 items-center justify-center rounded-full bg-background shadow-[inset_0_0_0_1px_var(--color-border)]">
-                  <Icon className="size-[18px]" aria-hidden="true" />
-                </span>
-                <h2 className="mt-6 text-base font-semibold">
-                  <Trans
-                    i18nKey={`plus_page.benefits.${key}.title`}
-                    components={{
-                      limited: <span className="text-xs font-normal whitespace-nowrap text-muted-foreground" />
-                    }}
-                  />
-                </h2>
-                <p className="mt-2 text-sm leading-6 text-pretty text-muted-foreground">
-                  {t(`plus_page.benefits.${key}.description`)}
-                </p>
-              </li>
-            ))}
-          </ul>
+            {/* A slowly turning light runs around the card's rim; the card itself stays still and readable. */}
+            <section
+              aria-label={t('plus_page.pricing_label')}
+              className="relative mx-auto w-full max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <span
+                aria-hidden="true"
+                className="absolute -inset-8 rounded-[48px] bg-[radial-gradient(closest-side,rgb(255_143_153/0.45),transparent)] blur-2xl"
+              />
+              <div className="relative overflow-hidden rounded-[30px] p-px">
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-[60%] bg-[conic-gradient(from_0deg,transparent_0deg,#ff8f99_60deg,#ffd6a8_110deg,transparent_170deg,transparent_360deg)] motion-safe:animate-[spin_7s_linear_infinite]"
+                />
+                <div className="relative rounded-[29px] bg-card p-8 text-left sm:p-10">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5f5f]/10 px-3 py-1 text-xs font-semibold text-[#e5484d] dark:text-[#ff8f87]">
+                    <Sparkles className="size-3.5" aria-hidden="true" />
+                    {t('plus_page.offer.title')}
+                  </span>
+                  <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <strong className="font-display text-8xl leading-none font-normal tabular-nums">¥9.9</strong>
+                    <span className="sr-only">{t('plus_page.offer.original_price')}</span>
+                    <del className="text-2xl text-muted-foreground tabular-nums decoration-1">¥19.9</del>
+                    <span className="text-lg text-muted-foreground">/ {t('plus_page.offer.first_month')}</span>
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                    {t('plus_page.offer.renewal')} · {t('plus_page.offer.ends_on')}{' '}
+                    <time dateTime="2026-11-30">2026/11/30</time>
+                  </p>
+                  <div className="mt-7 border-t border-border pt-5">
+                    <p className="text-xs font-medium text-muted-foreground">{t('plus_page.offer.includes')}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {usageLimits.map(({ model }) => (
+                        <li
+                          key={model}
+                          className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm shadow-[inset_0_0_0_1px_var(--color-border)]">
+                          <ModelMark model={model} />
+                          {model}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <a
+                    href={SUBSCRIPTION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(PLAN_BUTTON, 'mt-8 flex w-full')}>
+                    {t('plus_page.subscribe')}
+                  </a>
+                  <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">
+                    {t('plus_page.fine_print')}
+                  </p>
+                </div>
+              </div>
+            </section>
+            <div className="on-silk lg:col-start-1 lg:row-start-2 lg:self-start">
+              <ul aria-label={t('plus_page.benefits_label')} className="mx-auto max-w-lg space-y-5 text-left lg:mx-0">
+                {benefits.map(({ key, icon: Icon }) => (
+                  <li key={key} className="flex gap-4">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
+                      <Icon className="size-[18px]" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="text-base font-semibold">
+                        <Trans
+                          i18nKey={`plus_page.benefits.${key}.title`}
+                          components={{
+                            limited: <span className="text-xs font-normal whitespace-nowrap text-muted-foreground" />
+                          }}
+                        />
+                      </h2>
+                      <p className="mt-1 text-sm leading-6 text-pretty text-muted-foreground">
+                        {t(`plus_page.benefits.${key}.description`)}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
-        <section aria-labelledby="plus-usage-title" className="border-t border-border py-20 sm:py-28">
+        <section aria-labelledby="plus-usage-title" className="py-16 sm:py-24">
           <div className="site-container max-w-5xl">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="plus-usage-title" className="font-display text-4xl sm:text-5xl">
@@ -111,46 +145,35 @@ export default function ChinaPricingPage() {
               </span>
             </div>
 
-            <table
+            <ul
               aria-label={t('plus_page.usage.table_label')}
               aria-describedby="plus-usage-note"
-              className="mt-10 block w-full text-left">
-              <thead className="block">
-                <tr className={cn(USAGE_GRID, TABLE_LABEL, 'px-6 pb-3')}>
-                  <th scope="col" className="font-medium">
-                    {t('plus_page.usage.model')}
-                  </th>
-                  <th scope="col" className="hidden font-medium sm:block">
-                    {t('plus_page.usage.single_model')}
-                  </th>
-                  <th scope="col" className="text-right font-medium">
-                    {t('plus_page.usage.monthly_usage')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="block space-y-2">
-                {usageLimits.map(({ model, amount }) => (
-                  <tr key={model} className={cn(USAGE_GRID, PLAN_SURFACE, 'items-center px-6 py-5')}>
-                    <th scope="row" className="flex items-center gap-3 text-base font-medium">
-                      <ModelMark model={model} />
-                      {model}
-                    </th>
-                    <td className="col-span-2 row-start-2 sm:col-auto sm:row-auto">
-                      <span className="block h-1.5 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-                        <span
-                          className={cn('block h-full rounded-full bg-foreground', amount === 40 ? 'w-full' : 'w-3/4')}
-                        />
-                      </span>
-                      <span className="sr-only">{t('plus_page.usage.exclusive_model')}</span>
-                    </td>
-                    <td className="text-right whitespace-nowrap">
-                      <span className="text-xs text-muted-foreground">{t('plus_page.usage.up_to')}</span>{' '}
-                      <span className="font-display text-3xl tabular-nums">¥{amount}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              className="mt-10 grid gap-4 md:grid-cols-3">
+              {usageLimits.map(({ model, amount }) => (
+                <li key={model} className={cn(PLAN_SURFACE, 'relative overflow-hidden p-6')}>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-[radial-gradient(closest-side,rgb(255_143_153/0.22),transparent)]"
+                  />
+                  <p className="flex items-center gap-3 text-base font-medium">
+                    <ModelMark model={model} />
+                    {model}
+                  </p>
+                  <p className="mt-8 flex items-baseline gap-2">
+                    <span className="text-xs text-muted-foreground">{t('plus_page.usage.up_to')}</span>
+                    <span className="font-display text-5xl tabular-nums">¥{amount}</span>
+                  </p>
+                  {/* Bar length is relative to the largest single-model allowance. */}
+                  <span className="mt-5 block h-1.5 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
+                    <span
+                      className="block h-full rounded-full bg-linear-to-r from-[#ff8f99] to-[#ffb86b]"
+                      style={{ width: `${(amount / 40) * 100}%` }}
+                    />
+                  </span>
+                  <p className="mt-3 text-xs text-muted-foreground">{t('plus_page.usage.exclusive_model')}</p>
+                </li>
+              ))}
+            </ul>
             <p id="plus-usage-note" className="mt-5 px-6 text-[13px] leading-6 text-muted-foreground">
               {t('plus_page.usage.note')}
             </p>
@@ -226,10 +249,7 @@ export default function ChinaPricingPage() {
           </div>
         </section>
 
-        <section
-          id="plus-faq"
-          aria-labelledby="plus-faq-title"
-          className="scroll-mt-24 border-t border-border px-4 py-20 sm:px-8 sm:py-28">
+        <section id="plus-faq" aria-labelledby="plus-faq-title" className="scroll-mt-24 px-4 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-3xl">
             <h2 id="plus-faq-title" tabIndex={-1} className="font-display text-center text-4xl sm:text-5xl">
               {t('plus_page.faq.title')}
@@ -240,7 +260,7 @@ export default function ChinaPricingPage() {
 
         <section
           aria-labelledby="plus-cta-title"
-          className="relative isolate overflow-hidden border-t border-border px-4 py-24 text-center sm:px-8 sm:py-32">
+          className="relative isolate overflow-hidden px-4 py-24 text-center sm:px-8 sm:py-32">
           <h2 id="plus-cta-title" className="font-display text-4xl text-balance sm:text-6xl">
             {t('plus_page.cta.title')}
           </h2>
