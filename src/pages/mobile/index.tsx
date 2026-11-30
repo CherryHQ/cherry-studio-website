@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import LogoDrawDemo from '@/components/demos/mobile/LogoDrawDemo'
-import MobileComposerDemo from '@/components/demos/mobile/MobileComposerDemo'
 import DemoMount from '@/components/demos/primitives/DemoMount'
 import { Button } from '@/components/ui/button'
 import FeatureBento from '@/components/website/FeatureBento'
@@ -13,6 +12,7 @@ import Phrases from '@/components/website/Phrases'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getMobileDocsUrl } from '@/utils/urls'
 import { capabilityVisuals } from './components/CapabilityVisuals'
+import HeroShowcase from './components/HeroShowcase'
 
 // Rows alternate their split (wide + narrow, narrow + wide, then even) so the grid doesn't read as six equal tiles.
 const capabilities = [
@@ -65,9 +65,7 @@ export default function MobilePage() {
               <p className="mt-4 on-silk text-sm leading-6 text-muted-foreground">{t('mobile_site.hero.platforms')}</p>
             </div>
 
-            <div className="relative flex justify-center">
-              <MobileComposerDemo />
-            </div>
+            <HeroShowcase />
           </div>
         </section>
 

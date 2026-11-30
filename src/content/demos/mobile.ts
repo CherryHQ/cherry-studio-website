@@ -710,8 +710,8 @@ export const mobileFilesDemo: Record<DemoLocale, MobileFilesCopy> = {
       close: 'Close'
     },
     page: {
-      title: 'Kyoto in three days',
-      subtitle: 'Autumn leaves · Nov 28 – 30',
+      title: 'Kyoto in two days',
+      subtitle: 'Autumn leaves · Nov 29 – 30',
       days: [
         {
           label: 'Day 1',
@@ -722,11 +722,6 @@ export const mobileFilesDemo: Record<DemoLocale, MobileFilesCopy> = {
           label: 'Day 2',
           title: 'Arashiyama',
           stops: ['Bamboo grove before 8 am', 'Tenryū-ji garden', 'Togetsukyō bridge']
-        },
-        {
-          label: 'Day 3',
-          title: 'Fushimi & downtown',
-          stops: ['Fushimi Inari torii trail', 'Nishiki Market lunch', 'Shinkansen at 17:10']
         }
       ],
       tip: 'Get an ICOCA card at the station; buses fill up after 10 am.'
@@ -777,12 +772,11 @@ export const mobileFilesDemo: Record<DemoLocale, MobileFilesCopy> = {
       close: '关闭'
     },
     page: {
-      title: '京都三日游',
-      subtitle: '赏枫季 · 11月28日至30日',
+      title: '京都两日游',
+      subtitle: '赏枫季 · 11月29日至30日',
       days: [
         { label: '第一天', title: '东山', stops: ['开门就去清水寺', '三年坂、二年坂', '傍晚逛祇园'] },
-        { label: '第二天', title: '岚山', stops: ['8 点前到竹林小径', '天龙寺庭园', '渡月桥'] },
-        { label: '第三天', title: '伏见与市区', stops: ['伏见稻荷千本鸟居', '锦市场吃午饭', '17:10 的新干线'] }
+        { label: '第二天', title: '岚山', stops: ['8 点前到竹林小径', '天龙寺庭园', '渡月桥'] }
       ],
       tip: '进站先买一张 ICOCA 卡；10 点以后公交会很挤。'
     }
