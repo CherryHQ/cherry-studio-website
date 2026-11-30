@@ -11,11 +11,11 @@ const configs = {
   zh: {
     lang: 'zh-CN',
     domain: 'https://cherryai.com.cn',
-    title: 'Cherry Studio 官方网站 - 全能 AI 工作站',
-    ogTitle: 'Cherry Studio 官方网站 - 全能 AI 工作站 | 免费开源',
-    shareTitle: 'Cherry Studio - 全能的多模型 AI 助手',
+    title: 'Cherry Studio 官方网站 - 开源桌面 AI 工作台',
+    ogTitle: 'Cherry Studio 官方网站 - 开源桌面 AI 工作台 | 免费开源',
+    shareTitle: 'Cherry Studio - 开源多模型 AI 客户端',
     description:
-      'Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选',
+      'Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。',
     keywords:
       'Cherry Studio, AI 助手, AI 客户端, LLM, ChatGPT, Claude, Gemini, DeepSeek, 人工智能, AI 对话, AI 知识库, AI 绘图, AI 翻译, AI agent, AI智能体, macOS, Windows, Linux, 开源 AI, 多模型 AI, Ollama, LM Studio, 本地大模型',
     ogLocale: 'zh_CN',
@@ -34,11 +34,11 @@ const configs = {
   en: {
     lang: 'en',
     domain: 'https://cherryai.com',
-    title: 'Cherry Studio - The All-in-One AI Workstation',
-    ogTitle: 'Cherry Studio - The All-in-One AI Workstation | Free and Open Source',
-    shareTitle: 'Cherry Studio - All-in-One Multi-Model AI Assistant',
+    title: 'Cherry Studio - Open Source AI Desktop Workspace',
+    ogTitle: 'Cherry Studio - Open Source AI Desktop Workspace | Free',
+    shareTitle: 'Cherry Studio - Open Source Multi-Model AI Client',
     description:
-      'Open-source AI desktop client for Mac, Windows and Linux. Run frontier models from DeepSeek, Qwen, GLM and more, with your data stored locally.',
+      'Open-source AI desktop client for Mac, Windows and Linux. Use models from DeepSeek, Qwen, GLM and more, with your data stored locally.',
     keywords:
       'Cherry Studio, AI assistant, AI client, LLM, ChatGPT, Claude, Gemini, DeepSeek, artificial intelligence, AI chat, AI knowledge base, AI image generation, AI translation, AI agent, macOS, Windows, Linux, open-source AI, multi-model AI, Ollama, LM Studio, local LLM',
     ogLocale: 'en_US',
