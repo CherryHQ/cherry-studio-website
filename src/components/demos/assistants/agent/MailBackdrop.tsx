@@ -59,7 +59,7 @@ export function MailBackdrop({ copy, bodyRef, scrollerRef, onScroll, onBodyPoint
         </span>
       </div>
 
-      <div className="absolute top-9 right-3 bottom-3 left-3 flex overflow-hidden rounded-[10px] border border-black/10 bg-white text-zinc-800 shadow-[0_18px_50px_-20px_rgb(15_23_42/0.35)] @[1100px]:right-[16%] dark:border-white/10 dark:bg-[#1c1c1f] dark:text-zinc-100 dark:shadow-[0_18px_50px_-20px_rgb(0_0_0/0.7)]">
+      <div className="absolute top-9 right-3 bottom-3 left-3 flex overflow-hidden rounded-[10px] border border-black/10 bg-white text-zinc-800 shadow-[0_18px_50px_-20px_rgb(15_23_42/0.35)] @[1100px]:top-12 @[1100px]:right-[22%] @[1100px]:bottom-10 @[1100px]:left-10 dark:border-white/10 dark:bg-[#1c1c1f] dark:text-zinc-100 dark:shadow-[0_18px_50px_-20px_rgb(0_0_0/0.7)]">
         <aside
           aria-hidden="true"
           className="hidden w-56 shrink-0 flex-col border-r border-black/8 bg-zinc-50 @[720px]:flex dark:border-white/8 dark:bg-[#18181b]">
