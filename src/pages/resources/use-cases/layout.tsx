@@ -204,7 +204,7 @@ export const UseCaseLayout: FC<{
   featureIcons: LucideIcon[]
   heroAside: ReactNode
   heroDemo: ReactNode
-  showcase: ReactNode
+  showcase?: ReactNode
 }> = ({ copy, locale, featureIcons, heroAside, heroDemo, showcase }) => {
   const { t } = useTranslation()
   const labels = LABELS[locale]

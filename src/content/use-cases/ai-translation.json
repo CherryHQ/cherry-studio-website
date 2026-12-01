@@ -113,7 +113,7 @@
         "before": "Large language models are increasingly deployed on personal devices. ",
         "selected": "Running inference locally keeps sensitive documents on the user's machine and removes the round trip to a server.",
         "after": " We evaluate three quantization schemes on consumer hardware.",
-        "toolbar": ["翻译", "解释", "总结", "搜索"],
+        "toolbar": ["翻译", "解释", "总结", "搜索", "复制"],
         "result": "在本地运行推理，可以让敏感文档留在用户自己的电脑上，也省去了与服务器之间的往返。",
         "resultLabel": "翻译 · 英文 → 中文"
       },
@@ -160,38 +160,28 @@
     },
     "showcase": {
       "title": "PDF 翻译：文字换了，版式没动",
-      "hint": "原文刷成译文，图表、公式和表格都留在原位。拖动分隔线可以来回对比",
       "original": "原文",
       "translated": "译文",
-      "slider": "{label}：左右拖动对比原文和译文",
       "pageLabel": "{label}示例页（{lang}）",
       "items": [
         {
           "id": "paper",
           "title": "英文论文",
-          "body": "公式、图表和参考文献保持原位，边读原文边看译文",
-          "example": "机器学习论文 · 方法部分",
           "file": "attention-sparse-2025.pdf"
         },
         {
           "id": "report",
           "title": "财报和年报",
-          "body": "表格里的数字不挪位置，适合逐行核对",
-          "example": "英文年报 · 利润表",
           "file": "Annual-Report-2025.pdf"
         },
         {
           "id": "manual",
           "title": "产品说明书",
-          "body": "图文混排的手册也能保留版式，翻完直接发给同事",
-          "example": "设备说明书 · 安装步骤",
           "file": "X200-user-manual.pdf"
         },
         {
           "id": "lecture",
           "title": "课程讲义",
-          "body": "课件和讲义翻完还是原来的页面，方便打印",
-          "example": "经济学讲义 · 概念页",
           "file": "Lecture-05-Opportunity-Cost.pdf"
         }
       ]
@@ -325,7 +315,7 @@
         "before": "Sprachmodelle laufen zunehmend auf privaten Geräten. ",
         "selected": "Die lokale Ausführung hält vertrauliche Dokumente auf dem eigenen Rechner und spart den Umweg über einen Server.",
         "after": " Wir vergleichen drei Quantisierungsverfahren.",
-        "toolbar": ["Translate", "Explain", "Summarize", "Search"],
+        "toolbar": ["Translate", "Explain", "Summarize", "Search", "Copy"],
         "result": "Running models locally keeps confidential documents on your own computer and saves the round trip to a server.",
         "resultLabel": "Translate · German → English"
       },
@@ -372,38 +362,28 @@
     },
     "showcase": {
       "title": "PDF translation: new words, same layout",
-      "hint": "Each page wipes from the original into the translation, with charts, formulas and tables in place. Drag the divider to compare",
       "original": "Original",
       "translated": "Translation",
-      "slider": "{label}: drag to compare the original and the translation",
       "pageLabel": "{label} sample page ({lang})",
       "items": [
         {
           "id": "paper",
           "title": "Research papers",
-          "body": "Formulas, figures and references stay in place, so you can read both versions together",
-          "example": "Machine learning paper · Method",
           "file": "稀疏注意力-2025.pdf"
         },
         {
           "id": "report",
           "title": "Financial reports",
-          "body": "Numbers in tables don't move, so you can check them line by line",
-          "example": "Annual report · Income statement",
           "file": "2025年度报告.pdf"
         },
         {
           "id": "manual",
           "title": "Product manuals",
-          "body": "Manuals mixing text and images keep their layout and are ready to share",
-          "example": "Device manual · Installation",
           "file": "X200用户手册.pdf"
         },
         {
           "id": "lecture",
           "title": "Course handouts",
-          "body": "Slides and handouts come out as the same pages, ready to print",
-          "example": "Economics lecture · Key concept",
           "file": "第5讲-机会成本.pdf"
         }
       ]

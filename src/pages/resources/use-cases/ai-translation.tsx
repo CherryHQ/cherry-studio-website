@@ -1,20 +1,23 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import {
-  ArrowDown,
   Check,
+  ClipboardCopy,
   Columns2,
   Download,
+  FileQuestion,
   FileText,
   FileType,
   History,
   Image,
   Languages,
   ScanText,
+  Search,
   Sparkles,
   TextSelect
 } from 'lucide-react'
 import { type CSSProperties, type FC, useState } from 'react'
 
+import cherryIcon from '@/assets/images/favicon.png'
 import { fill, getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
@@ -28,7 +31,7 @@ import {
 } from '@/pages/resources/use-cases/layout'
 
 // 「AI 翻译」落地页（/resources/articles/ai-translation，文案在 src/content/use-cases/ai-translation.json）：
-// 首屏三种翻译方式各有一段演示（划词翻译 / PDF 保留版式 / 截图和文档），展示区是四类 PDF 的原文→译文对比滑块。
+// 首屏三种翻译方式各有一段演示（划词翻译 / PDF 保留版式 / 截图和文档），PDF 演示里可以切换四类文档。
 // 示例 PDF 页面是用 HTML 画的示意，不是截图。中文站原文是英文、译文是中文；英文站反过来。
 
 const DATA = getLanding('ai-translation')
@@ -262,6 +265,9 @@ const DocPage: FC<{ doc: Doc; lang: PageLang; label: string; className?: string;
 
 // ---------- 首屏演示 1：划词翻译 ----------
 
+// 工具栏照 Cherry Studio 划词助手的样子：左边是应用图标，后面是带图标的操作，点「翻译」时只有浅灰底
+const TOOLBAR_ICONS = [Languages, FileQuestion, ScanText, Search, ClipboardCopy]
+
 // 阶段：1 选中文字 → 2 弹出工具栏 → 3 点「翻译」→ 4 译文出现
 const SELECTION_TIMES = [600, 1500, 2300, 2900]
 
@@ -274,15 +280,18 @@ const SelectionDemo: FC<{ copy: Copy }> = ({ copy }) => {
         <div className="mb-4 h-2 w-1/3 rounded-full bg-[#d9dde3]" />
         <p className="font-serif text-[15px] leading-8 text-[#2b3138]">
           {t.before}
-          <span className="relative">
-            <motion.span
-              key={run}
-              className="bg-primary/20 absolute inset-y-0 left-0 -z-0 rounded-sm"
-              initial={reduce ? false : { width: '0%' }}
-              animate={{ width: phase >= 1 ? '100%' : '0%' }}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-            />
-            <span className="relative">{t.selected}</span>
+          {/* 背景跟着文字逐行走，和真实的选区一样；从 0 扫到 100% 就是「拖选」的动画 */}
+          <span
+            key={run}
+            className="rounded-sm"
+            style={{
+              backgroundImage:
+                'linear-gradient(color-mix(in srgb, var(--primary) 20%, transparent), color-mix(in srgb, var(--primary) 20%, transparent))',
+              backgroundRepeat: 'no-repeat',
+              backgroundSize: phase >= 1 ? '100% 100%' : '0% 100%',
+              transition: reduce ? undefined : 'background-size 0.7s ease-out'
+            }}>
+            {t.selected}
           </span>
           {t.after}
         </p>
@@ -296,19 +305,25 @@ const SelectionDemo: FC<{ copy: Copy }> = ({ copy }) => {
         {phase >= 2 && (
           <motion.div
             key={`toolbar-${run}`}
-            initial={reduce ? false : { opacity: 0, y: 8, scale: 0.95 }}
+            initial={reduce ? false : { opacity: 0, y: 6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="border-border bg-card relative z-10 mx-auto -mt-3 flex w-fit gap-1 rounded-xl border p-1 shadow-lg">
-            {t.toolbar.map((action, index) => (
-              <span
-                key={action}
-                className={cn(
-                  'rounded-lg px-2.5 py-1 text-xs transition-colors',
-                  index === 0 && phase >= 3 ? 'bg-primary text-primary-foreground' : 'text-foreground/80'
-                )}>
-                {action}
-              </span>
-            ))}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="relative z-10 -mt-4 ml-3 flex w-fit max-w-full items-center gap-0.5 overflow-hidden rounded-xl border border-black/[0.06] bg-white px-1.5 py-1 shadow-[0_8px_24px_-8px_rgb(15_23_42/0.25)] sm:ml-6">
+            <img src={cherryIcon} alt="" className="mr-1 size-6 shrink-0 rounded-full" />
+            {t.toolbar.map((action, index) => {
+              const Icon = TOOLBAR_ICONS[index]
+              return (
+                <span
+                  key={action}
+                  className={cn(
+                    'flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-xs text-[#2b3138] transition-colors sm:px-2 sm:text-[13px]',
+                    index === 0 && phase >= 3 && 'bg-black/[0.06]'
+                  )}>
+                  {Icon && <Icon className="size-3.5 text-[#3d4550]" strokeWidth={1.75} />}
+                  {action}
+                </span>
+              )
+            })}
           </motion.div>
         )}
       </AnimatePresence>
@@ -557,73 +572,6 @@ const FileDemo: FC<{ copy: Copy }> = ({ copy }) => {
   )
 }
 
-// ---------- 展示区：四类 PDF 的原文 → 译文对比 ----------
-
-const CompareCard: FC<{ copy: Copy; doc: Doc; source: PageLang; target: PageLang }> = ({
-  copy,
-  doc,
-  source,
-  target
-}) => {
-  const reduce = useReducedMotion() ?? false
-  const t = copy.showcase
-  const item = t.items.find(({ id }) => id === doc.id) ?? t.items[0]
-  // position 是译文从哪里开始盖住原文（百分比）：100 = 全是原文，0 = 全是译文
-  const [position, setPosition] = useState(reduce ? 0 : 100)
-  const [touched, setTouched] = useState(false)
-
-  return (
-    <motion.li
-      className="flex flex-col"
-      // 进入视野时从原文刷成译文，停在完整的译文上；拖动分隔线可以来回对比
-      onViewportEnter={() => {
-        if (reduce || touched) return
-        window.setTimeout(() => setPosition(0), 350)
-      }}
-      viewport={{ once: true, amount: 0.6 }}>
-      <div className="border-border relative overflow-hidden rounded-xl border shadow-[0_20px_50px_-30px_rgb(15_23_42/0.45)]">
-        <DocPage doc={doc} lang={source} label={fill(t.pageLabel, { label: item.title, lang: t.original })} />
-        <div
-          className="absolute inset-0 transition-[clip-path] duration-[1100ms] ease-in-out"
-          style={{ clipPath: `inset(0 0 0 ${position}%)`, transitionDuration: touched ? '0ms' : undefined }}>
-          <DocPage doc={doc} lang={target} label={fill(t.pageLabel, { label: item.title, lang: t.translated })} />
-        </div>
-        <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-slate-900/70 px-2 py-0.5 text-[11px] text-white">
-          {t.original}
-        </span>
-        <span className="bg-primary/90 pointer-events-none absolute top-2 right-2 rounded-full px-2 py-0.5 text-[11px] text-white">
-          {t.translated}
-        </span>
-        <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgb(15_23_42/0.15)]"
-          style={{
-            left: `${Math.min(96, Math.max(4, position))}%`,
-            transition: touched ? 'none' : 'left 1100ms ease-in-out'
-          }}>
-          <span className="border-border absolute top-1/2 left-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-white text-slate-600 shadow-md">
-            <Columns2 className="size-4" />
-          </span>
-        </div>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={position}
-          aria-label={fill(t.slider, { label: item.title })}
-          onChange={(event) => {
-            setTouched(true)
-            setPosition(Number(event.target.value))
-          }}
-          className="absolute inset-0 size-full cursor-ew-resize opacity-0"
-        />
-      </div>
-      <h3 className="text-foreground mt-4 font-semibold">{item.title}</h3>
-      <p className="text-muted-foreground mt-1 text-sm leading-6">{item.body}</p>
-      <p className="text-muted-foreground/80 mt-1 text-xs">{item.example}</p>
-    </motion.li>
-  )
-}
-
 // ---------- 页面 ----------
 
 export default function AiTranslationLanding({ locale }: { locale: LandingLocale }) {
@@ -684,14 +632,8 @@ export default function AiTranslationLanding({ locale }: { locale: LandingLocale
           </div>
         )}
       </HeroCard>
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-6">
         <DownloadButton locale={locale} />
-        <a
-          href="#examples"
-          className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-sm transition-colors">
-          <ArrowDown className="size-4" />
-          {copy.showcase.title.split(/[:：]/)[0]}
-        </a>
       </div>
     </>
   )
@@ -705,20 +647,6 @@ export default function AiTranslationLanding({ locale }: { locale: LandingLocale
       <PdfDemo copy={copy} doc={doc} source={source} target={target} />
     )
 
-  const showcase = (
-    <section id="examples" className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 sm:px-6 lg:px-8">
-      <div className="text-center">
-        <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.showcase.title}</h2>
-        <p className="text-muted-foreground mt-2 text-sm">{copy.showcase.hint}</p>
-      </div>
-      <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-        {DATA.docs.map((item) => (
-          <CompareCard key={item.id} copy={copy} doc={item} source={source} target={target} />
-        ))}
-      </ul>
-    </section>
-  )
-
   return (
     <UseCaseLayout
       copy={copy as LandingCommon}
@@ -726,7 +654,6 @@ export default function AiTranslationLanding({ locale }: { locale: LandingLocale
       featureIcons={FEATURE_ICONS}
       heroAside={heroAside}
       heroDemo={heroDemo}
-      showcase={showcase}
     />
   )
 }

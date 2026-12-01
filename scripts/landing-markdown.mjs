@@ -36,14 +36,16 @@ export function landingMarkdown(slug, locale) {
     copy.steps.items.map(({ title, body }, index) => `${index + 1}. ${pair(title, body)}`)
   )
 
+  // 展示区在页面上没有出现时（比如 AI 翻译页只用它给 PDF 演示提供文档名），JSON 里不写 hint，这里也不输出
   const showcase = copy.showcase
-  section(showcase.title, [
-    `${showcase.hint}${locale === 'zh' ? '。' : '.'}`,
-    '',
-    ...showcase.items.map((item) =>
-      item.give ? `- ${pair(item.title, `${item.give} → ${item.get}`)}` : `- ${pair(item.title, item.body)}`
-    )
-  ])
+  if (showcase.hint)
+    section(showcase.title, [
+      `${showcase.hint}${locale === 'zh' ? '。' : '.'}`,
+      '',
+      ...showcase.items.map((item) =>
+        item.give ? `- ${pair(item.title, `${item.give} → ${item.get}`)}` : `- ${pair(item.title, item.body)}`
+      )
+    ])
 
   section(
     copy.screenshots.title,
