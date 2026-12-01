@@ -1,5 +1,5 @@
 {
-  "_comment": "/resources/articles/ai-knowledge-base 落地页。hero.questions 是首屏「提问 → 检索 → 带出处回答」动画；showcase 是召回测试的交互示意（关键词检索 vs 加上嵌入模型）。",
+  "_comment": "/resources/articles/ai-knowledge-base 落地页。hero.questions 是首屏「提问 → 检索 → 带出处回答」动画。",
   "zh": {
     "h1": { "lead": "", "highlight": "AI 知识库", "tail": "，\n建在你自己的电脑上" },
     "intro": "公司制度、产品手册、项目资料，每次都要翻半天才能找到那一句。把这些文件建成 AI 知识库，以后直接提问，AI 会从你的资料里找到相关段落来回答，并标出出处。Cherry Studio 的知识库建在你自己的电脑上，搭配本地模型，资料可以全程不出电脑。",
@@ -55,64 +55,6 @@
         {
           "title": "提问，或者交给智能体",
           "body": "在对话输入区选上这个知识库提问，回答会标出出处；也可以绑定给智能体，让它按资料干活。"
-        }
-      ]
-    },
-    "showcase": {
-      "title": "召回测试：先确认 AI 能找到对的段落",
-      "hint": "很多知识库答不准，是因为根本没检索到正确的段落。换个检索方式，看看排序怎么变",
-      "query": "住酒店最多能报多少钱？",
-      "queryLabel": "测试问题",
-      "modesLabel": "检索方式",
-      "modes": [
-        {
-          "id": "bm25",
-          "label": "关键词检索",
-          "note": "不配嵌入模型时的默认方式（BM25）。提问和原文用词差别大时，正确段落可能排不到前面"
-        },
-        {
-          "id": "embedding",
-          "label": "加上嵌入模型",
-          "note": "语义检索能理解口语化的提问，正确段落排到了第 1。本地用 Ollama 跑 bge-m3 就行"
-        }
-      ],
-      "correct": "正确段落",
-      "chunks": [
-        {
-          "id": "a",
-          "file": "差旅管理办法-2026.pdf · 第 3 页",
-          "text": "一类城市住宿费标准：普通员工每人每晚不超过 600 元……",
-          "bm25": 0.41,
-          "embedding": 0.89,
-          "correct": true
-        },
-        {
-          "id": "b",
-          "file": "报销常见问题.docx · 第 1 节",
-          "text": "报销单需在出差结束后 10 个工作日内提交，酒店发票……",
-          "bm25": 0.72,
-          "embedding": 0.64
-        },
-        {
-          "id": "c",
-          "file": "差旅管理办法-2026.pdf · 第 5 页",
-          "text": "因公出差期间的餐费补助，按天计算，最多不超过……",
-          "bm25": 0.58,
-          "embedding": 0.47
-        },
-        {
-          "id": "d",
-          "file": "员工手册.pdf · 第 22 页",
-          "text": "员工可在年度体检中自选酒店附近的体检机构……",
-          "bm25": 0.49,
-          "embedding": 0.18
-        }
-      ],
-      "items": [
-        { "title": "准备基准问题", "body": "准备 3 到 5 个已知答案的问题当基准，每次更新资料或调整设置后都跑一遍。" },
-        {
-          "title": "看检索结果，而不是只看回答",
-          "body": "召回测试直接列出检索到的片段和排序，答不准时先看正确段落有没有被找到。"
         }
       ]
     },
@@ -263,67 +205,6 @@
         {
           "title": "Ask, or hand it to an agent",
           "body": "Select the knowledge base in the chat input and answers come with sources. Or bind it to an agent so it works from your documents."
-        }
-      ]
-    },
-    "showcase": {
-      "title": "Recall testing: make sure the right passages are found",
-      "hint": "When answers are off, the right passage often never reached the model. Switch the retrieval method and watch the ranking change",
-      "query": "How much can I spend on a hotel?",
-      "queryLabel": "Test question",
-      "modesLabel": "Retrieval",
-      "modes": [
-        {
-          "id": "bm25",
-          "label": "Keyword search",
-          "note": "The default without an embedding model (BM25). When the question uses different words from the source, the right passage can slip down"
-        },
-        {
-          "id": "embedding",
-          "label": "With an embedding model",
-          "note": "Semantic search understands how people actually ask, so the right passage ranks first. A local bge-m3 through Ollama is enough"
-        }
-      ],
-      "correct": "Right passage",
-      "chunks": [
-        {
-          "id": "a",
-          "file": "travel-policy-2026.pdf · page 3",
-          "text": "Lodging in tier 1 cities: up to $300 per person per night for most employees…",
-          "bm25": 0.41,
-          "embedding": 0.89,
-          "correct": true
-        },
-        {
-          "id": "b",
-          "file": "expenses-faq.docx · section 1",
-          "text": "Submit claims within 10 working days of returning, with hotel receipts…",
-          "bm25": 0.72,
-          "embedding": 0.64
-        },
-        {
-          "id": "c",
-          "file": "travel-policy-2026.pdf · page 5",
-          "text": "Meal allowances while traveling are calculated per day, up to…",
-          "bm25": 0.58,
-          "embedding": 0.47
-        },
-        {
-          "id": "d",
-          "file": "employee-handbook.pdf · page 22",
-          "text": "For the annual health check, employees may choose a clinic near their hotel…",
-          "bm25": 0.49,
-          "embedding": 0.18
-        }
-      ],
-      "items": [
-        {
-          "title": "Keep a baseline",
-          "body": "Keep three to five questions with known answers and rerun them whenever you update sources or settings."
-        },
-        {
-          "title": "Check retrieval, not just answers",
-          "body": "The recall test lists the passages a search returns and their rank, so you can see whether the right one was found."
         }
       ]
     },

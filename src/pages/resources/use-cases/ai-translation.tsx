@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Check,
+  ChevronDown,
   ClipboardCopy,
   Columns2,
+  Copy as CopyIcon,
   Download,
   FileQuestion,
   FileText,
@@ -10,12 +12,14 @@ import {
   History,
   Image,
   Languages,
+  Mic,
   ScanText,
   Search,
+  SlidersHorizontal,
   Sparkles,
   TextSelect
 } from 'lucide-react'
-import { type CSSProperties, type FC, useState } from 'react'
+import { type CSSProperties, type FC, type ReactNode, useState } from 'react'
 
 import cherryIcon from '@/assets/images/favicon.png'
 import { fill, getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
@@ -345,9 +349,107 @@ const SelectionDemo: FC<{ copy: Copy }> = ({ copy }) => {
   )
 }
 
+// ---------- 翻译页外壳：照 Cherry Studio 的「翻译」页面 ----------
+// 顶栏是「翻译为 + 目标语言 + 翻译按钮」，右边历史和设置；下面左栏输入、右栏译文，左栏底部是上传区
+
+// 上传区里的六个文件类型图标：图片、PDF、Word、PPT、文本、Excel（颜色和应用里一样是浅色）
+const UPLOAD_TYPES: { label: string; color: string }[] = [
+  { label: 'img', color: '#3b9fe3' },
+  { label: 'pdf', color: '#ef5b4c' },
+  { label: 'W', color: '#2f80ed' },
+  { label: 'P', color: '#8b5cf6' },
+  { label: 'T', color: '#3b82f6' },
+  { label: 'E', color: '#22a55b' }
+]
+
+const UploadIcon: FC<{ label: string; color: string }> = ({ label, color }) => (
+  <span
+    className="flex h-6 w-5 items-center justify-center rounded-[4px] text-[9px] font-semibold"
+    style={{ color, background: `${color}14`, boxShadow: `inset 0 0 0 1px ${color}33` }}>
+    {label === 'img' ? (
+      <Image className="size-3" strokeWidth={1.75} />
+    ) : label === 'pdf' ? (
+      <FileText className="size-3" strokeWidth={1.75} />
+    ) : (
+      label
+    )}
+  </span>
+)
+
+const TranslateApp: FC<{
+  copy: Copy
+  busy?: boolean
+  dropActive?: boolean
+  dropContent?: ReactNode
+  input?: ReactNode
+  output?: ReactNode
+  children?: ReactNode
+}> = ({ copy, busy, dropActive, dropContent, input, output, children }) => {
+  const t = copy.hero.app
+  return (
+    <div className="border-border flex min-h-[390px] flex-col overflow-hidden rounded-xl border bg-white text-[#2b3138]">
+      <div className="border-border flex items-center gap-2 border-b px-3 py-2 text-xs">
+        <span className="text-[#5b6470]">{t.translateTo}</span>
+        <span className="border-border flex items-center gap-1.5 rounded-md border px-2 py-1">
+          <span aria-hidden>{t.flag}</span>
+          {t.target}
+          <ChevronDown className="size-3 text-[#8a929c]" />
+        </span>
+        <span
+          className={cn(
+            'flex items-center gap-1 rounded-md px-2 py-1 transition-colors',
+            busy ? 'bg-black/[0.08] text-[#2b3138]' : 'bg-black/[0.04] text-[#9aa1ab]'
+          )}>
+          <Languages className="size-3.5" strokeWidth={1.75} />
+          {t.translate}
+        </span>
+        <span className="ml-auto flex items-center gap-2.5 text-[#5b6470]">
+          <History className="size-3.5" strokeWidth={1.75} />
+          <SlidersHorizontal className="size-3.5" strokeWidth={1.75} />
+        </span>
+      </div>
+      {children ?? (
+        <div className="grid flex-1 grid-cols-2">
+          <div className="border-border flex flex-col border-r p-3">
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1 text-xs leading-6">
+                {input ?? <span className="text-[#9aa1ab]">{t.input}</span>}
+              </div>
+              <span className="flex shrink-0 gap-1.5 pt-1 text-[#8a929c]">
+                <Mic className="size-3" strokeWidth={1.75} />
+                <CopyIcon className="size-3" strokeWidth={1.75} />
+              </span>
+            </div>
+            <div
+              className={cn(
+                'mt-auto flex min-h-[110px] flex-col items-center justify-center gap-2.5 rounded-lg border border-dashed px-2 py-3 text-center transition-colors',
+                dropActive ? 'border-primary/40 bg-primary/5' : 'border-black/10'
+              )}>
+              {dropContent ?? (
+                <>
+                  <span className="text-[11px] text-[#5b6470]">{t.drop}</span>
+                  <span className="flex gap-2.5">
+                    {UPLOAD_TYPES.map((type) => (
+                      <UploadIcon key={type.label} {...type} />
+                    ))}
+                  </span>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="relative flex flex-col p-3">
+            <CopyIcon className="absolute top-3 right-3 size-3 text-[#8a929c]" strokeWidth={1.75} />
+            <div className="flex-1 pr-5 text-xs leading-6">{output}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 // ---------- 首屏演示 2：PDF 保留版式翻译 ----------
 
-// 阶段：1 文件落进输入框 → 2～6 五个处理阶段依次完成 → 7 双栏出现，译文从左往右刷出来 → 8 提示已保存
+// 阶段：1 PDF 落进上传区 → 2～6 五个处理阶段依次完成 → 7 双栏出现，译文从左往右刷出来 → 8 提示已保存
 const PDF_TIMES = [500, 1300, 1800, 2400, 2950, 3450, 4000, 5000]
 const SPLIT_PHASE = 7
 
@@ -357,92 +459,76 @@ const PdfDemo: FC<{ copy: Copy; doc: Doc; source: PageLang; target: PageLang }> 
   const { phase, final, run, replay, reduce } = usePhases(PDF_TIMES, [doc.id])
   const doneStages = Math.max(0, Math.min(t.stages.length, phase - 2))
 
-  return (
-    <DemoWindow
-      title={t.window}
-      replay={copy.hero.replay}
-      replayLabel={copy.hero.replayLabel}
-      onReplay={replay}
-      toolbar={
-        <div className="border-border flex items-center gap-2 border-b px-4 py-2.5 text-xs">
-          <span className="border-border text-foreground/80 rounded-md border px-2.5 py-1">{t.from}</span>
-          <Languages className="text-muted-foreground size-3.5" />
-          <span className="border-border text-foreground/80 rounded-md border px-2.5 py-1">{t.to}</span>
-          <span className="bg-primary text-primary-foreground ml-auto rounded-md px-3 py-1 font-medium">
-            {t.translate}
-          </span>
-        </div>
-      }>
-      <AnimatePresence mode="wait" initial={false}>
-        {phase < SPLIT_PHASE ? (
-          <motion.div
-            key={`drop-${doc.id}-${run}`}
-            exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.25 }}
-            className={cn(
-              'flex min-h-[390px] flex-col items-center justify-center gap-6 rounded-xl border-2 border-dashed transition-colors',
-              phase >= 1 ? 'border-primary/40 bg-primary/5' : 'border-border'
-            )}>
-            {phase < 1 ? (
-              <p className="text-muted-foreground text-sm">{t.drop}</p>
-            ) : (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, x: -80, y: -60, rotate: -14 }}
-                animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="border-border bg-card flex items-center gap-3 rounded-xl border px-4 py-3 shadow-lg">
-                <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-lg">
-                  <FileText className="size-5" />
-                </span>
-                <span>
-                  <span className="text-foreground block text-sm font-medium">{item.file}</span>
-                  <span className="text-muted-foreground block text-xs">
-                    {doc.pages} {t.pagesUnit}
-                  </span>
-                </span>
-              </motion.div>
-            )}
+  const fileCard = (
+    <motion.div
+      key={`file-${doc.id}-${run}`}
+      initial={reduce ? false : { opacity: 0, x: -40, y: -50, rotate: -12 }}
+      animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+      className="border-border flex max-w-full items-center gap-2 rounded-lg border bg-white px-2.5 py-2 text-left shadow-md">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[#ef5b4c14] text-[#ef5b4c]">
+        <FileText className="size-4" strokeWidth={1.75} />
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[11px] font-medium">{item.file}</span>
+        <span className="block text-[10px] text-[#8a929c]">
+          {doc.pages} {t.pagesUnit}
+        </span>
+      </span>
+    </motion.div>
+  )
 
-            {phase >= 2 && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="w-[88%]">
-                <div className="bg-muted h-1.5 overflow-hidden rounded-full">
-                  <motion.div
-                    className="bg-primary h-full rounded-full"
-                    animate={{ width: `${((doneStages + 0.5) / t.stages.length) * 100}%` }}
-                    transition={{ duration: 0.4 }}
-                  />
-                </div>
-                <ol className="mt-3 flex justify-between gap-1 text-[11px] sm:text-xs" aria-live="polite">
-                  {t.stages.map((stage, index) => (
-                    <li
-                      key={stage}
-                      className={cn(
-                        'flex items-center gap-1 transition-colors',
-                        index < doneStages
-                          ? 'text-foreground/80'
-                          : index === doneStages
-                            ? 'text-primary font-medium'
-                            : 'text-muted-foreground/60'
-                      )}>
-                      {index < doneStages && <Check className="text-primary size-3" />}
-                      {stage}
-                    </li>
-                  ))}
-                </ol>
-              </motion.div>
-            )}
-          </motion.div>
-        ) : (
+  const progress =
+    phase >= 2 ? (
+      <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="pt-1">
+        <div className="h-1 overflow-hidden rounded-full bg-black/[0.06]">
+          <motion.div
+            className="bg-primary h-full rounded-full"
+            animate={{ width: `${((doneStages + 0.5) / t.stages.length) * 100}%` }}
+            transition={{ duration: 0.4 }}
+          />
+        </div>
+        <ol className="mt-3 space-y-1.5 text-[11px]" aria-live="polite">
+          {t.stages.map((stage, index) => (
+            <li
+              key={stage}
+              className={cn(
+                'flex items-center gap-1.5 transition-colors',
+                index < doneStages
+                  ? 'text-[#5b6470]'
+                  : index === doneStages
+                    ? 'text-primary font-medium'
+                    : 'text-[#b4bac2]'
+              )}>
+              {index < doneStages ? (
+                <Check className="text-primary size-3" />
+              ) : (
+                <span className="size-3 text-center leading-3">·</span>
+              )}
+              {stage}
+              {index === doneStages && <ThinkingDots />}
+            </li>
+          ))}
+        </ol>
+      </motion.div>
+    ) : null
+
+  return (
+    <DemoWindow title={t.window} replay={copy.hero.replay} replayLabel={copy.hero.replayLabel} onReplay={replay}>
+      <TranslateApp
+        copy={copy}
+        busy={phase >= 2}
+        dropActive={phase >= 1 && phase < SPLIT_PHASE}
+        dropContent={phase >= 1 ? fileCard : undefined}
+        output={progress}>
+        {phase >= SPLIT_PHASE ? (
           <motion.div
             key={`split-${doc.id}-${run}`}
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="grid grid-cols-2 gap-3">
+            className="grid flex-1 grid-cols-2 gap-3 bg-[#f6f7f9] p-3">
             <div>
-              <p className="text-muted-foreground mb-1.5 text-xs">{t.original}</p>
+              <p className="mb-1.5 text-[11px] text-[#5b6470]">{t.original}</p>
               <DocPage
                 doc={doc}
                 lang={source}
@@ -451,7 +537,7 @@ const PdfDemo: FC<{ copy: Copy; doc: Doc; source: PageLang; target: PageLang }> 
               />
             </div>
             <div>
-              <p className="text-muted-foreground mb-1.5 flex items-center justify-between text-xs">
+              <p className="mb-1.5 flex items-center justify-between text-[11px] text-[#5b6470]">
                 {t.translated}
                 <Download className="size-3.5" />
               </p>
@@ -468,8 +554,8 @@ const PdfDemo: FC<{ copy: Copy; doc: Doc; source: PageLang; target: PageLang }> 
               </motion.div>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        ) : undefined}
+      </TranslateApp>
 
       {phase >= final && (
         <motion.div
@@ -492,82 +578,79 @@ const PdfDemo: FC<{ copy: Copy; doc: Doc; source: PageLang; target: PageLang }> 
 
 // ---------- 首屏演示 3：截图和文档 ----------
 
-// 阶段：1～3 三个文件依次落下 → 4 OCR 识别出原文 → 5 译文出现
+// 阶段：1～3 三个文件依次落进上传区 → 4 左栏识别出原文 → 5 右栏出现译文
 const FILE_TIMES = [400, 750, 1100, 2000, 3000]
 
 const FileDemo: FC<{ copy: Copy }> = ({ copy }) => {
   const t = copy.hero.file
   const { phase, final, replay, reduce } = usePhases(FILE_TIMES, [])
   const icons = [Image, FileText, FileType]
-  return (
-    <DemoWindow title={t.window} replay={copy.hero.replay} replayLabel={copy.hero.replayLabel} onReplay={replay}>
-      <div className="flex flex-wrap gap-2">
+
+  const files =
+    phase >= 1 ? (
+      <div className="flex w-full flex-col gap-1.5">
         {t.files.map((file, index) => {
           const Icon = icons[index % icons.length]
           return phase >= index + 1 ? (
             <motion.span
               key={file}
-              initial={reduce ? false : { opacity: 0, y: -24, rotate: index % 2 ? 6 : -6 }}
+              initial={reduce ? false : { opacity: 0, y: -18, rotate: index % 2 ? 5 : -5 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 18 }}
               className={cn(
-                'border-border bg-card flex items-center gap-2 rounded-lg border px-3 py-2 text-xs shadow-sm',
-                index === 0 && 'border-primary/40 ring-primary/20 ring-2'
+                'border-border flex items-center gap-1.5 rounded-md border bg-white px-2 py-1 text-left text-[11px] shadow-sm',
+                index === 0 && 'border-primary/40 ring-primary/15 ring-2'
               )}>
-              <Icon className={cn('size-4', index === 0 ? 'text-primary' : 'text-muted-foreground')} />
-              {file}
+              <Icon className={cn('size-3.5 shrink-0', index === 0 ? 'text-primary' : 'text-[#8a929c]')} />
+              <span className="truncate">{file}</span>
             </motion.span>
           ) : null
         })}
       </div>
+    ) : undefined
 
-      {phase >= 3 && (
-        <div className="mt-5 grid gap-3">
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="relative overflow-hidden rounded-xl bg-[#1e2430] p-4 font-mono text-[12px] leading-6 text-[#e6e9ee]">
-            {phase < 4 && (
-              <motion.span
-                className="bg-primary/70 absolute inset-x-0 top-0 h-0.5"
-                animate={reduce ? undefined : { y: [0, 96, 0] }}
-                transition={{ duration: 1.4, repeat: Number.POSITIVE_INFINITY }}
-              />
-            )}
-            <p className="text-[11px] text-[#9aa1ab]">
-              {phase < 4 ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <ScanText className="size-3.5" />
-                  {t.ocr}
-                  <ThinkingDots />
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="size-3.5" />
-                  {t.ocr}
-                </span>
-              )}
-            </p>
-            <p className={cn('mt-2 transition-opacity duration-500', phase >= 4 ? 'opacity-100' : 'opacity-20')}>
-              {t.recognized}
-            </p>
-          </motion.div>
+  const input =
+    phase >= 3 ? (
+      <div>
+        <p className="flex items-center gap-1.5 text-[11px] text-[#8a929c]">
+          {phase < 4 ? <ScanText className="size-3.5" /> : <Check className="text-primary size-3.5" />}
+          {t.ocr}
+          {phase < 4 && <ThinkingDots />}
+        </p>
+        <motion.p
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: phase >= 4 ? 1 : 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="mt-1">
+          {t.recognized}
+        </motion.p>
+      </div>
+    ) : undefined
 
-          {phase >= final && (
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="border-border bg-card rounded-xl border p-4 shadow-lg">
-              <p className="text-primary flex items-center gap-1.5 text-xs font-medium">
-                <Languages className="size-3.5" />
-                {t.resultLabel}
-              </p>
-              <p className="text-foreground mt-2 text-sm leading-7">{t.result}</p>
-            </motion.div>
-          )}
-        </div>
-      )}
+  const output =
+    phase >= final ? (
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 22 }}>
+        <p>{t.result}</p>
+        <p className="text-primary mt-3 flex items-center gap-1.5 text-[11px]">
+          <Languages className="size-3.5" />
+          {t.resultLabel}
+        </p>
+      </motion.div>
+    ) : undefined
+
+  return (
+    <DemoWindow title={t.window} replay={copy.hero.replay} replayLabel={copy.hero.replayLabel} onReplay={replay}>
+      <TranslateApp
+        copy={copy}
+        busy={phase >= 3 && phase < final}
+        dropActive={phase >= 1}
+        dropContent={files}
+        input={input}
+        output={output}
+      />
     </DemoWindow>
   )
 }

@@ -57,7 +57,7 @@ The website and app work out of the box. The API is a developer interface billed
 
 ### My old moonshot-v1 or kimi-k2.5 models return errors. What should I do?
 
-Older models such as the moonshot-v1 series and kimi-k2.5 have been retired. Click Sync models in Cherry Studio, clean out the models marked as stale, and switch to `kimi-k3.1-pro`. kimi-k2.6 and kimi-k2.7-code are expected to retire at the end of December 2026, so it's worth switching early.
+Older models such as the moonshot-v1 series and kimi-k2.5 are being retired. Click Sync models in Cherry Studio, clean out the models marked as stale, and switch to `kimi-k3.1-pro`. kimi-k2.6 and kimi-k2.7-code are expected to retire at the end of December 2026, so it's worth switching early.
 
 ### Did the platform address change?
 

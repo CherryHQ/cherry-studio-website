@@ -36,9 +36,9 @@ export function landingMarkdown(slug, locale) {
     copy.steps.items.map(({ title, body }, index) => `${index + 1}. ${pair(title, body)}`)
   )
 
-  // 展示区在页面上没有出现时（比如 AI 翻译页只用它给 PDF 演示提供文档名），JSON 里不写 hint，这里也不输出
+  // 展示区在页面上没有出现时（AI 知识库页没有这一节；AI 翻译页只用它给 PDF 演示提供文档名，不写 hint），，这里也不输出
   const showcase = copy.showcase
-  if (showcase.hint)
+  if (showcase?.hint)
     section(showcase.title, [
       `${showcase.hint}${locale === 'zh' ? '。' : '.'}`,
       '',

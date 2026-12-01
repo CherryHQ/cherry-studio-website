@@ -117,12 +117,16 @@
         "result": "在本地运行推理，可以让敏感文档留在用户自己的电脑上，也省去了与服务器之间的往返。",
         "resultLabel": "翻译 · 英文 → 中文"
       },
+      "app": {
+        "translateTo": "翻译为",
+        "flag": "🇨🇳",
+        "target": "中文",
+        "translate": "翻译",
+        "input": "输入文字…",
+        "drop": "拖入或点击上传图片/文档"
+      },
       "pdf": {
         "window": "Cherry Studio · 翻译",
-        "from": "English",
-        "to": "中文",
-        "translate": "翻译",
-        "drop": "把 PDF 拖到这里",
         "stages": ["检查资源", "解析", "翻译", "排版", "渲染"],
         "pagesUnit": "页 · PDF",
         "original": "原文",
@@ -319,12 +323,16 @@
         "result": "Running models locally keeps confidential documents on your own computer and saves the round trip to a server.",
         "resultLabel": "Translate · German → English"
       },
+      "app": {
+        "translateTo": "Translate to",
+        "flag": "🇬🇧",
+        "target": "English",
+        "translate": "Translate",
+        "input": "Enter text…",
+        "drop": "Drop or click to upload image/document"
+      },
       "pdf": {
         "window": "Cherry Studio · Translate",
-        "from": "Chinese",
-        "to": "English",
-        "translate": "Translate",
-        "drop": "Drop a PDF here",
         "stages": ["Check", "Parse", "Translate", "Layout", "Render"],
         "pagesUnit": "pages · PDF",
         "original": "Original",
