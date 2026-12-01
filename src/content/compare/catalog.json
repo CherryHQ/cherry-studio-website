@@ -9,6 +9,8 @@
     "claude-code": { "category": "compare", "lastmod": "2026-11-06" },
     "claude-desktop-app": { "category": "compare", "lastmod": "2026-11-06" },
     "deepseek-local": { "category": "tutorials", "lastmod": "2026-11-06" },
+    "deepseek-api": { "category": "tutorials", "lastmod": "2026-12-01" },
+    "kimi-api": { "category": "tutorials", "lastmod": "2026-12-01" },
     "ai-translation": { "category": "use-cases", "lastmod": "2026-11-30" },
     "mcp": { "category": "use-cases", "lastmod": "2026-11-30" },
     "ai-knowledge-base": { "category": "use-cases", "lastmod": "2026-11-30" },

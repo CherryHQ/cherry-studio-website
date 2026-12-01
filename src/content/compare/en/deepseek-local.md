@@ -57,7 +57,7 @@ You can also run a local model as an agent that sorts files and writes reports i
 
 ## Local model or API?
 
-Running locally is free, works offline and keeps your data at home, but it needs decent hardware and won't match the full model. If quality matters more and you don't mind sending prompts to a provider, the [DeepSeek API](/docs/en/pre-basic/providers/deepseek/) is inexpensive.
+Running locally is free, works offline and keeps your data at home, but it needs decent hardware and won't match the full model. If quality matters more and you don't mind sending prompts to a provider, the [DeepSeek API](/resources/articles/deepseek-api) is inexpensive.
 
 In Cherry Studio you don't have to choose: add both, keep sensitive work on the local model and switch to the full model for hard problems from the same menu.
 

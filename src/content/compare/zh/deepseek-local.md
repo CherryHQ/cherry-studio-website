@@ -60,7 +60,7 @@ ollama pull deepseek-r1:8b
 
 ## 本地部署和直接用 API，怎么选
 
-本地部署的好处是免费、离线可用、数据不出电脑；代价是吃硬件，效果也比不上满血版。如果你更在意效果、不介意数据发给服务商，直接用 [DeepSeek 官方 API](/docs/zh-cn/pre-basic/providers/deepseek/) 或硅基流动这类平台，价格很便宜。
+本地部署的好处是免费、离线可用、数据不出电脑；代价是吃硬件，效果也比不上满血版。如果你更在意效果、不介意数据发给服务商，直接用 [DeepSeek 官方 API](/resources/articles/deepseek-api) 或硅基流动这类平台，价格很便宜。
 
 在 Cherry Studio 里不用二选一：本地版和 API 版可以同时加进来，敏感内容用本地模型，难题切到满血版，下拉框一换就行。
 

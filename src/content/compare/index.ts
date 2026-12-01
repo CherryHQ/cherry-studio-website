@@ -15,6 +15,8 @@ export const COMPARE_SLUGS = [
   'claude-code',
   'claude-desktop-app',
   'deepseek-local',
+  'deepseek-api',
+  'kimi-api',
   'ai-translation',
   'mcp',
   'ai-knowledge-base',
