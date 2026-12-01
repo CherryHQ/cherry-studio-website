@@ -24,7 +24,7 @@ Moonshot AI builds the **Kimi** models, known for very long context windows — 
 | `kimi-k3` | The previous flagship, also with a 1M-token context |
 
 {% hint style="warning" %}
-The `moonshot-v1` series, `kimi-k2.5` and other older models have been retired and now return errors; `kimi-k2.6` and `kimi-k2.7-code` are expected to be retired in late December 2026. If you added any of them, click **Sync models** again and switch to a model above. See the [official model list](https://platform.kimi.ai/docs/models) for the latest status.
+The `moonshot-v1` series, `kimi-k2.5` and other older models are being retired, and retired ones return errors; `kimi-k2.6` and `kimi-k2.7-code` are expected to be retired in late December 2026. If you added any of them, click **Sync models** again and switch to a model above. See the [official model list](https://platform.kimi.ai/docs/models) for the latest status.
 {% endhint %}
 
 ## Suitable Scenarios

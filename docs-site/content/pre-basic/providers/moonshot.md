@@ -24,7 +24,7 @@ Moonshot AI（月之暗面）是国内知名大模型团队，主打产品是 **
 | `kimi-k3` | 上一代旗舰，同样支持 100 万 token 上下文 |
 
 {% hint style="warning" %}
-`moonshot-v1` 系列、`kimi-k2.5` 等旧模型已经下线，调用会报错；`kimi-k2.6`、`kimi-k2.7-code` 预计在 2026 年 12 月底下线。如果之前添加过这些模型，重新点击 **获取模型列表**，换成上表中的模型。以 [官方模型列表](https://platform.kimi.com/docs/models) 为准。
+`moonshot-v1` 系列、`kimi-k2.5` 等旧模型正在陆续下线，已下线的调用会报错；`kimi-k2.6`、`kimi-k2.7-code` 预计在 2026 年 12 月底下线。如果之前添加过这些模型，重新点击 **获取模型列表**，换成上表中的模型。以 [官方模型列表](https://platform.kimi.com/docs/models) 为准。
 {% endhint %}
 
 ## 适合的场景
