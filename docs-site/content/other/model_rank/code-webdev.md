@@ -4,7 +4,7 @@
 
 本榜单评测模型在 Web 前端开发（HTML/CSS/JS）任务上的实际表现。
 
-> **数据更新时间**: 2026-11-30 21:00:14 UTC / 2026-12-01 05:00:14 CST (北京时间)
+> **数据更新时间**: 2026-12-02 05:34:56 UTC / 2026-12-02 13:34:56 CST (北京时间)
 
 {% hint style="info" %}
 排行榜反映特定评测和用户投票偏好，不等同于模型在你的任务中一定更好。选择模型时还要考虑价格、速度、上下文、工具调用、隐私和地区可用性。
@@ -17,7 +17,7 @@
 |    1 | 1-2    | Claude Fable 5.2 (xHigh) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-2)                                                   | 1822 (±15)             |  2,159 | $8 / $40       | 1M    |
 |    2 | 1-2    | Claude Opus 5.5 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                  | 1820 (±11)             |  5,121 | $4 / $20       | 1M    |
 |    3 | 3-9    | Claude Sonnet 5.5 (xHigh) [<sup>1</sup>](https://www.anthropic.com/claude-sonnet-5-5)                                                            | 1773 (±9)              |  6,973 | $2 / $10       | 1M    |
-|    4 | 3-10   | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)      | 1769 (±15)             |  2,091 | $2 / $10       | N/A   |
+|    4 | 3-10   | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)      | 1769 (±15)             |  2,091 | $4 / $20       | N/A   |
 |    5 | 3-10   | Gemini 4 Neon (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)         | 1765 (±14) Preliminary |  2,308 | $1.5 / $7.5    | 1M    |
 |    6 | 3-9    | GPT-6 Astra (Max) [<sup>1</sup>](https://openai.com/index/gpt-6-astra/)                                                                          | 1764 (±8)              |  9,541 | $10 / $50      | 1.1M  |
 |    7 | 3-11   | GPT-6.2 Astra (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-2-astra-sol/)                                                      | 1761 (±14)             |  2,170 | $8 / $40       | 1.1M  |
