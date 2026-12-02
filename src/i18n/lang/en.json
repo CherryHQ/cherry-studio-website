@@ -187,6 +187,11 @@
       "title": "Every model, one thumb away",
       "description": "Scrub the provider index to jump across providers, preview one before you land on it, and pull the sheet to the height you need."
     },
+    "painting": {
+      "eyebrow": "Painting board",
+      "title": "Point at the change, keep every version",
+      "description": "Every generation lands on a board, linked to the image it was made from. Select one to edit it, long-press the exact spot to leave a note, and keep browsing while the next version renders beside it."
+    },
     "pairing": {
       "eyebrow": "Desktop pairing",
       "title": "Pair once, take your desktop with you",

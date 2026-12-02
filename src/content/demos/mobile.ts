@@ -34,13 +34,6 @@ const chrome: Record<DemoLocale, MobileChromeCopy> = {
   }
 }
 
-/** A web result as WebSourceCard draws it; `site` also supplies the favicon fallback initial. */
-export interface MobileWebSource {
-  site: string
-  title: string
-  snippet: string
-}
-
 export interface MobileComposerCopy extends MobileChromeCopy {
   region: string
   greeting: string
@@ -52,24 +45,19 @@ export interface MobileComposerCopy extends MobileChromeCopy {
   time: string
   prompt: string
   waiting: string
-  /** chat.builtinTool.* titles of the three tool calls. */
-  toolNames: { webSearch: string; generateImage: string; writeFile: string }
+  /** chat.builtinTool.generate_image title. */
+  generateImage: string
   process: {
     took: (seconds: number) => string
     elapsed: (seconds: number) => string
     activity: string
     awaitingApproval: string
-    searching: string
-    resultCount: string
     approvalRequested: string
-    fileCreated: string
   }
   approval: { arguments: string; copyFullText: string; deny: string; approve: string; input: string }
   generating: string
   image: string
-  answer: { heading: string; items: string[] }[]
-  sources: { count: string; detailTitle: string; items: MobileWebSource[] }
-  file: { name: string; meta: string }
+  answer: string
   actions: { copy: string; readAloud: string; regenerate: string; answerWith: string; fork: string; more: string }
   usage: string
 }
@@ -85,18 +73,15 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
     model: 'MiniMax: MiniMax-M3',
     modelProvider: 'minimax',
     time: '11/24 09:12',
-    prompt: 'Plan a two-day Kyoto weekend for me and make a cover image.',
+    prompt: 'Make a literary poster: a black origami form in lots of white space, serif title DREAM STUFF.',
     waiting: 'Waiting for response',
-    toolNames: { webSearch: 'Web search', generateImage: 'Generate image', writeFile: 'Write file' },
+    generateImage: 'Generate image',
     process: {
       took: (seconds) => `Took ${seconds}s`,
       elapsed: (seconds) => `Elapsed ${seconds}s`,
       activity: 'Tool activity',
       awaitingApproval: '1 awaiting approval',
-      searching: 'Searching',
-      resultCount: '4 results',
-      approvalRequested: 'Approval requested',
-      fileCreated: 'File created'
+      approvalRequested: 'Approval requested'
     },
     approval: {
       arguments: 'Arguments',
@@ -104,49 +89,14 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
       deny: 'Deny',
       approve: 'Continue',
       input: `{
-  "prompt": "Film photo of a traveler at a train window, golden hour, on the way to Kyoto in autumn",
-  "aspectRatio": "16:9"
+  "prompt": "Literary art poster, abstract black origami sculpture on warm off-white paper, generous white space, serif title DREAM STUFF top left",
+  "aspectRatio": "4:5"
 }`
     },
     generating: 'Generating image',
-    image: 'kyoto-cover.png',
-    answer: [
-      {
-        heading: 'Day 1 · Higashiyama',
-        items: ['Kiyomizu-dera at opening, then stroll Sannenzaka', 'Hanamikoji in Gion at dusk']
-      },
-      {
-        heading: 'Day 2 · Arashiyama',
-        items: ['Bamboo grove before 8 am', 'Tenryū-ji garden, then Togetsukyō bridge']
-      }
-    ],
-    sources: {
-      count: '4 sources',
-      detailTitle: 'Search web · 4',
-      items: [
-        {
-          site: 'Kyoto City Official Travel Guide',
-          title: 'Kiyomizu-dera Temple',
-          snippet: 'Open from 6:00 all year. Arrive early to have the wooden stage before the tour groups.'
-        },
-        {
-          site: 'Japan Guide',
-          title: "Gion: Kyoto's geisha district",
-          snippet: 'Hanamikoji is at its most atmospheric in the early evening, as the teahouse lanterns come on.'
-        },
-        {
-          site: 'Arashiyama Visitor Guide',
-          title: 'Arashiyama Bamboo Grove',
-          snippet: 'Open around the clock. Before 8 am you can walk the path almost alone.'
-        },
-        {
-          site: 'Tenryu-ji Temple',
-          title: 'Sogenchi Garden',
-          snippet: 'A World Heritage garden by Musō Soseki that borrows the Arashiyama hills as its backdrop.'
-        }
-      ]
-    },
-    file: { name: 'kyoto-itinerary', meta: 'Document · HTML' },
+    image: 'dream-stuff-poster.png',
+    answer:
+      'Here it is in 4:5: a black origami form in open white space, with the serif title top left. Want your own title on it?',
     actions: {
       copy: 'Copy',
       readAloud: 'Read aloud',
@@ -155,7 +105,7 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
       fork: 'Branch in new chat',
       more: 'More'
     },
-    usage: '9.6k Tokens · 6s'
+    usage: '2.4k Tokens · 4s'
   },
   zh: {
     ...chrome.zh,
@@ -167,18 +117,15 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
     model: 'MiniMax: MiniMax-M3',
     modelProvider: 'minimax',
     time: '11/24 09:12',
-    prompt: '帮我规划一个京都周末两日游，再做一张封面图。',
+    prompt: '做一张文学海报：大面积留白里放一座黑色折纸，衬线标题 DREAM STUFF。',
     waiting: '等待回复',
-    toolNames: { webSearch: '网页搜索', generateImage: '生成图片', writeFile: '写入文件' },
+    generateImage: '生成图片',
     process: {
       took: (seconds) => `用时 ${seconds}秒`,
       elapsed: (seconds) => `已用时 ${seconds} 秒`,
       activity: '工具操作',
       awaitingApproval: '1 项待确认',
-      searching: '搜索中',
-      resultCount: '4 条结果',
-      approvalRequested: '请求审批',
-      fileCreated: '文件已创建'
+      approvalRequested: '请求审批'
     },
     approval: {
       arguments: '参数',
@@ -186,43 +133,13 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
       deny: '拒绝',
       approve: '继续',
       input: `{
-  "prompt": "胶片质感，旅人倚在火车车窗边，金色夕阳，秋天前往京都的路上",
-  "aspectRatio": "16:9"
+  "prompt": "文学艺术海报，暖白纸面上的抽象黑色折纸雕塑，大面积留白，左上角衬线标题 DREAM STUFF",
+  "aspectRatio": "4:5"
 }`
     },
     generating: '正在生成图片',
-    image: '京都封面.png',
-    answer: [
-      { heading: '第一天 · 东山', items: ['开门就去清水寺，再逛三年坂', '傍晚漫步祇园花见小路'] },
-      { heading: '第二天 · 岚山', items: ['8 点前走竹林小径', '天龙寺庭园，再到渡月桥'] }
-    ],
-    sources: {
-      count: '4 个来源',
-      detailTitle: '搜索网页 4',
-      items: [
-        {
-          site: '京都市观光协会',
-          title: '清水寺',
-          snippet: '全年 6:00 开门，早点到可以赶在旅行团之前登上清水舞台。'
-        },
-        {
-          site: '日本国家旅游局',
-          title: '祇园：京都的艺伎街区',
-          snippet: '花见小路在傍晚最有味道，茶屋的灯笼会陆续亮起。'
-        },
-        {
-          site: '岚山观光指南',
-          title: '岚山竹林小径',
-          snippet: '全天开放；8 点前到，几乎可以独享整条小路。'
-        },
-        {
-          site: '天龙寺',
-          title: '曹源池庭园',
-          snippet: '梦窗疏石设计的世界遗产庭园，以岚山为借景。'
-        }
-      ]
-    },
-    file: { name: '京都行程', meta: '文档 · HTML' },
+    image: '文学海报.png',
+    answer: '好了，4:5 竖版：留白里一座黑色折纸，衬线标题在左上角。要换成你自己的标题吗？',
     actions: {
       copy: '复制',
       readAloud: '朗读',
@@ -231,7 +148,7 @@ export const mobileComposerDemo: Record<DemoLocale, MobileComposerCopy> = {
       fork: '在新聊天中创建分支对话',
       more: '更多'
     },
-    usage: '9.6k Tokens · 6秒'
+    usage: '2.4k Tokens · 4秒'
   }
 }
 
@@ -938,5 +855,108 @@ export const tabletLayoutDemo: Record<DemoLocale, TabletLayoutCopy> = {
       settings: '图像设置',
       model: 'Qwen Image 3.0'
     }
+  }
+}
+
+/** The painting board (/paintings): canvas, focus, a positional note and the receipt it sends. */
+export interface PaintingBoardCopy {
+  region: string
+  back: string
+  boardMore: string
+  focusMore: string
+  /** A template generation titles the board after the template. */
+  title: string
+  nodeCount: (count: number) => string
+  openBoard: string
+  model: string
+  generating: string
+  showPrompt: string
+  /** Requests of generations 01 and 02; 03's brief is built from the note. */
+  prompts: [string, string]
+  imageAlts: [string, string, string]
+  note: string
+  noteLabel: (number: number) => string
+  noteSummary: (number: number, instruction: string) => string
+  wholeImage: string
+  lineage: { parent: string; current: string; child: string }
+  ratio: (ratio: string) => string
+  attach: string
+  expand: string
+  placeholder: string
+  editPlaceholder: string
+  newRootPlaceholder: string
+  notePlaceholder: (number: number) => string
+  generate: string
+  stop: string
+}
+
+export const paintingBoardDemo: Record<DemoLocale, PaintingBoardCopy> = {
+  en: {
+    region:
+      'Cherry Studio mobile painting board: select a generation, leave a note on it and generate the next version',
+    back: 'Back',
+    boardMore: 'Board options',
+    focusMore: 'More',
+    title: 'Dream Stuff',
+    nodeCount: (count) => `${count} ${count === 1 ? 'node' : 'nodes'}`,
+    openBoard: 'Open board Dream Stuff',
+    model: 'GPT Image 2.6',
+    generating: 'Generating image',
+    showPrompt: 'Show full request',
+    prompts: [
+      'Literary art poster: an abstract black origami form on warm off-white paper, generous white space, serif title DREAM STUFF',
+      'Turn the paper sage green'
+    ],
+    imageAlts: [
+      'A literary poster: a tall black origami form beside the serif title DREAM STUFF on warm paper',
+      'The same poster on sage-green paper',
+      'The same poster with the origami now coral red'
+    ],
+    note: 'Make the origami coral red',
+    noteLabel: (number) => `Note ${number}`,
+    noteSummary: (number, instruction) => `Note ${number}: ${instruction}`,
+    wholeImage: 'Whole image',
+    lineage: { parent: 'Source image', current: 'Current image', child: 'Image made from this one' },
+    ratio: (ratio) => `Ratio ${ratio}`,
+    attach: 'Attach',
+    expand: 'Expand editor',
+    placeholder: 'Describe an image…',
+    editPlaceholder: 'Describe changes…',
+    newRootPlaceholder: 'Describe a new image',
+    notePlaceholder: (number) => `Edit note ${number}`,
+    generate: 'Generate image',
+    stop: 'Stop generating'
+  },
+  zh: {
+    region: 'Cherry Studio 移动端画板：选中一次生成，在图上标注，再生成下一版',
+    back: '返回',
+    boardMore: '画板选项',
+    focusMore: '更多',
+    title: '梦的质料',
+    nodeCount: (count) => `${count} 个节点`,
+    openBoard: '打开画板 梦的质料',
+    model: 'Qwen Image 3.0',
+    generating: '正在生成图片',
+    showPrompt: '查看完整提示词',
+    prompts: ['文学艺术海报：暖白纸面上的抽象黑色折纸，大面积留白，衬线标题 DREAM STUFF', '纸面换成鼠尾草绿'],
+    imageAlts: [
+      '一张文学海报：暖白纸面上高耸的黑色折纸，旁边是衬线标题 DREAM STUFF',
+      '同一张海报，纸面换成了鼠尾草绿',
+      '同一张海报，折纸换成了珊瑚红'
+    ],
+    note: '折纸换成珊瑚红',
+    noteLabel: (number) => `标注 ${number}`,
+    noteSummary: (number, instruction) => `标注 ${number}：${instruction}`,
+    wholeImage: '整体',
+    lineage: { parent: '来源图片', current: '当前图片', child: '由此生成的图片' },
+    ratio: (ratio) => `改为 ${ratio}`,
+    attach: '添加附件',
+    expand: '展开编辑区',
+    placeholder: '描述画面…',
+    editPlaceholder: '描述修改…',
+    newRootPlaceholder: '描述一个新画面',
+    notePlaceholder: (number) => `标注 ${number} 的修改`,
+    generate: '生成图片',
+    stop: '停止生成'
   }
 }

@@ -15,10 +15,10 @@ import {
   ToolCase,
   Volume2
 } from 'lucide-react'
-import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 
-import coverImage from '@/assets/images/paintings/train-window.webp'
-import { type MobileComposerCopy, type MobileWebSource, mobileComposerDemo } from '@/content/demos/mobile'
+import posterImage from '@/assets/images/paintings/literary-art-poster.webp'
+import { type MobileComposerCopy, mobileComposerDemo } from '@/content/demos/mobile'
 import { ease, press } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 import BeatDots from '../primitives/BeatDots'
@@ -41,9 +41,8 @@ import { FloatingDock } from './NavIcon'
 import PhoneFrame from './PhoneFrame'
 import ShimmerText from './ShimmerText'
 
-// The reply's parts in order: pending dots, web search, the image approval, image generation, the
-// itinerary file, then the streamed answer.
-const PHASES = ['draft', 'editing', 'sent', 'search', 'approval', 'painting', 'writing', 'answer', 'done'] as const
+// The reply's parts in order: pending dots, the image approval, image generation, then a short streamed caption.
+const PHASES = ['draft', 'editing', 'sent', 'approval', 'painting', 'answer', 'done'] as const
 type Phase = (typeof PHASES)[number]
 const reached = (phase: Phase, target: Phase) => PHASES.indexOf(phase) >= PHASES.indexOf(target)
 
@@ -56,9 +55,8 @@ interface DemoState {
 }
 
 const INITIAL: DemoState = { phase: 'draft', typed: '', elapsed: 0, approving: false }
-// Send to settle takes about six seconds of the script, which the settled process title reports.
-const TOOK_SECONDS = 6
-const CITATIONS = ['❶', '❷', '❸', '❹']
+// Send to settle takes about four seconds of the script, which the settled process title reports.
+const TOOK_SECONDS = 4
 // Composer editor: the resting row grows into field + toolbar over 90ms on the settle curve.
 const editorMotion = { duration: 0.09, ease: ease.settle }
 // BottomSheet presentation curve.
@@ -87,13 +85,11 @@ export default function MobileComposerDemo() {
   const playing = useDemoPlayback(ref)
   const [state, setState] = useState<DemoState>(INITIAL)
   const [sheetOpen, setSheetOpen] = useState(false)
-  const [sourcesOpen, setSourcesOpen] = useState(false)
   const update = (patch: Partial<DemoState>) => setState((previous) => ({ ...previous, ...patch }))
   useStickToBottom(scroller, thread)
 
   const { replay } = useDemoScript(async ({ wait, reduced }) => {
     setSheetOpen(false)
-    setSourcesOpen(false)
     if (reduced) {
       setState({ ...INITIAL, phase: 'done' })
       return
@@ -108,20 +104,16 @@ export default function MobileComposerDemo() {
     }
     await wait(250)
     update({ phase: 'sent', typed: '' })
-    await wait(350)
-    update({ phase: 'search' })
-    await wait(650)
-    update({ elapsed: 1 })
-    await wait(150)
+    await wait(450)
     update({ phase: 'approval' })
-    await wait(650)
+    await wait(700)
     update({ approving: true })
     await wait(180)
-    update({ phase: 'painting', approving: false })
-    await wait(1400)
-    update({ phase: 'writing', elapsed: 3 })
-    await wait(550)
-    update({ phase: 'answer' })
+    update({ phase: 'painting', approving: false, elapsed: 1 })
+    await wait(800)
+    update({ elapsed: 2 })
+    await wait(800)
+    update({ phase: 'answer', elapsed: 3 })
   }, playing)
 
   const { phase } = state
@@ -136,19 +128,17 @@ export default function MobileComposerDemo() {
           <>
             <ToolsSheet copy={copy} open={sheetOpen} onClose={() => setSheetOpen(false)} />
             <ApprovalSheet copy={copy} open={phase === 'approval'} approving={state.approving} />
-            <SourcesSheet copy={copy} open={sourcesOpen} onClose={() => setSourcesOpen(false)} />
           </>
         }>
         <div className={cn('relative h-full', tone.chat)}>
           <div ref={scroller} className="absolute inset-0 overflow-y-auto [scrollbar-width:none]">
-            <div ref={thread} className="flex min-h-full flex-col px-4 pt-[122px] pb-[188px]">
+            <div ref={thread} className="flex min-h-full flex-col px-4 pt-[122px] pb-[142px]">
               {sent ? (
                 <Conversation
                   copy={copy}
                   state={state}
                   tag={tag}
                   playing={playing}
-                  onSources={() => setSourcesOpen(true)}
                   onDone={() => update({ phase: 'done' })}
                 />
               ) : (
@@ -236,14 +226,12 @@ function Conversation({
   state,
   tag,
   playing,
-  onSources,
   onDone
 }: {
   copy: MobileComposerCopy
   state: DemoState
   tag: string
   playing: boolean
-  onSources: () => void
   onDone: () => void
 }) {
   const { phase } = state
@@ -258,7 +246,6 @@ function Conversation({
       compact={done}
       open={groupOpen}
       onToggle={() => setGroupOpen((open) => !open)}
-      onSources={onSources}
     />
   )
 
@@ -290,7 +277,7 @@ function Conversation({
             <BeatDots className="p-0.5 text-[#7d7d7d]" />
           </span>
         ) : (
-          // MessageParts: the process, then images and the answer in transcript order, then sources and files.
+          // MessageParts: the process, then the image and the answer in transcript order.
           <div className="flex flex-col gap-4">
             {done ? (
               <ProcessPart
@@ -303,28 +290,18 @@ function Conversation({
               group
             )}
             {phase === 'painting' && <ImageLoader label={copy.generating} playing={playing} />}
-            {reached(phase, 'writing') && (
+            {reached(phase, 'answer') && (
               <m.img
-                src={coverImage}
+                src={posterImage}
                 alt={copy.image}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-                className={cn('aspect-video w-full rounded-xl object-cover object-[50%_30%]', tone.secondary)}
+                initial={{ opacity: 0, scale: 0.97, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                transition={{ duration: 0.5, ease: ease.settle }}
+                className={cn('aspect-[4/5] w-[60%] rounded-xl object-cover object-[50%_22%]', tone.secondary)}
               />
             )}
             {reached(phase, 'answer') && (
-              <Answer days={copy.answer} tag={tag} streaming={phase === 'answer'} playing={playing} onDone={onDone} />
-            )}
-            {done && (
-              <m.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-4">
-                <SourceGroup copy={copy} onOpen={onSources} />
-                <FileRow file={copy.file} />
-              </m.div>
+              <Caption text={copy.answer} tag={tag} streaming={phase === 'answer'} playing={playing} onDone={onDone} />
             )}
           </div>
         )}
@@ -427,8 +404,7 @@ function ToolGroup({
   playing,
   compact,
   open,
-  onToggle,
-  onSources
+  onToggle
 }: {
   copy: MobileComposerCopy
   state: DemoState
@@ -436,39 +412,26 @@ function ToolGroup({
   compact: boolean
   open: boolean
   onToggle: () => void
-  onSources: () => void
 }) {
   const { phase, elapsed } = state
-  const { toolNames: names, process } = copy
-  const search = phase === 'search'
-  const webRow = search
-    ? { title: names.webSearch, running: true, status: process.searching }
-    : { title: names.webSearch, status: process.resultCount, onClick: onSources }
-  const imageRow = {
-    title: names.generateImage,
+  const { process } = copy
+  const row = {
+    title: copy.generateImage,
     status: phase === 'approval' ? process.approvalRequested : undefined
   }
-  const writeRow =
-    phase === 'writing'
-      ? { title: names.writeFile, running: true }
-      : { title: names.writeFile, status: process.fileCreated }
-  const rows =
-    search || phase === 'painting' ? [webRow] : phase === 'approval' ? [webRow, imageRow] : [webRow, imageRow, writeRow]
   const summary =
-    search || phase === 'writing'
-      ? { title: search ? names.webSearch : names.writeFile, running: true, status: process.elapsed(elapsed) }
-      : phase === 'approval'
-        ? { title: names.generateImage, warning: true, status: process.awaitingApproval }
-        : { title: phase === 'painting' ? names.webSearch : process.activity }
+    phase === 'approval'
+      ? { title: copy.generateImage, warning: true, status: process.awaitingApproval }
+      : phase === 'painting'
+        ? { title: copy.generateImage, running: true, status: process.elapsed(elapsed) }
+        : { title: process.activity }
 
   return (
     <div className="flex flex-col gap-1.5">
       <StatusRow {...summary} compact={compact} playing={playing} expanded={open} onClick={onToggle} />
       {open && (
         <div className="flex flex-col gap-1">
-          {rows.map((row) => (
-            <StatusRow key={row.title} {...row} compact={compact} playing={playing} />
-          ))}
+          <StatusRow {...row} compact={compact} playing={playing} />
         </div>
       )}
     </div>
@@ -486,7 +449,7 @@ function ImageLoader({ label, playing }: { label: string; playing: boolean }) {
       aria-label={label}
       aria-busy="true"
       className={cn(
-        'relative aspect-video w-full overflow-hidden rounded-xl border',
+        'relative aspect-[4/5] w-[60%] overflow-hidden rounded-xl border',
         tone.borderSubtle,
         tone.secondary
       )}>
@@ -510,129 +473,28 @@ function ImageLoader({ label, playing }: { label: string; playing: boolean }) {
   )
 }
 
-/** Markdown answer: a heading and a bulleted list per day, each stop ending in its quiet circled citation. */
-function Answer({
-  days,
+/** The reply's text, streamed token by token. */
+function Caption({
+  text,
   tag,
   streaming,
   playing,
   onDone
 }: {
-  days: MobileComposerCopy['answer']
+  text: string
   tag: string
   streaming: boolean
   playing: boolean
   onDone: () => void
 }) {
-  const blocks = useMemo(() => {
-    let cite = 0
-    return days.map((day) => ({
-      heading: tokenize(day.heading, tag),
-      items: day.items.map((item) => ({ tokens: tokenize(item, tag), cite: CITATIONS[cite++] }))
-    }))
-  }, [days, tag])
-  const total = blocks.reduce(
-    (sum, block) => sum + block.heading.length + block.items.reduce((count, item) => count + item.tokens.length + 1, 0),
-    0
-  )
-  // Locales tokenize differently; a token rate from the total gives both the same 1.6s stream.
-  const { count } = useStreamedCount(total, streaming && playing, total / 1.6, onDone)
-  let budget = streaming ? count : total
-
+  const tokens = useMemo(() => tokenize(text, tag), [text, tag])
+  // Locales tokenize differently; a token rate from the total gives both the same 1.2s stream.
+  const { count } = useStreamedCount(tokens.length, streaming && playing, tokens.length / 1.2, onDone)
   return (
-    <div className="text-[16px] leading-[26px]">
-      <span className="sr-only">{days.map((day) => `${day.heading}: ${day.items.join('; ')}`).join('. ')}</span>
-      <div aria-hidden="true">
-        {blocks.map((block, index) => {
-          if (budget <= 0) return null
-          const heading = block.heading.slice(0, budget).join('')
-          budget -= block.heading.length
-          return (
-            <Fragment key={days[index].heading}>
-              <p className="mb-2 font-semibold">{heading}</p>
-              {budget > 0 && (
-                <ul className="mb-3 list-disc space-y-1.5 ps-7 last:mb-0">
-                  {block.items.map((item) => {
-                    if (budget <= 0) return null
-                    const text = item.tokens.slice(0, budget).join('')
-                    budget -= item.tokens.length
-                    const cited = budget > 0
-                    budget -= 1
-                    return (
-                      <li key={item.cite}>
-                        {text}
-                        {cited && <span className={tone.tertiary}> {item.cite}</span>}
-                      </li>
-                    )
-                  })}
-                </ul>
-              )}
-            </Fragment>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-/** WebSourceFavicon after its image fails: the site's initial on the secondary fill. */
-function Favicon({ site, className }: { site: string; className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-full border text-[12px] leading-none font-semibold',
-        tone.border,
-        tone.tertiary,
-        // The secondary fill flattened over the chat, so overlapping marks don't show through each other.
-        'bg-[#ededed] dark:bg-[#121212]',
-        className
-      )}>
-      {site.charAt(0).toUpperCase()}
-    </span>
-  )
-}
-
-/** SourceGroup: a borderless row of the first three overlapping favicons and the source count. */
-function SourceGroup({ copy, onOpen }: { copy: MobileComposerCopy; onOpen: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={onOpen}
-      className={cn(
-        '-mx-2 flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-lg px-2 active:opacity-80',
-        canvasFocus
-      )}>
-      <span className="flex items-center">
-        {copy.sources.items.slice(0, 3).map((source, index) => (
-          <Favicon key={source.site} site={source.site} className={cn(index > 0 && '-ms-1')} />
-        ))}
-      </span>
-      <span className={cn('text-[14px] leading-5 font-medium', tone.tertiary)}>{copy.sources.count}</span>
-    </button>
-  )
-}
-
-/** FileAttachmentPreview: a non-image deliverable as a 64pt row with its tilted type tile, stem and kind. */
-function FileRow({ file }: { file: MobileComposerCopy['file'] }) {
-  return (
-    <div className={cn('flex h-16 w-full overflow-hidden rounded-xl border', tone.border, tone.secondary)}>
-      <span className="flex w-16 shrink-0 items-center justify-center">
-        <span
-          className={cn(
-            'flex size-10 -rotate-5 items-center justify-center rounded-lg border',
-            tone.border,
-            tone.background
-          )}>
-          <FileText className="size-5" aria-hidden="true" />
-        </span>
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 pe-3">
-        <span className="truncate text-[16px] leading-6">{file.name}</span>
-        <span className={cn('truncate text-[14px] leading-5', tone.muted)}>{file.meta}</span>
-      </span>
-    </div>
+    <p className="text-[16px] leading-[26px]">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{tokens.slice(0, streaming ? count : tokens.length).join('')}</span>
+    </p>
   )
 }
 
@@ -892,7 +754,7 @@ function ApprovalSheet({ copy, open, approving }: { copy: MobileComposerCopy; op
   return (
     <DetailSheet
       open={open}
-      title={copy.toolNames.generateImage}
+      title={copy.generateImage}
       footer={
         <div className={cn('flex gap-3 border-t px-4 pt-3 pb-[34px]', tone.border)}>
           <span
@@ -923,41 +785,5 @@ function ApprovalSheet({ copy, open, approving }: { copy: MobileComposerCopy; op
         </pre>
       </div>
     </DetailSheet>
-  )
-}
-
-/** SourceGroup's detail: the large source-list sheet of WebSourceCards. */
-function SourcesSheet({ copy, open, onClose }: { copy: MobileComposerCopy; open: boolean; onClose: () => void }) {
-  return (
-    <DetailSheet
-      open={open}
-      title={copy.sources.detailTitle}
-      closeLabel={copy.closeSheet}
-      onClose={onClose}
-      className="top-[64px]">
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 pb-[34px] [scrollbar-width:none]">
-        {copy.sources.items.map((source) => (
-          <SourceCard key={source.site} source={source} />
-        ))}
-      </div>
-    </DetailSheet>
-  )
-}
-
-/** WebSourceCard: favicon and site name, then the title and a three-line excerpt. */
-function SourceCard({ source }: { source: MobileWebSource }) {
-  return (
-    <div className="flex flex-col gap-2.5 rounded-2xl bg-[oklch(0.984_0_0)] px-3 py-4 dark:bg-[oklch(0.027_0_0)]">
-      <div className="flex items-center gap-1.5">
-        <Favicon site={source.site} />
-        <span className={cn('min-w-0 flex-1 truncate text-[12px] leading-4 font-medium', tone.muted)}>
-          {source.site}
-        </span>
-      </div>
-      <div className="flex flex-col gap-1">
-        <p className="line-clamp-2 text-[14px] leading-5 font-medium">{source.title}</p>
-        <p className={cn('line-clamp-3 text-[12px] leading-4', tone.muted)}>{source.snippet}</p>
-      </div>
-    </div>
   )
 }

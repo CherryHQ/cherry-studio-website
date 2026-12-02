@@ -120,6 +120,22 @@ export default function MobilePage() {
         </section>
 
         <section className="relative isolate overflow-hidden py-16 sm:py-24">
+          <div className="site-container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+            <div className="min-w-0">
+              <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.painting.eyebrow')}</p>
+              <h2 className="text-4xl leading-tight font-display text-balance sm:text-6xl">
+                <Phrases text={t('mobile_site.painting.title')} />
+              </h2>
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">{t('mobile_site.painting.description')}</p>
+            </div>
+            <DemoMount
+              load={() => import('@/components/demos/mobile/PaintingBoardDemo')}
+              className="flex min-h-[700px] justify-center"
+            />
+          </div>
+        </section>
+
+        <section className="relative isolate overflow-hidden py-16 sm:py-24">
           <div className="site-container">
             <div className="mx-auto mb-12 max-w-3xl text-center">
               <p className="mb-4 text-sm font-medium text-muted-foreground">{t('mobile_site.pairing.eyebrow')}</p>
