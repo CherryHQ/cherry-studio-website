@@ -1,23 +1,18 @@
-import { ArrowRight, Clock3, Gauge, MessageCircle, Sparkles, Wallet, X } from 'lucide-react'
+import { ArrowRight, MessageCircle, X } from 'lucide-react'
 import { useRef } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import Footer from '@/components/website/Footer'
-import HeroBackdrop from '@/components/website/HeroBackdrop'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
+import PlanHero, { PlanPrice } from './PlanHero'
 import { ModelMark, PLAN_BUTTON, PLAN_SURFACE, TABLE_LABEL } from './planStyles'
 
 const SUBSCRIPTION_URL = 'https://cloud.cherryai.com.cn/account/plans'
 const SUPPORT_EMAIL = 'support@cherry-ai.com'
-const benefits = [
-  { key: 'cost', icon: Wallet },
-  { key: 'freedom', icon: Clock3 },
-  { key: 'transparency', icon: Gauge }
-] as const
 const usageLimits = [
   { model: 'DeepSeek V4.1 Flash', amount: 40 },
   { model: 'Qwen 3.8 Flash', amount: 30 },
@@ -43,96 +38,42 @@ export default function ChinaPricingPage() {
         {t('plus_page.skip_link')}
       </a>
       <main id="plus-main" className="relative isolate overflow-hidden bg-background text-foreground">
-        <HeroBackdrop className="inset-x-0 top-0 -z-10 h-[760px] sm:h-[860px]" fade={62} />
-        <section aria-labelledby="plus-title" className="site-container site-page-top pb-20 sm:pb-28">
-          {/* Title, then the price card, then the benefits on a phone; on wide screens the card spans both rows. */}
-          <div className="grid items-center gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-            <div className="on-silk text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
-              <h1 id="plus-title" className="font-display text-6xl leading-none text-balance sm:text-8xl">
-                <span>Cherry</span> <span className="font-accent text-muted-foreground">Plus</span>
-              </h1>
-              <p className="mt-6 text-lg text-pretty text-muted-foreground">{t('plus_page.subtitle')}</p>
-            </div>
-            {/* A slowly turning light runs around the card's rim; the card itself stays still and readable. */}
-            <section
-              aria-label={t('plus_page.pricing_label')}
-              className="relative mx-auto w-full max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1">
-              <span
-                aria-hidden="true"
-                className="absolute -inset-8 rounded-[48px] bg-[radial-gradient(closest-side,rgb(255_143_153/0.45),transparent)] blur-2xl"
+        <PlanHero
+          title="Cherry Plus"
+          subtitle={t('plus_page.subtitle')}
+          plan="Plus"
+          badge={t('plus_page.offer.title')}
+          pricingLabel={t('plus_page.pricing_label')}
+          price={
+            <PlanPrice
+              amount="¥9.9"
+              list="¥19.9"
+              period={`/ ${t('plus_page.offer.first_month')}`}
+              listLabel={t('plus_page.offer.original_price')}
+            />
+          }
+          priceNote={
+            <>
+              {t('plus_page.offer.renewal')} · {t('plus_page.offer.ends_on')}{' '}
+              <time dateTime="2026-11-30">2026/11/30</time>
+            </>
+          }
+          cta={{ href: SUBSCRIPTION_URL, label: t('plus_page.subscribe'), newTab: true }}
+          finePrint={t('plus_page.fine_print')}
+          modelsLabel={t('plus_page.offer.includes')}
+          models={usageLimits.map(({ model }) => model)}
+          benefitsLabel={t('plus_page.benefits_label')}
+          benefits={(['cost', 'freedom', 'transparency'] as const).map((key) => ({
+            key,
+            title: (
+              <Trans
+                i18nKey={`plus_page.benefits.${key}.title`}
+                components={{ limited: <span className="text-xs font-normal whitespace-nowrap text-white/60" /> }}
               />
-              <div className="relative overflow-hidden rounded-[30px] p-px">
-                <span
-                  aria-hidden="true"
-                  className="absolute -inset-[60%] bg-[conic-gradient(from_0deg,transparent_0deg,#ff8f99_60deg,#ffd6a8_110deg,transparent_170deg,transparent_360deg)] motion-safe:animate-[spin_7s_linear_infinite]"
-                />
-                <div className="relative rounded-[29px] bg-card p-8 text-left sm:p-10">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff5f5f]/10 px-3 py-1 text-xs font-semibold text-[#e5484d] dark:text-[#ff8f87]">
-                    <Sparkles className="size-3.5" aria-hidden="true" />
-                    {t('plus_page.offer.title')}
-                  </span>
-                  <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <strong className="font-display text-8xl leading-none font-normal tabular-nums">¥9.9</strong>
-                    <span className="sr-only">{t('plus_page.offer.original_price')}</span>
-                    <del className="text-2xl text-muted-foreground tabular-nums decoration-1">¥19.9</del>
-                    <span className="text-lg text-muted-foreground">/ {t('plus_page.offer.first_month')}</span>
-                  </div>
-                  <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                    {t('plus_page.offer.renewal')} · {t('plus_page.offer.ends_on')}{' '}
-                    <time dateTime="2026-11-30">2026/11/30</time>
-                  </p>
-                  <div className="mt-7 border-t border-border pt-5">
-                    <p className="text-xs font-medium text-muted-foreground">{t('plus_page.offer.includes')}</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {usageLimits.map(({ model }) => (
-                        <li
-                          key={model}
-                          className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm shadow-[inset_0_0_0_1px_var(--color-border)]">
-                          <ModelMark model={model} />
-                          {model}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <a
-                    href={SUBSCRIPTION_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(PLAN_BUTTON, 'mt-8 flex w-full')}>
-                    {t('plus_page.subscribe')}
-                  </a>
-                  <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">
-                    {t('plus_page.fine_print')}
-                  </p>
-                </div>
-              </div>
-            </section>
-            <div className="on-silk lg:col-start-1 lg:row-start-2 lg:self-start">
-              <ul aria-label={t('plus_page.benefits_label')} className="mx-auto max-w-lg space-y-5 text-left lg:mx-0">
-                {benefits.map(({ key, icon: Icon }) => (
-                  <li key={key} className="flex gap-4">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
-                      <Icon className="size-[18px]" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2 className="text-base font-semibold">
-                        <Trans
-                          i18nKey={`plus_page.benefits.${key}.title`}
-                          components={{
-                            limited: <span className="text-xs font-normal whitespace-nowrap text-muted-foreground" />
-                          }}
-                        />
-                      </h2>
-                      <p className="mt-1 text-sm leading-6 text-pretty text-muted-foreground">
-                        {t(`plus_page.benefits.${key}.description`)}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+            ),
+            description: t(`plus_page.benefits.${key}.description`)
+          }))}
+        />
 
         <section aria-labelledby="plus-usage-title" className="py-16 sm:py-24">
           <div className="site-container max-w-5xl">

@@ -1,21 +1,20 @@
-import { ArrowRight, Clock, Gauge, Wallet } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import Footer from '@/components/website/Footer'
-import HeroBackdrop from '@/components/website/HeroBackdrop'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { isEnglishSite } from '@/utils/urls'
 import ChinaPricingPage from './china'
+import PlanHero, { PlanPrice } from './PlanHero'
 import { ModelMark, PLAN_BUTTON, PLAN_SURFACE, TABLE_LABEL, USAGE_GRID } from './planStyles'
 
 const PRICE = { price: 8, list: 10 }
 const FLASH_PLANS_URL = 'https://cloud.cherryai.com/account/plans'
 const RATE_KEYS = ['input', 'output', 'cache_read', 'cache_write'] as const
-const BADGE_ICONS = [Wallet, Clock, Gauge]
 
 interface PricingModel {
   id: string
@@ -56,56 +55,37 @@ function FlashContent() {
 
   return (
     <div className="relative isolate overflow-hidden bg-background min-h-screen">
-      <HeroBackdrop className="inset-x-0 top-0 -z-10 h-[760px] sm:h-[860px]" fade={62} />
-      <section className="site-container site-page-top pb-16 text-center sm:pb-24">
-        <h1 className="on-silk font-display text-6xl leading-none text-balance sm:text-8xl">
-          <span>{t('pricing.headline_brand')}</span>{' '}
-          <span className="font-accent text-muted-foreground">{t('pricing.headline_plan')}</span>
-        </h1>
-        <p className="mx-auto mt-6 on-silk max-w-xl text-lg text-pretty text-muted-foreground">
-          {t('pricing.subtitle')}
-        </p>
+      <PlanHero
+        title={`${t('pricing.headline_brand')} ${t('pricing.headline_plan')}`}
+        subtitle={t('pricing.subtitle')}
+        plan="Flash"
+        pricingLabel={t('pricing.headline_plan')}
+        price={
+          <PlanPrice
+            amount={`$${PRICE.price}`}
+            list={t('pricing.list_price', { list: PRICE.list })}
+            period={t('pricing.per_month')}
+            listLabel={t('plus_page.offer.original_price')}
+          />
+        }
+        cta={{ href: FLASH_PLANS_URL, label: t('pricing.subscribe') }}
+        finePrint={t('pricing.cancel_note')}
+        modelsLabel={t('plus_page.offer.includes')}
+        models={models.map((model) => model.name)}
+        benefitsLabel={t('plus_page.benefits_label')}
+        benefits={[0, 1, 2].map((index) => ({
+          key: String(index),
+          title: (
+            <Trans
+              i18nKey={`pricing.badges.${index}.title`}
+              components={{ limited: <span className="text-xs font-normal whitespace-nowrap text-white/60" /> }}
+            />
+          ),
+          description: t(`pricing.badges.${index}.description`, PRICE)
+        }))}
+      />
 
-        <div className="relative mx-auto mt-12 max-w-md">
-          <div className="rounded-[28px] bg-card p-8 text-left shadow-[inset_0_0_0_1px_var(--color-border),var(--shadow-float)] sm:p-10">
-            <p className="text-sm font-medium text-muted-foreground">Flash</p>
-            <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-8xl leading-none tabular-nums">${PRICE.price}</span>
-              <span className="text-2xl text-muted-foreground line-through tabular-nums">
-                {t('pricing.list_price', { list: PRICE.list })}
-              </span>
-              <span className="text-lg text-muted-foreground">{t('pricing.per_month')}</span>
-            </div>
-            <a href={FLASH_PLANS_URL} className={cn(PLAN_BUTTON, 'mt-8 flex w-full')}>
-              {t('pricing.subscribe')}
-            </a>
-            <p className="mt-4 text-center text-xs text-muted-foreground">{t('pricing.cancel_note')}</p>
-          </div>
-        </div>
-
-        <ul className="mx-auto mt-14 grid max-w-5xl gap-4 text-left md:grid-cols-3">
-          {BADGE_ICONS.map((Icon, index) => (
-            <li key={t(`pricing.badges.${index}.title`)} className={cn(PLAN_SURFACE, 'p-6')}>
-              <span className="flex size-10 items-center justify-center rounded-full bg-background shadow-[inset_0_0_0_1px_var(--color-border)]">
-                <Icon className="size-[18px]" aria-hidden="true" />
-              </span>
-              <h3 className="mt-6 text-base font-semibold text-foreground">
-                <Trans
-                  i18nKey={`pricing.badges.${index}.title`}
-                  components={{
-                    limited: <span className="text-xs font-normal whitespace-nowrap text-muted-foreground" />
-                  }}
-                />
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-pretty text-muted-foreground">
-                {t(`pricing.badges.${index}.description`, PRICE)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="flash-usage-title" className="border-t border-border py-20 sm:py-28">
+      <section aria-labelledby="flash-usage-title" className="py-16 sm:py-24">
         <div className="site-container max-w-5xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="flash-usage-title" className="font-display text-4xl sm:text-5xl">
@@ -235,14 +215,14 @@ function FlashContent() {
         </div>
       </section>
 
-      <section className="border-t border-border px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 className="font-display text-center text-4xl sm:text-5xl">{t('pricing.faq_title')}</h2>
           <SubscriptionFaq variant="flash" />
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden border-t border-border px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+      <section className="relative isolate overflow-hidden px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-4xl text-balance sm:text-6xl">{t('pricing.cta_title')}</h2>
           <p className="mt-4 text-base text-muted-foreground">{t('pricing.cta_body', PRICE)}</p>
