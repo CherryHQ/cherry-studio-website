@@ -108,11 +108,8 @@
   "mobile_site": {
     "hero": {
       "eyebrow": "Cherry Studio Mobile",
-      "title": "把你的 AI 工作台，装进口袋",
-      "description": "把常用模型、智能体、技能和工具放在一起。在手机和平板上查资料、处理文件、创作图片，也能连接电脑继续处理任务。",
       "download": "下载移动版",
-      "docs": "查看移动端文档",
-      "platforms": "支持 Android、iPhone 与 iPad，可通过官方商店或下载页安装。"
+      "docs": "查看移动端文档"
     },
     "mobile_first": {
       "eyebrow": "随身的 AI 工作台",
@@ -196,6 +193,17 @@
       "eyebrow": "桌面互联",
       "title": "配对一次，桌面随身带",
       "description": "用手机扫描电脑上 Cherry Studio 的二维码，核对六位验证码，就能导入服务商和模型；之后还能在手机上和桌面智能体对话，并审批它的每一步操作。"
+    },
+    "remote_hero": {
+      "title": "在手机上，指挥电脑里的 Agent",
+      "description": "扫码配对电脑上的 Cherry Studio，随时派任务、看进度、批准每一步操作。任务在你的电脑上执行。",
+      "highlights": {
+        "remote": "遥控电脑 Agent",
+        "ssh": "SSH 远程服务器",
+        "tools": "技能与 MCP 插件",
+        "spaces": "个人与组织空间",
+        "deepseek": "导入 DeepSeek 对话"
+      }
     }
   },
   "stable_badge": "正式版",

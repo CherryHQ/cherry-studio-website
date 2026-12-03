@@ -2,17 +2,15 @@ import { ArrowRight, Download, Files, ImagePlus, Monitor, Plug, Sparkles, Termin
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import LogoDrawDemo from '@/components/demos/mobile/LogoDrawDemo'
-import MobileComposerDemo from '@/components/demos/mobile/MobileComposerDemo'
 import DemoMount from '@/components/demos/primitives/DemoMount'
 import { Button } from '@/components/ui/button'
 import FeatureBento from '@/components/website/FeatureBento'
 import Footer from '@/components/website/Footer'
-import HeroBackdrop from '@/components/website/HeroBackdrop'
 import Phrases from '@/components/website/Phrases'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getMobileDocsUrl } from '@/utils/urls'
 import { capabilityVisuals } from './components/CapabilityVisuals'
+import RemoteHero from './components/RemoteHero'
 
 // Rows alternate their split (wide + narrow, narrow + wide, then even) so the grid doesn't read as six equal tiles.
 const capabilities = [
@@ -32,44 +30,7 @@ export default function MobilePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <main>
-        <section className="site-page-top relative isolate overflow-hidden pb-16 sm:pb-24">
-          <HeroBackdrop className="inset-x-0 top-0 -z-10 h-full" fade={72} />
-          <div className="site-container site-split lg:items-center">
-            <div className="max-w-xl">
-              <LogoDrawDemo bare size={44} className="mb-6" />
-              <p className="mb-4 on-silk text-sm font-medium text-muted-foreground">{t('mobile_site.hero.eyebrow')}</p>
-              <h1 className="on-silk text-5xl leading-[1.04] font-display text-balance sm:text-7xl">
-                <Phrases text={t('mobile_site.hero.title')} />
-              </h1>
-              <p className="mt-5 on-silk max-w-lg text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-                {t('mobile_site.hero.description')}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg" className="rounded-full px-5">
-                  <Link to="/download?platform=mobile">
-                    <Download aria-hidden="true" />
-                    {t('mobile_site.hero.download')}
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="rounded-full border-white/40 bg-white/10 px-5 text-white backdrop-blur hover:bg-white/20 hover:text-white">
-                  <a href={mobileDocsUrl}>
-                    {t('mobile_site.hero.docs')}
-                    <ArrowRight aria-hidden="true" />
-                  </a>
-                </Button>
-              </div>
-              <p className="mt-4 on-silk text-sm leading-6 text-muted-foreground">{t('mobile_site.hero.platforms')}</p>
-            </div>
-
-            <div className="relative flex justify-center">
-              <MobileComposerDemo />
-            </div>
-          </div>
-        </section>
+        <RemoteHero />
 
         {/* Sections are separated by space, not rules; full-width sections centre their intro, split ones zigzag. */}
         <section className="py-16 sm:py-24">

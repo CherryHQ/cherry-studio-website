@@ -108,11 +108,8 @@
   "mobile_site": {
     "hero": {
       "eyebrow": "Cherry Studio Mobile",
-      "title": "Your AI workspace, now in your pocket",
-      "description": "Keep your models, agents, skills, and tools together. Research, work with files, and create images on your phone or tablet, or connect your computer to keep tasks moving.",
       "download": "Download mobile",
-      "docs": "Read mobile docs",
-      "platforms": "For Android, iPhone, and iPad. Install through official stores or our download page."
+      "docs": "Read mobile docs"
     },
     "mobile_first": {
       "eyebrow": "Your AI workspace, anywhere",
@@ -196,6 +193,17 @@
       "eyebrow": "Desktop pairing",
       "title": "Pair once, take your desktop with you",
       "description": "Scan the QR code from Cherry Studio on your computer, confirm the six-digit code, and import your providers and models. Then chat with desktop agents from your phone and approve their steps."
+    },
+    "remote_hero": {
+      "title": "Run your desktop agents from your phone",
+      "description": "Pair with Cherry Studio on your computer, then send tasks, follow progress and approve each step from your phone. The work runs on your computer.",
+      "highlights": {
+        "remote": "Remote desktop agents",
+        "ssh": "SSH servers",
+        "tools": "Skills and MCP",
+        "spaces": "Personal and team spaces",
+        "deepseek": "Import DeepSeek chats"
+      }
     }
   },
   "stable_badge": "Stable",
