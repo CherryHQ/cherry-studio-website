@@ -4,7 +4,7 @@ This page shows the top 30 models on the [Arena AI](https://arena.ai/leaderboard
 
 This leaderboard measures how multimodal models perform on image-understanding tasks.
 
-> **Data updated**: 2026-12-02 05:34:56 UTC / 2026-12-02 13:34:56 CST (Beijing time)
+> **Data updated**: 2026-12-03 10:01:02 UTC / 2026-12-03 18:01:02 CST (Beijing time)
 
 {% hint style="info" %}
 A leaderboard reflects one particular evaluation and the preferences of its voters, so a high rank does not mean a model will do better on your tasks. Weigh price, speed, context, tool calling, privacy and regional availability as well.
@@ -41,9 +41,9 @@ A leaderboard reflects one particular evaluation and the preferences of its vote
 |     25 | 7-39          | Gemini 3.5 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/)                                      | 1280 (±7)  |  15,221 | $0.75 / $4.5  | 1M        |
 |     26 | 9-39          | Gemini 3.1 Pro Preview [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)                                   | 1280 (±5)  |  47,993 | $1 / $6       | 1M        |
 |     27 | 7-40          | Grok 4.5 [<sup>1</sup>](https://docs.x.ai/developers/models/grok-4.5)                                                                                            | 1280 (±7)  |  13,896 | $2 / $6       | 500K      |
-|     28 | 5-44          | GPT-6 Astra (Max) [<sup>1</sup>](https://openai.com/index/gpt-6-astra/)                                                                                          | 1280 (±8)  |   6,907 | N/A           | N/A       |
+|     28 | 5-43          | GPT-6 Astra (Max) [<sup>1</sup>](https://openai.com/index/gpt-6-astra/)                                                                                          | 1280 (±8)  |   6,907 | N/A           | N/A       |
 |     29 | 6-42          | Gemini 3.6 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/) | 1280 (±8)  |  10,268 | $0.75 / $3.75 | 1M        |
-|     30 | 9-43          | Muse Spark 1.1 [<sup>1</sup>](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)                                                                   | 1279 (±7)  |  13,298 | $1.25 / $4.25 | 1M        |
+|     30 | 9-42          | Muse Spark 1.1 [<sup>1</sup>](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)                                                                   | 1279 (±7)  |  13,298 | $1.25 / $4.25 | 1M        |
 
 ## How to read this table
 
