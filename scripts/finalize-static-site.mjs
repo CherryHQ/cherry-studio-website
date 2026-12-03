@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 import { marked } from 'marked'
+
+import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
 
 const distDir = join(process.cwd(), 'dist')
 const target = process.env.SITE_LOCALE || process.argv[2] || 'zh'
@@ -92,12 +94,18 @@ const ARTICLE_CATALOG = JSON.parse(readFileSync(join(COMPARE_DIR, 'catalog.json'
 const LEGACY_COMPARE_SLUGS = new Set(['manus', 'chatgpt-desktop-app', 'lm-studio'])
 const style = JSON.parse(readFileSync(join(COMPARE_DIR, 'article-style.json'), 'utf8'))
 
+// 应用场景落地页（src/content/use-cases/<slug>.json）也是文章，正文由 landing-markdown.mjs 从 JSON 生成
+function hasArticle(locale, slug) {
+  return existsSync(join(COMPARE_DIR, locale, `${slug}.md`)) || Boolean(readLanding(slug)?.[locale])
+}
+
+function readArticleMarkdown(locale, slug) {
+  return landingMarkdown(slug, locale) ?? readFileSync(join(COMPARE_DIR, locale, `${slug}.md`), 'utf8')
+}
+
 function listCompareSlugs(locale) {
-  const dir = join(COMPARE_DIR, locale)
-  if (!existsSync(dir)) return []
-  return readdirSync(dir)
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => file.slice(0, -3))
+  return Object.keys(ARTICLE_CATALOG.articles)
+    .filter((slug) => hasArticle(locale, slug))
     .sort()
 }
 
@@ -113,8 +121,8 @@ const compareRoutes = listCompareSlugs(target).map((slug) => ({
   lastmod: articleMeta(slug).lastmod,
   key: `compare_${slug.replace(/-/g, '_')}`,
   compare: slug,
-  chineseCounterpart: existsSync(join(COMPARE_DIR, 'zh', `${slug}.md`)),
-  englishCounterpart: existsSync(join(COMPARE_DIR, 'en', `${slug}.md`)),
+  chineseCounterpart: hasArticle('zh', slug),
+  englishCounterpart: hasArticle('en', slug),
   dropSoftwareApplication: true
 }))
 
@@ -126,6 +134,7 @@ const pageRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, { category, p
   category,
   lastmod,
   pageTitle: translations.articles.pages[id.replace(/-/g, '_')],
+  pageMarkdown: pageMarkdown(id, target),
   dropSoftwareApplication: true
 }))
 
@@ -328,9 +337,23 @@ function buildRouteHtml(route) {
   }
 
   if (route.compare) {
-    const markdown = readFileSync(join(COMPARE_DIR, target, `${route.compare}.md`), 'utf8')
+    const markdown = readArticleMarkdown(target, route.compare)
     const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
     // 正文直接写进 #root：不跑 JS 的爬虫也能读到全文，createRoot 挂载后会整块替换掉
+    html = html.replace(
+      '<div id="root"></div>',
+      `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
+    )
+    html = appendJsonLd(html, buildCompareArticleJsonLd(markdown, canonicalUrl, description, route.lastmod))
+    html = appendJsonLd(html, buildArticleBreadcrumbJsonLd(route, markdown, canonicalUrl))
+    const faq = extractFaq(markdown)
+    if (faq.length > 0) html = appendJsonLd(html, buildFaqJsonLd(faq))
+  }
+
+  if (route.pageMarkdown) {
+    // 独立页面（如 AI PPT）：和文章一样把全文写进 #root，createRoot 挂载后会被页面组件整块替换
+    const markdown = route.pageMarkdown
+    const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
     html = html.replace(
       '<div id="root"></div>',
       `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
