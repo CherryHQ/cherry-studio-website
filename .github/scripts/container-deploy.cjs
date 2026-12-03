@@ -111,14 +111,28 @@ function apiClient(token, fetchImpl = fetch) {
   }
 }
 
-async function updateGitops({ source, gitops, sha, image, digest, runUrl, log = console.log }) {
+async function isSourceCurrent({ source, sha }) {
   if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Invalid source SHA')
+  const head = (await source('GET', `/repos/${sourceRepository}/git/ref/heads/main`)).object.sha
+  if (!/^[a-f0-9]{40}$/.test(head)) throw new Error('Invalid source main head')
+  if (head === sha) return true
+  const comparison = await source('GET', `/repos/${sourceRepository}/compare/${sha}...${head}`)
+  if (comparison.status !== 'ahead') return false
+  if (!Array.isArray(comparison.files) || comparison.files.length >= 300) {
+    throw new Error('Source comparison incomplete; rebuild current main before publishing')
+  }
+  // An internal-only commit must not strand an otherwise current product release.
+  return !comparison.files.some(
+    (file) => isBuildInput(file.filename) || (file.previous_filename && isBuildInput(file.previous_filename))
+  )
+}
+
+async function updateGitops({ source, gitops, sha, image, digest, runUrl, log = console.log }) {
   imageAddress(image)
   if (!digestPattern.test(digest)) throw new Error('Invalid build digest')
   if (!/^https:\/\/github\.com\/CherryHQ\/cherry-studio-website\/actions\/runs\/[0-9]+$/.test(runUrl)) {
     throw new Error('Invalid workflow URL')
   }
-  const headPath = `/repos/${sourceRepository}/git/ref/heads/main`
   const filePath = `/repos/${target.repository}/contents/${target.path}`
   const readFile = async () => {
     const file = await gitops('GET', `${filePath}?ref=${target.branch}`)
@@ -127,23 +141,9 @@ async function updateGitops({ source, gitops, sha, image, digest, runUrl, log = 
     }
     return file
   }
-  const isCurrent = async () => {
-    const head = (await source('GET', headPath)).object.sha
-    if (head === sha) return true
-    if (!/^[a-f0-9]{40}$/.test(head)) throw new Error('Invalid source main head')
-    const comparison = await source('GET', `/repos/${sourceRepository}/compare/${sha}...${head}`)
-    if (comparison.status !== 'ahead') return false
-    if (!Array.isArray(comparison.files) || comparison.files.length >= 300) {
-      throw new Error('Source comparison incomplete; rebuild current main before publishing')
-    }
-    // An internal-only commit must not strand an otherwise current product release.
-    return !comparison.files.some(
-      (file) => isBuildInput(file.filename) || (file.previous_filename && isBuildInput(file.previous_filename))
-    )
-  }
   let pending
   for (let attempt = 1; attempt <= 5; attempt++) {
-    if (!(await isCurrent())) {
+    if (!(await isSourceCurrent({ source, sha }))) {
       log(`Skipped stale source ${sha}; main has moved`)
       return 'stale'
     }
@@ -156,7 +156,7 @@ async function updateGitops({ source, gitops, sha, image, digest, runUrl, log = 
       return 'unchanged'
     }
     // Check again after reading the target; repeat on every confirmed conflict.
-    if (!(await isCurrent())) {
+    if (!(await isSourceCurrent({ source, sha }))) {
       log(`Skipped stale source ${sha}; main has moved`)
       return 'stale'
     }
@@ -198,6 +198,10 @@ async function main(env) {
         .map(([key, value]) => `${key}=${value}\n`)
         .join('')
     )
+  } else if (process.argv[2] === 'check-source') {
+    const current = await isSourceCurrent({ source: apiClient(env.SOURCE_TOKEN), sha: env.GITHUB_SHA })
+    appendFileSync(env.GITHUB_OUTPUT, `current=${current}\n`)
+    if (!current) console.log(`Skipped build for stale source ${env.GITHUB_SHA}; main has moved`)
   } else if (process.argv[2] === 'update') {
     if (env.GITHUB_REPOSITORY !== sourceRepository || env.GITHUB_REF !== 'refs/heads/main') {
       throw new Error('Only the source main branch can update production')
@@ -211,11 +215,11 @@ async function main(env) {
       runUrl: `https://github.com/${sourceRepository}/actions/runs/${env.GITHUB_RUN_ID}`
     })
   } else {
-    throw new Error('Usage: node container-deploy.cjs config|update')
+    throw new Error('Usage: node container-deploy.cjs config|check-source|update')
   }
 }
 
-module.exports = { target, resolveConfig, updateImage, apiClient, updateGitops }
+module.exports = { target, resolveConfig, updateImage, apiClient, isSourceCurrent, updateGitops }
 if (require.main === module) {
   main(process.env).catch((error) => {
     console.error(error.message)
