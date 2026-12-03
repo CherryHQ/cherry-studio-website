@@ -10,17 +10,17 @@ permissions:
   contents: read
 
 concurrency:
-  # A main rerun still uses its original SHA. Give it a separate group so it
-  # cannot cancel an automatic release of a newer commit.
-  group: website-ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_attempt != '1' && github.run_id || 'latest' }}
-  cancel-in-progress: true
+  # Main releases are guarded/serialized by the container job. A checks-only run
+  # must not replace a queued product build in the workflow concurrency group.
+  group: docs-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   # Content and lint checks: locale-independent, so they run once and fail fast.
   checks:
     runs-on: ubuntu-latest
     outputs:
-      build: ${{ steps.changes.outputs.build }}
+      build: ${{ steps.changes.outputs.build == 'true' && steps.source.outputs.current != 'false' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,6 +61,16 @@ jobs:
       - name: Lint and format check
         run: pnpm exec biome ci .
 
+      - name: Check production source before locale builds
+        if: >-
+          steps.changes.outputs.build == 'true' &&
+          github.repository == 'CherryHQ/cherry-studio-website' &&
+          github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: source
+        env:
+          SOURCE_TOKEN: ${{ github.token }}
+        run: node .github/scripts/container-deploy.cjs check-source
+
   # Build both deployable locales in parallel: build:cn is what `pnpm release` and the Docker
   # image ship, build:en is the default. Each build also re-runs the docs generation internally.
   build:
@@ -98,8 +108,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    # Serialize container jobs, including main reruns, without replacing a
-    # queued job. The updater checks main again before writing to GitOps.
+    # Keep pending releases until they can check their source against main.
     concurrency:
       group: website-container-${{ github.ref }}
       queue: max
@@ -113,9 +122,20 @@ jobs:
         with:
           node-version: 24
 
+      - name: Check production source after waiting for the container slot
+        if: >-
+          github.repository == 'CherryHQ/cherry-studio-website' &&
+          github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: source
+        env:
+          SOURCE_TOKEN: ${{ github.token }}
+        run: node .github/scripts/container-deploy.cjs check-source
+
       - uses: docker/setup-buildx-action@v4
+        if: steps.source.outputs.current != 'false'
 
       - name: Build the production Dockerfile without credentials
+        if: steps.source.outputs.current != 'false'
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -126,12 +146,14 @@ jobs:
           cache-to: type=gha,scope=website-container,mode=max
 
       - name: Smoke test the container
+        if: steps.source.outputs.current != 'false'
         env:
           TEST_IMAGE: website-test:${{ github.sha }}
         run: bash .github/scripts/smoke-container.sh
 
       - name: Validate production configuration
         if: >-
+          steps.source.outputs.current == 'true' &&
           github.repository == 'CherryHQ/cherry-studio-website' &&
           github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         id: config

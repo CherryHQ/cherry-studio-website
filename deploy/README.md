@@ -6,13 +6,12 @@
 `sha-<完整提交 SHA>`，将本次构建返回的 digest 回写 GitOps。Dockerfile 始终构建
 `build:cn`，包含完整 `/docs`；海外站现有发布方式不受此流程影响。
 
-PR 构建采用简单的路径忽略规则：仅修改根目录 `*.md`、`docs-site/README.md`、
+自动构建采用简单的路径忽略规则：仅修改根目录 `*.md`、`docs-site/README.md`、
 `deploy/**`、`.github/**`、`.vscode/**`、`.claude/**`、`.conductor/**` 或 `.context/**`
 时只运行检查，跳过中英文构建、镜像构建与后续发布。其中三个文件始终触发构建：
 `.github/workflows/website.yml`、`.github/scripts/build-impact.cjs`、`.github/scripts/smoke-container.sh`。
 其他路径一律构建，包括公开文档、页面、资源、测试和未知路径，不再按文件类型细分。
-PR 比较分支共同祖先后的改动，删除和重命名也参与判断。
-每次 main push 都构建完整快照，即使最后一笔合并只改了内部说明，也会包含此前合入的改动。
+push 比较整批提交，PR 比较分支共同祖先后的改动，删除和重命名也参与判断。
 手动运行 `Website CI/CD` 始终构建，选择 main 时按既有规则发布，可用于强制重新构建。
 
 镜像构建并通过容器冒烟测试后，使用 `docker tag` 和 `docker push` 直接上传已测试的本地镜像，
@@ -100,10 +99,14 @@ Actions 的临时 Token。推送和拉取域名相同时可以省略 `CONTAINER_
 正文包含源提交链接、镜像地址与 digest、工作流链接和 bot 的 `Signed-off-by`。
 提交署名与认证分开，跨仓库访问仍使用 `GITOPS_TOKEN`。
 
-新的 main push 或 main 手动运行会取消同组排队或执行中的整条工作流。
-历史运行的重试使用独立并发组，容器发布仍串行执行。回写前要求构建 SHA 等于当前 main head。
-源 head 检查与跨仓库写入之间仍存在短暂窗口。若旧版本已经写入 GitOps，新 main 成功发布后会更新到最新版本。
-GitHub 的并发机制参见
+main 工作流各自运行检查，容器任务按并发组串行排队。
+中英文构建前、容器任务拿到执行名额后，以及 GitOps 回写前，都会核对源 SHA。
+如果 main 已前进，只有确认源 SHA 是其祖先且所有后续差异均不影响构建时才继续。
+后续存在产物改动或历史分叉时，跳过尚未开始的构建或 GitOps 回写。
+比较文件列表缺失或达到 API 的 [300 文件上限](https://docs.github.com/en/rest/commits/commits#compare-two-commits)
+时立即失败，应手动构建当前 main。
+源 head 检查与跨仓库写入之间仍存在短暂窗口，
+不是跨仓库事务；新 main 的成功发布会再次收敛。GitHub 的并发机制参见
 [官方文档](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)。
 
 ```bash

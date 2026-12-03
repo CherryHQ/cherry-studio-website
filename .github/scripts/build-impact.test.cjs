@@ -29,7 +29,7 @@ function repository(t) {
     return git('rev-parse', 'HEAD')
   }
   const base = commit({ 'src/App.tsx': 'initial', 'README.md': 'internal' })
-  const push = (before, sha, ref) => shouldBuild({ eventName: 'push', event: { before }, ref, sha, cwd })
+  const push = (before, sha) => shouldBuild({ eventName: 'push', event: { before }, sha, cwd })
   const pr = (baseSha, headSha) =>
     shouldBuild({
       eventName: 'pull_request',
@@ -104,7 +104,6 @@ test('push compares the entire batch, not only its final internal commit', (t) =
   const product = commit({ 'src/App.tsx': 'new product' })
   const head = commit({ 'README.md': 'new internal' })
   assert.equal(push(product, head), false)
-  assert.equal(push(product, head, 'refs/heads/main'), true)
   assert.equal(push(base, head), true)
   assert.equal(push('0'.repeat(40), head), true)
 })
