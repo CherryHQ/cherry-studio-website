@@ -106,29 +106,16 @@ test('reject absent/duplicate aliases, unexpected fields, extra images, tags and
   assert.throws(() => updateImage(content, image, 'sha256:short'))
 })
 
-function fixture({
-  heads = [sha],
-  comparisons = [{ status: 'ahead', files: [{ filename: 'src/App.tsx' }] }],
-  putErrors = [],
-  contents = [content],
-  fileShas = ['d'.repeat(40)]
-} = {}) {
+function fixture({ heads = [sha], putErrors = [], contents = [content], fileShas = ['d'.repeat(40)] } = {}) {
   const writes = []
   const reads = []
   let sourceCalls = 0
-  let compareCalls = 0
   let targetCalls = 0
   let putCalls = 0
   const source = async (method, path) => {
     assert.equal(method, 'GET')
-    if (path.endsWith('/git/ref/heads/main')) {
-      return { object: { sha: heads[Math.min(sourceCalls++, heads.length - 1)] } }
-    }
-    assert.equal(
-      path,
-      `/repos/CherryHQ/cherry-studio-website/compare/${sha}...${heads[Math.min(sourceCalls - 1, heads.length - 1)]}`
-    )
-    return comparisons[Math.min(compareCalls++, comparisons.length - 1)]
+    assert.equal(path, '/repos/CherryHQ/cherry-studio-website/git/ref/heads/main')
+    return { object: { sha: heads[Math.min(sourceCalls++, heads.length - 1)] } }
   }
   const gitops = async (method, path, body) => {
     assert.ok(path.startsWith(`/repos/${target.repository}/contents/${target.path}`))
@@ -200,48 +187,11 @@ test('retry confirmed concurrent file changes with new SHA, preserving other edi
   assert.ok(Buffer.from(writes[1].content, 'base64').toString().includes('# concurrent edit'))
 })
 
-test('publish through newer internal commits without stranding the product release', async () => {
-  const { args, writes } = fixture({
-    heads: ['e'.repeat(40)],
-    comparisons: [{ status: 'ahead', files: [{ filename: 'README.md' }, { filename: 'deploy/README.md' }] }]
-  })
-  assert.equal(await updateGitops(args), 'updated')
-  assert.equal(writes.length, 1)
-})
-
-test('reject renamed product inputs and non-descendant main history', async () => {
-  for (const comparison of [
-    { status: 'ahead', files: [{ filename: 'deploy/old.md', previous_filename: 'docs-site/content/old.md' }] },
-    { status: 'diverged', files: [] },
-    { status: 'behind', files: [] }
-  ]) {
-    const { args, writes } = fixture({ heads: ['e'.repeat(40)], comparisons: [comparison] })
-    assert.equal(await updateGitops(args), 'stale')
-    assert.equal(writes.length, 0)
-  }
-})
-
-test('fail closed on missing or potentially truncated source comparisons', async () => {
-  for (const files of [undefined, Array.from({ length: 300 }, (_, index) => ({ filename: `deploy/${index}.md` }))]) {
-    const { args, writes } = fixture({ heads: ['e'.repeat(40)], comparisons: [{ status: 'ahead', files }] })
-    await assert.rejects(updateGitops(args), /Source comparison incomplete/)
-    assert.equal(writes.length, 0)
-  }
-})
-
-test('recheck build impact after reading the target and after confirmed conflicts', async () => {
-  const internal = { status: 'ahead', files: [{ filename: 'README.md' }] }
-  const product = { status: 'ahead', files: [{ filename: 'src/App.tsx' }] }
-  for (const conflict of [false, true]) {
-    const { args, writes } = fixture({
-      heads: ['e'.repeat(40)],
-      comparisons: conflict ? [internal, internal, product] : [internal, product],
-      putErrors: conflict ? [409] : [],
-      fileShas: ['d'.repeat(40), 'f'.repeat(40)]
-    })
-    assert.equal(await updateGitops(args), 'stale')
-    assert.equal(writes.length, conflict ? 1 : 0)
-  }
+test('fail closed when the current main SHA is invalid', async () => {
+  const { args, reads, writes } = fixture({ heads: ['invalid'] })
+  await assert.rejects(updateGitops(args), /Invalid source main head/)
+  assert.equal(reads.length, 0)
+  assert.equal(writes.length, 0)
 })
 
 test('recheck source on conflicts and stop once main advances', async () => {

@@ -10,10 +10,10 @@ permissions:
   contents: read
 
 concurrency:
-  # Main releases are guarded/serialized by the container job. A checks-only run
-  # must not replace a queued product build in the workflow concurrency group.
-  group: docs-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  # A main rerun still uses its original SHA. Give it a separate group so it
+  # cannot cancel an automatic release of a newer commit.
+  group: website-ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_attempt != '1' && github.run_id || 'latest' }}
+  cancel-in-progress: true
 
 jobs:
   # Content and lint checks: locale-independent, so they run once and fail fast.
@@ -98,10 +98,11 @@ jobs:
     permissions:
       contents: read
       packages: write
-    # Complete the current write before starting another release. The updater also
-    # checks main and uses the GitOps file SHA to reject stale/concurrent writes.
+    # Serialize container jobs, including main reruns, without replacing a
+    # queued job. The updater checks main again before writing to GitOps.
     concurrency:
       group: website-container-${{ github.ref }}
+      queue: max
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4

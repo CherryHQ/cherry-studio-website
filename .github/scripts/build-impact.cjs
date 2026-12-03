@@ -24,8 +24,9 @@ function isBuildInput(file) {
   return buildChecks.has(file) || !ignoredPaths.some((pattern) => matchesGlob(file, pattern))
 }
 
-function shouldBuild({ eventName, event, sha, cwd = process.cwd() }) {
-  if (eventName === 'workflow_dispatch') return true
+function shouldBuild({ eventName, event, ref, sha, cwd = process.cwd() }) {
+  // Every main push can cancel a release, so it must build the full snapshot.
+  if (eventName === 'workflow_dispatch' || (eventName === 'push' && ref === 'refs/heads/main')) return true
   const git = (args, input) => execFileSync('git', args, { cwd, input, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
   const commit = (value) => {
     if (!/^[a-f0-9]{40}$/.test(value)) throw new Error('Invalid comparison commit')
@@ -54,10 +55,13 @@ if (require.main === module) {
     const build = shouldBuild({
       eventName: process.env.GITHUB_EVENT_NAME,
       event: JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')),
+      ref: process.env.GITHUB_REF,
       sha: process.env.GITHUB_SHA
     })
     appendFileSync(process.env.GITHUB_OUTPUT, `build=${build}\n`)
-    console.log(build ? 'Build required: product/build inputs changed or manual run' : 'Checks only: internal changes')
+    console.log(
+      build ? 'Build required: main push, manual run or build inputs changed' : 'Checks only: internal changes'
+    )
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1
