@@ -316,7 +316,7 @@ export default function RemoteHero() {
           </div>
           {/* A thread between the two devices: the phone's messages on the right, the target's on the left. Newest
               at the bottom; older ones fade out at the top. */}
-          <div className="flex min-h-0 flex-1 flex-col justify-end gap-3 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_14%)]">
+          <div className="-mx-2 flex min-h-0 flex-1 flex-col justify-end gap-3 overflow-hidden px-2 pb-3 [mask-image:linear-gradient(to_bottom,transparent,black_14%)]">
             <AnimatePresence mode="popLayout">
               {events
                 .filter((event) => event.at <= phase)
