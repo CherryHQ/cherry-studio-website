@@ -8,7 +8,6 @@ import Footer from '@/components/website/Footer'
 import SectionDivider from '@/components/website/SectionDivider'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { cn } from '@/lib/utils'
 
 const SUBSCRIPTION_URL = 'https://cloud.cherryai.com.cn/account/plans'
 const SUPPORT_EMAIL = 'support@cherry-ai.com'
@@ -18,10 +17,11 @@ const benefits = [
   { key: 'transparency', icon: Gauge }
 ] as const
 const usageLimits = [
-  { model: 'DeepSeek V4.1 Flash 1017', amount: 40 },
-  { model: 'Qwen 3.8 Flash', amount: 30 },
-  { model: 'GLM 5.3 Flash', amount: 30 }
+  { model: 'DeepSeek V4.1 Flash 1017', amount: 60 },
+  { model: 'GLM 5.3 Flash', amount: 30 },
+  { model: 'Qwen 3.8 Flash', amount: 30 }
 ]
+const maxUsageLimit = Math.max(...usageLimits.map(({ amount }) => amount))
 const rates = [
   { model: 'DeepSeek V4.1 Flash 1017', period: 'off_peak', input: '1.00', output: '4.00', read: '0.02', write: null },
   { model: 'DeepSeek V4.1 Flash 1017', period: 'peak', input: '2.00', output: '8.00', read: '0.04', write: null },
@@ -140,10 +140,8 @@ export default function ChinaPricingPage() {
                         className="block h-2 overflow-hidden rounded-[3px] bg-secondary sm:h-2.5"
                         aria-hidden="true">
                         <span
-                          className={cn(
-                            'block h-full rounded-[3px] bg-gradient-to-r from-primary/60 to-primary',
-                            amount === 40 ? 'w-full' : 'w-3/4'
-                          )}
+                          className="block h-full rounded-[3px] bg-gradient-to-r from-primary/60 to-primary"
+                          style={{ width: `${(amount / maxUsageLimit) * 100}%` }}
                         />
                       </span>
                       <span className="sr-only">{t('plus_page.usage.exclusive_model')}</span>
