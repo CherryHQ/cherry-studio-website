@@ -582,6 +582,7 @@
 {"name":"Sakana Namazu","id":"namazu","provider":"sakana","category":"chat-multimodal"},
 {"name":"Step 3.5 Flash 2603","id":"step-3-5-flash","provider":"stepfun","category":"chat-multimodal"},
 {"name":"Step 3.7 Flash","id":"step-3-7-flash","provider":"stepfun","category":"chat-multimodal"},
+{"name":"Step 5","id":"step-5","provider":"stepfun","category":"chat-multimodal"},
 {"name":"Step 5 Preview","id":"step-5-preview","provider":"stepfun","category":"chat-multimodal"},
 {"name":"Kat Coder Air V2.5","id":"kat-coder-air-v2-5","provider":"streamlake","category":"chat-multimodal"},
 {"name":"Kat Coder Pro V2.5","id":"kat-coder-pro-v2-5","provider":"streamlake","category":"chat-multimodal"},
