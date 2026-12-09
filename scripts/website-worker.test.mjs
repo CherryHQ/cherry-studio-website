@@ -36,3 +36,28 @@ test('upstream failures are explicit errors, never SPA HTML', async () => {
   assert.equal(response.status, 503)
   assert.equal((await response.json()).error.code, 'website_unavailable')
 })
+test('event signups go to Ops like the other public routes', async () => {
+  let target, init
+  globalThis.fetch = async (url, options) => { target = url; init = options; return Response.json({ error: 'closed', message: '报名已截止' }, { status: 403 }) }
+  const body = JSON.stringify({ name: '林小樱' })
+  const response = await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register', { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: 'private', 'CF-Connecting-IP': '192.0.2.10' }, body }), {})
+  assert.equal(target, 'https://ops.cherry-ai.com/api/events/2026-12-27-shanghai/register')
+  assert.equal(new TextDecoder().decode(init.body), body)
+  assert.equal(init.headers.get('X-Forwarded-For'), '192.0.2.10')
+  assert.equal(init.headers.get('Cookie'), null)
+  assert.equal(response.status, 403)
+  assert.deepEqual(await response.json(), { error: 'closed', message: '报名已截止' })
+  assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register'), {})).status, 405)
+  assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/x/admin', { method: 'POST', body }), {})).status, 404)
+  assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register', { method: 'POST', body: new Uint8Array(64 * 1024 + 1) }), {})).status, 413)
+})
+test('printed 12.27 event links redirect while the event pages fall through to static assets', async () => {
+  const location = async (path) => (await worker.fetch(new Request(`https://cherryai.com.cn${path}`), {})).headers.get('Location')
+  assert.equal(await location('/events/1227'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')
+  assert.equal(await location('/events/2026-12-27-shanghai/'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')
+  assert.equal(await location('/events/2026-12-27-shanghai/recap/'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')
+  assert.equal(await location('/events/1227?from=poster'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join?from=poster')
+  const assets = { fetch: async (request) => new Response(new URL(request.url).pathname) }
+  const page = await worker.fetch(new Request('https://cherryai.com.cn/events/2026-12-27-shanghai/join'), { ASSETS: assets })
+  assert.equal(await page.text(), '/events/2026-12-27-shanghai/join')
+})

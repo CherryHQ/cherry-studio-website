@@ -26,6 +26,15 @@ for docs_entry in /docs /docs/; do
   curl --silent --show-error --head -H 'Host: cherryai.com.cn' "$base$docs_entry" |
     tr -d '\r' | grep -qi '^Location: /docs/zh-cn/$'
 done
+# Event pages are their own static HTML entries, served without a trailing-slash redirect.
+for event_page in 'join:报名 · Cherry Studio' 'me:我报名了 · Cherry Studio'; do
+  curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/${event_page%%:*}" -o /tmp/website-event.html
+  grep -q "<title>${event_page#*:}" /tmp/website-event.html
+done
+curl --silent --show-error --head "$base/events/1227" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'
+curl --silent --show-error --head "$base/events/2026-12-27-shanghai/recap/?from=poster" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join?from=poster$'
 curl --fail --silent --show-error --head "$base/" -o /tmp/website-headers
 grep -qi 'Cache-Control: public, max-age=0, must-revalidate' /tmp/website-headers
 grep -qi "^Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'" /tmp/website-headers
