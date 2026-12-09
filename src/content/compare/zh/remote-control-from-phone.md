@@ -35,6 +35,8 @@
 3. **用局域网 / VPN 直连**：连接方式选 **自定义**，连接路径选 **局域网 / VPN 直连**，打开 **允许网络访问**。
 4. **用自建 Relay**：连接方式选 **自定义**，连接路径选 **自建 Relay**，在 **Relay 服务地址** 填你的 HTTPS 地址（比如 `https://relay.example.com`），保存后点 **连接**。页面上的 **部署指南** 有 Cloudflare 一键部署和 Docker 部署的步骤。
 
+![设置 → 设备互联：连接方式选择 Cherry Relay，状态显示已通过 Relay 连接，下方已配对一台 iPhone](/images/compare/device-connections-relay-zh.webp)
+
 ## 第 2 步：用手机扫码配对
 
 1. 手机安装 Cherry Studio 移动版 v0.7.0 或以上。电脑设备互联页面里的 **下载移动端** 有 iOS 和 Android 的下载入口。

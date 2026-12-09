@@ -66,7 +66,7 @@ icon: monitor-smartphone
 
 二维码会过期，过期后点 **刷新二维码** 重新生成。通过 Relay 配对后，支持的手机客户端在能直连时会自动切换到直连，速度更快。
 
-<figure><img src="../../assets/6cbc50ca609629f46d5fba6f.webp" alt="设置 → 设备互联：连接方式选择 Cherry Relay，状态显示已通过 Relay 连接，下方已配对设备中有一台 iPhone"><figcaption><p>连接方式选择 Cherry Relay 后，状态显示「已通过 Relay 连接」；下方是已配对设备</p></figcaption></figure>
+<figure><img src="../../assets/0dac245eeee278eb81ff424b.webp" alt="设置 → 设备互联：连接方式选择 Cherry Relay，状态显示已通过 Relay 连接，下方已配对设备中有一台 iPhone"><figcaption><p>连接方式选择 Cherry Relay 后，状态显示「已通过 Relay 连接」；下方是已配对设备</p></figcaption></figure>
 
 ## 管理已配对设备
 
