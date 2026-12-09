@@ -51,7 +51,7 @@ test('event signups go to Ops like the other public routes', async () => {
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/x/admin', { method: 'POST', body }), {})).status, 404)
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register', { method: 'POST', body: new Uint8Array(64 * 1024 + 1) }), {})).status, 413)
 })
-test('printed 12.27 event links redirect while the ported pages stay on the SPA', async () => {
+test('printed 12.27 event links redirect while the event pages fall through to static assets', async () => {
   const location = async (path) => (await worker.fetch(new Request(`https://cherryai.com.cn${path}`), {})).headers.get('Location')
   assert.equal(await location('/events/1227'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')
   assert.equal(await location('/events/2026-12-27-shanghai/'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')

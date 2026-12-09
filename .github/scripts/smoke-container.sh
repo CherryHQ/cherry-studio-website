@@ -26,9 +26,10 @@ for docs_entry in /docs /docs/; do
   curl --silent --show-error --head -H 'Host: cherryai.com.cn' "$base$docs_entry" |
     tr -d '\r' | grep -qi '^Location: /docs/zh-cn/$'
 done
-for event_page in /events/2026-12-27-shanghai/join /events/2026-12-27-shanghai/me; do
-  curl --fail --silent --show-error "$base$event_page" -o /tmp/website-event.html
-  grep -q '<div id="root">' /tmp/website-event.html
+# Event pages are their own static HTML entries, served without a trailing-slash redirect.
+for event_page in 'join:报名 · Cherry Studio' 'me:我报名了 · Cherry Studio'; do
+  curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/${event_page%%:*}" -o /tmp/website-event.html
+  grep -q "<title>${event_page#*:}" /tmp/website-event.html
 done
 curl --silent --show-error --head "$base/events/1227" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'

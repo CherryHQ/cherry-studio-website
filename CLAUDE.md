@@ -45,7 +45,7 @@ The application uses React Router v7 with these routes:
 
 All routes are defined in [src/App.tsx](src/App.tsx) with a shared header and ThemeProvider context.
 
-Event pages live under `/events/<date-city>/` with everything for one event in `src/pages/events/<date-city>/`. They are Chinese-only standalone mobile pages: lazy-loaded, outside the shared-header layout route, with copy kept in the page files instead of the i18n bundles. Their APIs are Ops routes (`/api/events/<slug>/...`) proxied same-origin like the other public routes; that proxy and any temporary QR-link redirects are mirrored in `nginx.conf` and `scripts/website-worker.mjs`.
+Event pages are standalone static pages, not app routes: each page is its own Vite HTML entry (`events/<date-city>/<page>/index.html` at the repo root, listed in `eventPages` in [vite.config.ts](vite.config.ts)) built to `dist/events/<date-city>/<page>/index.html`, with a small `main.tsx` entry and all code for one event in `src/pages/events/<date-city>/` (own Tailwind entry `event.css`, excluded from `src/index.css`). They are Chinese-only mobile pages with copy kept in the page files instead of the i18n bundles. Nginx serves `/events/<date-city>/<page>` from the directory index without a redirect; Cloudflare static assets redirect it to the trailing-slash URL. Their APIs are Ops routes (`/api/events/<slug>/...`) proxied same-origin like the other public routes; that proxy and any temporary QR-link redirects are mirrored in `nginx.conf` and `scripts/website-worker.mjs`.
 
 ### Internationalization (i18n)
 
