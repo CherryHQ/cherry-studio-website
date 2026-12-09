@@ -34,7 +34,7 @@ export const PUBLIC = {
   place: '上海 · 徐汇龙华',
   day: '周日 · 14:00–17:40',
   event: '端侧 AI 开发者开放日',
-  talk: '16:40 圆桌对话'
+  talk: '圆桌：本地模型的机遇与挑战'
 }
 
 /** Letters, digits, CJK, spaces and a few separators; drops emoji and symbols the pixel font can't draw. */
