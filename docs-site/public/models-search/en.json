@@ -708,6 +708,7 @@
 {"name":"Nano Banana 2","id":"gemini-3-1-flash-image","provider":"google","category":"image-generation"},
 {"name":"Nano Banana 2 Lite","id":"gemini-3-1-flash-lite-image","provider":"google","category":"image-generation"},
 {"name":"Nano Banana 2.1","id":"gemini-nano-banana-2-1","provider":"google","category":"image-generation"},
+{"name":"Nano Banana 3","id":"gemini-nano-banana-3","provider":"google","category":"image-generation"},
 {"name":"Nano Banana Preview (Gemini 2.5 Flash Image Preview)","id":"gemini-2-5-flash-image-preview","provider":"google","category":"image-generation"},
 {"name":"Nano Banana Pro","id":"nano-banana-pro-preview","provider":"google","category":"image-generation"},
 {"name":"Nano Banana Pro (Gemini 3 Pro Image)","id":"gemini-3-pro-image","provider":"google","category":"image-generation"},
