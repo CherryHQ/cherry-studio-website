@@ -579,7 +579,7 @@ function SignupForm({ onDone }: { onDone: (form: SignupInput, duplicate: boolean
         </div>
 
         <footer className="flex flex-col items-center" style={{ gap: 12, padding: '6px 0 30px' }}>
-          <Lockup height={30} color={SUB} />
+          <Lockup height={20} />
           <Etch size={9}>S/N 2026-1227-JOIN · 主办 Cherry Studio · AMD</Etch>
         </footer>
       </div>
