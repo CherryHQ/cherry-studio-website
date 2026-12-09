@@ -379,7 +379,7 @@ export function Footer({ theme, serial }: { theme: Theme; serial: string }) {
       </div>
       {/* The inline wrapper's line box sets the footer height the layout was tuned for. */}
       <span>
-        <Lockup height={52} dark={theme.dark} color={theme.faint} />
+        <Lockup height={35} dark={theme.dark} />
       </span>
     </div>
   )
