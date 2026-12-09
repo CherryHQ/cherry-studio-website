@@ -1,0 +1,6 @@
+GNU Unifont 18.0.02 — https://unifoundry.com/unifont/
+Subset bundled here: ASCII, CJK punctuation, full-width forms and the GB2312 character set (unifont-16-gb2312.woff2).
+
+Licensing (from unifoundry.com/unifont): "As of Unifont version 13.0.04, the fonts are dual-licensed under
+the SIL Open Font License (OFL) version 1.1 and the GNU GPL 2+ with the GNU font embedding exception."
+This project uses it under the SIL Open Font License 1.1 (https://openfontlicense.org).

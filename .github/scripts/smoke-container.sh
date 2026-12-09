@@ -26,6 +26,14 @@ for docs_entry in /docs /docs/; do
   curl --silent --show-error --head -H 'Host: cherryai.com.cn' "$base$docs_entry" |
     tr -d '\r' | grep -qi '^Location: /docs/zh-cn/$'
 done
+for event_page in /events/2026-12-27-shanghai/join /events/2026-12-27-shanghai/me; do
+  curl --fail --silent --show-error "$base$event_page" -o /tmp/website-event.html
+  grep -q '<div id="root">' /tmp/website-event.html
+done
+curl --silent --show-error --head "$base/events/1227" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'
+curl --silent --show-error --head "$base/events/2026-12-27-shanghai/screen/zan/" |
+  tr -d '\r' | grep -qi '^Location: https://amd-cherry-deck.vercel.app/?deck=g-zan$'
 curl --fail --silent --show-error --head "$base/" -o /tmp/website-headers
 grep -qi 'Cache-Control: public, max-age=0, must-revalidate' /tmp/website-headers
 grep -qi "^Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'" /tmp/website-headers

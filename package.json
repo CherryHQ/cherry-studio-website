@@ -24,6 +24,10 @@
     "test:api": "node --test scripts/website-worker.test.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-hover-card": "^1.1.15",
@@ -39,6 +43,7 @@
     "i18next": "^25.2.1",
     "lucide-react": "^0.546.0",
     "marked": "^17.0.1",
+    "modern-screenshot": "^4.7.0",
     "posthog-js": "1.399.0",
     "qrcode.react": "^4.2.0",
     "react": "^18.3.1",
