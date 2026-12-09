@@ -1,13 +1,14 @@
 import { ArrowRight, Clock3, Gauge, MessageCircle, Wallet, X } from 'lucide-react'
 import { useRef } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import Footer from '@/components/website/Footer'
 import SectionDivider from '@/components/website/SectionDivider'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import PricingCardBenefits, { isRemoteControlBenefitEnabled } from './RemoteControlBenefit'
 
 const SUBSCRIPTION_URL = 'https://cloud.cherryai.com.cn/account/plans'
 const SUPPORT_EMAIL = 'support@cherry-ai.com'
@@ -31,7 +32,13 @@ const rates = [
 
 export default function ChinaPricingPage() {
   const { t } = useTranslation()
+  const { search } = useLocation()
   const supportDialog = useRef<HTMLDialogElement>(null)
+  const showRemoteControlBenefit = isRemoteControlBenefitEnabled('plus', search)
+  const cardBenefits = [
+    t('plus_page.card_benefits.models'),
+    ...(showRemoteControlBenefit ? [t('plus_page.card_benefits.remote_control')] : [])
+  ]
   usePageMeta('plus')
 
   return (
@@ -80,6 +87,7 @@ export default function ChinaPricingPage() {
               <strong className="text-5xl font-bold tracking-tight sm:text-6xl">¥19.9</strong>
               <span className="text-lg text-muted-foreground">/ {t('plus_page.per_month')}</span>
             </div>
+            <PricingCardBenefits items={cardBenefits} />
             <Button asChild size="lg" className="mt-6 w-full">
               <a href={SUBSCRIPTION_URL} target="_blank" rel="noopener noreferrer">
                 {t('plus_page.subscribe')}

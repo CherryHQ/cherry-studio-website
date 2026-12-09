@@ -649,6 +649,10 @@
     "per_month": "/month",
     "subscribe": "Subscribe Flash",
     "cancel_note": "Cancel anytime · No hidden fees",
+    "card_benefits": {
+      "models": "High-value monthly allowance across multiple AI models",
+      "remote_control": "Cherry Remote Control, remote desktop control via mobile"
+    },
     "badges": [
       {
         "title": "Lower cost",
@@ -894,6 +898,10 @@
     "per_month": "month",
     "subscribe": "Subscribe to Plus",
     "fine_print": "Cancel anytime · No hidden fees",
+    "card_benefits": {
+      "models": "High-value monthly allowance across multiple AI models",
+      "remote_control": "Cherry Remote Control, remote desktop control via mobile"
+    },
     "usage": {
       "title": "Monthly usage limits",
       "table_label": "Equivalent limits when using only one model throughout the month",
