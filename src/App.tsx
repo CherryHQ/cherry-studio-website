@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy } from 'react'
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
 
 import ScrollToTop from '@/components/ScrollToTop'
@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext'
 import CareersPage from '@/pages/careers'
 import ComparePage, { LegacyCompareRedirect } from '@/pages/compare'
 import DownloadPage from '@/pages/download'
+import EventRoute from '@/pages/events/EventRoute'
 import HomePage from '@/pages/home'
 import MobilePage from '@/pages/mobile'
 import NotFoundPage from '@/pages/not-found'
@@ -37,22 +38,8 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
-          <Route
-            path="/events/2026-12-27-shanghai/join"
-            element={
-              <Suspense fallback={null}>
-                <Event1227JoinPage />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/events/2026-12-27-shanghai/me"
-            element={
-              <Suspense fallback={null}>
-                <Event1227MePage />
-              </Suspense>
-            }
-          />
+          <Route path="/events/2026-12-27-shanghai/join" element={<EventRoute page={Event1227JoinPage} />} />
+          <Route path="/events/2026-12-27-shanghai/me" element={<EventRoute page={Event1227MePage} />} />
           <Route element={<SiteLayout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/download" element={<DownloadPage />} />

@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react'
 import unifontUrl from '../assets/unifont-16-gb2312.woff2?url'
 
 /**
- * Chinese on the dot matrix: GNU Unifont 16×16 (OFL, see assets/unifont-LICENSE.txt) drawn at its native size,
- * one dot per font pixel, with "smart" bold (only where it can't close a 1-px gap).
+ * Chinese on the dot matrix: GNU Unifont 16×16 drawn at its native size, one dot per font pixel, with "smart" bold
+ * (only where it can't close a 1-px gap). OFL: see assets/unifont-OFL.txt; the woff2 keeps its copyright and licence
+ * name records.
  */
 const FONT = { family: 'CS Unifont 16', url: unifontUrl, em: 16 }
 

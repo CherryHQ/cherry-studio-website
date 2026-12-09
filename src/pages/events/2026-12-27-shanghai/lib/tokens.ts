@@ -4,6 +4,8 @@ import '@fontsource-variable/jetbrains-mono'
 import '@fontsource-variable/noto-sans-sc'
 import '@fontsource-variable/space-grotesk'
 
+import type { CSSProperties } from 'react'
+
 export const INK = '#151515'
 export const SUB = '#55554f'
 export const FAINT = '#8a8a84'
@@ -16,8 +18,13 @@ export const SNOW = '#f2f2f0'
 /** Unlit dot on the black screen. */
 export const DIM = '#1d1d1d'
 
-export const FONT_SANS =
-  '"Inter Tight Variable", "Noto Sans SC Variable", system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-export const FONT_DISPLAY = '"Space Grotesk Variable", "Noto Sans SC Variable", sans-serif'
-export const FONT_HAN = '"Noto Sans SC Variable", "PingFang SC", sans-serif'
-export const FONT_MONO = '"JetBrains Mono Variable", "Noto Sans SC Variable", ui-monospace, monospace'
+// The page uses the phone's own CJK font (no Noto download for the form). The exported poster sets `--ev-han` to
+// Noto Sans SC (POSTER_FONT_VARS) so the image looks the same from every phone.
+const SYSTEM_HAN = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC"'
+const HAN = `var(--ev-han, ${SYSTEM_HAN})`
+
+export const FONT_SANS = `"Inter Tight Variable", ${SYSTEM_HAN}, system-ui, -apple-system, sans-serif`
+export const FONT_DISPLAY = `"Space Grotesk Variable", ${HAN}, sans-serif`
+export const FONT_HAN = `${HAN}, sans-serif`
+export const FONT_MONO = `"JetBrains Mono Variable", ${HAN}, ui-monospace, monospace`
+export const POSTER_FONT_VARS = { '--ev-han': '"Noto Sans SC Variable", "PingFang SC"' } as CSSProperties

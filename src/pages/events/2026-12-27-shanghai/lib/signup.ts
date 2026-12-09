@@ -1,5 +1,5 @@
-// Client copy of the signup rules in amd-cherry-deck api/_signup.js + api/_moderation.js (the Vercel server
-// re-validates every field). Keep option values and messages identical to the server's.
+// Client copy of the signup rules in Ops internal/event/signup.go and moderation.go (Ops re-validates every
+// field). Keep option values, limits and messages identical to the server's.
 
 export interface SignupInput {
   name: string

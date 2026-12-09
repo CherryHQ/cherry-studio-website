@@ -2,7 +2,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import type { CSSProperties, ReactNode } from 'react'
 
 import { PUBLIC } from '../lib/config'
-import { FONT_HAN, FONT_MONO, YELLOW } from '../lib/tokens'
+import { FONT_HAN, FONT_MONO, POSTER_FONT_VARS, YELLOW } from '../lib/tokens'
 import { DotTitle } from './DotTitle'
 import {
   Badge,
@@ -44,32 +44,40 @@ export function Poster({ data, qr }: { data: PosterData; qr: string }) {
   const theme = data.dark ? darkTheme(YELLOW) : lightTheme(YELLOW)
   const name = data.name.trim() || '你的昵称'
   return (
-    <Plate theme={theme} w={POSTER_W} h={POSTER_H}>
-      <div className="absolute inset-0 flex flex-col justify-between" style={{ padding: '56px 64px 50px' }}>
-        <TopBar theme={theme} edition={`${data.tag} · 已报名`} sub="Local AI Unit · I'm In" />
-        <Screen theme={theme} style={{ padding: '36px 40px 32px' }}>
-          <div className="flex flex-col" style={{ width: INNER }}>
-            <ScreenHeader left="我报名了 · REGISTERED" right="2026.12.27 周日" size={19} />
-            <div style={{ marginTop: 22 }}>
-              <DotTitle width={INNER} still />
+    <div style={POSTER_FONT_VARS}>
+      <Plate theme={theme} w={POSTER_W} h={POSTER_H}>
+        <div className="absolute inset-0 flex flex-col justify-between" style={{ padding: '56px 64px 50px' }}>
+          <TopBar theme={theme} edition={`${data.tag} · 已报名`} sub="Local AI Unit · I'm In" />
+          <Screen theme={theme} style={{ padding: '36px 40px 32px' }}>
+            <div className="flex flex-col" style={{ width: INNER }}>
+              <ScreenHeader left="我报名了 · REGISTERED" right="2026.12.27 周日" size={19} />
+              <div style={{ marginTop: 22 }}>
+                <DotTitle width={INNER} still />
+              </div>
+              <div className="flex items-center justify-center" style={{ height: NAME_SLOT, marginTop: 26 }}>
+                <PixelName text={name} />
+              </div>
+              <div style={{ marginTop: 26 }}>
+                <PixelLine text="我报名了 · 12.27 见" />
+              </div>
+              <div
+                style={{
+                  marginTop: 22,
+                  fontSize: 23,
+                  color: '#a9a9a4',
+                  letterSpacing: '0.02em',
+                  whiteSpace: 'nowrap'
+                }}>
+                Cherry Studio × AMD · {PUBLIC.event}
+              </div>
             </div>
-            <div className="flex items-center justify-center" style={{ height: NAME_SLOT, marginTop: 26 }}>
-              <PixelName text={name} />
-            </div>
-            <div style={{ marginTop: 26 }}>
-              <PixelLine text="我报名了 · 12.27 见" />
-            </div>
-            <div
-              style={{ marginTop: 22, fontSize: 23, color: '#a9a9a4', letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>
-              Cherry Studio × AMD · {PUBLIC.event}
-            </div>
-          </div>
-        </Screen>
-        <Quote theme={theme} tag={data.tag} line={data.line} />
-        <InfoBay theme={theme} no={data.no} qr={qr} />
-        <Footer theme={theme} serial={data.no ? `ME${data.no}` : 'ME'} />
-      </div>
-    </Plate>
+          </Screen>
+          <Quote theme={theme} tag={data.tag} line={data.line} />
+          <InfoBay theme={theme} no={data.no} qr={qr} />
+          <Footer theme={theme} serial={data.no ? `ME${data.no}` : 'ME'} />
+        </div>
+      </Plate>
+    </div>
   )
 }
 

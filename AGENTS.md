@@ -120,7 +120,7 @@ import SimpleHeader from '@/components/website/SimpleHeader'
 
 ## Development Proxy
 
-Public website API requests are proxied to `OPS_API_TARGET` (default `http://localhost:3388`) in development and preview. Production Nginx forwards only the public config, theme and submission routes to Ops.
+Public website API requests are proxied to `OPS_API_TARGET` (default `http://localhost:3388`) in development and preview. Production Nginx (and the Cloudflare worker) forward only the public config, theme, theme-submission and event-signup (`/api/events/<slug>/register`) routes to Ops.
 
 ## Styling Approach
 

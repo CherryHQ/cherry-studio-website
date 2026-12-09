@@ -52,7 +52,10 @@ const joined = () => {
   }
 }
 
-/** Prefills the poster editor (which re-validates it); keeps earlier line / theme choices if there were any. */
+/**
+ * Prefills the poster editor (which re-validates it) with the name and 报名编号, stored only in this browser; keeps
+ * earlier line / theme choices if there were any.
+ */
 function seedPoster(name: string, role: string, roleOther = '', no = '') {
   try {
     const prev = JSON.parse(localStorage.getItem(ME_KEY) ?? 'null') as Record<string, unknown> | null
@@ -81,23 +84,23 @@ async function register(body: SignupInput): Promise<Outcome> {
   } catch {
     return { ok: false, message: '网络不太好，请检查网络后重试' }
   }
+  // Ops replies { ok, duplicate, no } or { error: '<code>', message }; the proxies' own failures carry no such message.
   const data = (await res.json().catch(() => null)) as {
     ok?: boolean
     duplicate?: boolean
     no?: string
+    error?: unknown
     message?: string
   } | null
   if (res.ok && (data?.ok || data?.duplicate))
     return { ok: true, duplicate: Boolean(data.duplicate), no: data.no ?? '' }
-  // No function on this host (dev / static) or env not set yet.
-  if (res.ok || res.status === 404 || res.status === 405 || res.status === 503)
-    return { ok: false, message: '报名通道暂未开放，请稍后再试' }
-  if (res.status === 502) return { ok: false, message: '提交失败，请稍后再试' }
-  if (res.status === 403) return { ok: false, message: data?.message ?? '报名已截止' }
-  return { ok: false, message: data?.message ?? '提交失败，请稍后再试' }
+  if (data?.error === 'closed') return { ok: false, message: data.message ?? '报名已截止' }
+  if (data?.error === 'not_configured') return { ok: false, message: '报名通道暂未开放，请稍后再试' }
+  if (typeof data?.error === 'string' && data.message) return { ok: false, message: data.message }
+  return { ok: false, message: '网络开小差了，请稍后再试' }
 }
 
-/** `/events/2026-12-27-shanghai/join`: signup form (stored in the Feishu 报名 table), then the share poster. */
+/** `/events/2026-12-27-shanghai/join`: signup form (Ops stores it in the Feishu 报名 table), then the share poster. */
 export default function JoinPage() {
   const [done, setDone] = useState<null | 'new' | 'duplicate' | 'back'>(() => (joined() ? 'back' : null))
 

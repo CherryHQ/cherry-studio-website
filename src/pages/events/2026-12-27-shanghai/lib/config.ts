@@ -7,9 +7,9 @@ export const REGISTER_URL = 'https://cherryai.com.cn/events/2026-12-27-shanghai/
 /** Same-origin Ops route (nginx.conf / scripts/website-worker.mjs / vite.config.ts proxy it to Ops). */
 export const REGISTER_API = '/api/events/2026-12-27-shanghai/register'
 
-/** Only a yes/no flag: no personal data stays on the phone. */
+/** A yes/no flag that this browser has signed up (shows the poster instead of the form). */
 export const JOINED_KEY = 'cs-join:v1'
-/** The poster editor's saved state; the signup page seeds it. */
+/** The poster editor's state (nickname, tag, line, 报名编号): stored only in this browser, never uploaded. */
 export const ME_KEY = 'cs-me:v1'
 
 export const LINE_MAX = 16

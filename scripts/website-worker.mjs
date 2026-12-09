@@ -6,6 +6,8 @@ const routes = new Map([
   ['/api/website/theme-submissions', ['POST']]
 ])
 const maximumBody = 6 * 1024 * 1024
+// Same cap as nginx.conf's client_max_body_size for event signups.
+const maximumEventBody = 64 * 1024
 
 // Printed 12.27 event QR links that have no page yet. Temporary: remove once the event home / recap exist (mirrors nginx.conf).
 const eventJoin = '/events/2026-12-27-shanghai/join'
@@ -21,7 +23,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url)
     const redirect = eventRedirects.get(url.pathname.replace(/\/$/, ''))
-    if (redirect) return Response.redirect(new URL(redirect, url).href, 302)
+    if (redirect) return Response.redirect(new URL(redirect + url.search, url).href, 302)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
     const methods = routes.get(url.pathname) ?? (eventSignup.test(url.pathname) ? ['POST'] : undefined)
     if (!methods) return new Response('Not found', { status: 404 })
@@ -34,9 +36,10 @@ export default {
     // CF-Connecting-IP is set by Cloudflare, never trust the caller's XFF chain.
     const ip = request.headers.get('CF-Connecting-IP')
     if (ip) headers.set('X-Forwarded-For', ip)
+    const limit = eventSignup.test(url.pathname) ? maximumEventBody : maximumBody
     let body
     if (request.method === 'POST' && request.body) {
-      if (Number(request.headers.get('Content-Length')) > maximumBody) return new Response('Request too large', { status: 413 })
+      if (Number(request.headers.get('Content-Length')) > limit) return new Response('Request too large', { status: 413 })
       const chunks = []
       const reader = request.body.getReader()
       let size = 0
@@ -44,7 +47,7 @@ export default {
         const { value, done } = await reader.read()
         if (done) break
         size += value.byteLength
-        if (size > maximumBody) { await reader.cancel(); return new Response('Request too large', { status: 413 }) }
+        if (size > limit) { await reader.cancel(); return new Response('Request too large', { status: 413 }) }
         chunks.push(value)
       }
       body = new Uint8Array(size)
