@@ -17,6 +17,7 @@ export const COMPARE_SLUGS = [
   'deepseek-local',
   'deepseek-api',
   'kimi-api',
+  'remote-control-from-phone',
   'ai-translation',
   'mcp',
   'ai-knowledge-base',
