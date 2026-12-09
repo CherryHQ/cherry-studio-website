@@ -52,6 +52,20 @@ function isLocalDevelopmentHost(hostname: string): boolean {
   )
 }
 
+export function isPreviewEnvironment(): boolean {
+  if (typeof window === 'undefined') return false
+  const hostname = getCurrentHostname()
+  return (
+    import.meta.env.DEV ||
+    hostname === 'localhost' ||
+    hostname.endsWith('.localhost') ||
+    hostname === '127.0.0.1' ||
+    hostname === '0.0.0.0' ||
+    hostname === '::1' ||
+    isBranchPreviewHost(hostname)
+  )
+}
+
 export function getDomainDefaultLanguage(): 'en-US' | 'zh-CN' | null {
   return DOMAIN_LANGUAGE_MAP[getCurrentHostname()] ?? getPreviewLanguage()
 }

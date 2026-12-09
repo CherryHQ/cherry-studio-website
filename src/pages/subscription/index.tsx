@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, Gauge, Wallet } from 'lucide-react'
 import type { FC } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import Footer from '@/components/website/Footer'
@@ -11,6 +11,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { isEnglishSite } from '@/utils/urls'
 import ChinaPricingPage from './china'
+import PricingCardBenefits, { isRemoteControlBenefitEnabled } from './RemoteControlBenefit'
 
 const PRICE = { price: 8, list: 10 }
 const FLASH_PLANS_URL = 'https://cloud.cherryai.com/account/plans'
@@ -49,6 +50,12 @@ function RateValue({ value, free }: { value: string; free: boolean }) {
 
 function FlashContent() {
   const { t } = useTranslation()
+  const { search } = useLocation()
+  const showRemoteControlBenefit = isRemoteControlBenefitEnabled('flash', search)
+  const cardBenefits = [
+    t('pricing.card_benefits.models'),
+    ...(showRemoteControlBenefit ? [t('pricing.card_benefits.remote_control')] : [])
+  ]
   usePageMeta('flash')
 
   const models = t('pricing.models', { returnObjects: true }) as PricingModel[]
@@ -90,7 +97,7 @@ function FlashContent() {
 
       <section className="px-4 pb-20 sm:px-6 lg:px-8">
         <div className="relative mx-auto max-w-lg">
-          <div className="border-primary/30 bg-card relative rounded-3xl border-2 p-10 text-center shadow-xl">
+          <div className="border-primary/30 bg-card relative rounded-3xl border-2 px-6 py-8 text-center shadow-xl sm:p-10">
             <div className="flex items-baseline justify-center gap-2">
               <span className="text-foreground text-6xl font-bold tracking-tight">${PRICE.price}</span>
               <span className="text-muted-foreground text-2xl line-through">
@@ -98,7 +105,8 @@ function FlashContent() {
               </span>
               <span className="text-muted-foreground text-xl">{t('pricing.per_month')}</span>
             </div>
-            <Button size="lg" className="mt-8 w-full" asChild>
+            <PricingCardBenefits items={cardBenefits} />
+            <Button size="lg" className="mt-6 w-full" asChild>
               <a href={FLASH_PLANS_URL}>{t('pricing.subscribe')}</a>
             </Button>
             <p className="text-muted-foreground mt-4 text-xs">{t('pricing.cancel_note')}</p>

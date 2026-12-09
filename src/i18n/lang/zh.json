@@ -668,6 +668,10 @@
     "per_month": " / 月",
     "subscribe": "订阅 Flash",
     "cancel_note": "随时可取消 · 无隐藏费用",
+    "card_benefits": {
+      "models": "多款 AI 模型超额月度用量，超强性价比",
+      "remote_control": "Cherry 远程控制，手机可跨网络操作桌面端"
+    },
     "badges": [
       {
         "title": "更低的价格",
@@ -913,6 +917,10 @@
     "per_month": "月",
     "subscribe": "订阅 Plus",
     "fine_print": "随时取消 · 无隐藏费用",
+    "card_benefits": {
+      "models": "多款 AI 模型超额月度用量，超强性价比",
+      "remote_control": "Cherry 远程控制，手机可跨网络操作桌面端"
+    },
     "usage": {
       "title": "月度用量上限",
       "table_label": "整月仅使用一种模型时的折算上限",
