@@ -48,7 +48,13 @@ Then open the phone's sidebar and switch to your computer in the device picker a
 
 ## What it looks like in practice
 
-Before leaving, you ask an agent on your computer to "collect this week's invoices from Downloads and summarize them in a spreadsheet." On the train, your phone shows a question from the agent: "Two invoices have unreadable amounts. Skip them or flag them?" You reply "flag them" and it carries on. By the time you get to the office, the spreadsheet is waiting in the workspace on your computer.
+Before leaving, you ask an agent on your computer to "summarize the invoices in this folder into a CSV." It reads them, finds three different currencies, and stops to ask how the totals should be handled. The question card shows up on your computer and your phone at the same time, so you tap **Per-currency subtotals** on the train and that's your answer.
+
+![The same question card on the computer and the phone, with "Per-currency subtotals (Recommended)" selected on the phone](/images/compare/device-connections-ask-en.webp)
+
+The agent carries on. The summary is written on your computer, and the result shows up on your phone too, with no need to walk back to your desk.
+
+![summary.csv written on the computer, with the same table and per-currency subtotals on the phone](/images/compare/device-connections-done-en.webp)
 
 More on this: [Use desktop agents on your phone](/docs/en/mobile/remote-chat/).
 
