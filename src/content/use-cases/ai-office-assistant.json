@@ -199,7 +199,6 @@
     "more": {
       "title": "更多应用场景",
       "items": [
-        { "to": "/resources/use-cases/ai-ppt", "title": "AI 生成 PPT", "body": "一句话做好整套幻灯片" },
         { "to": "/resources/articles/ai-translation", "title": "AI 翻译", "body": "划词翻译、PDF 保留版式翻译" },
         { "to": "/resources/articles/ai-knowledge-base", "title": "AI 知识库", "body": "用自己的资料回答问题" }
       ]
@@ -209,7 +208,8 @@
       "body": "支持 Windows、macOS 和 Linux，免费开源。智能体直接处理你电脑上的文件，能生成 Word、Excel、PPT，还能定时自动运行。",
       "links": [
         { "to": "/docs/zh-cn/advanced-basic/agent-workspace/", "label": "智能体工作区教程" },
-        { "to": "/docs/zh-cn/advanced-basic/cases/notes-weekly-report/", "label": "笔记生成周报" }
+        { "to": "/docs/zh-cn/advanced-basic/cases/notes-weekly-report/", "label": "笔记生成周报" },
+        { "to": "/resources/use-cases/ai-ppt", "label": "AI 生成 PPT 教程" }
       ]
     }
   },
@@ -428,7 +428,6 @@
     "more": {
       "title": "More use cases",
       "items": [
-        { "to": "/resources/use-cases/ai-ppt", "title": "AI PPT generator", "body": "A full deck from one sentence" },
         {
           "to": "/resources/articles/ai-translation",
           "title": "AI translation",
@@ -446,7 +445,8 @@
       "body": "Free and open source for Windows, macOS and Linux. Agents work on files on your computer, produce Word, Excel and PowerPoint files, and can run on a schedule.",
       "links": [
         { "to": "/docs/en/advanced-basic/agent-workspace/", "label": "Agent workspace guide" },
-        { "to": "/docs/en/advanced-basic/cases/notes-weekly-report/", "label": "Weekly report from notes" }
+        { "to": "/docs/en/advanced-basic/cases/notes-weekly-report/", "label": "Weekly report from notes" },
+        { "to": "/resources/use-cases/ai-ppt", "label": "AI PPT walkthrough" }
       ]
     }
   }
