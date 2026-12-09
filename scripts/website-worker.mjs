@@ -7,43 +7,15 @@ const routes = new Map([
 ])
 const maximumBody = 6 * 1024 * 1024
 
-// 12.27 event signup: same-origin path for the page, forwarded to the event's Vercel function (no credentials).
-const eventSignupPath = '/api/events/2026-12-27-shanghai/register'
-const eventSignupTarget = 'https://amd-cherry-deck.vercel.app/api/register'
-// Printed 12.27 event QR links. Temporary: remove each entry once that page is ported here (mirrors nginx.conf).
-const eventDeck = 'https://amd-cherry-deck.vercel.app/'
+// Printed 12.27 event QR links that have no page yet. Temporary: remove once the event home / recap exist (mirrors nginx.conf).
 const eventJoin = '/events/2026-12-27-shanghai/join'
 const eventRedirects = new Map([
   ['/events/1227', eventJoin],
   ['/events/2026-12-27-shanghai', eventJoin],
-  ['/events/2026-12-27-shanghai/recap', eventJoin],
-  ['/events/2026-12-27-shanghai/nfc', `${eventDeck}?nfc`],
-  ['/events/2026-12-27-shanghai/wall', `${eventDeck}?wall`],
-  ['/events/2026-12-27-shanghai/screen', `${eventDeck}?deck=cs2`],
-  ['/events/2026-12-27-shanghai/screen/siin', `${eventDeck}?deck=cs1`],
-  ['/events/2026-12-27-shanghai/screen/zan', `${eventDeck}?deck=g-zan`],
-  ['/events/2026-12-27-shanghai/screen/gaoce', `${eventDeck}?deck=g-gaoce`],
-  ['/events/2026-12-27-shanghai/screen/yinsen', `${eventDeck}?deck=g-yinsen`],
-  ['/events/2026-12-27-shanghai/screen/yan', `${eventDeck}?deck=g-yan`]
+  ['/events/2026-12-27-shanghai/recap', eventJoin]
 ])
-
-async function forwardEventSignup(request) {
-  if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } })
-  const headers = new Headers({ Accept: 'application/json', 'Content-Type': request.headers.get('Content-Type') || 'application/json' })
-  const ip = request.headers.get('CF-Connecting-IP')
-  if (ip) headers.set('X-Forwarded-For', ip)
-  try {
-    const response = await fetch(eventSignupTarget, {
-      method: 'POST', headers, body: await request.arrayBuffer(), redirect: 'manual', signal: AbortSignal.timeout(15_000)
-    })
-    return new Response(response.body, {
-      status: response.status,
-      headers: { 'Content-Type': response.headers.get('Content-Type') || 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
-    })
-  } catch {
-    return Response.json({ error: 'upstream', message: '提交失败，请稍后再试' }, { status: 502, headers: { 'Cache-Control': 'no-store' } })
-  }
-}
+// Event signups go to Ops like the other public routes: /api/events/<slug>/register.
+const eventSignup = /^\/api\/events\/[a-z0-9-]+\/register$/
 
 export default {
   async fetch(request, env) {
@@ -51,8 +23,7 @@ export default {
     const redirect = eventRedirects.get(url.pathname.replace(/\/$/, ''))
     if (redirect) return Response.redirect(new URL(redirect, url).href, 302)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
-    if (url.pathname === eventSignupPath) return forwardEventSignup(request)
-    const methods = routes.get(url.pathname)
+    const methods = routes.get(url.pathname) ?? (eventSignup.test(url.pathname) ? ['POST'] : undefined)
     if (!methods) return new Response('Not found', { status: 404 })
     if (!methods.includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: methods.join(', ') } })
     const headers = new Headers({ Accept: 'application/json' })

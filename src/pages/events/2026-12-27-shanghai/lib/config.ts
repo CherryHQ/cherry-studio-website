@@ -4,7 +4,7 @@ export { NICK_MAX } from './signup'
 
 /** The signup page behind the poster's QR. */
 export const REGISTER_URL = 'https://cherryai.com.cn/events/2026-12-27-shanghai/join'
-/** Same-origin proxy to the event's signup function (nginx.conf / scripts/website-worker.mjs / vite.config.ts). */
+/** Same-origin Ops route (nginx.conf / scripts/website-worker.mjs / vite.config.ts proxy it to Ops). */
 export const REGISTER_API = '/api/events/2026-12-27-shanghai/register'
 
 /** Only a yes/no flag: no personal data stays on the phone. */

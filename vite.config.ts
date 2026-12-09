@@ -6,7 +6,8 @@ import { defineConfig } from 'vite'
 
 const publicAPIProxy = {
   '/api/configs': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
-  '/api/website/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false }
+  '/api/website/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
+  '/api/events/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false }
 }
 
 // https://vite.dev/config/
@@ -47,12 +48,6 @@ export default defineConfig({
   server: {
     proxy: {
       '/docs': { target: 'http://127.0.0.1:3001', changeOrigin: true, ws: true },
-      // Dev only: the 12.27 event signup posts to its live Vercel function (writes real rows to Feishu).
-      '/api/events/2026-12-27-shanghai/register': {
-        target: 'https://amd-cherry-deck.vercel.app',
-        changeOrigin: true,
-        rewrite: () => '/api/register'
-      },
       ...publicAPIProxy
     }
   }

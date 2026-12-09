@@ -45,7 +45,7 @@ The application uses React Router v7 with these routes:
 
 All routes are defined in [src/App.tsx](src/App.tsx) with a shared header and ThemeProvider context.
 
-Event pages live under `/events/<date-city>/` with everything for one event in `src/pages/events/<date-city>/`. They are Chinese-only standalone mobile pages: lazy-loaded, outside the shared-header layout route, with copy kept in the page files instead of the i18n bundles. Their same-origin API proxies and temporary QR-link redirects are mirrored in `nginx.conf` and `scripts/website-worker.mjs`.
+Event pages live under `/events/<date-city>/` with everything for one event in `src/pages/events/<date-city>/`. They are Chinese-only standalone mobile pages: lazy-loaded, outside the shared-header layout route, with copy kept in the page files instead of the i18n bundles. Their APIs are Ops routes (`/api/events/<slug>/...`) proxied same-origin like the other public routes; that proxy and any temporary QR-link redirects are mirrored in `nginx.conf` and `scripts/website-worker.mjs`.
 
 ### Internationalization (i18n)
 
