@@ -80,7 +80,7 @@ QR codes expire. Click **Refresh QR code** to make a new one. After pairing thro
 
 **Do I need to pair again after switching methods?** If the phone cannot connect after switching between Relay and LAN, generate a new QR code on the computer and scan it again.
 
-**The phone asks me to sign in to an account in the same region?** The official Relay is served per account region. Sign in on the phone to a Cherry account in the same region as the computer and try again.
+**The phone asks me to sign in to an account in the same region?** The official Relay is served per account region (China accounts and international accounts are separate). Sign in on the phone to a Cherry account in the same region as the computer and try again.
 
 ***
 
