@@ -1,5 +1,5 @@
-import { ChevronDown } from 'lucide-react'
-import { type FC, useState } from 'react'
+import { Plus } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/lib/utils'
@@ -9,53 +9,67 @@ interface FAQItem {
   answer: string
 }
 
-const FAQSection: FC = () => {
-  const { t, i18n } = useTranslation()
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
-  const isZh = i18n.language.startsWith('zh')
-
-  const faqItems = t('home_faq.items', { returnObjects: true }) as FAQItem[]
-
-  const toggleItem = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
+export default function FAQSection() {
+  const { t } = useTranslation()
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const items = t('home_page.copy.home_faq.items', { returnObjects: true }) as FAQItem[]
+  const midpoint = Math.ceil(items.length / 2)
 
   return (
-    <section className="border-border bg-card border-t px-6 py-24">
-      <div className="mx-auto max-w-[900px]">
-        <div className="mb-12 text-center">
-          <h2 className="text-foreground mb-4 text-3xl font-bold sm:text-4xl">{t('home_faq.title')}</h2>
-          {isZh && <p className="text-muted-foreground text-lg">{t('home_faq.subtitle')}</p>}
-        </div>
-
-        <div className="space-y-4">
-          {faqItems.map((item, index) => (
-            <div
-              key={index}
-              className="border-border bg-secondary/30 overflow-hidden rounded-xl border transition-all duration-200">
-              <button
-                type="button"
-                onClick={() => toggleItem(index)}
-                className="hover:bg-secondary/50 flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left transition-colors">
-                <span className="text-foreground pr-4 font-medium">{item.question}</span>
-                <ChevronDown
-                  className={cn(
-                    'text-muted-foreground h-5 w-5 shrink-0 transition-transform duration-200',
-                    openIndex === index && 'rotate-180'
-                  )}
-                />
-              </button>
-              <div
-                className={cn(
-                  'grid transition-all duration-200',
-                  openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                )}>
-                <div className="overflow-hidden">
-                  <div className="text-muted-foreground border-border border-t px-6 pb-6 pt-4 text-sm leading-relaxed">
-                    {item.answer}
+    <section id="faq" aria-labelledby="home-faq-heading" className="home-section bg-background">
+      <div className="home-container">
+        <header className="text-center">
+          <h2 id="home-faq-heading" className="home-heading">
+            {t('home_page.design.faq_title')}
+          </h2>
+          <p className="home-subtitle mt-4">{t('home_page.design.faq_subtitle')}</p>
+        </header>
+        <div className="home-section-content grid min-[1001px]:grid-cols-2 min-[1001px]:gap-x-16">
+          {[items.slice(0, midpoint), items.slice(midpoint)].map((column, columnIndex) => (
+            <div key={columnIndex}>
+              {column.map(({ question, answer }, index) => {
+                const itemIndex = columnIndex * midpoint + index
+                const isOpen = openIndex === itemIndex
+                const panelId = `home-faq-answer-${itemIndex}`
+                return (
+                  <div key={question} className="border-t border-border">
+                    <h3>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenIndex(isOpen ? null : itemIndex)}
+                        className="group flex min-h-20 w-full cursor-pointer items-center justify-between gap-4 rounded-md px-2.5 py-6 text-left text-base font-medium leading-[1.5] text-white/90 light:text-foreground transition-colors hover:text-white aria-expanded:text-[#ffd4d8] light:hover:text-[#86354c] light:aria-expanded:text-[#9c324e] light:focus-visible:outline-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white min-[1001px]:text-[19px]">
+                        {question}
+                        <span
+                          aria-hidden="true"
+                          className="grid size-8 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.025] text-muted-foreground transition-colors group-hover:border-white/25 group-hover:text-white group-aria-expanded:border-[#ff7f89]/30 group-aria-expanded:bg-[#ff7580]/10 group-aria-expanded:text-[#ff9da5] light:bg-card light:border-border light:group-hover:border-hairline-strong light:group-hover:text-foreground light:group-aria-expanded:bg-[#f9e5e5] light:group-aria-expanded:text-[#9c324e] light:group-aria-expanded:border-[#e4bec7]">
+                          <Plus
+                            aria-hidden="true"
+                            className={cn(
+                              'size-4 shrink-0 transition-transform duration-300 ease-in-out motion-reduce:transition-none',
+                              isOpen && 'rotate-45'
+                            )}
+                          />
+                        </span>
+                      </button>
+                    </h3>
+                    <div
+                      id={panelId}
+                      aria-hidden={!isOpen}
+                      className={cn(
+                        'grid transition-[grid-template-rows,opacity] duration-300 ease-in-out motion-reduce:transition-none',
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      )}>
+                      <div className="min-h-0 overflow-hidden">
+                        <p className="max-w-[60ch] pr-6 pb-6 pl-2.5 text-[15px] leading-[1.7] text-muted-foreground">
+                          {answer}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
+                )
+              })}
             </div>
           ))}
         </div>
@@ -63,5 +77,3 @@ const FAQSection: FC = () => {
     </section>
   )
 }
-
-export default FAQSection
