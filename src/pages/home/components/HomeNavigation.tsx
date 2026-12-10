@@ -1,52 +1,14 @@
 'use client'
 
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useRef } from 'react'
 
 import { cn } from '@/lib/utils'
 import { HeaderDropdown } from '../../../../shared/HeaderDropdown'
 import type { HeaderLink } from '../../../../shared/header-navigation'
+import { useGitHubStars } from '../../../../shared/useGitHubStars'
 
 export type { HeaderLink } from '../../../../shared/header-navigation'
-
-const GITHUB_STARS_CACHE_KEY = 'cherry-studio:github-stars'
-const GITHUB_STARS_CACHE_TTL = 24 * 60 * 60 * 1000
-// Keeps the static docs header complete before hydration or when the GitHub API is unavailable.
-const GITHUB_STARS_FALLBACK = 52_059
-
-interface GitHubStarsCache {
-  count: number
-  updatedAt: number
-}
-
-function isGitHubStarsCache(value: unknown): value is GitHubStarsCache {
-  const cache = value as Partial<GitHubStarsCache> | null
-  return typeof cache?.count === 'number' && Number.isFinite(cache.count) && typeof cache?.updatedAt === 'number'
-}
-
-function readGitHubStarsCache(): GitHubStarsCache | null {
-  if (typeof window === 'undefined') return null
-  for (const name of ['localStorage', 'sessionStorage'] as const) {
-    try {
-      const cached = JSON.parse(window[name].getItem(GITHUB_STARS_CACHE_KEY) ?? 'null')
-      if (isGitHubStarsCache(cached)) return cached
-    } catch {}
-  }
-  return null
-}
-
-function writeGitHubStarsCache(cache: GitHubStarsCache) {
-  const serialized = JSON.stringify(cache)
-  for (const name of ['localStorage', 'sessionStorage'] as const) {
-    try {
-      window[name].setItem(GITHUB_STARS_CACHE_KEY, serialized)
-    } catch {}
-  }
-}
-
-function formatStarCount(count: number) {
-  return count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count)
-}
 
 interface LinkProps {
   href: string
@@ -82,8 +44,7 @@ export function HomeNavigation({
   renderLink = (props) => <a {...props} />,
   onLinkClick
 }: SiteHeaderProps) {
-  // Keep the first client render identical to the static HTML; apply cached stars in the effect.
-  const [starCount, setStarCount] = useState(GITHUB_STARS_FALLBACK)
+  const starCount = useGitHubStars()
   const dialog = useRef<HTMLDialogElement>(null)
   const linkContent = (item: HeaderLink) => (
     <>
@@ -117,22 +78,6 @@ export function HomeNavigation({
         children: linkContent(item)
       })
     )
-
-  useEffect(() => {
-    const cached = readGitHubStarsCache()
-    if (cached) setStarCount(cached.count)
-    if (cached && Date.now() - cached.updatedAt < GITHUB_STARS_CACHE_TTL) return
-    const controller = new AbortController()
-    fetch('https://api.github.com/repos/CherryHQ/cherry-studio', { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (typeof data?.stargazers_count !== 'number') return
-        setStarCount(data.stargazers_count)
-        writeGitHubStarsCache({ count: data.stargazers_count, updatedAt: Date.now() })
-      })
-      .catch(() => {})
-    return () => controller.abort()
-  }, [])
 
   return (
     <>
@@ -190,13 +135,13 @@ export function HomeNavigation({
               href="https://github.com/CherryHQ/cherry-studio"
               target="_blank"
               rel="noopener noreferrer"
-              title="GitHub"
+              title={starCount === null ? 'GitHub' : `GitHub Stars: ${starCount.toLocaleString('en-US')}`}
               className={cn(
                 'hidden h-9 shrink-0 items-center justify-center rounded-full px-3.5 text-foreground transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                 'order-1 gap-2 bg-[#262626] light:bg-accent light:hover:bg-border text-[13px] font-semibold hover:bg-[#303030] min-[601px]:flex'
               )}>
               <img src={githubIcon} alt="GitHub" className="size-4 light:invert" />
-              <span className="tabular-nums">{formatStarCount(starCount)}</span>
+              <span className="tabular-nums">{starCount?.toLocaleString('en-US') ?? 'GitHub'}</span>
             </a>
             {homeDivider ? (
               <img
