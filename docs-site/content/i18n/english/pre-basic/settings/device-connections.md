@@ -29,7 +29,7 @@ All three are end-to-end encrypted and bound to each paired device. A relay only
 1. Under **Connection method**, choose **Cherry Relay**.
 2. Click **Sign in to Cherry** and finish signing in in your browser, then return to Cherry Studio.
 3. With a Cherry Flash subscription, click **Connect**. When the status turns green and says **Connected via Relay**, you can pair a phone.
-4. On the phone, sign in to a Cherry account in the **same region** to connect through the official Relay.
+4. On the phone, sign in to a Cherry account in the **same region** (China accounts and international accounts are separate) to connect through the official Relay.
 
 If you see **Your plan does not include the official Relay**, click **View plans** to subscribe to Cherry Flash, or switch to the free LAN / VPN connection or a self-hosted Relay. Click **Disconnect** to pause cross-network access.
 
