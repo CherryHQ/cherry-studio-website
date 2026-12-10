@@ -51,16 +51,16 @@ When you purchase or use paid Cherry Studio subscription services, we collect an
 
 As a general rule, personal information we collect or generate within the People's Republic of China is stored within the People's Republic of China. If we provide personal information outside the country, we will follow the procedures required by applicable laws and regulations.
 
-We retain your personal information only for the shortest period necessary to fulfill the purposes described in this policy, unless laws or regulations require otherwise. We retain basic operational information such as device identifiers and IP addresses, operational logs, error and crash information, and product improvement information for six months from the date of collection. After that period, we delete or anonymize it. Subscription and purchase records are retained for the period described in subsection (4) and deleted or anonymized upon expiration. We may keep anonymized statistics for long-term statistical analysis if they cannot identify a specific individual and the anonymization cannot be reversed. We retain any records required by law or administrative regulation for the periods prescribed.
+We retain your personal information only for the shortest period necessary to fulfill the purposes described in this policy, unless laws or regulations require otherwise. We retain basic operational information such as device identifiers and IP addresses, operational logs, error and crash information, and product improvement information for six months from the date of collection. After that period, we delete or anonymize it. We may keep anonymized statistics for long-term statistical analysis if they cannot identify a specific individual and the anonymization cannot be reversed. We retain any records required by law or administrative regulation for the periods prescribed.
 
 When the retention period expires or you withdraw your consent, we will delete or anonymize your personal information. If a retention period required by law or administrative regulation has yet to expire, we will only store the information and take the necessary security measures to protect it. We will cease using it for other purposes and promptly delete or anonymize it when the statutory period expires.
 
 #### (6) Our Commitments
 
-For basic operational information, product improvement information, and subscription and purchase records, we make the following commitments:
+For both basic operational information and product improvement information, we make the following commitments:
 
-- When you are signed out, we link basic operational information and product improvement information only to device information such as the randomly generated identifier and the IP address. We do not link it to information that identifies you personally, such as your name, phone number, or email address. When you sign in, operational, usage, and subscription and purchase records are linked to your account only as described in subsections (3) and (4).
-- We do not use this information for user profiling, advertising, or cross-app tracking, nor do we sell it or otherwise provide it to third parties, except as required by law or when we engage service providers to process it for the purposes described in this policy.
+- When you are signed out, we link this information only to device information such as the randomly generated identifier and the IP address. We do not link it to information that identifies you personally, such as your name, phone number, or email address. When you sign in, we link it to your account only as described in subsection (3).
+- We do not use this information for user profiling or advertising, sell it, or otherwise provide it to third parties, except as required by law or when we engage service providers to process it for the purposes described in this policy.
 - This information does not include your conversation content, API keys, knowledge base content, or other sensitive data (see Section II).
 
 ### II. Information We Explicitly Do NOT Collect
