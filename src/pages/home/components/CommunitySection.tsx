@@ -1,6 +1,5 @@
-import { useInView } from 'framer-motion'
 import { ArrowUpRight, MessageCircle, QrCode, X } from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import gitcodeIcon from '@/assets/images/icons/gitcode.svg'
@@ -9,9 +8,8 @@ import pIcon from '@/assets/images/icons/p.svg'
 import tgIcon from '@/assets/images/icons/tg.svg'
 import xIcon from '@/assets/images/icons/x.svg'
 import { fetchChannelData, getRandomWechatQRCode } from '@/assets/js/data'
+import CherryMetalMark from '@/components/website/CherryMetalMark'
 import { isEnglishSite } from '@/utils/urls'
-
-const CherryMetalMark = lazy(() => import('@/components/website/CherryMetalMark'))
 
 const DISCORD_URL = 'https://discord.gg/wez8HtpxqQ'
 const xLink = { href: 'https://x.com/CherryStudioHQ', icon: xIcon, label: 'X' }
@@ -29,8 +27,6 @@ export default function CommunitySection() {
   const { t, i18n } = useTranslation()
   const isEn = isEnglishSite(i18n.resolvedLanguage || i18n.language)
   const [channels, setChannels] = useState({ qq: '', wechat: '' })
-  const markRef = useRef<HTMLDivElement>(null)
-  const showMark = useInView(markRef, { once: true, margin: '200px 0px' })
   const qrDialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -51,14 +47,9 @@ export default function CommunitySection() {
     <section id="Community" aria-labelledby="home-community-heading" className="home-section relative isolate">
       <div className="home-container">
         <div
-          ref={markRef}
           aria-hidden="true"
           className="pointer-events-none relative z-10 mx-auto -mb-11 size-[152px] sm:-mb-14 sm:size-[190px]">
-          {showMark && (
-            <Suspense fallback={null}>
-              <CherryMetalMark size="100%" />
-            </Suspense>
-          )}
+          <CherryMetalMark size="100%" />
         </div>
         <div className="home-community-card relative isolate flex min-h-[290px] flex-col items-center justify-center overflow-hidden rounded-[28px] bg-[radial-gradient(ellipse_at_50%_-40%,#9c555f_0%,transparent_74%),linear-gradient(115deg,#402329_0%,#64363e_55%,#40272f_100%)] ring-1 ring-inset ring-white/[0.13] px-6 pt-14 pb-12 text-center sm:px-12 sm:pt-[68px]">
           <div className="mx-auto max-w-3xl text-white light:text-foreground">
@@ -129,6 +120,7 @@ export default function CommunitySection() {
               </button>
             </div>
             <img
+              loading="lazy"
               src={channels.wechat}
               alt={t('community.wechat_qr_alt')}
               className="mx-auto block aspect-square w-full rounded-md bg-white object-contain"

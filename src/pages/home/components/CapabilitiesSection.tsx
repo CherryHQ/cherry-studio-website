@@ -133,6 +133,7 @@ export default function CapabilitiesSection() {
                       <img
                         src={poster}
                         alt={t(`home_page.design.features.${feature}.image_alt`)}
+                        loading="lazy"
                         decoding="async"
                         width="1024"
                         height="576"
