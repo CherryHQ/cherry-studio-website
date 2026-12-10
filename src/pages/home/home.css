@@ -168,8 +168,9 @@
   --cherry-blue: oklch(0.62 0.09 250);
   --cherry-violet: oklch(0.77 0.208 300);
 
-  --page-font-sans: Poppins, var(--site-font-zh), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --page-font-sans:
+    Poppins, var(--site-font-zh), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   color-scheme: dark;
   --radius: 0.75rem;
   --background: #0a0a0a;

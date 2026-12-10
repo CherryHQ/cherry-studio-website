@@ -1,7 +1,7 @@
 // 防止主题闪烁：在页面渲染前应用主题
 (function () {
   var storageKey = 'theme-preference'
-  var theme = 'system'
+  var theme = window.location.pathname === '/' ? 'dark' : 'system'
 
   try {
     var stored = localStorage.getItem(storageKey)
