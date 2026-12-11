@@ -99,7 +99,8 @@
     "testflight": "Scan to join TestFlight",
     "store": "Scan to open {{store}}",
     "qr_alt": "{{platform}} installation QR code",
-    "unavailable": "Coming soon"
+    "unavailable": "Coming soon",
+    "store_sync_note": "App Store and Google Play review schedules vary independently, so store versions may lag slightly. Update through your original install channel."
   },
   "mobile_page": {
     "availability": "Now available on Google Play and the App Store",
@@ -421,6 +422,7 @@
   "download_page": {
     "click_download": "Click to Download",
     "stable_release": "Stable Release",
+    "prerelease": "Pre-release",
     "loading_version": "Getting version info...",
     "version_error": "Failed to get version info, please download from the cloud drive temporarily",
     "published_at": "Published At",
