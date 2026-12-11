@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 
-import { FONT_HAN, YELLOW } from '../lib/tokens'
+import { FONT_HAN, INK, YELLOW } from '../lib/tokens'
 
 /** Width of an element, tracked. */
 export function useWidth<T extends HTMLElement>() {
@@ -45,24 +45,31 @@ export function Glass({ children, style }: { children: ReactNode; style?: CSSPro
   )
 }
 
-/** Black keycap button (yellow legend) — the page's primary action. */
+/** Press-down transition shared by keycap-style buttons. */
+export const PRESSABLE =
+  'transition-[transform,box-shadow] duration-[90ms] ease-[ease] [-webkit-tap-highlight-color:transparent] enabled:active:translate-y-[3px]'
+
+/** Keycap button: black with a yellow legend (the page's primary action), or aluminium. */
 export function KeyButton({
   children,
   onClick,
   disabled,
+  tone = 'black',
   style
 }: {
   children: ReactNode
-  onClick: () => void
+  onClick?: () => void
   disabled?: boolean
+  tone?: 'black' | 'alu'
   style?: CSSProperties
 }) {
+  const black = tone === 'black'
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="transition-[transform,box-shadow] duration-[90ms] ease-[ease] [-webkit-tap-highlight-color:transparent] enabled:active:translate-y-[3px]"
+      className={PRESSABLE}
       style={{
         width: '100%',
         minHeight: 52,
@@ -72,9 +79,13 @@ export function KeyButton({
         fontSize: 17,
         fontWeight: 800,
         letterSpacing: '0.04em',
-        color: YELLOW,
-        background: 'linear-gradient(180deg, #2c2c2a 0%, #141413 100%)',
-        boxShadow: 'inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0 0 1px #000, 0 4px 0 #000, 0 6px 10px rgb(0 0 0 / 0.25)',
+        color: black ? YELLOW : INK,
+        background: black
+          ? 'linear-gradient(180deg, #2c2c2a 0%, #141413 100%)'
+          : 'linear-gradient(180deg, #fbfbf8 0%, #dcdcd6 100%)',
+        boxShadow: black
+          ? 'inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0 0 1px #000, 0 4px 0 #000, 0 6px 10px rgb(0 0 0 / 0.25)'
+          : 'inset 0 1px 0 #fff, 0 0 0 1px rgb(0 0 0 / 0.25), 0 4px 0 #a9a9a2, 0 6px 10px rgb(0 0 0 / 0.15)',
         opacity: disabled ? 0.45 : 1,
         cursor: disabled ? 'default' : 'pointer',
         ...style
@@ -84,7 +95,7 @@ export function KeyButton({
   )
 }
 
-/** Keyframes for the signup page's rise-in, blinking LED and error shake. */
+/** Keyframes for the event pages' rise-in, blinking LED and error shake. */
 export function EventKeyframes() {
   return (
     <style>{`
