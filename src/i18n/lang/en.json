@@ -1,4 +1,55 @@
 {
+  "legal": {
+    "index_title": "Terms and policies",
+    "index_description": "Browse Cherry Studio terms and privacy policies by product.",
+    "categories": {
+      "studio": "Cherry Studio Client",
+      "account": "Cherry Studio Accounts",
+      "subscription": "Cherry Studio Subscriptions",
+      "enterprise_saas": "Cherry Studio Enterprise SaaS"
+    },
+    "version_date": "Version date",
+    "pending_update": "Update pending",
+    "table": "Terms table",
+    "documents": {
+      "terms": {
+        "title": "Cherry Studio Terms of Service",
+        "description": "Terms for registering for and using a Cherry Studio account and related services."
+      },
+      "client_privacy": {
+        "title": "Cherry Studio Privacy Policy",
+        "description": "How the Cherry Studio app handles your personal information."
+      },
+      "account_privacy": {
+        "title": "Cherry Studio Privacy Policy",
+        "description": "How we handle personal information when you register for an account or use related services."
+      },
+      "subscription": {
+        "title": "Cherry Flash Usage Terms",
+        "description": "Terms for the Cherry Flash subscription, including usage limits and data handling."
+      },
+      "saas_flagship": {
+        "title": "Cherry Studio SaaS Flagship Technical Services Agreement",
+        "description": "Agreement template for Cherry Studio SaaS Flagship."
+      },
+      "saas_express": {
+        "title": "Cherry Studio SaaS Express Technical Service Agreement",
+        "description": "Agreement template for Cherry Studio SaaS Express."
+      },
+      "saas_flagship_compliance": {
+        "title": "Cherry Studio SaaS Flagship Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio SaaS Flagship."
+      },
+      "saas_express_compliance": {
+        "title": "Cherry Studio SaaS Express Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio SaaS Express."
+      },
+      "saas_privacy": {
+        "title": "Cherry Studio SaaS Express User Privacy Policy",
+        "description": "Privacy policy for the international Cherry Studio SaaS Express service."
+      }
+    }
+  },
   "page_title": {
     "faq": "Subscription FAQ | Cherry Studio",
     "articles": "Articles | Cherry Studio",

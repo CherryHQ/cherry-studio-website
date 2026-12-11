@@ -312,6 +312,9 @@ const Footer: FC = () => {
 
             {/* Language Selector + Theme Selector */}
             <div className="flex items-center gap-4">
+              <a href="/legal" className="text-muted-foreground hover:text-foreground text-xs">
+                {t('legal.index_title')}
+              </a>
               <LanguageSelector />
               <ThemeSelector />
             </div>
