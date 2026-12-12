@@ -6,15 +6,15 @@ icon: user-shield
 
 ## Cherry Studio Privacy Policy
 
-**Updated Date:** November 26, 2026
+**Updated Date:** December 10, 2026
 
-**Effective Date:** November 26, 2026
+**Effective Date:** December 10, 2026
 
 Welcome to Cherry Studio (hereinafter referred to as "this Software" or "we"). We place a high priority on protecting your privacy. This Privacy Policy explains how we handle and protect your personal information and data. Please read and understand this policy carefully before using this Software.
 
 ### I. Scope of Information We Collect
 
-To ensure the proper functioning of the Software, optimize the user experience, and improve product quality, we collect the categories of operational and usage information listed below. This information does not include your conversation content, API keys, knowledge base content, or text you enter. You can turn off this collection at any time as described below.
+To ensure the proper functioning of the Software, optimize the user experience, improve product quality, and provide subscription services, we collect the categories of operational, usage, and subscription-related information listed below. This information does not include your conversation content, API keys, knowledge base content, or text you enter. You can turn off the collection of basic operational information and product improvement information at any time as described below.
 
 #### (1) Basic Operational Information
 
@@ -38,7 +38,16 @@ This information does not include your conversation content, API keys, knowledge
 
 You can use the core features without signing in. If you choose to sign in to your Cherry Studio account, the information described above will be linked to your account identifier. Related records generated on this device before you signed in may also be linked to your account so we can better serve you. After you sign out, newly generated information is no longer linked to your account. See the Cherry Studio Privacy Policy for accounts for details about how we handle personal information in connection with your account.
 
-#### (4) Storage Location and Retention Periods
+#### (4) Subscription and Purchase History
+
+When you purchase or use paid Cherry Studio subscription services, we collect and process subscription-related information as follows:
+
+- **Scope of Collection:** Necessary subscription information including order IDs, subscribed plan types, purchase history, subscription status, billing cycles, payment channel identifiers, and refund records. We do not collect sensitive payment information such as your bank card number or payment password; payment processing is handled by the respective app store or third-party payment provider.
+- **Purpose and Account Association:** This information is used solely to provide and maintain subscription functionality (including activating and syncing subscription entitlements across devices, verifying orders, restoring purchases, handling auto-renewals and refunds, and providing customer support). It is linked to your Cherry Studio account and **will not be used for advertising, user profiling, or cross-app tracking**.
+- **Retention Period:** Retained for the duration of your active subscription and for the period necessary to fulfill financial, tax, and applicable legal and regulatory obligations, after which it is deleted or anonymized.
+- **Auto-Renewal and Cancellation:** If you purchase an auto-renewing subscription through the Apple App Store, billing, renewal, and refunds are processed through your Apple Account. You can manage or cancel auto-renewal at any time on your iOS device under Settings → Apple Account → Subscriptions (cancel at least 24 hours before the end of the current billing period), and you can use "Restore Purchases" in the app to sync your entitlements. If you subscribe through other official channels, subscription management and cancellation are governed by the corresponding payment channel.
+
+#### (5) Storage Location and Retention Periods
 
 As a general rule, personal information we collect or generate within the People's Republic of China is stored within the People's Republic of China. If we provide personal information outside the country, we will follow the procedures required by applicable laws and regulations.
 
@@ -46,7 +55,7 @@ We retain your personal information only for the shortest period necessary to fu
 
 When the retention period expires or you withdraw your consent, we will delete or anonymize your personal information. If a retention period required by law or administrative regulation has yet to expire, we will only store the information and take the necessary security measures to protect it. We will cease using it for other purposes and promptly delete or anonymize it when the statutory period expires.
 
-#### (5) Our Commitments
+#### (6) Our Commitments
 
 For both basic operational information and product improvement information, we make the following commitments:
 
@@ -59,8 +68,8 @@ For both basic operational information and product improvement information, we m
 To protect your privacy and information security, we do not collect, store, transmit, or process the following data when you use local features, whether or not you have registered an account, or when you use a third-party model service you configured yourself:
 
 - **Your API Keys:** The model service API Key information you input into this Software;
-- **Your Conversation Data:** Any conversation data generated during your use of the Software, including chat content, instructions, knowledge base information, vector data, and other custom content. If you use a third-party model service you configured yourself, your device sends the relevant data directly to that provider, and we do not collect or store it. If you register an account, sign in, and use a model service we provide, the Cherry Studio Privacy Policy for accounts governs how the relevant data is handled.
-- **Personal Identity Information and Sensitive Personal Information:** Information that directly identifies you, such as your name, mobile phone number, email address, or identity document number, and sensitive personal information as defined by applicable laws and regulations. The device identifier, IP address, usage information, and account identifier described in Section I are excluded from this commitment.
+- **Your Conversation Data:** Any conversation data generated during your use of the Software, including chat content, instructions, knowledge base information, vector data, and other custom content. If you use a third-party model service you configured yourself, your device sends the relevant data directly to that provider, and we do not collect or store it. If you register an account, sign in, and use a model service we provide, see Section IV of this Policy for how conversation data is handled, and see the Cherry Studio Privacy Policy for accounts for other personal information handled under your account.
+- **Personal Identity Information and Sensitive Personal Information:** Information that directly identifies you, such as your name, mobile phone number, email address, or identity document number, and sensitive personal information as defined by applicable laws and regulations. The device identifier, IP address, usage information, account identifier, and subscription and purchase records described in Section I are excluded from this commitment.
 
 If you choose to submit a problem report and the report offers an option to include conversation records, it will include records from the conversations selected for that report only if you select the option and submit the report.
 
@@ -74,7 +83,7 @@ If you choose to submit a problem report and the report offers an option to incl
 
 ### IV. Built-in Model Services
 
-After signing in to your Cherry Studio account, you can use built-in models (Cherry Cloud models) and other services. When you use Cherry Cloud models, we retain the relevant conversation content. See the Cherry Studio Privacy Policy for accounts for the purposes and periods of retention and details about your rights.
+After signing in to your Cherry Studio account, you can use built-in models (Cherry Cloud models) and other services. When you use Cherry Cloud built-in models, your conversation content is forwarded through our servers to the corresponding model service provider solely to the extent necessary to complete real-time model requests. We do not retain your conversation content, nor do we use it for model training. For details on how other personal information is handled under your account, see the Cherry Studio Privacy Policy for accounts.
 
 ### V. Privacy Policy Statement Regarding Third-Party Model Service Providers
 
