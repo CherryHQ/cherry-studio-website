@@ -74,7 +74,7 @@ export function HeaderDropdown({ item, renderItem, mobile = false }: HeaderDropd
           className="mb-1 size-2 rotate-45 border-r border-b border-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:translate-y-1 group-open:rotate-[225deg] motion-reduce:transition-none"
         />
       </summary>
-      <div className={mobile ? 'px-4 pb-2' : 'absolute right-0 top-full w-64 pt-2'}>
+      <div className={mobile ? 'px-4 pb-2' : 'absolute right-0 top-full w-40 pt-2'}>
         <div
           className={cn(
             'flex flex-col gap-1',

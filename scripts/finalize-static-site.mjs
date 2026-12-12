@@ -314,7 +314,7 @@ function buildRouteHtml(route) {
       .join('')
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><main class="${style.index}"><h1 class="${style.indexTitle}">${escapeHtml(translations.articles.title)}</h1><p class="${style.indexDescription}">${escapeHtml(translations.articles.description)}</p>${sections}</main></div></div>`
+      `<div id="root"><div class="bg-background min-h-screen"><main class="${style.index}"><h1 class="${style.indexTitle}">${escapeHtml(translations.articles.title)}</h1>${sections}</main></div></div>`
     )
     html = appendJsonLd(html, {
       '@context': 'https://schema.org',
