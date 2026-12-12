@@ -71,6 +71,13 @@ const documents: Array<{
     }
   },
   {
+    slug: 'saas-team',
+    product: 'enterprise',
+    category: 'enterprise_saas',
+    key: 'saas_team',
+    sources: { zh: { file: 'zh/enterprise/saas-team.html', versionDate: '2026-12-12' } }
+  },
+  {
     legacyPath: '/terms/enterprise/saas-flagship',
     slug: 'saas-flagship',
     product: 'enterprise',
@@ -107,8 +114,10 @@ const documents: Array<{
 
 const agreementFields = [
   ['[客户全称]', 'companyName'],
+  ['[乙方名称]', 'companyName'],
   ['[Customer Legal Name]', 'companyName'],
   ['[统一社会信用代码]', 'unifiedSocialCreditCode'],
+  ['[身份证件号码（脱敏显示）]', 'maskedIdNumber'],
   ['[客户邮箱]', 'email'],
   ['[Customer Address]', 'customerAddress']
 ] as const
