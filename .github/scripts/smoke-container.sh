@@ -12,7 +12,9 @@ base=http://127.0.0.1:8080
 # The published port can reset connections until Nginx finishes starting.
 curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 \
   --max-time 2 --retry-max-time 15 "$base/" -o /tmp/website-home.html
-grep -q '<html' /tmp/website-home.html
+grep -q '<html lang="zh-CN"' /tmp/website-home.html
+curl --fail --silent --show-error "$base/.well-known/org.flathub.VerifiedApps.txt" |
+  cmp - public/.well-known/org.flathub.VerifiedApps.txt
 curl --fail --silent --show-error "$base/download" -o /tmp/website-download.html
 grep -q '<html' /tmp/website-download.html
 for locale in zh-cn en; do

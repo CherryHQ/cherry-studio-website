@@ -1,7 +1,8 @@
 # Use --build-arg MIRROR=docker.1ms.run to specify a mirror registry
 ARG MIRROR
 
-# Stage 1: Build
+# CI overrides this stage with --build-context builder=... containing the verified /app/dist.
+# Plain docker builds still compile the China site from source.
 FROM ${MIRROR:+${MIRROR}/}node:24-alpine AS builder
 
 WORKDIR /app
