@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 
 import ScrollToTop from '@/components/ScrollToTop'
 import SimpleHeader from '@/components/website/SimpleHeader.tsx'
@@ -17,12 +17,17 @@ import LegacySubscriptionRedirect from '@/pages/subscription/legacy-redirect'
 import SubscriptionUsagePage from '@/pages/subscription/usage'
 import ThemePage from '@/pages/theme'
 
+function PageHeader() {
+  const { pathname } = useLocation()
+  return pathname === '/' ? null : <SimpleHeader />
+}
+
 function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <SimpleHeader />
+        <PageHeader />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/download" element={<DownloadPage />} />
