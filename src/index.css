@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./pages/home/home.css";
 /* Event pages are separate HTML entries with their own Tailwind entry. */
 @source not "./pages/events";
 
@@ -21,7 +22,7 @@
 }
 
 @theme inline {
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--page-font-sans);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -62,6 +63,7 @@
 }
 
 :root {
+  --page-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --radius: 0.75rem;
   /* Deep dark theme - AI native style */
   --background: #0a0a0b;

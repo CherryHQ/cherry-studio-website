@@ -130,7 +130,9 @@
   "theme_switcher": {
     "dark": "深色",
     "light": "浅色",
-    "system": "跟随浏览器"
+    "system": "跟随浏览器",
+    "switch_to_light": "切换到亮色模式",
+    "switch_to_dark": "切换到深色模式"
   },
   "test": "测试",
   "home": "主页",
@@ -357,7 +359,8 @@
     "wechat_scan_prompt": "扫码加入微信群",
     "qr_click_to_enlarge": "点击放大二维码",
     "contact_us": "联系我们",
-    "qq_group": "QQ 群"
+    "qq_group": "QQ 群",
+    "close_qr": "关闭二维码"
   },
   "careers": {
     "badge": "正在招聘",
@@ -1042,5 +1045,164 @@
       "email": "发送邮件给支持团队",
       "faq": "查看订阅 FAQ"
     }
+  },
+  "home_page": {
+    "design": {
+      "hero_title": "你的开源",
+      "hero_accent": "AI 工作台",
+      "hero_intro": "在 Cherry Studio 切换常用模型，用自己的资料问答，把调研、写报告等多步骤任务交给智能体。",
+      "hero_download_os": "下载 {{platform}} 版",
+      "download_desktop": "下载桌面版",
+      "more_platforms": "查看其他平台",
+      "nav_service": "服务",
+      "nav_career": "加入我们",
+      "nav_docs": "使用文档",
+      "providers": "接入你常用的模型服务，使用 900+ 个模型。",
+      "how_title": "Cherry Studio 能帮你做什么",
+      "how_subtitle": "从查资料到交付报告，看看这些任务怎么完成。",
+      "features": {
+        "agents": {
+          "title": "把整项任务交给智能体",
+          "description": "说清你想要的结果，智能体会拆解任务、查找资料、调用工具，最后交付报告或演示文稿。",
+          "image_alt": "智能体调研电动车电池市场，生成六页演示文稿。"
+        },
+        "tasks": {
+          "title": "让日报和周报按时生成",
+          "description": "设定运行时间，让智能体按计划整理资讯、生成简报。你可以在 Cherry Studio 里查看运行记录和结果。",
+          "image_alt": "晨间简报按时运行，打开通知即可查看当天的结果。"
+        },
+        "knowledge": {
+          "title": "用自己的资料回答问题",
+          "description": "把文档和网页加入知识库，让 AI 从资料里找答案，再沿着引用回到原文。",
+          "image_alt": "智能体整理定价评审记录，并引用知识库回答有关套餐的问题。"
+        },
+        "creation": {
+          "title": "把创作灵感画成图",
+          "description": "描述你想画的主角、场景和风格，选择绘图模型生成插画。想换个配色或构图？调整提示词，再生成一个版本。",
+          "image_alt": "选择网球拼贴模板后，绘图模型根据提示词生成海报。"
+        }
+      },
+      "workspace_title": "在一个工作台完成整项任务",
+      "workspace_subtitle": "选模型、查资料、调用工具，都可以在 Cherry Studio 里完成。",
+      "preview": {
+        "plan": "规划任务",
+        "search": "搜索网页",
+        "read": "查阅文档",
+        "write": "撰写报告",
+        "reasoning": "推理",
+        "writing": "写作",
+        "vision": "视觉理解",
+        "coding": "编程",
+        "indexed": "知识库索引已建立"
+      },
+      "cards": {
+        "models": {
+          "title": "在同一个对话里切换模型",
+          "body": "接入 OpenAI、Claude、Gemini、DeepSeek、通义千问或本地 Ollama 模型。聊到一半也能切换，比较不同模型的回答。"
+        },
+        "agents": {
+          "title": "从拆解任务到交付结果",
+          "body": "智能体可以规划步骤、调用 MCP 工具并生成结果。执行进度随时可查看，需要授权的操作由你确认。"
+        },
+        "knowledge": {
+          "title": "让答案有出处",
+          "body": "添加 PDF、网页或文件夹，让 AI 根据资料回答并附上引用。配置本地嵌入模型后，就能在本地建立索引和检索。"
+        },
+        "market": {
+          "title": "MCP 工具市场",
+          "body": "浏览 200 多款工具，一键连接。"
+        },
+        "translate": {
+          "title": "即时翻译",
+          "body": "支持 21 种语言，输入内容即可翻译。"
+        },
+        "quick": {
+          "title": "快捷助手",
+          "body": "按下全局快捷键，随时唤出 AI 助手。"
+        },
+        "sync": {
+          "title": "跨设备使用与备份",
+          "body": "连接桌面端和移动端，也可通过 WebDAV 备份数据。"
+        }
+      },
+      "commits": "{{count, number}} 次提交",
+      "faq_title": "常见问题",
+      "faq_subtitle": "了解使用费用、模型接入和数据备份。"
+    },
+    "copy": {
+      "nav": {
+        "desktop": "桌面端",
+        "mobile": "移动端",
+        "contact": "联系我们"
+      },
+      "contributors": {
+        "project_contributors": "和社区一起打造 Cherry Studio",
+        "project_contributors_subtitle": "感谢每一位提交代码、完善文档、反馈问题的贡献者。",
+        "view_all_on_github": "在 GitHub 查看贡献者"
+      },
+      "home_faq": {
+        "items": [
+          {
+            "question": "Cherry Studio 是什么？",
+            "answer": "Cherry Studio 是一款开源 AI 工作台，集成了多模型对话、智能体、知识库和翻译等功能。"
+          },
+          {
+            "question": "支持哪些操作系统？",
+            "answer": "桌面端支持 macOS、Windows 和 Linux。移动端可在下载页查看安装方式。"
+          },
+          {
+            "question": "可以用本地模型吗？",
+            "answer": "可以。你可以通过 Ollama 接入本地运行的模型。"
+          },
+          {
+            "question": "智能体可以定时运行吗？",
+            "answer": "可以。设定时间后，智能体会按计划生成简报、汇总资料或执行其他重复任务。"
+          },
+          {
+            "question": "Cherry Studio 可以免费使用吗？",
+            "answer": "桌面客户端可免费下载。模型服务的免费额度和调用费用以对应服务商为准。"
+          },
+          {
+            "question": "一定要配置 API Key 吗？",
+            "answer": "使用内置免费模型服务时，可以直接开始。接入第三方模型时，按所选服务商的要求配置 API Key 或登录。"
+          },
+          {
+            "question": "可以用自己的文件做知识库吗？",
+            "answer": "可以。添加文档或网页后，就能围绕这些资料提问，并查看回答引用的来源。"
+          },
+          {
+            "question": "聊天记录和设置可以备份吗？",
+            "answer": "可以。Cherry Studio 支持本地备份，也可以通过 WebDAV 备份数据。"
+          }
+        ]
+      },
+      "footer": {
+        "cherry_studio": {
+          "mobile": "移动端"
+        },
+        "description": "Cherry Studio 是一款开源桌面 AI 工作台，支持 macOS、Windows 和 Linux。在一个应用里使用主流模型、运行智能体，并用自己的资料问答。",
+        "friendly_links": {
+          "title": "相关链接"
+        },
+        "contact_us": {
+          "support_email": "技术支持：",
+          "business_email": "商务合作："
+        }
+      },
+      "community": {
+        "title": "加入 Cherry 社区",
+        "subtitle": "分享使用经验、交流工作流，遇到问题也可以来这里问问。"
+      },
+      "testimonials": {
+        "view_on": "在 {{platform}} 查看",
+        "title": "用户怎么用 Cherry Studio",
+        "subtitle": "看看大家如何用 Cherry Studio 切换模型、整理资料和处理日常任务。点击评价可查看原文。",
+        "source_hint": "在这些平台查看更多评价"
+      }
+    },
+    "skip": "跳到内容"
+  },
+  "demos": {
+    "replay": "重播"
   }
 }

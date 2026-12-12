@@ -130,7 +130,9 @@
   "theme_switcher": {
     "dark": "Dark",
     "light": "Light",
-    "system": "System"
+    "system": "System",
+    "switch_to_light": "Switch to light mode",
+    "switch_to_dark": "Switch to dark mode"
   },
   "test": "Test",
   "home": "Home",
@@ -361,7 +363,8 @@
     "contact_us": "Contact Us",
     "qq_group": "QQ Group",
     "join_discord": "Join our Discord",
-    "discord_prompt": "Ask questions, share setups and get help from the team and other users."
+    "discord_prompt": "Ask questions, share setups and get help from the team and other users.",
+    "close_qr": "Close QR code"
   },
   "careers": {
     "badge": "We're Hiring",
@@ -1023,5 +1026,164 @@
       "email": "Email the support team",
       "faq": "Read the subscription FAQ"
     }
+  },
+  "home_page": {
+    "design": {
+      "hero_title": "Your personal",
+      "hero_accent": "AI agent",
+      "hero_intro": "One agent for every model. It plans, uses your tools, reads your knowledge and finishes the work — privately, on your desktop.",
+      "hero_download_os": "Download for {{platform}}",
+      "download_desktop": "Download for Desktop",
+      "more_platforms": "More platforms",
+      "nav_service": "Service",
+      "nav_career": "Career",
+      "nav_docs": "Doc",
+      "providers": "Works with 300+ models from the providers you already use",
+      "how_title": "How it works",
+      "how_subtitle": "What you can do with Cherry Studio",
+      "features": {
+        "agents": {
+          "title": "Hand a whole task to an agent",
+          "description": "Describe the result you need. Your agent breaks the work into steps, gathers information and delivers a report or a slide deck.",
+          "image_alt": "An agent researches the EV battery market and builds a six-slide presentation."
+        },
+        "tasks": {
+          "title": "Schedule your daily or weekly briefing",
+          "description": "Choose when your agent should run. It can gather updates and prepare a briefing on a schedule, with each run and its results available to review.",
+          "image_alt": "A scheduled morning briefing runs and its notification opens the latest report."
+        },
+        "knowledge": {
+          "title": "Bring your own sources",
+          "description": "Add a product spec, a documentation site or a research folder. Cherry Studio indexes them locally and cites the sources it uses.",
+          "image_alt": "An agent files pricing decisions in the product wiki and cites them in its answer."
+        },
+        "creation": {
+          "title": "Turn an idea into an illustration",
+          "description": "Describe your subject, setting and style, then choose an image model to generate an illustration. Adjust the prompt to try a different palette or composition.",
+          "image_alt": "An image model turns a tennis collage prompt into a poster."
+        }
+      },
+      "workspace_title": "Less switching. More finished work.",
+      "workspace_subtitle": "Models, tools and knowledge live together in one calm, native workspace — so your agent has everything it needs.",
+      "preview": {
+        "plan": "Plan the task",
+        "search": "Search the web",
+        "read": "Read your docs",
+        "write": "Write the report",
+        "reasoning": "reasoning",
+        "writing": "writing",
+        "vision": "vision",
+        "coding": "coding",
+        "indexed": "Indexed locally · never leaves your device"
+      },
+      "cards": {
+        "models": {
+          "title": "Every model, one place",
+          "body": "Switch or compare OpenAI, Claude, Gemini, DeepSeek, Qwen and local Ollama models mid-conversation."
+        },
+        "agents": {
+          "title": "Agents that finish the job",
+          "body": "Agents plan, call MCP tools and deliver results — with every step visible and under your control."
+        },
+        "knowledge": {
+          "title": "Knowledge that stays yours",
+          "body": "Drop in PDFs, sites or folders. Local RAG answers with citations — your data never leaves your machine."
+        },
+        "market": {
+          "title": "MCP Market",
+          "body": "200+ tools, one click to connect."
+        },
+        "translate": {
+          "title": "Instant translation",
+          "body": "Translate anything in 30+ languages."
+        },
+        "quick": {
+          "title": "Quick assistant",
+          "body": "Summon AI anywhere with one hotkey."
+        },
+        "sync": {
+          "title": "Sync everywhere",
+          "body": "Desktop, mobile and WebDAV backup."
+        }
+      },
+      "commits": "{{count, number}} commits",
+      "faq_title": "What you want to know",
+      "faq_subtitle": "Answers about pricing, supported models and your knowledge base."
+    },
+    "copy": {
+      "nav": {
+        "desktop": "Desktop",
+        "mobile": "Mobile",
+        "contact": "Contact us"
+      },
+      "contributors": {
+        "project_contributors": "Walk with excellent people",
+        "project_contributors_subtitle": "Thank you for the heartfelt contributions of every participant",
+        "view_all_on_github": "Watch in the GitHub"
+      },
+      "home_faq": {
+        "items": [
+          {
+            "question": "What is Cherry Studio?",
+            "answer": "Cherry Studio is a desktop AI client for macOS, Windows and Linux. It brings 900+ models from 68 providers into one app, alongside agents, a knowledge base, image generation and translation."
+          },
+          {
+            "question": "Can I use local models?",
+            "answer": "Yes. You can connect Cherry Studio to locally hosted models through providers such as Ollama."
+          },
+          {
+            "question": "What is a knowledge base?",
+            "answer": "Import documents and webpages into a knowledge base so Cherry Studio can retrieve relevant information when answering questions."
+          },
+          {
+            "question": "Can I contribute to Cherry Studio?",
+            "answer": "Yes. You can report issues, contribute code or documentation, or help other users in the community."
+          },
+          {
+            "question": "Is it free using Cherry Studio?",
+            "answer": "The community edition is free and open source under AGPL-3.0. Model providers may charge for API usage."
+          },
+          {
+            "question": "Which platforms are supported?",
+            "answer": "Cherry Studio is available on Windows, macOS, Linux, iOS and Android. See the Download and Mobile pages for supported versions."
+          },
+          {
+            "question": "Does Cherry Studio support MCP?",
+            "answer": "Yes. Connect MCP servers to give models access to external tools and data sources, and extend the app further with mini-programs."
+          },
+          {
+            "question": "Where can I get help if I have questions?",
+            "answer": "Join the Discord community linked on this page and in the footer, open an issue on GitHub, or email support@cherry-ai.com."
+          }
+        ]
+      },
+      "footer": {
+        "cherry_studio": {
+          "mobile": "Mobile"
+        },
+        "description": "Cherry Studio is an open source AI desktop client for macOS, Windows and Linux, bringing agents, a knowledge base and leading models into one app.",
+        "friendly_links": {
+          "title": "Links"
+        },
+        "contact_us": {
+          "support_email": "Support: ",
+          "business_email": "Business: "
+        }
+      },
+      "community": {
+        "title": "Join the Cherry community",
+        "subtitle": "Share tips and get help from other Cherry Studio users."
+      },
+      "testimonials": {
+        "view_on": "Read on {{platform}}",
+        "title": "Why user like Cherry Studio",
+        "subtitle": "Listen to real user reviews",
+        "source_hint": "Read more reviews on"
+      }
+    },
+    "skip": "Skip to content"
+  },
+  "demos": {
+    "replay": "Replay"
   }
 }
