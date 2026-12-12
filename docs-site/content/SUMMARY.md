@@ -181,8 +181,6 @@
   * [贡献文档](contribution/docs.md)
 * **关于**
   * [商务合作](contact-us/questions.md)
-  * [隐私政策](about/privacypolicy.md)
-  * [开源协议](contact-us/questions/license.md)
 
 ## 移动版
 

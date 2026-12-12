@@ -11,7 +11,7 @@ type LegalCopy = (typeof zh)['legal']
 type Product = 'studio' | 'flash' | 'enterprise'
 const categories = ['studio', 'account', 'subscription', 'enterprise_saas'] as const
 type Category = (typeof categories)[number]
-type DocumentSource = { file: string; versionDate: string; fromDocs?: boolean; pendingUpdate?: boolean }
+type DocumentSource = { file: string; versionDate: string; pendingUpdate?: boolean }
 
 const sites = {
   zh: { lang: 'zh-CN', origin: 'https://cherryai.com.cn', copy: zh.legal },
@@ -44,8 +44,8 @@ const documents: Array<{
     category: 'studio',
     key: 'client_privacy',
     sources: {
-      zh: { file: 'about/privacypolicy.md', versionDate: '2026-11-26', fromDocs: true },
-      en: { file: 'i18n/english/about/privacypolicy.md', versionDate: '2026-11-26', fromDocs: true }
+      zh: { file: 'zh/privacy.md', versionDate: '2026-11-26' },
+      en: { file: 'en/privacy.md', versionDate: '2026-11-26' }
     }
   },
   {
@@ -139,23 +139,9 @@ function escapeHtml(value: string) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 }
 
-function readDocument(root: string, source: DocumentSource, title: string) {
-  if (!source.fromDocs) return readFileSync(resolve(root, 'src/content/legal', source.file), 'utf8')
-
-  const markdown = readFileSync(resolve(root, 'docs-site/content', source.file), 'utf8').replace(
-    /^---\r?\n[\s\S]*?\r?\n---\r?\n/,
-    ''
-  )
-  // Reuse the published client policy and its dates from the docs source.
-  const tokens = marked.lexer(markdown).filter((token) => token.type !== 'space')
-  if (tokens[0]?.type === 'heading' && tokens[0].depth === 1) tokens.shift()
-  if (tokens[0]?.type === 'heading' && tokens[0].depth === 2 && tokens[0].text === title) {
-    tokens.shift()
-    for (const token of tokens) {
-      if (token.type === 'heading' && token.depth > 2) token.depth -= 1
-    }
-  }
-  return marked.parser(tokens)
+function readDocument(root: string, source: DocumentSource) {
+  const content = readFileSync(resolve(root, 'src/content/legal', source.file), 'utf8')
+  return source.file.endsWith('.md') ? marked.parse(content, { async: false }) : content
 }
 
 function listDocuments(locale: Locale) {
@@ -229,7 +215,7 @@ function renderPage(
   const notice = document.source.pendingUpdate
     ? `<p class="mt-4 text-sm text-zinc-600">${escapeHtml(copy.pending_update)}</p>`
     : ''
-  let body = readDocument(root, document.source, document.title)
+  let body = readDocument(root, document.source)
   if (document.category === 'enterprise_saas') {
     for (const [placeholder, key] of agreementFields) {
       if (!body.includes(placeholder)) continue

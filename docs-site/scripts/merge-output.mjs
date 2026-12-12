@@ -24,9 +24,10 @@ for (const [source, destination] of Object.entries(redirects)) {
   if (!source.startsWith('/docs/')) continue
   const directory = path.join(dist, source)
   mkdirSync(directory, { recursive: true })
+  const canonical = new URL(destination, domain).href
   writeFileSync(
     path.join(directory, 'index.html'),
-    `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${escapeXml(destination)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${domain}${escapeXml(destination)}"><title>Cherry Studio Docs</title></head><body><a href="${escapeXml(destination)}">Cherry Studio Docs</a></body></html>`
+    `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${escapeXml(destination)}"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeXml(canonical)}"><title>Cherry Studio Docs</title></head><body><a href="${escapeXml(destination)}">Cherry Studio Docs</a></body></html>`
   )
 }
 const entries = data.pages
