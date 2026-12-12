@@ -55,7 +55,7 @@ const documents: Array<{
     category: 'account',
     key: 'account_privacy',
     sources: {
-      zh: { file: 'zh/account-privacy.html', versionDate: '2026-12-01' },
+      zh: { file: 'zh/account-privacy.html', versionDate: '2026-12-12' },
       en: { file: 'en/account-privacy.html', versionDate: '2026-08-25', pendingUpdate: true }
     }
   },
