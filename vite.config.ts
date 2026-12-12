@@ -14,7 +14,11 @@ const publicAPIProxy = {
 }
 
 // Standalone event pages: their own HTML entries, emitted as dist/events/<event>/<page>/index.html.
-const eventPages = ['events/2026-12-27-shanghai/join', 'events/2026-12-27-shanghai/me']
+const eventPages = [
+  'events/2026-12-27-shanghai/join',
+  'events/2026-12-27-shanghai/me',
+  'events/2026-12-27-shanghai/nfc'
+]
 
 function serveEventPage(request: IncomingMessage, _response: ServerResponse, next: () => void) {
   const [pathname, query] = (request.url || '/').split('?')

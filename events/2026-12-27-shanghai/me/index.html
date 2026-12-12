@@ -29,7 +29,32 @@
       <a href="" style="padding: 10px 22px; border-radius: 12px; background: #121211; color: #ffd400; font-size: 15px; font-weight: 600; text-decoration: none;">重新加载</a>
     </div>
   </div>
+  <!-- Google tag (gtag.js) -->
+  <script>
+    const overseasHosts = new Set(['cherryai.com', 'www.cherryai.com']);
+    const googleAnalyticsId = overseasHosts.has(window.location.hostname.toLowerCase())
+      ? 'G-FQ9WGZFVB9'
+      : 'G-JTJVLD1BNN';
+    const googleTagScript = document.createElement('script');
+    googleTagScript.async = true;
+    googleTagScript.src = `https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`;
+    document.head.appendChild(googleTagScript);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', googleAnalyticsId);
+  </script>
   <script type="module" src="/src/pages/events/2026-12-27-shanghai/me/main.tsx"></script>
+  <script>
+    var _hmt = _hmt || [];
+    (function () {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?449345f4fcbd338fc35a4ca7c70922d4";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
 </body>
 
 </html>

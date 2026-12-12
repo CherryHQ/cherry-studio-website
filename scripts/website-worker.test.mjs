@@ -51,6 +51,19 @@ test('event signups go to Ops like the other public routes', async () => {
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/x/admin', { method: 'POST', body }), {})).status, 404)
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register', { method: 'POST', body: new Uint8Array(64 * 1024 + 1) }), {})).status, 413)
 })
+test('the NFC page survey and redeem routes go to Ops, POST only', async () => {
+  for (const route of ['survey', 'redeem']) {
+    let target
+    globalThis.fetch = async (url) => { target = url; return Response.json({ error: 'bad_code', message: '核销码错误' }, { status: 401 }) }
+    const path = `/api/events/2026-12-27-shanghai/${route}`
+    const response = await worker.fetch(new Request(`https://cherryai.com${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }), {})
+    assert.equal(target, `https://ops.cherry-ai.com${path}`)
+    assert.equal(response.status, 401)
+    assert.equal((await worker.fetch(new Request(`https://cherryai.com${path}`), {})).status, 405)
+    assert.equal((await worker.fetch(new Request(`https://cherryai.com${path}`, { method: 'POST', body: new Uint8Array(64 * 1024 + 1) }), {})).status, 413)
+  }
+  assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/raffle', { method: 'POST', body: '{}' }), {})).status, 404)
+})
 test('printed 12.27 event links redirect while the event pages fall through to static assets', async () => {
   const location = async (path) => (await worker.fetch(new Request(`https://cherryai.com.cn${path}`), {})).headers.get('Location')
   assert.equal(await location('/events/1227'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')

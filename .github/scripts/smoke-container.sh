@@ -29,7 +29,7 @@ for docs_entry in /docs /docs/; do
     tr -d '\r' | grep -qi '^Location: /docs/zh-cn/$'
 done
 # Event pages are their own static HTML entries, served without a trailing-slash redirect.
-for event_page in 'join:报名 · Cherry Studio' 'me:我报名了 · Cherry Studio'; do
+for event_page in 'join:报名 · Cherry Studio' 'me:我报名了 · Cherry Studio' 'nfc:12.27 现场 · Cherry Studio'; do
   curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/${event_page%%:*}" -o /tmp/website-event.html
   grep -q "<title>${event_page#*:}" /tmp/website-event.html
 done
