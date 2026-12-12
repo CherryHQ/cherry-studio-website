@@ -28,6 +28,10 @@
         "title": "Cherry Studio 订阅服务协议",
         "description": "个人订阅服务的订购、使用、自动续费及退款条款。"
       },
+      "saas_team": {
+        "title": "Cherry Studio SaaS 团队版技术服务协议",
+        "description": "SaaS 团队版的技术服务协议模板。"
+      },
       "saas_flagship": {
         "title": "Cherry Studio SaaS 旗舰版技术服务协议",
         "description": "SaaS 旗舰版的技术服务协议模板。"
