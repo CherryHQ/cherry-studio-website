@@ -168,8 +168,6 @@
   * [Contribute to Documentation](contribution/docs.md)
 * **About**
   * [Business Cooperation](contact-us/questions.md)
-  * [Privacy Policy](about/privacypolicy.md)
-  * [Open Source License](contact-us/questions/license.md)
 
 ## Mobile
 

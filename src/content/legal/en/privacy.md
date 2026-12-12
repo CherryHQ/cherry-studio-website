@@ -1,29 +1,21 @@
----
-icon: user-shield
----
-
-# Privacy Policy
-
-## Cherry Studio Privacy Policy
-
 **Updated Date:** November 26, 2026
 
 **Effective Date:** November 26, 2026
 
 Welcome to Cherry Studio (hereinafter referred to as "this Software" or "we"). We place a high priority on protecting your privacy. This Privacy Policy explains how we handle and protect your personal information and data. Please read and understand this policy carefully before using this Software.
 
-### I. Scope of Information We Collect
+## I. Scope of Information We Collect
 
 To ensure the proper functioning of the Software, optimize the user experience, and improve product quality, we collect the categories of operational and usage information listed below. This information does not include your conversation content, API keys, knowledge base content, or text you enter. You can turn off this collection at any time as described below.
 
-#### (1) Basic Operational Information
+### (1) Basic Operational Information
 
 This information helps ensure that core features work properly, securely, and across versions. Collection is enabled by default after you accept the current version of this Privacy Policy. You can turn it off at any time. We collect the following information:
 
 1. Software and device information: the software version, operating system type and version, a randomly generated identifier for this device, and the IP address, used to check version compatibility, deliver security updates, adapt to your operating environment, and keep the service secure.
 2. Operational events: app launches and updates, used to measure app activity.
 
-#### (2) Product Improvement Information
+### (2) Product Improvement Information
 
 To continue improving the product experience, we collect the following information under the same conditions:
 
@@ -34,11 +26,11 @@ This information does not include your conversation content, API keys, knowledge
 
 **How to Disable:** You can turn off collection at any time using the switch under Settings → Data → Privacy Settings. Core features will continue to work.
 
-#### (3) Information Associated with Your Account
+### (3) Information Associated with Your Account
 
 You can use the core features without signing in. If you choose to sign in to your Cherry Studio account, the information described above will be linked to your account identifier. Related records generated on this device before you signed in may also be linked to your account so we can better serve you. After you sign out, newly generated information is no longer linked to your account. See the Cherry Studio Privacy Policy for accounts for details about how we handle personal information in connection with your account.
 
-#### (4) Storage Location and Retention Periods
+### (4) Storage Location and Retention Periods
 
 As a general rule, personal information we collect or generate within the People's Republic of China is stored within the People's Republic of China. If we provide personal information outside the country, we will follow the procedures required by applicable laws and regulations.
 
@@ -46,7 +38,7 @@ We retain your personal information only for the shortest period necessary to fu
 
 When the retention period expires or you withdraw your consent, we will delete or anonymize your personal information. If a retention period required by law or administrative regulation has yet to expire, we will only store the information and take the necessary security measures to protect it. We will cease using it for other purposes and promptly delete or anonymize it when the statutory period expires.
 
-#### (5) Our Commitments
+### (5) Our Commitments
 
 For both basic operational information and product improvement information, we make the following commitments:
 
@@ -54,7 +46,7 @@ For both basic operational information and product improvement information, we m
 - We do not use this information for user profiling or advertising, sell it, or otherwise provide it to third parties, except as required by law or when we engage service providers to process it for the purposes described in this policy.
 - This information does not include your conversation content, API keys, knowledge base content, or other sensitive data (see Section II).
 
-### II. Information We Explicitly Do NOT Collect
+## II. Information We Explicitly Do NOT Collect
 
 To protect your privacy and information security, we do not collect, store, transmit, or process the following data when you use local features, whether or not you have registered an account, or when you use a third-party model service you configured yourself:
 
@@ -64,7 +56,7 @@ To protect your privacy and information security, we do not collect, store, tran
 
 If you choose to submit a problem report and the report offers an option to include conversation records, it will include records from the conversations selected for that report only if you select the option and submit the report.
 
-### III. Local Storage and Data Interaction Explanation
+## III. Local Storage and Data Interaction Explanation
 
 **Data Localization:** Your local settings, API keys, local history, and similar data are stored on your device by default and are not uploaded to our servers. If you choose to submit a problem report and include conversation records, those records are uploaded with the report. See Section IV for how model services provided by Cherry Studio handle conversation data.
 
@@ -72,11 +64,11 @@ If you choose to submit a problem report and the report offers an option to incl
 
 **Content Compliance Obligations:** Whether you use the Built-in Model Services described in Section IV or third-party model services that you configure yourself, you shall not use this Software to produce, reproduce, publish, transmit, or disseminate any illegal or harmful information that violates the laws and regulations of the People's Republic of China or the applicable laws and regulations of your country or region of residence, including but not limited to content endangering national security, harming national honor and interests, undermining ethnic unity, spreading rumors, disrupting social order, promoting obscenity, pornography, violence, or infringing upon the legitimate rights and interests of others.
 
-### IV. Built-in Model Services
+## IV. Built-in Model Services
 
 After signing in to your Cherry Studio account, you can use built-in models (Cherry Cloud models) and other services. When you use Cherry Cloud models, we retain the relevant conversation content. See the Cherry Studio Privacy Policy for accounts for the purposes and periods of retention and details about your rights.
 
-### V. Privacy Policy Statement Regarding Third-Party Model Service Providers
+## V. Privacy Policy Statement Regarding Third-Party Model Service Providers
 
 When you use API Keys for third-party model services that you have applied for and configured yourself to conduct AI conversations, you are effectively receiving services directly from that third-party model service provider:
 
@@ -86,7 +78,7 @@ Each model provider (e.g., large language model companies) will, in accordance w
 
 If you wish to learn about or disable such data processing and collection activities, please review the privacy policy on the official website of the model service provider you have selected and contact them for instructions on disabling such activities. We assume no responsibility in this regard.
 
-### VI. Special Explanation Regarding Third-Party Services
+## VI. Special Explanation Regarding Third-Party Services
 
 To facilitate your management and processing of data, this Software supports third-party services under Settings → Data, including those listed below. You can choose which services to configure and use by entering details such as API addresses, usernames, and passwords.
 
@@ -103,9 +95,9 @@ Third-party services are operated independently by their respective service prov
 
 Please also be aware that the above third-party service providers may independently collect your data within the scope of their services. Such collection activities are beyond the control of this Software, and the toggles under [Settings] - [Privacy Settings] cannot disable such collection. If you wish to disable such collection, please contact the relevant third-party service provider for instructions.
 
-### VII. Disclaimer Regarding Third-Party Service Providers and Third-Party Services
+## VII. Disclaimer Regarding Third-Party Service Providers and Third-Party Services
 
-#### (1) Independence of Third-Party Services
+### (1) Independence of Third-Party Services
 
 This Software is an open-source software that helps users connect to, configure, and use artificial intelligence models, APIs, network services, and other related services provided by third parties (collectively, "Third-Party Services").
 
@@ -115,7 +107,7 @@ Your configuration or use of Third-Party Services through this Software does not
 
 This Section applies to Third-Party Services configured and used by the user, and does not apply to the Built-in Model Services described in Section IV.
 
-#### (2) Third-Party Service Fees and Billing
+### (2) Third-Party Service Fees and Billing
 
 Whether a Third-Party Service is chargeable, as well as its charging standards, free quotas, model prices, Token prices, cache prices, multipliers, packages, top-up discounts, currency conversion methods, settlement rules, and other billing policies, shall be governed by the rules actually published and enforced by the respective third-party service provider.
 
@@ -123,7 +115,7 @@ This Software does not participate in the actual billing, deduction, top-up, ref
 
 Fees incurred by users as a result of using Third-Party Services shall be settled by the user and the respective third-party service provider in accordance with the provider's service agreement, pricing policy, and actual usage.
 
-#### (3) In-Client Pricing and Related Information
+### (3) In-Client Pricing and Related Information
 
 To improve user experience, this Software may display within the client information such as model prices, free status, Token unit prices, context length, model names, model capabilities, or other information related to Third-Party Services.
 
@@ -133,13 +125,13 @@ Because third-party service providers may adjust prices, models, free-of-charge 
 
 Before using any Third-Party Service that may incur fees, users should verify the latest prices and billing rules on their own through the official channels provided by the respective third-party service provider.
 
-#### (4) API Keys and Account Responsibility
+### (4) API Keys and Account Responsibility
 
 When users provide, configure, or authorize the use of API Keys, access tokens, accounts, or other authentication information for Third-Party Services on their own, they shall verify in advance the balance, permissions, free quotas, billing rules, and security status of the corresponding accounts.
 
 Any usage fees, overage fees, balance deductions, or other economic losses arising from a user's configuration, use, or management of third-party accounts, API Keys, or Third-Party Services shall be handled between the user and the respective third-party service provider in accordance with the provider's rules.
 
-#### (5) Third-Party Service Anomalies and Disputes
+### (5) Third-Party Service Anomalies and Disputes
 
 For any service interruption, model change, price adjustment, billing anomaly, duplicate charge, account freeze, insufficient quota, refund dispute, interface error, data loss, service unavailability, or other issues caused by a third-party service provider, the user shall assert rights or seek resolution directly with the respective third-party service provider.
 
@@ -147,15 +139,15 @@ Within a reasonable scope, this Software may provide users with necessary techni
 
 The charging, deduction, refund, and service activities independently carried out by third-party service providers shall not be transformed into the conduct or liability of this Software merely because the user uses such Third-Party Services through this Software.
 
-### VIII. Protection of Minors
+## VIII. Protection of Minors
 
 This Software is not offered to minors. If you are under 18, please do not use the Software. If we discover that a minor is using the Software, we will take measures in accordance with the law, such as discontinuing service to that user and deleting the relevant information.
 
-### IX. Policy Updates and Modifications
+## IX. Policy Updates and Modifications
 
 This Privacy Policy may be updated from time to time. In the event of any material changes (including but not limited to adjustments to the scope of information collection, modifications to user rights, or changes in data processing practices), we will notify you in advance through prominent notices within the Software, version release notes, or other appropriate means, and will clearly indicate the updated date and effective date in the new version. Where the law requires renewed consent, we will obtain it before processing your personal information under the updated policy.
 
-### X. Contact Us
+## X. Contact Us
 
 If you have any questions regarding this Privacy Policy or Cherry Studio's privacy protection measures, or if you wish to contact us regarding the processing of your information, please feel free to contact us through the following channel:
 

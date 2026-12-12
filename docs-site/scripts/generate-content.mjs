@@ -264,6 +264,20 @@ for (const locale of locales) {
     }
   }
 }
+// Preserve both the original GitBook links and the localized docs URLs for retired legal pages.
+const licenseUrl = 'https://github.com/CherryHQ/cherry-studio/blob/main/LICENSE'
+for (const { code, directory } of locales) {
+  const origin = code === 'zh-cn' ? 'https://cherryai.com.cn' : 'https://cherryai.com'
+  const destinations = {
+    'about/privacypolicy': `${origin}/legal/cherrystudio/privacy`,
+    'contact-us/questions/license': licenseUrl,
+    'contact-us/questions/cherrystudio-xu-ke-xie-yi': licenseUrl
+  }
+  for (const [slug, destination] of Object.entries(destinations)) {
+    legacyRedirects[`/${[directory, slug].filter(Boolean).join('/')}`] = destination
+    legacyRedirects[`/docs/${code}/${slug}`] = destination
+  }
+}
 // Pages a locale removed point at their replacement.
 for (const locale of locales) {
   for (const [original, replacement] of Object.entries(locale.removed || {})) {
