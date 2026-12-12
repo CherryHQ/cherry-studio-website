@@ -76,7 +76,7 @@ const documents: Array<{
     product: 'enterprise',
     category: 'enterprise_saas',
     key: 'saas_flagship',
-    sources: { zh: { file: 'zh/enterprise/saas-flagship.html', versionDate: '2026-09-08' } }
+    sources: { zh: { file: 'zh/enterprise/saas-flagship.html', versionDate: '2026-11-26' } }
   },
   {
     legacyPath: '/terms/enterprise/saas-express',
@@ -85,7 +85,7 @@ const documents: Array<{
     category: 'enterprise_saas',
     key: 'saas_express',
     sources: {
-      zh: { file: 'zh/enterprise/saas-express.html', versionDate: '2026-09-08' },
+      zh: { file: 'zh/enterprise/saas-express.html', versionDate: '2026-11-26' },
       en: { file: 'en/enterprise/saas-express.html', versionDate: '2026-09-20' }
     }
   },
@@ -102,16 +102,6 @@ const documents: Array<{
     category: 'enterprise_saas',
     key: 'saas_express_compliance',
     sources: { zh: { file: 'zh/enterprise/saas-express-compliance.html', versionDate: '2026-09-01' } }
-  },
-  {
-    slug: 'saas-privacy',
-    product: 'enterprise',
-    category: 'enterprise_saas',
-    key: 'saas_privacy',
-    sources: {
-      zh: { file: 'zh/enterprise/saas-privacy.html', versionDate: '2026-09-01' },
-      en: { file: 'en/enterprise/saas-privacy.html', versionDate: '2026-08-31' }
-    }
   }
 ]
 

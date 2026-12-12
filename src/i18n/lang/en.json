@@ -43,10 +43,6 @@
       "saas_express_compliance": {
         "title": "Cherry Studio SaaS Express Compliance Commitment",
         "description": "Compliance commitment for Cherry Studio SaaS Express."
-      },
-      "saas_privacy": {
-        "title": "Cherry Studio SaaS Express User Privacy Policy",
-        "description": "Privacy policy for the international Cherry Studio SaaS Express service."
       }
     }
   },

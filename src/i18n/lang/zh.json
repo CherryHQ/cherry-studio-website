@@ -43,10 +43,6 @@
       "saas_express_compliance": {
         "title": "Cherry Studio SaaS 速通版合规使用承诺书",
         "description": "SaaS 速通版的合规使用承诺。"
-      },
-      "saas_privacy": {
-        "title": "Cherry Studio SaaS 用户个人隐私协议",
-        "description": "适用于国内 SaaS 速通版和旗舰版。"
       }
     }
   },
