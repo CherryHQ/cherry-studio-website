@@ -14,7 +14,7 @@ interface HeaderLabels {
   mobile: string
   docs: string
   theme: string
-  resources: string
+  more: string
   articles: string
   careers: string
   enterprise: string
@@ -70,30 +70,30 @@ export function getHeaderLinks({
     badge: englishSite ? labels.pricing_badge : undefined,
     active: !docsActive && (pathname === '/subscription' || pathname.startsWith('/subscription/'))
   }
-  const resourceLinks: HeaderLink[] = [
-    { href: '/theme', label: labels.theme, active: !docsActive && pathname === '/theme' },
-    {
-      href: '/resources/articles/',
-      label: labels.articles,
-      active: !docsActive && pathname.startsWith('/resources/articles')
-    }
-  ]
-  const resources: HeaderLink = {
-    href: '/resources',
-    label: labels.resources,
-    active: resourceLinks.some((item) => item.active),
-    children: resourceLinks
+  const theme: HeaderLink = {
+    href: '/theme',
+    label: labels.theme,
+    active: !docsActive && pathname === '/theme'
+  }
+  const articles: HeaderLink = {
+    href: '/resources/articles/',
+    label: labels.articles,
+    active: !docsActive && (pathname.startsWith('/resources/articles') || pathname.startsWith('/resources/use-cases/'))
   }
 
-  return englishSite
-    ? [desktop, mobile, pricing, enterprise, resources, docs]
-    : [
-        desktop,
-        mobile,
-        pricing,
-        enterprise,
-        resources,
-        { href: '/careers', label: labels.careers, active: !docsActive && pathname === '/careers' },
-        docs
-      ]
+  const links = [desktop, mobile, pricing, enterprise, docs, articles]
+  if (englishSite) return [...links, theme]
+
+  const careers: HeaderLink = {
+    href: '/careers',
+    label: labels.careers,
+    active: !docsActive && pathname === '/careers'
+  }
+  const more: HeaderLink = {
+    href: '#more',
+    label: labels.more,
+    active: theme.active || careers.active,
+    children: [theme, careers]
+  }
+  return [...links, more]
 }

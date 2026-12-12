@@ -21,7 +21,7 @@ export default function SimpleHeader() {
       mobile: t('nav.mobile'),
       docs: t('nav.docs'),
       theme: t('nav.theme'),
-      resources: t('nav.resources'),
+      more: t('nav.more'),
       articles: t('nav.articles'),
       careers: t('nav.careers'),
       enterprise: t('nav.enterprise'),

@@ -47,7 +47,7 @@
     }
   },
   "page_title": {
-    "articles": "文章 | Cherry Studio",
+    "articles": "探索 | Cherry Studio",
     "use_case_ai_ppt": "AI 生成 PPT：一句话让智能体做好整套幻灯片 | Cherry Studio",
     "home": "Cherry Studio 官方网站 - 全能 AI 工作站",
     "download": "下载 Cherry Studio - 多平台 AI 客户端",
@@ -77,7 +77,7 @@
     "compare_ai_office_assistant": "AI 办公助手：用 AI 处理文档、表格和周报 | Cherry Studio"
   },
   "page_description": {
-    "articles": "Cherry Studio 的文章：怎么选、怎么用 AI 工具的实用内容，帮你把 AI 真正用到日常工作里。",
+    "articles": "探索 Cherry Studio 的产品对比、实用教程和使用场景，了解如何选择 AI 工具并用它们完成日常工作。",
     "use_case_ai_ppt": "用 Cherry Studio 的智能体生成 PPT：把资料放进文件夹，一句话说清需求，读完你的文件后做出可直接编辑的 .pptx，附四种风格的提示词模板。",
     "home": "Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选",
     "download": "下载 Cherry Studio AI 客户端，支持 Windows、macOS、Linux 平台。集成 100+ AI 模型，完全免费开源。",
@@ -107,8 +107,8 @@
     "compare_ai_office_assistant": "让 AI 读会议记录、整理周报、审阅长文档、生成 Excel 和 PPT。Cherry Studio 的智能体直接处理你电脑上的文件。"
   },
   "nav": {
-    "resources": "资源",
-    "articles": "文章",
+    "more": "更多",
+    "articles": "探索",
     "download": "下载",
     "desktop": "桌面版",
     "mobile": "移动版",
@@ -896,8 +896,7 @@
     "download": "下载 Cherry Studio"
   },
   "articles": {
-    "title": "文章",
-    "description": "关于怎么选、怎么用 AI 工具的实用文章，帮你把 AI 真正用到日常工作里。",
+    "title": "探索",
     "back": "全部文章",
     "breadcrumb": "面包屑导航",
     "categories": {

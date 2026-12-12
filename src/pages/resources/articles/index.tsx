@@ -24,7 +24,6 @@ export default function ArticlesPage() {
     <div className="bg-background min-h-screen">
       <main className={style.index}>
         <h1 className={style.indexTitle}>{t('articles.title')}</h1>
-        <p className={style.indexDescription}>{t('articles.description')}</p>
         {groups.map(({ category, slugs }) => (
           <section key={category} id={category} className={style.indexSection}>
             <h2 className={style.indexSectionTitle}>{t(`articles.categories.${category}.title`)}</h2>
