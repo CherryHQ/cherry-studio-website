@@ -1,4 +1,55 @@
 {
+  "legal": {
+    "index_title": "协议与政策",
+    "index_description": "按产品查阅 Cherry Studio 的协议与隐私政策。",
+    "categories": {
+      "studio": "Cherry Studio 客户端",
+      "account": "Cherry Studio 账号",
+      "subscription": "Cherry Studio 订阅",
+      "enterprise_saas": "Cherry Studio 企业版 SaaS"
+    },
+    "version_date": "版本日期",
+    "pending_update": "日期待确认",
+    "table": "条款表格",
+    "documents": {
+      "terms": {
+        "title": "Cherry Studio 用户服务协议",
+        "description": "注册和使用 Cherry Studio 账号及相关服务适用的条款。"
+      },
+      "client_privacy": {
+        "title": "Cherry Studio 隐私政策",
+        "description": "客户端版，说明客户端使用过程中如何处理个人信息。"
+      },
+      "account_privacy": {
+        "title": "Cherry Studio 隐私政策",
+        "description": "账号体系版，说明注册账号和使用相关服务时如何处理个人信息。"
+      },
+      "subscription": {
+        "title": "Cherry Studio 订阅服务协议",
+        "description": "个人订阅服务的订购、使用、自动续费及退款条款。"
+      },
+      "saas_flagship": {
+        "title": "Cherry Studio SaaS 旗舰版技术服务协议",
+        "description": "SaaS 旗舰版的技术服务协议模板。"
+      },
+      "saas_express": {
+        "title": "Cherry Studio SaaS 速通版技术服务协议",
+        "description": "SaaS 速通版的技术服务协议模板。"
+      },
+      "saas_flagship_compliance": {
+        "title": "Cherry Studio SaaS 旗舰版合规使用承诺书",
+        "description": "SaaS 旗舰版的合规使用承诺。"
+      },
+      "saas_express_compliance": {
+        "title": "Cherry Studio SaaS 速通版合规使用承诺书",
+        "description": "SaaS 速通版的合规使用承诺。"
+      },
+      "saas_privacy": {
+        "title": "Cherry Studio SaaS 用户个人隐私协议",
+        "description": "适用于国内 SaaS 速通版和旗舰版。"
+      }
+    }
+  },
   "page_title": {
     "articles": "文章 | Cherry Studio",
     "use_case_ai_ppt": "AI 生成 PPT：一句话让智能体做好整套幻灯片 | Cherry Studio",

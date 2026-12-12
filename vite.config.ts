@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+import { legalPages } from './scripts/legal-pages'
+
 const publicAPIProxy = {
   '/api/configs': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
   '/api/website/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
@@ -26,6 +28,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    legalPages(),
     {
       name: 'event-pages',
       // Production nginx serves /events/<event>/<page> from its directory index; do the same in dev and preview.
@@ -60,6 +63,7 @@ export default defineConfig({
     rollupOptions: {
       input: Object.fromEntries([
         ['main', path.resolve(__dirname, 'index.html')],
+        ['legal', path.resolve(__dirname, 'legal.html')],
         ...eventPages.map((page) => [page.replaceAll('/', '-'), path.resolve(__dirname, page, 'index.html')])
       ])
     }
