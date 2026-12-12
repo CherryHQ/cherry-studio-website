@@ -161,7 +161,7 @@
   * [MCP Troubleshooting](advanced-basic/extensions/mcp/troubleshooting.md)
   * [Trace and Developer Mode](advanced-basic/developer-tools/trace.md)
   * [Effective Questioning Methods](question-contact/ask.md)
-  * [Feedback & Suggestions](question-contact/suggestions.md)
+  * [Feedback](question-contact/suggestions.md)
 * **Developers & Contribution**
   * [Development and Diagnostics](advanced-basic/developer-tools/README.md)
   * [Contribute Code](contribution/code.md)

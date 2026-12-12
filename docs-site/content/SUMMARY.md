@@ -174,7 +174,7 @@
   * [MCP 排错](advanced-basic/extensions/mcp/troubleshooting.md)
   * [调用链与开发者模式](advanced-basic/developer-tools/trace.md)
   * [如何高效提问](question-contact/ask.md)
-  * [问题反馈与功能建议](question-contact/suggestions.md)
+  * [问题反馈](question-contact/suggestions.md)
 * **开发者与贡献**
   * [开发与诊断](advanced-basic/developer-tools/README.md)
   * [贡献代码](contribution/code.md)
