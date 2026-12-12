@@ -1,4 +1,13 @@
-import { createContext, type FC, type ReactNode, useContext, useEffect, useState } from 'react'
+import {
+  createContext,
+  type FC,
+  type ReactNode,
+  useContext,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore
+} from 'react'
+import { useLocation } from 'react-router-dom'
 
 export const THEME_STORAGE_KEY = 'theme-preference'
 
@@ -14,65 +23,40 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
+const systemDarkQuery = '(prefers-color-scheme: dark)'
+
+function subscribeToSystemTheme(notify: () => void) {
+  const query = window.matchMedia(systemDarkQuery)
+  query.addEventListener('change', notify)
+  return () => query.removeEventListener('change', notify)
+}
+
+const systemIsDark = () => window.matchMedia(systemDarkQuery).matches
+
 export const ThemeProvider: FC<{ children: ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<Theme>(() => {
+  const { pathname } = useLocation()
+  const [preference, setPreference] = useState<Theme | null>(() => {
     try {
       const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
       if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
     } catch {
       // ignore
     }
-    return 'system'
+    return null
   })
 
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() => {
-    try {
-      const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
-      if (stored === 'light' || stored === 'dark') return stored
-    } catch {
-      // ignore
-    }
+  const theme = preference ?? (pathname === '/' ? 'dark' : 'system')
+  const prefersDark = useSyncExternalStore(subscribeToSystemTheme, systemIsDark)
+  const resolvedTheme = theme === 'system' ? (prefersDark ? 'dark' : 'light') : theme
 
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-  })
-
-  useEffect(() => {
-    const root = document.documentElement
-
-    const applyTheme = (newTheme: 'light' | 'dark') => {
-      setResolvedTheme(newTheme)
-      if (newTheme === 'light') {
-        root.classList.add('light')
-        root.classList.remove('dark')
-      } else {
-        root.classList.add('dark')
-        root.classList.remove('light')
-      }
-    }
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-
-    const handleSystemChange = (e: MediaQueryListEvent | MediaQueryList) => {
-      if (theme === 'system') {
-        applyTheme(e.matches ? 'dark' : 'light')
-      }
-    }
-
-    if (theme === 'system') {
-      applyTheme(mediaQuery.matches ? 'dark' : 'light')
-    } else {
-      applyTheme(theme)
-    }
-
-    mediaQuery.addEventListener('change', handleSystemChange)
-
-    return () => {
-      mediaQuery.removeEventListener('change', handleSystemChange)
-    }
-  }, [theme])
+  useLayoutEffect(() => {
+    const classes = document.documentElement.classList
+    classes.toggle('dark', resolvedTheme === 'dark')
+    classes.toggle('light', resolvedTheme === 'light')
+  }, [resolvedTheme])
 
   const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme)
+    setPreference(newTheme)
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, newTheme)
     } catch {

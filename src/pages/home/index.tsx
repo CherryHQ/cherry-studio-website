@@ -1,56 +1,44 @@
-import { type FC, Fragment } from 'react'
-import { useTranslation } from 'react-i18next'
+import { LazyMotion, MotionConfig } from 'framer-motion'
+import type { FC } from 'react'
 
-import Footer from '@/components/website/Footer'
-import SectionDivider from '@/components/website/SectionDivider'
-import WebsiteBanner from '@/components/website/WebsiteBanner'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { isEnglishSite } from '@/utils/urls'
+import CapabilitiesSection from './components/CapabilitiesSection'
 import CommunitySection from './components/CommunitySection'
 import ContributorsSection from './components/ContributorsSection'
 import FAQSection from './components/FAQSection'
-import FeaturesSection from './components/FeaturesSection'
-import FlagshipModelsSection from './components/FlagshipModelsSection'
 import HeroSection from './components/HeroSection'
-import HighlightsSection from './components/HighlightsSection'
+import HomeBanner from './components/HomeBanner'
+import HomeFooter from './components/HomeFooter'
+import HomeHeader from './components/HomeHeader'
 import ProvidersSection from './components/ProvidersSection'
-import TeamCollaborationSection from './components/TeamCollaborationSection'
 import TestimonialsSection from './components/TestimonialsSection'
 import WhySection from './components/WhySection'
 
+const loadFeatures = () => import('@/lib/motion-features').then((module) => module.default)
+
 const HomePage: FC = () => {
   usePageMeta('home')
-  const { i18n } = useTranslation()
-  const isEn = isEnglishSite(i18n.resolvedLanguage || i18n.language)
-
-  // 英文站与线上英文官网保持一致：特性区换成 “Why Choose Cherry Studio”，
-  // 不再展示国产模型高亮与旧版 Highlights；中文站保持原有区块顺序。
-  const sections = isEn
-    ? [WhySection, TeamCollaborationSection, ProvidersSection, TestimonialsSection, ContributorsSection]
-    : [
-        FlagshipModelsSection,
-        FeaturesSection,
-        TeamCollaborationSection,
-        ProvidersSection,
-        TestimonialsSection,
-        HighlightsSection,
-        ContributorsSection
-      ]
 
   return (
-    <div className="bg-background min-h-screen">
-      <WebsiteBanner />
-      <HeroSection />
-      {sections.map((Section, index) => (
-        <Fragment key={index}>
-          <SectionDivider />
-          <Section />
-        </Fragment>
-      ))}
-      <FAQSection />
-      <CommunitySection />
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadFeatures} strict>
+        <div className="home-design min-h-screen bg-background text-foreground">
+          <HomeHeader />
+          <main id="home-content" tabIndex={-1}>
+            <HomeBanner />
+            <HeroSection />
+            <ProvidersSection />
+            <CapabilitiesSection />
+            <WhySection />
+            <TestimonialsSection />
+            <ContributorsSection />
+            <FAQSection />
+            <CommunitySection />
+          </main>
+          <HomeFooter />
+        </div>
+      </LazyMotion>
+    </MotionConfig>
   )
 }
 
