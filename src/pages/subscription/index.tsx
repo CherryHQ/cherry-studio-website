@@ -8,7 +8,6 @@ import Footer from '@/components/website/Footer'
 import SectionDivider from '@/components/website/SectionDivider'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { cn } from '@/lib/utils'
 import { isEnglishSite } from '@/utils/urls'
 import ChinaPricingPage from './china'
 import PricingCardBenefits, { isRemoteControlBenefitEnabled } from './RemoteControlBenefit'
@@ -25,7 +24,7 @@ interface PricingModel {
   output: string
   cache_read: string
   cache_write: string
-  allowance: string
+  allowance: number
   tokens: string
   free?: string[]
 }
@@ -58,7 +57,10 @@ function FlashContent() {
   ]
   usePageMeta('flash')
 
-  const models = t('pricing.models', { returnObjects: true }) as PricingModel[]
+  const models = (t('pricing.models', { returnObjects: true }) as PricingModel[])
+    .slice()
+    .sort((a, b) => b.allowance - a.allowance)
+  const maxAllowance = Math.max(...models.map(({ allowance }) => allowance))
   const table = t('pricing.table', { returnObjects: true }) as Record<string, string>
 
   return (
@@ -155,16 +157,14 @@ function FlashContent() {
                   <td className="col-span-2 row-start-2 sm:col-auto sm:row-auto">
                     <span className="block h-2 overflow-hidden rounded-[3px] bg-secondary sm:h-2.5" aria-hidden="true">
                       <span
-                        className={cn(
-                          'block h-full rounded-[3px] bg-gradient-to-r from-primary/60 to-primary',
-                          model.id === 'deepseek-v41' ? 'w-full' : 'w-3/4'
-                        )}
+                        className="block h-full rounded-[3px] bg-gradient-to-r from-primary/60 to-primary"
+                        style={{ width: `${(model.allowance / maxAllowance) * 100}%` }}
                       />
                     </span>
                     <span className="sr-only">{t('pricing.usage.exclusive_model')}</span>
                   </td>
                   <td className="whitespace-nowrap text-right font-mono text-base tabular-nums">
-                    <span className="text-xs text-muted-foreground">{t('pricing.usage.up_to')}</span> {model.allowance}
+                    <span className="text-xs text-muted-foreground">{t('pricing.usage.up_to')}</span> ${model.allowance}
                   </td>
                 </tr>
               ))}

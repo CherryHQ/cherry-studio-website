@@ -13,7 +13,7 @@ interface UsageModel {
   output: string
   cache_read: string
   cache_write: string
-  allowance: string
+  allowance: number
   free?: string[]
 }
 
@@ -61,7 +61,9 @@ function UsageContent() {
   const goals = t('usage.goals', { returnObjects: true }) as { title: string; items: string[] }
 
   const table = t('pricing.table', { returnObjects: true }) as Record<string, string>
-  const models = t('pricing.models', { returnObjects: true }) as UsageModel[]
+  const models = (t('pricing.models', { returnObjects: true }) as UsageModel[])
+    .slice()
+    .sort((a, b) => b.allowance - a.allowance)
 
   return (
     <div className="bg-background min-h-screen">
@@ -152,7 +154,7 @@ function UsageContent() {
                         <RateCell value={model[key]} free={Boolean(model.free?.includes(key))} freeLabel={table.free} />
                       </td>
                     ))}
-                    <td className="text-foreground py-3 font-semibold tabular-nums">{model.allowance}</td>
+                    <td className="text-foreground py-3 font-semibold tabular-nums">${model.allowance}</td>
                   </tr>
                 ))}
               </tbody>
