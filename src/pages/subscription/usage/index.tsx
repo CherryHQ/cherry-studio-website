@@ -61,7 +61,9 @@ function UsageContent() {
   const goals = t('usage.goals', { returnObjects: true }) as { title: string; items: string[] }
 
   const table = t('pricing.table', { returnObjects: true }) as Record<string, string>
-  const models = t('pricing.models', { returnObjects: true }) as UsageModel[]
+  const models = (t('pricing.models', { returnObjects: true }) as UsageModel[])
+    .slice()
+    .sort((a, b) => b.allowance - a.allowance)
 
   return (
     <div className="bg-background min-h-screen">

@@ -57,7 +57,9 @@ function FlashContent() {
   ]
   usePageMeta('flash')
 
-  const models = t('pricing.models', { returnObjects: true }) as PricingModel[]
+  const models = (t('pricing.models', { returnObjects: true }) as PricingModel[])
+    .slice()
+    .sort((a, b) => b.allowance - a.allowance)
   const maxAllowance = Math.max(...models.map(({ allowance }) => allowance))
   const table = t('pricing.table', { returnObjects: true }) as Record<string, string>
 
