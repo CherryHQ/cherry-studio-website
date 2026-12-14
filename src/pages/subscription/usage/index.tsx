@@ -13,7 +13,7 @@ interface UsageModel {
   output: string
   cache_read: string
   cache_write: string
-  allowance: string
+  allowance: number
   free?: string[]
 }
 
@@ -152,7 +152,7 @@ function UsageContent() {
                         <RateCell value={model[key]} free={Boolean(model.free?.includes(key))} freeLabel={table.free} />
                       </td>
                     ))}
-                    <td className="text-foreground py-3 font-semibold tabular-nums">{model.allowance}</td>
+                    <td className="text-foreground py-3 font-semibold tabular-nums">${model.allowance}</td>
                   </tr>
                 ))}
               </tbody>
