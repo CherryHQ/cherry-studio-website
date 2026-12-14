@@ -19,7 +19,7 @@ const benefits = [
 ] as const
 const deepSeekLimits = [
   { model: 'DeepSeek V4.1 Flash 1214', amount: 20 },
-  { model: 'DeepSeek V4.1 Flash 1017', amount: 60 }
+  { model: 'DeepSeek V4.1 Flash 1017', amount: 80 }
 ]
 const usageLimits = [...deepSeekLimits, { model: 'GLM 5.3 Flash', amount: 30 }, { model: 'Qwen 3.8 Flash', amount: 30 }]
 const maxUsageLimit = Math.max(...usageLimits.map(({ amount }) => amount))
