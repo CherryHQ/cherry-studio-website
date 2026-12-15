@@ -4,7 +4,7 @@ Data comes from the model catalog bundled with Cherry Studio ([provider-registry
 
 Context length and max output are abbreviated with K / M and rounded (1K is roughly 1,000–1,024 tokens, 1M roughly one million), e.g. 131,072 and 128,000 both read 128K. Hover a value to see the exact number; confirm limits with the model provider.
 
-> **Data updated**: 2026-12-13 23:38:16 UTC / 2026-12-14 07:38:16 CST (Beijing time)
+> **Data updated**: 2026-12-15 04:45:41 UTC / 2026-12-15 12:45:41 CST (Beijing time)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:Function calling,Reasoning,Image recognition,Speech recognition,Video understanding,Structured output,File input,Computer use,File search;in:5:Text input=Text,Image input=Image,Audio input=Audio,Video input=Video">
 
@@ -176,6 +176,7 @@ Context length and max output are abbreviated with K / M and rounded (1K is roug
 | Muse Spark 1.3<br><code>muse-spark-1-3</code> | meta | <span title="1,048,576">1.05M</span> | <span title="131,072">128K</span> | Function calling, Reasoning, Image recognition, Speech recognition, Video understanding, Structured output, File input | Text, Image, Audio, Video | Text |
 | Muse Spark Open 816B A42B<br><code>muse-spark-open-816b-a42b</code> | meta | <span title="1,048,576">1.05M</span> | - | Function calling, Reasoning, Image recognition, Speech recognition, Video understanding, File input | Text, Image, Audio, Video | Text |
 | Muse Spark Open 816B A42B NVFP4<br><code>muse-spark-open-816b-a42b-nvfp4</code> | meta | <span title="1,048,576">1.05M</span> | - | Function calling, Reasoning, Image recognition, Speech recognition, Video understanding, File input | Text, Image, Audio, Video | Text |
+| DeepSeek-Flash<br><code>minimax-deepseek-flash</code> | minimax | <span title="1,000,000">1M</span> | <span title="393,216">384K</span> | Reasoning, Function calling, Image recognition | Text, Image | Text |
 | MiniMax-M3<br><code>minimax-m3</code> | minimax | <span title="1,048,576">1.05M</span> | <span title="524,288">512K</span> | Function calling, Reasoning, Image recognition, Video understanding, Structured output, File input | Text, Image, Video | Text |
 | MiniMax-M3.1-Flash<br><code>minimax-m3-1-flash</code> | minimax | <span title="1,000,000">1M</span> | <span title="524,288">512K</span> | Reasoning, Function calling, Image recognition, Video understanding | Text, Image, Video | Text |
 | MiniMax-M4<br><code>minimax-m4</code> | minimax | <span title="1,000,000">1M</span> | <span title="262,144">256K</span> | Reasoning, Function calling, Image recognition, Video understanding | Text, Image, Video | Text |
@@ -284,7 +285,7 @@ Context length and max output are abbreviated with K / M and rounded (1K is roug
 | GPT-6.2 Astra Healthcare<br><code>gpt-6-2-astra-healthcare</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | GPT-6.2 Sol<br><code>gpt-6-2-sol</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Structured output, File search | Text, Image | Text |
 | GPT-6.2 Sol Healthcare<br><code>gpt-6-2-sol-healthcare</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
-| GPT-6.3 Astra<br><code>gpt-6-3-astra</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Structured output, File search | Text, Image | Text |
+| GPT-6.3 Astra<br><code>gpt-6-3-astra</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Speech recognition, Video understanding, Structured output, File search | Text, Image, Audio, Video | Text |
 | GPT-6.3 Astra Healthcare<br><code>gpt-6-3-astra-healthcare</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, Speech recognition, Structured output, File input | Text, Image, Audio | Text |
 | o1<br><code>o1</code> | openai | <span title="200,000">200K</span> | <span title="100,000">100K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | o3<br><code>o3</code> | openai | <span title="200,000">200K</span> | <span title="100,000">100K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |

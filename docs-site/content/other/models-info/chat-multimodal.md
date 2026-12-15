@@ -4,7 +4,7 @@
 
 上下文长度与最大输出以 K / M 缩写并四舍五入（1K 约为 1,000～1,024 tokens，1M 约为 100 万 tokens），例如 131,072 与 128,000 均写作 128K。悬停可查看完整数值，精确限制请以模型服务商为准。
 
-> **数据更新时间**: 2026-12-13 23:38:16 UTC / 2026-12-14 07:38:16 CST (北京时间)
+> **数据更新时间**: 2026-12-15 04:45:41 UTC / 2026-12-15 12:45:41 CST (北京时间)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:函数调用,推理,识图,语音识别,视频理解,结构化输出,文件输入,电脑操作,文件检索;in:5:文本输入=文本,图片输入=图片,音频输入=音频,视频输入=视频">
 
@@ -176,6 +176,7 @@
 | Muse Spark 1.3<br><code>muse-spark-1-3</code> | meta | <span title="1,048,576">1.05M</span> | <span title="131,072">128K</span> | 函数调用、推理、识图、语音识别、视频理解、结构化输出、文件输入 | 文本、图片、音频、视频 | 文本 |
 | Muse Spark Open 816B A42B<br><code>muse-spark-open-816b-a42b</code> | meta | <span title="1,048,576">1.05M</span> | - | 函数调用、推理、识图、语音识别、视频理解、文件输入 | 文本、图片、音频、视频 | 文本 |
 | Muse Spark Open 816B A42B NVFP4<br><code>muse-spark-open-816b-a42b-nvfp4</code> | meta | <span title="1,048,576">1.05M</span> | - | 函数调用、推理、识图、语音识别、视频理解、文件输入 | 文本、图片、音频、视频 | 文本 |
+| DeepSeek-Flash<br><code>minimax-deepseek-flash</code> | minimax | <span title="1,000,000">1M</span> | <span title="393,216">384K</span> | 推理、函数调用、识图 | 文本、图片 | 文本 |
 | MiniMax-M3<br><code>minimax-m3</code> | minimax | <span title="1,048,576">1.05M</span> | <span title="524,288">512K</span> | 函数调用、推理、识图、视频理解、结构化输出、文件输入 | 文本、图片、视频 | 文本 |
 | MiniMax-M3.1-Flash<br><code>minimax-m3-1-flash</code> | minimax | <span title="1,000,000">1M</span> | <span title="524,288">512K</span> | 推理、函数调用、识图、视频理解 | 文本、图片、视频 | 文本 |
 | MiniMax-M4<br><code>minimax-m4</code> | minimax | <span title="1,000,000">1M</span> | <span title="262,144">256K</span> | 推理、函数调用、识图、视频理解 | 文本、图片、视频 | 文本 |
@@ -284,7 +285,7 @@
 | GPT-6.2 Astra Healthcare<br><code>gpt-6-2-astra-healthcare</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | 函数调用、推理、识图、结构化输出、文件输入 | 文本、图片 | 文本 |
 | GPT-6.2 Sol<br><code>gpt-6-2-sol</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | 推理、函数调用、识图、结构化输出、文件检索 | 文本、图片 | 文本 |
 | GPT-6.2 Sol Healthcare<br><code>gpt-6-2-sol-healthcare</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | 函数调用、推理、识图、结构化输出、文件输入 | 文本、图片 | 文本 |
-| GPT-6.3 Astra<br><code>gpt-6-3-astra</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | 推理、函数调用、识图、结构化输出、文件检索 | 文本、图片 | 文本 |
+| GPT-6.3 Astra<br><code>gpt-6-3-astra</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | 推理、函数调用、识图、语音识别、视频理解、结构化输出、文件检索 | 文本、图片、音频、视频 | 文本 |
 | GPT-6.3 Astra Healthcare<br><code>gpt-6-3-astra-healthcare</code> | openai | <span title="1,050,000">1.05M</span> | <span title="128,000">128K</span> | 函数调用、推理、识图、语音识别、结构化输出、文件输入 | 文本、图片、音频 | 文本 |
 | o1<br><code>o1</code> | openai | <span title="200,000">200K</span> | <span title="100,000">100K</span> | 函数调用、推理、识图、结构化输出、文件输入 | 文本、图片 | 文本 |
 | o3<br><code>o3</code> | openai | <span title="200,000">200K</span> | <span title="100,000">100K</span> | 函数调用、推理、识图、结构化输出、文件输入 | 文本、图片 | 文本 |
