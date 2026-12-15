@@ -5,8 +5,12 @@
     "categories": {
       "studio": "Cherry Studio Client",
       "account": "Cherry Studio Accounts",
-      "subscription": "Cherry Studio Subscriptions",
-      "enterprise_saas": "Cherry Studio Enterprise SaaS"
+      "subscription": "Cherry Studio Subscriptions"
+    },
+    "enterprise_editions": {
+      "team": "Cherry Studio SaaS Team",
+      "enterprise": "Cherry Studio SaaS Express",
+      "flagship": "Cherry Studio SaaS Flagship"
     },
     "version_date": "Version date",
     "pending_update": "Update pending",
@@ -31,6 +35,10 @@
       "saas_team": {
         "title": "Cherry Studio SaaS Team Technical Services Agreement",
         "description": "Agreement template for Cherry Studio SaaS Team."
+      },
+      "saas_team_compliance": {
+        "title": "Cherry Studio Team Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio Team."
       },
       "saas_flagship": {
         "title": "Cherry Studio SaaS Flagship Technical Services Agreement",

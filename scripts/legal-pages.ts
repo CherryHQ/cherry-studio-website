@@ -9,23 +9,28 @@ import zh from '../src/i18n/lang/zh.json'
 type Locale = 'zh' | 'en'
 type LegalCopy = (typeof zh)['legal']
 type Product = 'studio' | 'flash' | 'enterprise'
-const categories = ['studio', 'account', 'subscription', 'enterprise_saas'] as const
-type Category = (typeof categories)[number]
-type DocumentSource = { file: string; versionDate: string; pendingUpdate?: boolean }
+const categories = ['studio', 'account', 'subscription'] as const
+const enterpriseEditions = ['team', 'enterprise', 'flagship'] as const
+type EnterpriseEdition = (typeof enterpriseEditions)[number]
+type DocumentSource = { file: string; versionDate: string; pendingUpdate?: boolean; aliasSlug?: string }
+type DocumentCategory =
+  | { category: (typeof categories)[number]; edition?: never }
+  | { category: 'enterprise_saas'; edition: EnterpriseEdition }
 
 const sites = {
   zh: { lang: 'zh-CN', origin: 'https://cherryai.com.cn', copy: zh.legal },
   en: { lang: 'en', origin: 'https://cherryai.com', copy: en.legal }
 }
 
-const documents: Array<{
-  legacyPath?: string
-  slug: string
-  product: Product | Record<Locale, Product>
-  category: Category
-  key: keyof LegalCopy['documents']
-  sources: Partial<Record<Locale, DocumentSource>>
-}> = [
+const documents: Array<
+  DocumentCategory & {
+    legacyPath?: string
+    slug: string
+    product: Product | Record<Locale, Product>
+    key: keyof LegalCopy['documents']
+    sources: Partial<Record<Locale, DocumentSource>>
+  }
+> = [
   {
     legacyPath: '/terms',
     slug: 'terms',
@@ -74,25 +79,36 @@ const documents: Array<{
     slug: 'saas-team',
     product: 'enterprise',
     category: 'enterprise_saas',
+    edition: 'team',
     key: 'saas_team',
-    sources: { zh: { file: 'zh/enterprise/saas-team.html', versionDate: '2026-12-12' } }
+    sources: { zh: { file: 'zh/enterprise/saas-team.html', versionDate: '2026-12-14' } }
+  },
+  {
+    slug: 'saas-team-compliance',
+    product: 'enterprise',
+    category: 'enterprise_saas',
+    edition: 'team',
+    key: 'saas_team_compliance',
+    sources: { zh: { file: 'zh/enterprise/saas-team-compliance.html', versionDate: '2026-12-14' } }
   },
   {
     legacyPath: '/terms/enterprise/saas-flagship',
     slug: 'saas-flagship',
     product: 'enterprise',
     category: 'enterprise_saas',
+    edition: 'flagship',
     key: 'saas_flagship',
-    sources: { zh: { file: 'zh/enterprise/saas-flagship.html', versionDate: '2026-11-26' } }
+    sources: { zh: { file: 'zh/enterprise/saas-flagship.html', versionDate: '2026-12-14' } }
   },
   {
     legacyPath: '/terms/enterprise/saas-express',
     slug: 'saas-express',
     product: 'enterprise',
     category: 'enterprise_saas',
+    edition: 'enterprise',
     key: 'saas_express',
     sources: {
-      zh: { file: 'zh/enterprise/saas-express.html', versionDate: '2026-11-26' },
+      zh: { file: 'zh/enterprise/saas-express.html', versionDate: '2026-12-14', aliasSlug: 'saas-enterprise' },
       en: { file: 'en/enterprise/saas-express.html', versionDate: '2026-09-20' }
     }
   },
@@ -100,15 +116,17 @@ const documents: Array<{
     slug: 'saas-flagship-compliance',
     product: 'enterprise',
     category: 'enterprise_saas',
+    edition: 'flagship',
     key: 'saas_flagship_compliance',
-    sources: { zh: { file: 'zh/enterprise/saas-flagship-compliance.html', versionDate: '2026-09-01' } }
+    sources: { zh: { file: 'zh/enterprise/saas-flagship-compliance.html', versionDate: '2026-12-14' } }
   },
   {
     slug: 'saas-express-compliance',
     product: 'enterprise',
     category: 'enterprise_saas',
+    edition: 'enterprise',
     key: 'saas_express_compliance',
-    sources: { zh: { file: 'zh/enterprise/saas-express-compliance.html', versionDate: '2026-09-01' } }
+    sources: { zh: { file: 'zh/enterprise/saas-express-compliance.html', versionDate: '2026-12-14' } }
   }
 ]
 
@@ -117,7 +135,7 @@ const agreementFields = [
   ['[乙方名称]', 'companyName'],
   ['[Customer Legal Name]', 'companyName'],
   ['[统一社会信用代码]', 'unifiedSocialCreditCode'],
-  ['[身份证件号码（脱敏显示）]', 'maskedIdNumber'],
+  ['[身份证件号码]', 'idNumber'],
   ['[客户邮箱]', 'email'],
   ['[Customer Address]', 'customerAddress']
 ] as const
@@ -154,14 +172,19 @@ function readDocument(root: string, source: DocumentSource) {
 }
 
 function listDocuments(locale: Locale) {
-  return documents.flatMap(({ legacyPath, slug, product, category, key, sources }) => {
+  return documents.flatMap(({ legacyPath, slug, product, category, edition, key, sources }) => {
     const source = sources[locale]
     if (!source) return []
     const productKey = typeof product === 'string' ? product : product[locale]
+    const productPath = `${indexPath}/${products[productKey]}`
+    const redirectPaths = legacyPath ? [legacyPath] : []
+    if (source.aliasSlug) redirectPaths.push(`${productPath}/${source.aliasSlug}`)
     const copy = sites[locale].copy.documents[key]
-    return [{ path: `${indexPath}/${products[productKey]}/${slug}`, legacyPath, category, source, ...copy }]
+    return [{ path: `${productPath}/${slug}`, redirectPaths, category, edition, source, ...copy }]
   })
 }
+
+type LegalDocument = ReturnType<typeof listDocuments>[number]
 
 function renderVersionDate(locale: Locale, versionDate: string) {
   const { lang, copy } = sites[locale]
@@ -172,30 +195,54 @@ function renderVersionDate(locale: Locale, versionDate: string) {
   </dl>`
 }
 
-function renderIndex(template: string, locale: Locale, preview: boolean) {
+function renderDocumentList(locale: Locale, items: LegalDocument[]) {
   const { copy } = sites[locale]
-  const entries = listDocuments(locale)
-  const sections = categories.map((category) => {
-    const items = entries.filter((entry) => entry.category === category)
-    if (!items.length) return ''
-    const links = items.map(
-      ({ path, title, description, source }) => `<li>
+  const links = items.map(
+    ({ path, title, description, source, category }) => `<li>
       <a href="${path}" class="grid items-center gap-y-2 rounded-sm px-3 py-3 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6 sm:px-4">
         <div class="min-w-0">
-          <span class="font-semibold">${escapeHtml(title)}</span>
+          <span class="font-semibold${category === 'enterprise_saas' ? ' block text-balance' : ''}">${escapeHtml(title)}</span>
           ${source.pendingUpdate ? `<span class="ms-2 text-xs text-zinc-600">${escapeHtml(copy.pending_update)}</span>` : ''}
-          <span class="mt-1 block text-sm text-zinc-600">${escapeHtml(description)}</span>
+          ${category === 'enterprise_saas' ? '' : `<span class="mt-1 block text-sm text-zinc-600">${escapeHtml(description)}</span>`}
         </div>
         ${renderVersionDate(locale, source.versionDate)}
       </a>
     </li>`
-    )
-    return `<section class="mt-10">
-      <h2 class="mb-3 text-xl font-semibold">${escapeHtml(copy.categories[category])}</h2>
-      <ul class="divide-y divide-border rounded-md border border-border">${links.join('')}</ul>
+  )
+  return `<ul class="divide-y divide-border rounded-md border border-border">${links.join('')}</ul>`
+}
+
+function renderIndex(template: string, locale: Locale, preview: boolean) {
+  const { copy } = sites[locale]
+  const entries = listDocuments(locale)
+
+  const renderSection = (id: string, title: string, items: LegalDocument[]) => {
+    if (!items.length) return ''
+    return `<section id="${id}" class="mt-10">
+      <h2 class="mb-3 text-xl font-semibold">${escapeHtml(title)}</h2>
+      ${renderDocumentList(locale, items)}
     </section>`
-  })
-  const content = `<h1 class="${titleClass}">${escapeHtml(copy.index_title)}</h1>${sections.join('')}`
+  }
+
+  const sections = categories.map((category) =>
+    renderSection(
+      category,
+      copy.categories[category],
+      entries.filter((entry) => entry.category === category)
+    )
+  )
+  const enterpriseSections = enterpriseEditions
+    .map((edition) =>
+      renderSection(
+        `enterprise-${edition}`,
+        copy.enterprise_editions[edition],
+        entries.filter((entry) => entry.edition === edition)
+      )
+    )
+    .join('')
+  const content = `<h1 class="${titleClass}">${escapeHtml(copy.index_title)}</h1>${sections.join('')}${
+    enterpriseSections ? `<div id="enterprise-saas">${enterpriseSections}</div>` : ''
+  }`
   return fillTemplate(template, locale, indexPath, copy.index_title, copy.index_description, content, preview)
 }
 
@@ -213,13 +260,7 @@ function renderDocument(body: string, copy: LegalCopy) {
   )
 }
 
-function renderPage(
-  root: string,
-  template: string,
-  locale: Locale,
-  document: ReturnType<typeof listDocuments>[number],
-  preview = false
-) {
+function renderPage(root: string, template: string, locale: Locale, document: LegalDocument, preview = false) {
   const { copy } = sites[locale]
   const notice = document.source.pendingUpdate
     ? `<p class="mt-4 text-sm text-zinc-600">${escapeHtml(copy.pending_update)}</p>`
@@ -300,10 +341,10 @@ export function legalPages(): Plugin {
         const url = new URL(request.url || '/', 'http://localhost')
         const pathname = url.pathname.replace(/\/$/, '')
         const document = listDocuments(locale).find(
-          ({ path, legacyPath }) => path === pathname || legacyPath === pathname
+          ({ path, redirectPaths }) => path === pathname || redirectPaths.includes(pathname)
         )
         if (!document && pathname !== indexPath) return next()
-        if (document?.legacyPath === pathname) {
+        if (document?.redirectPaths.includes(pathname)) {
           response.writeHead(308, { Location: document.path + url.search })
           return response.end()
         }
@@ -335,7 +376,7 @@ export function legalPages(): Plugin {
         emitPage(indexPath, renderIndex(html, locale, false))
         for (const document of listDocuments(locale)) {
           emitPage(document.path, renderPage(root, html, locale, document))
-          if (document.legacyPath) emitPage(document.legacyPath, redirectPage(document.path))
+          for (const path of document.redirectPaths) emitPage(path, redirectPage(document.path))
         }
       }
     }

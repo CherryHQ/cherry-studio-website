@@ -5,8 +5,12 @@
     "categories": {
       "studio": "Cherry Studio 客户端",
       "account": "Cherry Studio 账号",
-      "subscription": "Cherry Studio 订阅",
-      "enterprise_saas": "Cherry Studio 企业版 SaaS"
+      "subscription": "Cherry Studio 订阅"
+    },
+    "enterprise_editions": {
+      "team": "Cherry Studio 团队版（SaaS）",
+      "enterprise": "Cherry Studio 企业版（SaaS）",
+      "flagship": "Cherry Studio 旗舰版（SaaS）"
     },
     "version_date": "版本日期",
     "pending_update": "日期待确认",
@@ -29,24 +33,28 @@
         "description": "个人订阅服务的订购、使用、自动续费及退款条款。"
       },
       "saas_team": {
-        "title": "Cherry Studio SaaS 团队版技术服务协议",
-        "description": "SaaS 团队版的技术服务协议模板。"
+        "title": "Cherry Studio 团队版（SaaS）技术服务协议",
+        "description": "团队版的技术服务协议模板。"
+      },
+      "saas_team_compliance": {
+        "title": "Cherry Studio 团队版（SaaS）合规使用承诺书",
+        "description": "团队版的合规使用承诺。"
       },
       "saas_flagship": {
-        "title": "Cherry Studio SaaS 旗舰版技术服务协议",
-        "description": "SaaS 旗舰版的技术服务协议模板。"
+        "title": "Cherry Studio 旗舰版（SaaS）技术服务协议",
+        "description": "旗舰版（SaaS）的技术服务协议模板。"
       },
       "saas_express": {
-        "title": "Cherry Studio SaaS 速通版技术服务协议",
-        "description": "SaaS 速通版的技术服务协议模板。"
+        "title": "Cherry Studio 企业版（SaaS）技术服务协议",
+        "description": "企业版（SaaS）的技术服务协议模板。"
       },
       "saas_flagship_compliance": {
-        "title": "Cherry Studio SaaS 旗舰版合规使用承诺书",
-        "description": "SaaS 旗舰版的合规使用承诺。"
+        "title": "Cherry Studio 旗舰版（SaaS）合规使用承诺书",
+        "description": "旗舰版（SaaS）的合规使用承诺。"
       },
       "saas_express_compliance": {
-        "title": "Cherry Studio SaaS 速通版合规使用承诺书",
-        "description": "SaaS 速通版的合规使用承诺。"
+        "title": "Cherry Studio 企业版（SaaS）合规使用承诺书",
+        "description": "企业版（SaaS）的合规使用承诺。"
       }
     }
   },
