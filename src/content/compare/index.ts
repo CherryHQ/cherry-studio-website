@@ -14,6 +14,7 @@ export const COMPARE_SLUGS = [
   'chatbox',
   'claude-code',
   'claude-desktop-app',
+  'workbuddy',
   'deepseek-local',
   'deepseek-api',
   'kimi-api',
