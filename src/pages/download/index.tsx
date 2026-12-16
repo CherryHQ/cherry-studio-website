@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 
 import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import { mobileReleaseSource } from '@/config/mobileDownloads'
 import { useMobileRelease } from '@/hooks/useMobileDownloads'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -142,7 +143,8 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
   }, [platformParam, archParam, mobileAvailable])
 
   return (
-    <div className="bg-background min-h-screen overflow-hidden">
+    <div className="relative isolate bg-background min-h-screen overflow-hidden">
+      <PageParticles />
       <section className="pt-36 pb-40 sm:pt-40 sm:pb-44">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">

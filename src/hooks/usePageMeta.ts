@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { COMPARE_SLUGS, type CompareSlug, hasCompare } from '@/content/compare'
 import { getLanguageDomain } from '@/utils/urls'
 
 export type PageType =
@@ -16,10 +15,10 @@ export type PageType =
   | 'flash'
   | 'plus'
   | 'flashUsage'
+  | 'plusUsage'
   | 'faq'
   | 'articles'
   | 'useCaseAiPpt'
-  | `article:${CompareSlug}`
   | 'notFound'
 
 interface PageMetaConfig {
@@ -45,37 +44,27 @@ const PAGE_META: Record<PageType, PageMetaConfig> = {
   careers: { path: '/careers' },
   flash: { path: '/subscription' },
   plus: { path: '/subscription' },
-  flashUsage: { path: '/subscription/usage', translationKey: 'flash_usage', chineseCounterpart: false },
+  flashUsage: { path: '/subscription/usage', translationKey: 'flash_usage' },
+  plusUsage: { path: '/subscription/usage', translationKey: 'plus_usage' },
   faq: { path: '/subscription/faq' },
   articles: { path: '/resources/articles/' },
   useCaseAiPpt: { path: '/resources/use-cases/ai-ppt', translationKey: 'use_case_ai_ppt' },
-  // 文章按语言单独上线；某种语言没有正文时不输出该语言的 hreflang
-  ...(Object.fromEntries(
-    COMPARE_SLUGS.map((slug) => [
-      `article:${slug}`,
-      {
-        path: `/resources/articles/${slug}`,
-        translationKey: `compare_${slug.replace(/-/g, '_')}`,
-        chineseCounterpart: hasCompare('zh', slug),
-        englishCounterpart: hasCompare('en', slug)
-      }
-    ])
-  ) as Record<`article:${CompareSlug}`, PageMetaConfig>),
   notFound: { path: '/404', translationKey: 'not_found', noindex: true }
 }
 
-export const usePageMeta = (pageType: PageType) => {
+export const usePageMeta = (page: PageType | (PageMetaConfig & { translationKey: string })) => {
   const { t, i18n } = useTranslation()
 
   useEffect(() => {
-    const config = PAGE_META[pageType]
+    const config = typeof page === 'string' ? PAGE_META[page] : page
+    const translationKey = config.translationKey ?? page
 
     // 更新页面标题
-    const title = t(`page_title.${config.translationKey ?? pageType}`)
+    const title = t(`page_title.${translationKey}`)
     document.title = title
 
     // 更新页面描述
-    const description = t(`page_description.${config.translationKey ?? pageType}`)
+    const description = t(`page_description.${translationKey}`)
     const metaDescription = document.querySelector('meta[name="description"]')
     if (metaDescription) {
       metaDescription.setAttribute('content', description)
@@ -208,5 +197,5 @@ export const usePageMeta = (pageType: PageType) => {
       const locale = localeMap[baseLang] || 'en_US'
       ogLocale.setAttribute('content', locale)
     }
-  }, [t, i18n.language, pageType])
+  }, [t, i18n.language, page])
 }

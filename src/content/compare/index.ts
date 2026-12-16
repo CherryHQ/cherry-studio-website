@@ -27,7 +27,7 @@ export const COMPARE_SLUGS = [
 
 export type CompareSlug = (typeof COMPARE_SLUGS)[number]
 export type CompareLocale = 'en' | 'zh'
-export type ArticleCategory = 'compare' | 'use-cases'
+export type ArticleCategory = 'compare' | 'tutorials' | 'use-cases'
 
 export const ARTICLE_CATEGORIES = catalog.categories as ArticleCategory[]
 
@@ -74,28 +74,6 @@ export function getReadingMinutes(locale: CompareLocale, markdown: string): numb
 export function splitArticleHtml(html: string): { header: string; body: string } {
   const index = html.indexOf('<h2')
   return index === -1 ? { header: '', body: html } : { header: html.slice(0, index), body: html.slice(index) }
-}
-
-// 当前语言已上线、按分类分组的文章，分类顺序和组内顺序都跟 catalog.json 一致
-export function getArticlesByCategory(locale: CompareLocale): { category: ArticleCategory; slugs: CompareSlug[] }[] {
-  return ARTICLE_CATEGORIES.map((category) => ({
-    category,
-    slugs: COMPARE_SLUGS.filter((slug) => getArticleCategory(slug) === category && hasCompare(locale, slug))
-  })).filter(({ slugs }) => slugs.length > 0)
-}
-
-export interface CategoryPage {
-  id: string
-  path: string
-  key: string
-  lastmod: string
-}
-
-// 列表页里排在某个分类文章前面的独立页面（如 /resources/use-cases/ai-ppt），两种语言都有
-export function getCategoryPages(category: ArticleCategory): CategoryPage[] {
-  return Object.entries(catalog.pages)
-    .filter(([, page]) => page.category === category)
-    .map(([id, { path, key, lastmod }]) => ({ id, path, key, lastmod }))
 }
 
 // 相关文章：同分类在前，其他分类补足，让每篇文章都链到不同类型的内容

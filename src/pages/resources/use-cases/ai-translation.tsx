@@ -23,7 +23,7 @@ import { type CSSProperties, type FC, type ReactNode, useState } from 'react'
 
 import cherryIcon from '@/assets/images/favicon.png'
 import { fill, getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useArticleMeta } from '@/hooks/useArticleMeta'
 import { cn } from '@/lib/utils'
 import {
   DemoWindow,
@@ -658,7 +658,7 @@ const FileDemo: FC<{ copy: Copy }> = ({ copy }) => {
 // ---------- 页面 ----------
 
 export default function AiTranslationLanding({ locale }: { locale: LandingLocale }) {
-  usePageMeta('article:ai-translation')
+  useArticleMeta('ai-translation')
   const copy: Copy = DATA[locale]
   const [source, target]: [PageLang, PageLang] = locale === 'zh' ? ['en', 'zh'] : ['zh', 'en']
   const [mode, setMode] = useState<string>('pdf')

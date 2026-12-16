@@ -18,7 +18,7 @@ import {
 import { type FC, useState } from 'react'
 
 import { fill, getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useArticleMeta } from '@/hooks/useArticleMeta'
 import { cn } from '@/lib/utils'
 import { CherryDot } from '@/pages/resources/use-cases/cherry-steps'
 import {
@@ -214,7 +214,7 @@ const TaskDemo: FC<{ copy: Copy; task: Task }> = ({ copy, task }) => {
 // ---------- 页面 ----------
 
 export default function AiOfficeAssistantLanding({ locale }: { locale: LandingLocale }) {
-  usePageMeta('article:ai-office-assistant')
+  useArticleMeta('ai-office-assistant')
   const copy: Copy = DATA[locale]
   const reduce = useReducedMotion() ?? false
   const [active, setActive] = useState(copy.hero.tasks[0].id)

@@ -5,13 +5,23 @@ import { type ReactNode, useEffect, useRef } from 'react'
 import { cn } from '../src/lib/utils'
 import type { HeaderLink } from './header-navigation'
 
+export function headerTabClass(active?: boolean) {
+  return cn(
+    'flex items-center rounded-full px-1.5 py-2 text-sm leading-5 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ring min-[1024px]:px-2 min-[1100px]:px-3 xl:px-4',
+    active
+      ? 'bg-black/5 text-[#17181a] dark:bg-white/[.07] dark:text-white'
+      : 'text-[#55565c] hover:bg-black/5 hover:text-[#17181a] dark:text-[#c9c9c9] dark:hover:bg-white/[.07] dark:hover:text-white'
+  )
+}
+
 interface HeaderDropdownProps {
   item: HeaderLink
   renderItem: (item: HeaderLink, className: string) => ReactNode
+  trigger?: ReactNode
   mobile?: boolean
 }
 
-export function HeaderDropdown({ item, renderItem, mobile = false }: HeaderDropdownProps) {
+export function HeaderDropdown({ item, renderItem, trigger, mobile = false }: HeaderDropdownProps) {
   const container = useRef<HTMLDetailsElement>(null)
   const hovered = useRef(false)
 
@@ -64,17 +74,29 @@ export function HeaderDropdown({ item, renderItem, mobile = false }: HeaderDropd
           }
         }}
         className={cn(
-          'flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-2 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden',
-          mobile ? 'py-3 text-sm' : 'text-[15px] leading-5',
-          item.active ? 'text-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+          'cursor-pointer list-none justify-between gap-3 [&::-webkit-details-marker]:hidden',
+          mobile
+            ? cn(
+                'flex items-center rounded-md px-4 py-3 text-sm font-medium',
+                item.active
+                  ? 'bg-accent text-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+              )
+            : trigger
+              ? 'flex items-center gap-[9px] hover:opacity-70'
+              : headerTabClass(item.active)
         )}>
-        {item.label}
-        <span
-          aria-hidden="true"
-          className="mb-1 size-2 rotate-45 border-r border-b border-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:translate-y-1 group-open:rotate-[225deg] motion-reduce:transition-none"
-        />
+        {trigger ?? (
+          <>
+            {item.label}
+            <span
+              aria-hidden="true"
+              className="mb-1 size-2 rotate-45 border-r border-b border-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-open:translate-y-1 group-open:rotate-[225deg] motion-reduce:transition-none"
+            />
+          </>
+        )}
       </summary>
-      <div className={mobile ? 'px-4 pb-2' : 'absolute right-0 top-full w-40 pt-2'}>
+      <div className={mobile ? 'px-4 pb-2' : 'absolute right-0 top-full w-64 pt-2'}>
         <div
           className={cn(
             'flex flex-col gap-1',

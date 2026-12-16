@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import { AI_PPT_COPY, type AiPptCopy, type PptTemplate, type UseCaseLocale } from '@/content/use-cases/ai-ppt'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { CherryDot, CherrySteps } from '@/pages/resources/use-cases/cherry-steps'
-import { isEnglishSite } from '@/utils/urls'
 
 // 应用场景落地页原型（中英文，本地评审用；文案在 src/content/use-cases/ai-ppt.ts），结构参考 Kimi /use-cases：
 // 首屏（提示词打字 + 生成过程动画）→ 樱桃三步 → 卡牌式示例 PPT（点开翻面看提示词）→ 真实界面 → 能力 → 常见问题 → 更多场景
@@ -372,7 +372,7 @@ const SlideDeck: FC<{ copy: AiPptCopy; locale: UseCaseLocale; onUse: (id: string
 
 export default function AiPptUseCasePage() {
   const { i18n } = useTranslation()
-  const locale: UseCaseLocale = isEnglishSite(i18n.resolvedLanguage || i18n.language) ? 'en' : 'zh'
+  const locale: UseCaseLocale = (i18n.resolvedLanguage || i18n.language).startsWith('en') ? 'en' : 'zh'
   const copy = AI_PPT_COPY[locale]
   const reduce = useReducedMotion() ?? false
   const [active, setActive] = useState<string>(copy.templates[0].id)
@@ -401,11 +401,8 @@ export default function AiPptUseCasePage() {
     <div className="bg-background min-h-screen overflow-x-hidden">
       <main>
         {/* 1. 首屏：左边提示词，右边生成过程 */}
-        <section className="relative">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(55%_60%_at_70%_10%,rgba(220,38,38,0.16),transparent_70%)]"
-          />
+        <section className="relative isolate">
+          <PageParticles reading />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 lg:grid-cols-[1fr_1.05fr] lg:px-8">
             <div>
               <nav aria-label={copy.breadcrumb.label} className="text-muted-foreground text-sm">

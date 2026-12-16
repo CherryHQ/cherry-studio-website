@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import type { LandingCommon, LandingLocale } from '@/content/use-cases/landing'
 import { cn } from '@/lib/utils'
 import { CherrySteps } from '@/pages/resources/use-cases/cherry-steps'
@@ -213,11 +214,8 @@ export const UseCaseLayout: FC<{
     <div className="bg-background min-h-screen overflow-x-hidden">
       <main>
         {/* 首屏：左边说明和选项，右边演示 */}
-        <section className="relative">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(55%_60%_at_70%_10%,rgba(220,38,38,0.16),transparent_70%)]"
-          />
+        <section className="relative isolate">
+          <PageParticles reading />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 lg:grid-cols-[1fr_1.05fr] lg:px-8">
             <div className="min-w-0">
               <nav aria-label={t('articles.breadcrumb')} className="text-muted-foreground text-sm">

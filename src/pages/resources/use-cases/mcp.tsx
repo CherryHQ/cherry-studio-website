@@ -16,7 +16,7 @@ import {
 import { type FC, useState } from 'react'
 
 import { getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useArticleMeta } from '@/hooks/useArticleMeta'
 import { cn } from '@/lib/utils'
 import { CherryDot } from '@/pages/resources/use-cases/cherry-steps'
 import {
@@ -251,7 +251,7 @@ const Hub: FC<{ copy: Copy }> = ({ copy }) => {
 // ---------- 页面 ----------
 
 export default function McpLanding({ locale }: { locale: LandingLocale }) {
-  usePageMeta('article:mcp')
+  useArticleMeta('mcp')
   const copy: Copy = DATA[locale]
   const [active, setActive] = useState(copy.hero.examples[0].id)
   const example = copy.hero.examples.find(({ id }) => id === active) ?? copy.hero.examples[0]

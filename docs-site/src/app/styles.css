@@ -2,12 +2,9 @@
 @import "tailwindcss";
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+@import "../../../shared/site-tokens.css";
 @source "../../node_modules/fumadocs-ui/dist/**/*.js";
 @source "../../../shared/**/*.tsx";
-
-@view-transition {
-  navigation: auto;
-}
 
 .site-header {
   view-transition-name: site-header;
@@ -90,7 +87,6 @@
   --color-fd-secondary: #f4f4f5;
   --color-fd-muted-foreground: #71717a;
   --color-fd-accent: #f4f4f5;
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .dark .site-header,

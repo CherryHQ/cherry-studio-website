@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { isEnglishSite } from '@/utils/urls'
@@ -14,7 +15,8 @@ export default function SubscriptionFaqPage() {
 
   return (
     <>
-      <main className="min-h-[70vh] bg-background px-4 pb-20 pt-28 text-foreground sm:px-8 sm:pt-32">
+      <main className="relative isolate min-h-[70vh] bg-background px-4 pb-20 pt-28 text-foreground sm:px-8 sm:pt-32">
+        <PageParticles reading />
         <div className="mx-auto max-w-3xl">
           <Link
             to="/subscription"

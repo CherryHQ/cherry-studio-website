@@ -1,30 +1,16 @@
-import { HelpCircle, Loader2, Plus, Search, X } from 'lucide-react'
+import { ChevronDown, Loader2, Plus, Search, X } from 'lucide-react'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { fetchWebsiteConfigs, safePublicURL } from '@/assets/js/website-api'
 import { Button } from '@/components/ui/button'
-import Footer from '@/components/website/Footer'
+import FooterBar from '@/components/website/FooterBar'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
-
-interface CssItem {
-  id: string
-  name: string
-  author: string
-  version: string
-  title: string[] | string
-  description?: string
-  light_mode: boolean
-  dark_mode: boolean
-  light_pic?: string
-  dark_pic?: string
-  code: string
-  cdn_link?: string | null
-  date_created: string
-  date_updated?: string | null
-  status: boolean
-}
+import { ProductFooter, useProductSettings } from '@/pages/home-agents/ProductLayout'
+import { productTheme } from '@/pages/home-agents/productStyles'
+import { ThemeCard } from './ThemeCard'
+import { type Category, categories, pageSize, searchParams, useThemes } from './useThemes'
 
 interface ErrorBoundaryProps {
   children: React.ReactNode
@@ -72,23 +58,6 @@ interface SubmitModalProps {
 const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImageURL }) => {
   const { t } = useTranslation()
   const submissionAttempt = useRef<{ fingerprint: string; key: string } | null>(null)
-  useEffect(() => {
-    const header = document.querySelector('.site-header')
-    if (header) {
-      if (isOpen) {
-        ;(header as HTMLElement).style.display = 'none'
-      } else {
-        ;(header as HTMLElement).style.display = ''
-      }
-    }
-
-    return () => {
-      if (header) {
-        ;(header as HTMLElement).style.display = ''
-      }
-    }
-  }, [isOpen])
-
   const [localFormData, setLocalFormData] = useState({
     name: '',
     author: '',
@@ -202,7 +171,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
     setTimeout(resetForm, 300)
   }, [onClose, resetForm])
 
-  const updateField = useCallback((field: string, value: any) => {
+  const updateField = useCallback((field: string, value: string | boolean) => {
     setLocalFormData((prev) => ({ ...prev, [field]: value }))
   }, [])
 
@@ -328,14 +297,31 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
     [localFormData, lightImage, darkImage, onClose]
   )
 
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (!isOpen) return
+    const modal = dialog.current
+    modal?.showModal()
+    return () => modal?.close()
+  }, [isOpen])
+
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-[10001] flex items-center justify-center overflow-y-auto bg-black/50 p-5">
+    <dialog
+      ref={dialog}
+      aria-label={t('theme_page.submit_modal.title')}
+      onCancel={(event) => {
+        event.preventDefault()
+        if (internalPreviewUrl) closeInternalPreview()
+        else if (!isSubmitting) handleClose()
+      }}
+      className="m-auto w-[92vw] max-w-2xl overflow-visible bg-transparent text-[var(--ink)] backdrop:bg-black/50">
       <div className="animate-in fade-in slide-in-from-bottom-4 border-border bg-card relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border shadow-2xl">
         <div className="border-border flex items-center justify-between border-b px-6 py-4">
           <h2 className="text-foreground text-xl font-semibold">{t('theme_page.submit_modal.title')}</h2>
           <button
+            aria-label={t('theme_page.submit_modal.close')}
             className="text-muted-foreground hover:text-foreground text-2xl transition-colors"
             onClick={handleClose}
             type="button">
@@ -369,7 +355,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                   value={localFormData.name}
                   onChange={(e) => updateField('name', e.target.value)}
                   placeholder={t('theme_page.submit_modal.name_placeholder')}
-                  className="border-border bg-secondary/30 text-foreground focus:border-primary rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
+                  className="border-border bg-secondary/30 text-foreground focus:border-ring rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
                 />
               </div>
 
@@ -385,7 +371,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                   value={localFormData.author}
                   onChange={(e) => updateField('author', e.target.value)}
                   placeholder={t('theme_page.submit_modal.author_placeholder')}
-                  className="border-border bg-secondary/30 text-foreground focus:border-primary rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
+                  className="border-border bg-secondary/30 text-foreground focus:border-ring rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
                 />
               </div>
 
@@ -397,7 +383,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                     name="light_mode"
                     checked={localFormData.light_mode}
                     onChange={(e) => updateField('light_mode', e.target.checked)}
-                    className="border-border text-primary focus:ring-primary h-4 w-4 rounded"
+                    className="border-border text-primary focus-visible:ring-ring h-4 w-4 rounded"
                   />
                   <label htmlFor="light_mode" className="text-foreground">
                     {t('theme_page.submit_modal.support_light_mode')}
@@ -411,7 +397,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                     name="dark_mode"
                     checked={localFormData.dark_mode}
                     onChange={(e) => updateField('dark_mode', e.target.checked)}
-                    className="border-border text-primary focus:ring-primary h-4 w-4 rounded"
+                    className="border-border text-primary focus-visible:ring-ring h-4 w-4 rounded"
                   />
                   <label htmlFor="dark_mode" className="text-foreground">
                     {t('theme_page.submit_modal.support_dark_mode')}
@@ -435,7 +421,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                     }
                   }}
                   placeholder={t('theme_page.submit_modal.version_placeholder')}
-                  className="border-border bg-secondary/30 text-foreground focus:border-primary rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
+                  className="border-border bg-secondary/30 text-foreground focus:border-ring rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
                 />
                 <p className="text-muted-foreground mt-1 text-xs">{t('theme_page.submit_modal.version_hint')}</p>
               </div>
@@ -452,7 +438,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                   onChange={(e) => updateField('code', e.target.value)}
                   placeholder={t('theme_page.submit_modal.code_placeholder')}
                   rows={10}
-                  className="border-border bg-secondary/30 text-foreground focus:border-primary min-h-[200px] rounded-lg border px-3 py-2.5 font-mono whitespace-pre transition-colors focus:outline-none"
+                  className="border-border bg-secondary/30 text-foreground focus:border-ring min-h-[200px] rounded-lg border px-3 py-2.5 font-mono whitespace-pre transition-colors focus:outline-none"
                 />
               </div>
 
@@ -467,7 +453,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                   value={localFormData.cdn_link}
                   onChange={(e) => updateField('cdn_link', e.target.value)}
                   placeholder={t('theme_page.submit_modal.cdn_link_placeholder')}
-                  className="border-border bg-secondary/30 text-foreground focus:border-primary rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
+                  className="border-border bg-secondary/30 text-foreground focus:border-ring rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
                 />
               </div>
 
@@ -587,7 +573,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
                     onChange={(e) => setCurrentTag(e.target.value.replace(/[^\w\u4e00-\u9fa5]/g, ''))}
                     onKeyDown={handleTagKeyDown}
                     placeholder={t('theme_page.submit_modal.tags_placeholder')}
-                    className="border-border bg-secondary/30 text-foreground focus:border-primary rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
+                    className="border-border bg-secondary/30 text-foreground focus:border-ring rounded-lg border px-3 py-2.5 transition-colors focus:outline-none"
                   />
                   <div className="flex flex-wrap gap-2">
                     {localFormData.title.map((tag, index) => (
@@ -615,7 +601,7 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
               )}
 
               <div className="mt-5 flex justify-end gap-3">
-                <Button variant="outline" onClick={handleClose} disabled={isSubmitting}>
+                <Button type="button" variant="outline" onClick={handleClose} disabled={isSubmitting}>
                   {t('theme_page.submit_modal.cancel')}
                 </Button>
                 <Button type="submit" disabled={isSubmitting}>
@@ -635,31 +621,97 @@ const SubmitModal: React.FC<SubmitModalProps> = ({ isOpen, onClose, exampleImage
 
         {internalPreviewUrl && <InternalPreviewModal />}
       </div>
+    </dialog>
+  )
+}
+
+interface ThemeResultsProps {
+  query: string
+  category: Category
+  count: number
+  loadMore: () => void
+  reset: () => void
+  onFilter: (key: 'author' | 'tag', value: string) => void
+}
+
+function ThemeResults({ query, category, count, loadMore, reset, onFilter }: ThemeResultsProps) {
+  const { t } = useTranslation()
+  const { items, loading, failed, retry, hasMore } = useThemes(query, category, count)
+  const button =
+    'inline-flex h-[54px] min-w-[166px] cursor-pointer items-center justify-center gap-3 rounded-full border border-[var(--edge)] px-6 font-medium transition-colors hover:bg-[var(--tint)] disabled:cursor-wait'
+
+  return (
+    <div aria-busy={loading}>
+      <div className="grid grid-cols-1 gap-x-[clamp(20px,1.67vw,32px)] gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-y-14">
+        {items.map((item) => (
+          <ThemeCard key={`${category}:${item.id}`} item={item} category={category} onFilter={onFilter} />
+        ))}
+        {loading &&
+          !items.length &&
+          Array.from({ length: 6 }, (_, index) => (
+            <div key={index} aria-hidden="true" className="motion-safe:animate-pulse">
+              <div className="aspect-video rounded-2xl bg-[var(--tint)]" />
+              <div className="mt-5 h-4 w-2/5 rounded-full bg-[var(--tint)]" />
+              <div className="mt-3 mb-14 h-6 w-3/5 rounded-full bg-[var(--tint)]" />
+            </div>
+          ))}
+      </div>
+      <div aria-live="polite" className="text-center not-empty:mt-12 xl:not-empty:mt-16">
+        {failed ? (
+          <>
+            <p className="mb-5 text-[var(--sub)]">{t('theme_page.notifications.data_fetch_error')}</p>
+            <button type="button" onClick={retry} className={button}>
+              {t('theme_page.retry')}
+            </button>
+          </>
+        ) : !items.length ? (
+          loading ? (
+            <span className="sr-only">{t('theme_page.loading')}</span>
+          ) : (
+            <>
+              <p className="mb-5 text-[var(--sub)]">{t('theme_page.no_results')}</p>
+              <button type="button" onClick={reset} className={button}>
+                {t('theme_page.clear_all_filters')}
+              </button>
+            </>
+          )
+        ) : (
+          hasMore && (
+            <button type="button" onClick={loadMore} disabled={loading} className={button}>
+              {loading ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  {t('theme_page.loading_more')}
+                </>
+              ) : (
+                <>
+                  {t('theme_page.load_more')}
+                  <ChevronDown size={16} />
+                </>
+              )}
+            </button>
+          )
+        )}
+      </div>
     </div>
   )
 }
 
-const ThemePage: React.FC = () => {
+export default function ThemePage() {
   const { t } = useTranslation()
+  const { language, c, dark, zh } = useProductSettings()
   usePageMeta('theme')
-
-  const [cssItems, setCssItems] = useState<CssItem[]>([])
-  const [activeImageMode, setActiveImageMode] = useState<Record<string, 'light' | 'dark'>>({})
-  const [loading, setLoading] = useState(true)
-  const [loadingMore, setLoadingMore] = useState(false)
-  const [page, setPage] = useState(0)
-  const [fetchError, setFetchError] = useState(false)
-  const [hasMore, setHasMore] = useState(true)
-  const [copySuccess, setCopySuccess] = useState<string | null>(null)
-  const [authorFilter, setAuthorFilter] = useState<string | null>(null)
-  const [tagFilter, setTagFilter] = useState<string | null>(null)
-  const [searchTerm, setSearchTerm] = useState<string>('')
-  const [isSearching, setIsSearching] = useState<boolean>(false)
-
-  const requestRef = useRef<AbortController | null>(null)
-  const requestSequence = useRef(0)
+  const [category, setCategory] = useState<Category>('all')
+  const [count, setCount] = useState(pageSize)
+  const [value, setValue] = useState('')
+  const [query, setQuery] = useState('')
+  const [submitModalOpen, setSubmitModalOpen] = useState(false)
   const [exampleImageURL, setExampleImageURL] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const toolbar = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
+    if (!submitModalOpen) return
     let active = true
     fetchWebsiteConfigs()
       .then((values) => {
@@ -668,603 +720,153 @@ const ThemePage: React.FC = () => {
       .catch(() => {})
     return () => {
       active = false
-      requestRef.current?.abort()
     }
-  }, [])
-  const [searchInputValue, setSearchInputValue] = useState('')
+  }, [submitModalOpen])
 
-  const ITEMS_PER_PAGE = 6
-
-  const [helpTooltipVisible, setHelpTooltipVisible] = useState(false)
-  const [submitModalOpen, setSubmitModalOpen] = useState(false)
-  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null)
-  const [previewClosing, setPreviewClosing] = useState(false)
-  const previewCloseTimerRef = useRef<number | null>(null)
-
-  const handleExamplePreview = (e: React.MouseEvent, url: string) => {
-    e.preventDefault()
-
-    if (previewCloseTimerRef.current) {
-      window.clearTimeout(previewCloseTimerRef.current)
-      previewCloseTimerRef.current = null
-    }
-
-    setPreviewImageUrl(url)
-    setPreviewClosing(false)
+  function search(text: string, params = searchParams(text)) {
+    setValue(text)
+    setQuery(params.toString())
+    setCount(pageSize)
   }
 
-  const closeImagePreview = () => {
-    if (previewClosing) return
-
-    setPreviewClosing(true)
-
-    if (previewCloseTimerRef.current) {
-      window.clearTimeout(previewCloseTimerRef.current)
-    }
-
-    previewCloseTimerRef.current = window.setTimeout(() => {
-      setPreviewImageUrl(null)
-      setPreviewClosing(false)
-      previewCloseTimerRef.current = null
-    }, 200)
+  function filter(key: 'author' | 'tag', value: string) {
+    const params = new URLSearchParams(query)
+    if (params.get(key) === value) params.delete(key)
+    else params.set(key, value)
+    const tokens = [
+      params.has('tag') && `#${params.get('tag')}`,
+      params.has('author') && `@${params.get('author')}`,
+      params.get('search')
+    ]
+    search(tokens.filter(Boolean).join(' '), params)
+    toolbar.current?.scrollIntoView({ block: 'start' })
   }
 
-  useEffect(() => {
-    return () => {
-      if (previewCloseTimerRef.current) {
-        window.clearTimeout(previewCloseTimerRef.current)
-      }
-    }
-  }, [])
-
-  const ImagePreviewModal: React.FC<{ url: string | null; isClosing: boolean; onClose: () => void }> = ({
-    url,
-    isClosing,
-    onClose
-  }) => {
-    if (!url) return null
-
-    return (
-      <div
-        className={cn(
-          'fixed inset-0 z-[10003] flex items-center justify-center bg-black/70 p-5 duration-200',
-          isClosing ? 'animate-out fade-out-0' : 'animate-in fade-in-0'
-        )}
-        onClick={onClose}>
-        <div
-          className={cn(
-            'bg-card relative max-h-[90%] max-w-[90%] overflow-auto rounded-lg p-2.5 duration-200',
-            isClosing ? 'animate-out fade-out-0 zoom-out-95' : 'animate-in fade-in-0 zoom-in-95'
-          )}
-          onClick={(e) => e.stopPropagation()}>
-          <button
-            className="bg-primary absolute top-1.5 right-1.5 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-sm text-white"
-            onClick={onClose}
-            type="button">
-            <X className="h-4 w-4" />
-          </button>
-          <img src={url} alt={t('theme_page.example_image')} className="block max-h-[80vh] max-w-full" />
-        </div>
-      </div>
-    )
-  }
-
-  const parseSearchInput = (input: string) => {
-    const result = {
-      tags: [] as string[],
-      authors: [] as string[],
-      plainText: ''
-    }
-
-    const terms = input.trim().split(/\s+/)
-    const plainTerms: string[] = []
-
-    terms.forEach((term) => {
-      if (term.startsWith('#')) {
-        const tag = term.substring(1).trim()
-        if (tag) result.tags.push(tag)
-      } else if (term.startsWith('@')) {
-        const author = term.substring(1).trim()
-        if (author) result.authors.push(author)
-      } else {
-        plainTerms.push(term)
-      }
-    })
-
-    result.plainText = plainTerms.join(' ')
-    return result
-  }
-
-  const fetchCssData = useCallback(
-    async (
-      pageNum: number,
-      initial = false,
-      author: string | null = null,
-      search: string | null = null,
-      tag: string | null = null
-    ) => {
-      requestRef.current?.abort()
-      const controller = new AbortController()
-      requestRef.current = controller
-      const sequence = ++requestSequence.current
-      setFetchError(false)
-      if (initial) {
-        setLoading(true)
-        setPage(0)
-        setCssItems([])
-        setHasMore(true)
-      } else setLoadingMore(true)
-      try {
-        const query = new URLSearchParams({
-          limit: String(ITEMS_PER_PAGE),
-          offset: String((pageNum - 1) * ITEMS_PER_PAGE)
-        })
-        if (author) query.set('author', author)
-        if (search?.trim()) query.set('search', search.trim())
-        if (tag) query.set('tag', tag)
-        const response = await fetch(`/api/website/themes?${query}`, { signal: controller.signal })
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        const data = await response.json()
-        if (!Array.isArray(data.items) || typeof data.total !== 'number') throw new Error('Invalid theme response')
-        if (sequence !== requestSequence.current) return
-        const modes: Record<string, 'light' | 'dark'> = {}
-        for (const item of data.items as CssItem[]) modes[item.id] = item.light_mode ? 'light' : 'dark'
-        setActiveImageMode((old) => ({ ...old, ...modes }))
-        setCssItems((old) =>
-          initial
-            ? data.items
-            : [...old, ...data.items].filter(
-                (item, index, all) => all.findIndex((other) => other.id === item.id) === index
-              )
-        )
-        setPage(pageNum)
-        setHasMore(pageNum * ITEMS_PER_PAGE < data.total)
-      } catch (error) {
-        if (controller.signal.aborted) return
-        console.error('Error fetching themes:', error)
-        setFetchError(true)
-      } finally {
-        if (sequence === requestSequence.current) {
-          setLoading(false)
-          setLoadingMore(false)
-          setIsSearching(false)
-        }
-      }
-    },
-    []
-  )
-
-  useEffect(() => {
-    const search = parseSearchInput(searchTerm)
-    void fetchCssData(1, true, authorFilter, search.plainText || null, tagFilter)
-    return () => requestRef.current?.abort()
-  }, [fetchCssData, authorFilter, searchTerm, tagFilter])
-
-  const clearAllFilters = () => {
-    setAuthorFilter(null)
-    setTagFilter(null)
-    setSearchTerm('')
-    setSearchInputValue('')
-  }
-  const handleClearSearchInput = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    clearAllFilters()
-  }
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const input = searchInputValue.trim()
-    const parsed = parseSearchInput(input)
-    setSearchTerm(input)
-    setTagFilter(parsed.tags[0] ?? null)
-    setAuthorFilter(parsed.authors[0] ?? null)
-  }
-  const buildSearchTerm = (tags: string[], authors: string[], plainText: string) =>
-    [...tags.map((tag) => `#${tag}`), ...authors.map((author) => `@${author}`), plainText].filter(Boolean).join(' ')
-  const updateSearchUI = (value: string) => {
-    setSearchTerm(value)
-    setSearchInputValue(value)
-  }
-  const handleTagClick = (tag: string) => {
-    const parsed = parseSearchInput(searchTerm),
-      next = tagFilter === tag ? null : tag
-    setTagFilter(next)
-    updateSearchUI(buildSearchTerm(next ? [next] : [], parsed.authors, parsed.plainText))
-  }
-  const handleAuthorClick = (author: string) => {
-    const parsed = parseSearchInput(searchTerm),
-      next = authorFilter === author ? null : author
-    setAuthorFilter(next)
-    updateSearchUI(buildSearchTerm(parsed.tags, next ? [next] : [], parsed.plainText))
-  }
-  const handleManualLoad = () => {
-    if (!loading && !loadingMore && hasMore)
-      void fetchCssData(page + 1, false, authorFilter, parseSearchInput(searchTerm).plainText || null, tagFilter)
-  }
-  const formatVersion = (version: string): string => version
-
-  const formatDate = (dateString: string): string => {
-    const date = new Date(dateString)
-    return `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date
-      .getDate()
-      .toString()
-      .padStart(2, '0')}`
-  }
-
-  const handleImageModeChange = (itemId: string, mode: 'light' | 'dark') => {
-    setActiveImageMode((prev) => ({
-      ...prev,
-      [itemId]: mode
-    }))
-  }
-
-  const getImageUrl = (url?: string): string => safePublicURL(url)
-
-  const handleSearchInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchInputValue(e.target.value)
-  }
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as HTMLElement
-      if (!target.closest('.help-tooltip-trigger')) {
-        setHelpTooltipVisible(false)
-      }
-    }
-
-    document.addEventListener('click', handleClickOutside)
-    return () => {
-      document.removeEventListener('click', handleClickOutside)
-    }
-  }, [])
-
-  useEffect(() => {
-    console.log(`当前页码: ${page}`)
-  }, [page])
-
-  const copyToClipboard = (text: string, itemId: string, type: 'code' | 'cdn') => {
-    try {
-      const textArea = document.createElement('textarea')
-      textArea.value = text
-      document.body.appendChild(textArea)
-      textArea.select()
-      document.execCommand('copy')
-      document.body.removeChild(textArea)
-
-      setCopySuccess(`${itemId}-${type}`)
-      setTimeout(() => setCopySuccess(null), 2000)
-
-      alert('复制成功！')
-    } catch (err) {
-      console.error('Failed to copy text: ', err)
-      alert('复制失败，请手动复制')
-    }
+  function changeCategory(next: Category) {
+    setCategory(next)
+    setCount(pageSize)
   }
 
   return (
     <ErrorBoundary>
-      <div className="bg-background min-h-screen">
-        <main className="relative z-10 px-5 pt-32 pb-16">
-          <div className="mx-auto max-w-6xl">
-            <h1 className="text-foreground mb-3 text-center text-3xl font-bold sm:text-4xl">{t('theme_page.title')}</h1>
-            <div className="mb-10 text-center">
-              <p className="text-muted-foreground">{t('theme_page.subtitle')}</p>
-              <div className="mt-4 flex items-center justify-center gap-4">
-                <div
-                  className="help-tooltip-trigger relative flex cursor-pointer items-center justify-center"
-                  onClick={() => setHelpTooltipVisible(!helpTooltipVisible)}
-                  onMouseEnter={() => setHelpTooltipVisible(true)}
-                  onMouseLeave={() => setHelpTooltipVisible(false)}>
-                  <span className="bg-secondary text-muted-foreground flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold">
-                    <HelpCircle className="h-4 w-4" />
-                  </span>
-                  <div
-                    className={cn(
-                      'border-border bg-card absolute top-full left-1/2 z-50 mt-2.5 w-72 -translate-x-1/2 rounded-lg border p-4 text-left shadow-lg transition-opacity',
-                      helpTooltipVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
-                    )}>
-                    <p className="text-foreground mb-2 text-sm font-medium">{t('theme_page.search_help')}</p>
-                    <ul className="text-muted-foreground space-y-1 text-xs">
-                      <li>{t('theme_page.search_help_tips.tag_search')}</li>
-                      <li>{t('theme_page.search_help_tips.author_search')}</li>
-                      <li>{t('theme_page.search_help_tips.combined_search')}</li>
-                    </ul>
-                  </div>
-                </div>
+      <div
+        lang={language}
+        data-zh={zh}
+        data-dark={dark}
+        className={cn(productTheme(dark), 'relative isolate pt-[65px] md:pt-[73px] xl:pt-[81px]')}>
+        <main
+          id="themes-content"
+          tabIndex={-1}
+          className="mx-auto min-h-[75svh] w-[90%] max-w-[1344px] pt-[clamp(44px,4.375vw,84px)] pb-[clamp(64px,5vw,96px)] md:w-[85%] group-data-[dark=false]/site:[--sub:#65676e]">
+          <h1
+            className={cn(
+              'text-[clamp(38px,4vw,68px)] leading-[1.18]',
+              zh ? 'font-semibold tracking-[-.03em]' : 'font-medium tracking-[-.055em]'
+            )}>
+            {t('theme_page.title')}
+          </h1>
+          <p className="mt-4 text-[clamp(15px,1.1vw,18px)] leading-relaxed text-[var(--sub)]">
+            {t('theme_page.subtitle')}
+          </p>
+          <div
+            ref={toolbar}
+            className="mt-[clamp(32px,3vw,56px)] mb-6 flex scroll-mt-28 flex-col-reverse gap-4 xl:mb-8 xl:flex-row xl:items-center xl:justify-between">
+            <nav aria-label={t('theme_page.title')} className="flex gap-1 overflow-x-auto whitespace-nowrap sm:gap-2">
+              {categories.map((key) => (
                 <button
-                  className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-sm font-medium transition-colors"
-                  onClick={() => setSubmitModalOpen(true)}
-                  type="button">
-                  <Plus className="h-4 w-4" />
-                  {t('theme_page.submit_theme')}
+                  key={key}
+                  type="button"
+                  aria-pressed={key === category}
+                  onClick={() => changeCategory(key)}
+                  className={cn(
+                    'h-11 shrink-0 cursor-pointer rounded-full px-3 text-sm font-medium transition-colors focus-visible:-outline-offset-2 max-[360px]:px-2 sm:px-5 md:text-base',
+                    category === key
+                      ? 'bg-[var(--ink)] text-[var(--paper)]'
+                      : 'text-[var(--sub)] hover:bg-[var(--tint)] hover:text-[var(--ink)]'
+                  )}>
+                  {t(`theme_page.filters.${key}`)}
                 </button>
-              </div>
-            </div>
-
-            {/* Search Box */}
-            <div className="relative mb-8">
-              <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-xl">
-                <input
-                  type="text"
-                  className="border-border bg-card text-foreground focus:border-primary flex-1 rounded-l-lg border-2 px-4 py-3 transition-colors focus:outline-none"
-                  placeholder={t('theme_page.search_placeholder')}
-                  value={searchInputValue}
-                  onChange={handleSearchInputChange}
-                />
+              ))}
+            </nav>
+            <div className="flex min-w-0 gap-2 sm:gap-3">
+              <form
+                role="search"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  search(value)
+                }}
+                className="relative flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full border border-[var(--edge)] px-3 transition-colors focus-within:border-current sm:gap-2.5 sm:px-4 xl:w-[280px]">
                 <button
                   type="submit"
-                  className="bg-primary hover:bg-primary/90 flex items-center gap-2 rounded-r-lg px-5 text-white transition-colors disabled:cursor-not-allowed disabled:opacity-70"
-                  disabled={!searchInputValue.trim()}>
-                  <Search className="h-4 w-4" />
-                  {t('theme_page.search_button')}
+                  className="cursor-pointer text-[var(--sub)] hover:text-[var(--ink)]"
+                  aria-label={t('theme_page.search_button')}>
+                  <Search size={18} />
                 </button>
-                {searchTerm && (
+                <input
+                  ref={input}
+                  value={value}
+                  type="search"
+                  placeholder={t('theme_page.search_placeholder')}
+                  aria-label={t('theme_page.search_placeholder')}
+                  title={t('theme_page.search_help_tips.combined_search')}
+                  onChange={(event) => {
+                    const text = event.target.value
+                    if (text) setValue(text)
+                    else search('')
+                  }}
+                  className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-sm placeholder:text-[var(--sub)] max-sm:placeholder:text-transparent md:text-sm [&::-webkit-search-cancel-button]:hidden"
+                />
+                {!value && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-10 text-sm text-[var(--sub)] sm:hidden">
+                    {t('theme_page.search_short')}
+                  </span>
+                )}
+                {value && (
                   <button
                     type="button"
-                    className="text-muted-foreground hover:text-primary absolute top-1/2 right-28 -translate-y-1/2 px-2 text-xl"
-                    onClick={handleClearSearchInput}>
-                    ×
+                    aria-label={t('articles.clear')}
+                    className="cursor-pointer text-[var(--sub)] hover:text-[var(--ink)]"
+                    onClick={() => {
+                      search('')
+                      input.current?.focus()
+                    }}>
+                    <X size={16} />
                   </button>
                 )}
               </form>
+              <button
+                type="button"
+                onClick={() => setSubmitModalOpen(true)}
+                className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--ink)] px-3 text-sm font-medium text-[var(--paper)] transition-opacity hover:opacity-80 sm:min-w-[130px] sm:gap-2 sm:px-5 sm:text-base">
+                <Plus size={18} />
+                {t('theme_page.submit_theme')}
+              </button>
             </div>
-
-            {fetchError && (
-              <div role="alert" className="mb-6 text-center">
-                <p className="mb-3">{t('theme_page.notifications.data_fetch_error')}</p>
-                <Button
-                  disabled={loading || loadingMore}
-                  onClick={() =>
-                    void fetchCssData(
-                      page + 1,
-                      page === 0,
-                      authorFilter,
-                      parseSearchInput(searchTerm).plainText || null,
-                      tagFilter
-                    )
-                  }>
-                  {t('theme_page.refresh_page')}
-                </Button>
-              </div>
-            )}
-            {/* Filter Info */}
-            {(authorFilter || tagFilter || (searchTerm && parseSearchInput(searchTerm).plainText)) && (
-              <div className="border-border bg-card mb-5 flex flex-wrap items-center justify-between gap-4 rounded-lg border px-4 py-3">
-                <div className="flex flex-wrap gap-2">
-                  {authorFilter && (
-                    <span className="bg-secondary text-foreground inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-sm">
-                      {t('theme_page.author_by')} {authorFilter}
-                      <button
-                        className="text-muted-foreground hover:text-primary"
-                        onClick={() => handleAuthorClick(authorFilter)}
-                        type="button">
-                        ×
-                      </button>
-                    </span>
-                  )}
-                  {tagFilter && (
-                    <span className="bg-secondary text-foreground inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-sm">
-                      {t('theme_page.tags')} {tagFilter}
-                      <button
-                        className="text-muted-foreground hover:text-primary"
-                        onClick={() => handleTagClick(tagFilter)}
-                        type="button">
-                        ×
-                      </button>
-                    </span>
-                  )}
-                  {searchTerm && parseSearchInput(searchTerm).plainText && (
-                    <span className="bg-secondary text-foreground inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-sm">
-                      {t('theme_page.search_filter.search_label')} {parseSearchInput(searchTerm).plainText}
-                      <button
-                        className="text-muted-foreground hover:text-primary"
-                        onClick={clearAllFilters}
-                        type="button">
-                        ×
-                      </button>
-                    </span>
-                  )}
-                </div>
-                <Button variant="outline" size="sm" onClick={clearAllFilters}>
-                  {t('theme_page.clear_filters')}
-                </Button>
-              </div>
-            )}
-
-            {loading || isSearching ? (
-              <div className="flex min-h-[300px] flex-col items-center justify-center">
-                <Loader2 className="text-primary mb-5 h-12 w-12 animate-spin" />
-                <p className="text-muted-foreground">{t('theme_page.loading')}</p>
-              </div>
-            ) : (
-              <>
-                <div className="grid gap-8 md:grid-cols-2">
-                  {cssItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="group border-border bg-card flex flex-col overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-1 hover:shadow-xl">
-                      <div
-                        className="bg-secondary/30 relative cursor-pointer pt-[56.25%]"
-                        onClick={(e) =>
-                          handleExamplePreview(
-                            e,
-                            getImageUrl(activeImageMode[item.id] === 'light' ? item.light_pic : item.dark_pic)
-                          )
-                        }>
-                        {activeImageMode[item.id] === 'light' && item.light_pic ? (
-                          <img
-                            src={getImageUrl(item.light_pic)}
-                            alt={item.name}
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        ) : activeImageMode[item.id] === 'dark' && item.dark_pic ? (
-                          <img
-                            src={getImageUrl(item.dark_pic)}
-                            alt={item.name}
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="text-muted-foreground absolute inset-0 flex items-center justify-center">
-                            <span>{t('theme_page.no_preview')}</span>
-                          </div>
-                        )}
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all group-hover:bg-black/40 group-hover:opacity-100">
-                          <span className="rounded bg-white/90 px-3 py-1.5 text-sm font-medium text-black dark:bg-black/70 dark:text-white">
-                            {t('theme_page.preview_button')}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex min-h-[200px] flex-1 flex-col p-5">
-                        <div className="mb-3">
-                          <h3 className="text-foreground mb-2 text-lg font-semibold">{item.name}</h3>
-                          <div className="text-muted-foreground text-sm">
-                            {t('theme_page.author_by')}
-                            <span
-                              className={cn(
-                                'hover:text-primary ml-1 cursor-pointer font-medium transition-colors hover:underline',
-                                authorFilter === item.author && 'text-primary'
-                              )}
-                              onClick={() => handleAuthorClick(item.author)}>
-                              {item.author}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="mb-3 flex gap-2">
-                          {item.light_mode && (
-                            <span
-                              className={cn(
-                                'cursor-pointer rounded px-2 py-0.5 text-xs transition-colors',
-                                activeImageMode[item.id] === 'light'
-                                  ? 'bg-primary text-white'
-                                  : 'bg-primary/10 text-primary hover:bg-primary/20'
-                              )}
-                              onClick={() => handleImageModeChange(item.id, 'light')}>
-                              {t('theme_page.light_mode')}
-                            </span>
-                          )}
-                          {item.dark_mode && (
-                            <span
-                              className={cn(
-                                'cursor-pointer rounded px-2 py-0.5 text-xs transition-colors',
-                                activeImageMode[item.id] === 'dark'
-                                  ? 'bg-foreground text-background'
-                                  : 'bg-foreground/80 text-background hover:bg-foreground'
-                              )}
-                              onClick={() => handleImageModeChange(item.id, 'dark')}>
-                              {t('theme_page.dark_mode')}
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="mb-3 flex flex-wrap gap-2">
-                          {Array.isArray(item.title) ? (
-                            item.title.map((titleItem, index) => (
-                              <span
-                                key={index}
-                                className={cn(
-                                  'cursor-pointer rounded px-2.5 py-1 text-sm font-medium transition-colors',
-                                  tagFilter === titleItem
-                                    ? 'bg-primary text-white'
-                                    : 'bg-secondary text-foreground hover:bg-secondary/80'
-                                )}
-                                onClick={() => handleTagClick(titleItem)}>
-                                {titleItem}
-                              </span>
-                            ))
-                          ) : (
-                            <span
-                              className={cn(
-                                'cursor-pointer rounded px-2.5 py-1 text-sm font-medium transition-colors',
-                                tagFilter === (Array.isArray(item.title) ? item.title[0] : item.title)
-                                  ? 'bg-primary text-white'
-                                  : 'bg-secondary text-foreground hover:bg-secondary/80'
-                              )}
-                              onClick={() =>
-                                handleTagClick(Array.isArray(item.title) ? item.title[0] : (item.title as string))
-                              }>
-                              {Array.isArray(item.title) ? item.title[0] : item.title}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="border-border mt-auto flex items-center justify-between border-t px-4 py-3">
-                        <div className="flex gap-2">
-                          <Button
-                            variant={copySuccess === `${item.id}-code` ? 'default' : 'glow'}
-                            size="sm"
-                            onClick={() => copyToClipboard(item.code, item.id, 'code')}>
-                            {copySuccess === `${item.id}-code` ? t('theme_page.copied') : t('theme_page.copy_code')}
-                          </Button>
-
-                          {item.cdn_link?.startsWith('http') && (
-                            <Button
-                              variant={copySuccess === `${item.id}-cdn` ? 'default' : 'outline'}
-                              size="sm"
-                              onClick={() => copyToClipboard(item.cdn_link as string, item.id, 'cdn')}>
-                              {copySuccess === `${item.id}-cdn` ? t('theme_page.copied') : t('theme_page.copy_cdn')}
-                            </Button>
-                          )}
-                        </div>
-                        <div className="text-muted-foreground flex gap-3 text-xs">
-                          <span>
-                            {t('theme_page.version')}{' '}
-                            <span className="text-foreground font-medium">v{formatVersion(item.version)}</span>
-                          </span>
-                          <span>
-                            {t('theme_page.created')}{' '}
-                            <span className="text-foreground font-medium">{formatDate(item.date_created)}</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {cssItems.length === 0 && !loading && (
-                  <div className="text-muted-foreground py-10 text-center">
-                    <p className="mb-4">{t('theme_page.no_results')}</p>
-                    <Button variant="outline" onClick={clearAllFilters}>
-                      {t('theme_page.clear_all_filters')}
-                    </Button>
-                  </div>
-                )}
-
-                <div className="py-10 text-center">
-                  {loadingMore && (
-                    <div className="flex flex-col items-center justify-center">
-                      <Loader2 className="text-primary mb-2.5 h-8 w-8 animate-spin" />
-                      <p className="text-muted-foreground">{t('theme_page.loading_more')}</p>
-                    </div>
-                  )}
-                  {!hasMore && cssItems.length > 0 && (
-                    <p className="text-muted-foreground">{t('theme_page.all_loaded')}</p>
-                  )}
-                  {hasMore && !loadingMore && cssItems.length > 0 && (
-                    <Button onClick={handleManualLoad}>{t('theme_page.load_more')}</Button>
-                  )}
-                </div>
-              </>
-            )}
           </div>
+          <ThemeResults
+            key={query}
+            query={query}
+            category={category}
+            count={count}
+            loadMore={() => setCount((n) => n + pageSize)}
+            reset={() => {
+              search('')
+              changeCategory('all')
+            }}
+            onFilter={filter}
+          />
         </main>
-
         <SubmitModal
           exampleImageURL={exampleImageURL}
           isOpen={submitModalOpen}
           onClose={() => setSubmitModalOpen(false)}
         />
-
-        {previewImageUrl && (
-          <ImagePreviewModal url={previewImageUrl} isClosing={previewClosing} onClose={closeImagePreview} />
-        )}
-
-        <Footer />
+        <div className="border-t border-[var(--edge)]">
+          <ProductFooter language={language} c={c} bottom={<FooterBar />} />
+        </div>
       </div>
     </ErrorBoundary>
   )
 }
-
-export default ThemePage

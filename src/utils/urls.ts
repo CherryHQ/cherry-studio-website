@@ -1,3 +1,5 @@
+import { readPreviewLanguage, type SiteLanguage } from '@/i18n/previewLanguage'
+
 const ENGLISH_DOMAIN = 'cherryai.com'
 const CHINESE_DOMAIN = 'cherryai.com.cn'
 
@@ -26,20 +28,6 @@ function isBranchPreviewHost(hostname: string): boolean {
   return hostname.endsWith('-cherryai-website.cherryai.workers.dev')
 }
 
-function getPreviewLanguage(): 'en-US' | 'zh-CN' | null {
-  if (!isBranchPreviewHost(getCurrentHostname())) return null
-
-  const locale = new URLSearchParams(window.location.search).get('locale')
-  const language = locale === 'zh' ? 'zh-CN' : locale === 'en' ? 'en-US' : null
-  try {
-    if (language) window.sessionStorage.setItem('preview-language', language)
-    const saved = window.sessionStorage.getItem('preview-language')
-    return language ?? (saved === 'zh-CN' || saved === 'en-US' ? saved : null)
-  } catch {
-    return language
-  }
-}
-
 function isLocalDevelopmentHost(hostname: string): boolean {
   return (
     import.meta.env.DEV ||
@@ -66,15 +54,30 @@ export function isPreviewEnvironment(): boolean {
   )
 }
 
-export function getDomainDefaultLanguage(): 'en-US' | 'zh-CN' | null {
-  return DOMAIN_LANGUAGE_MAP[getCurrentHostname()] ?? getPreviewLanguage()
+export function getPreviewLanguageParam() {
+  if (!isPreviewEnvironment() || isLanguageRedirectDomain()) return null
+  return isBranchPreviewHost(getCurrentHostname()) ? 'locale' : 'lang'
+}
+
+// Only branch previews select a different release region when switching languages.
+const previewLanguageParam = getPreviewLanguageParam()
+const previewLanguage = previewLanguageParam && readPreviewLanguage(previewLanguageParam)
+
+export function getDomainDefaultLanguage(): SiteLanguage | null {
+  return DOMAIN_LANGUAGE_MAP[getCurrentHostname()] ?? (previewLanguageParam === 'locale' ? previewLanguage : null)
+}
+
+export function getInitialSiteLanguage(): SiteLanguage {
+  return getDomainDefaultLanguage() ?? previewLanguage ?? getConfiguredSiteLanguage()
+}
+
+export function getConfiguredSiteLanguage(): 'en-US' | 'zh-CN' {
+  return import.meta.env.VITE_SITE_LOCALE?.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US'
 }
 
 export function getSiteRegion(): 'cn' | 'global' {
-  const domainLanguage = getDomainDefaultLanguage()
-  if (domainLanguage) return domainLanguage === 'zh-CN' ? 'cn' : 'global'
-
-  return import.meta.env.VITE_SITE_LOCALE?.toLowerCase().startsWith('en') ? 'global' : 'cn'
+  const language = getDomainDefaultLanguage() ?? getConfiguredSiteLanguage()
+  return language === 'zh-CN' ? 'cn' : 'global'
 }
 
 export function isEnglishSite(language: string): boolean {
