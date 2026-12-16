@@ -4,7 +4,7 @@
 
 本榜单是 Arena AI 最核心的文本对战榜单，根据人类盲投对战估算模型相对实力。
 
-> **数据更新时间**: 2026-12-16 03:35:26 UTC / 2026-12-16 11:35:26 CST (北京时间)
+> **数据更新时间**: 2026-12-16 18:46:27 UTC / 2026-12-17 02:46:27 CST (北京时间)
 
 {% hint style="info" %}
 排行榜反映特定评测和用户投票偏好，不等同于模型在你的任务中一定更好。选择模型时还要考虑价格、速度、上下文、工具调用、隐私和地区可用性。
@@ -14,8 +14,8 @@
 
 |   排名 | 排名区间   | 模型                                                                                                                                                               | 分数         |      票数 | 价格 $/百万Token   | 上下文   |
 |-----:|:-------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------|--------:|:---------------|:------|
-|    1 | 1-2    | GPT-6.3 Astra (Max)                                                                                                                                              | 1549 (±15) |   2,096 | N/A            | N/A   |
-|    2 | 1-3    | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)                      | 1528 (±7)  |  11,605 | $4 / $20       | N/A   |
+|    1 | 1-2    | GPT-6.3 Astra (Max)                                                                                                                                              | 1549 (±15) |   2,096 | $8 / $40       | 1M    |
+|    2 | 1-3    | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)                      | 1528 (±7)  |  11,605 | $2 / $10       | N/A   |
 |    3 | 2-3    | Gemini 4 Argon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)                                    | 1523 (±5)  |  44,618 | $2 / $10       | 1M    |
 |    4 | 4-8    | Muse Wonder (Max) [<sup>1</sup>](https://research.meta.ai/blog/muse-wonder)                                                                                      | 1513 (±5)  |  24,233 | $4 / $20       | 1M    |
 |    5 | 4-10   | Gemini 4 Neon (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)                         | 1511 (±6)  |  13,288 | $1.5 / $7.5    | 1M    |
@@ -39,7 +39,7 @@
 |   23 | 15-35  | Kimi K3 (Max) [<sup>1</sup>](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart)                                                                             | 1488 (±4)  |  51,318 | N/A            | N/A   |
 |   24 | 16-35  | Gemini 3.1 Pro Preview [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)                                   | 1487 (±3)  | 131,266 | $1 / $6        | 1M    |
 |   25 | 16-38  | Gemini 3 Pro [<sup>1</sup>](https://aistudio.google.com/app/prompts/new_chat?model=gemini-3-pro-preview)                                                         | 1486 (±4)  |  41,745 | $2 / $12       | 1M    |
-|   26 | 16-38  | GPT-5.6 Sol (xHigh) [<sup>1</sup>](https://openai.com/index/gpt-5-6/)                                                                                            | 1485 (±4)  |  43,525 | $5 / $30       | N/A   |
+|   26 | 16-38  | GPT-5.6 Sol (xHigh) [<sup>1</sup>](https://openai.com/index/gpt-5-6/)                                                                                            | 1485 (±4)  |  43,525 | $4 / $20       | N/A   |
 |   27 | 18-39  | Qwen3.8-Max [<sup>1</sup>](https://www.qwencloud.com/models/qwen3.8-max)                                                                                         | 1484 (±4)  |  48,276 | $2 / $6        | 1M    |
 |   28 | 16-51  | Kimi K3.1 Pro (Max) [<sup>1</sup>](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart)                                                                 | 1484 (±6)  |  13,393 | $2 / $10       | 1M    |
 |   29 | 19-48  | Gemini 3.6 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/) | 1482 (±4)  |  35,035 | $0.75 / $3.75  | 1M    |
