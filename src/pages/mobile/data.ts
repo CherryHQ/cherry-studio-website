@@ -3,7 +3,6 @@ import type en from '@/i18n/lang/en.json'
 type Copy = typeof en.mobile_showcase
 const connected = { github: 'hero-app-git-hub', amap: 'hero-app', lark: 'hero-app1' } as const
 const extra = { dingtalk: 'hero-app2', notion: 'hero-app-notion' } as const
-const tools = ['search', 'image', 'calendar', 'reminders', 'health', 'location'] as const
 const images = { original: 'art-bg', evening: 'art-1', snow: 'art-2' } as const
 const keys = <T extends object>(record: T) => Object.keys(record) as (keyof T)[]
 const png = (name: string) => `/images/mobile/${name}.png`
@@ -35,19 +34,15 @@ export function getMobileData(copy: Copy, zh: boolean) {
     ]
   }
   const groups = keys(models).map((id) => ({ id, title: copy.modelList.groups[id], models: models[id] }))
-  const capabilities = tools.map((id) => ({
-    id,
-    label: copy.permissions.tools[id],
-    permission: id !== 'search' && id !== 'image'
-  }))
+  const tabs = { ...copy.tabs, drawings: copy.drawing.title, plugins: copy.plugins }
   return {
     copy,
     apps,
     templates,
-    chat: { tabs: copy.tabs, assistant: copy.assistant, ...copy.chat },
+    chat: { tabs, assistant: copy.assistant, ...copy.chat },
     drawing: {
       copy: copy.drawing,
-      tabs: copy.tabs,
+      tabs,
       templates,
       boards: [
         {
@@ -59,15 +54,15 @@ export function getMobileData(copy: Copy, zh: boolean) {
       ]
     },
     plugins: {
-      tabs: copy.tabs,
+      tabs,
       title: copy.plugins,
       connect: copy.connect,
       services,
-      ...copy.extensions,
-      search: copy.permissions.tools.search
+      searchProvider: zh ? 'Bocha' : 'Tavily',
+      ...copy.extensions
     },
     models: { copy: copy.modelList, groups },
-    agent: { copy: copy.permissions, capabilities },
+    agent: { copy: copy.editor, assistant: copy.assistant, model: models.chat[0] },
     board: { copy: copy.painting, original: scene('original'), branches },
     share: { copy: copy.share, assistant: copy.assistant }
   }

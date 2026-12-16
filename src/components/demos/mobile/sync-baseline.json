@@ -1,7 +1,7 @@
 {
   "appRepo": "CherryHQ/cherry-studio-app",
   "appVersion": "0.7.1",
-  "appCommit": "bcdb9e856516d0814f65ff4d1d34e3d91ee17af6",
+  "appCommit": "19d09b16ff9de81bcdbc45f7a229e05ab802ffcf",
   "syncedAt": "2026-12-16",
   "sharedSources": [
     "packages/design-tokens/src/styles/native.css",
@@ -13,7 +13,26 @@
     "src/frontend/appShell/navigationShell/FloatingNavDock.tsx",
     "src/frontend/appShell/navigationShell/NavRouteHeaderScope.tsx",
     "src/frontend/appShell/navigationShell/NavIcon.tsx",
-    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar.ios.tsx"
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar.ios.tsx",
+    "src/frontend/appShell/header/MainHeader/useMainHeaderActions.tsx",
+    "src/frontend/appShell/header/MainHeader/MainHeaderAgentLabel.tsx",
+    "src/frontend/appShell/header/RouteHeader/useRouteHeaderLeadingAction.ts",
+    "src/frontend/appShell/navigationShell/NavigationShellProvider.tsx",
+    "src/frontend/appShell/navigationShell/__tests__/dockTabs.test.ts",
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar-loupe.tsx",
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar.types.ts",
+    "packages/ui/src/components/navigation-dock/bottom.tsx",
+    "packages/ui/src/components/navigation-dock/dock-fade.tsx",
+    "packages/ui/src/layout/dock-metrics.ts",
+    "packages/ui/src/layout/toolbar-metrics.ts",
+    "packages/app-icons/src/icons/nav-chat.tsx",
+    "packages/app-icons/src/icons/nav-agents.tsx",
+    "packages/app-icons/src/icons/nav-drawings-filled.tsx",
+    "packages/app-icons/src/icons/nav-plugins-filled.tsx",
+    "packages/app-icons/src/icons/nav-more.tsx",
+    "packages/app-icons/src/icons/sidebar-expand.tsx",
+    "packages/app-icons/src/icons/new-conversation.tsx",
+    "packages/ui/src/components/composer/components/composer-editor.tsx"
   ],
   "screens": {
     "chat": {
@@ -46,6 +65,9 @@
     },
     "models": {
       "appSources": [
+        "src/frontend/features/settings/provider/detail/ProviderDetailScreen.tsx",
+        "src/frontend/features/settings/provider/detail/components/ProviderDetailHeaderTitle.tsx",
+        "packages/ui/icons/providers/light/cherryin.svg",
         "src/frontend/features/settings/provider/detail/components/ProviderModelList.tsx",
         "src/frontend/features/settings/provider/models/components/ProviderModelRow.tsx"
       ],
@@ -56,14 +78,18 @@
         "src/frontend/features/agents/edit/AgentEditScreen.tsx",
         "src/frontend/components/AgentEditor/components/AgentToolsSection.tsx",
         "src/frontend/components/AgentEditor/AgentEditor.tsx",
-        "src/frontend/features/settings/permissions/PermissionsScreen.tsx"
+        "src/frontend/components/AgentEditor/components/AgentInstructionsSection.tsx",
+        "src/frontend/components/AgentEditor/components/AgentSkillsSection.tsx",
+        "packages/ui/src/components/profile/profile.tsx",
+        "packages/ui/src/components/profile/profile-editor.tsx"
       ],
       "syncedAt": "2026-12-16"
     },
     "board": {
       "appSources": [
         "src/frontend/features/paintings/components/PaintingBoardOverview.tsx",
-        "src/frontend/features/paintings/components/PaintingBoardWorkspace.tsx"
+        "src/frontend/features/paintings/components/PaintingBoardWorkspace.tsx",
+        "src/frontend/features/paintings/components/PaintingOverviewChrome.tsx"
       ],
       "syncedAt": "2026-12-16"
     },
@@ -71,7 +97,12 @@
       "appSources": [
         "src/frontend/features/sharing/ShareScreen.tsx",
         "src/frontend/features/sharing/components/ShareFormatTabs.tsx",
-        "src/frontend/features/sharing/components/DocumentShareSheet.tsx"
+        "src/frontend/features/sharing/components/DocumentShareSheet.tsx",
+        "packages/ui/src/components/export-preview/sheet.tsx",
+        "packages/ui/src/components/bottom-sheet/bottom-sheet.tsx",
+        "packages/ui/src/components/button/button-root.tsx",
+        "packages/ui/src/layout/sheet-geometry.ts",
+        "packages/ui/src/components/tabs/tabs.tsx"
       ],
       "syncedAt": "2026-12-16"
     }

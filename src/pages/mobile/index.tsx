@@ -99,13 +99,10 @@ function PhoneGallery() {
 }
 
 const modelDemo = [
-  { filter: 'all', enabled: 0, duration: 1400 },
-  { filter: 'chat', enabled: 1, duration: 1200 },
-  { filter: 'image', enabled: 2, duration: 1200 },
-  { filter: 'all', enabled: 3, duration: 650 },
-  { filter: 'all', enabled: 4, duration: 650 },
-  { filter: 'all', enabled: 5, duration: 650 },
-  { filter: 'all', enabled: 6, duration: 1200 }
+  { filter: 'all', bound: false, duration: 1400 },
+  { filter: 'chat', bound: false, duration: 1400 },
+  { filter: 'image', bound: false, duration: 1400 },
+  { filter: 'all', bound: true, duration: 2000 }
 ] as const
 
 function Models() {
@@ -137,10 +134,7 @@ function Models() {
           <ModelsScreen {...models} filter={timeline.frame.filter} />
         </PhoneFrame>
         <PhoneFrame className="w-[45%] sm:w-[32.5%]">
-          <AgentScreen
-            {...agent}
-            enabled={timeline.reduced && timeline.index === 0 ? agent.capabilities.length : timeline.frame.enabled}
-          />
+          <AgentScreen {...agent} bound={timeline.reduced || timeline.frame.bound} />
         </PhoneFrame>
         <PlaybackControl timeline={timeline} labels={copy} />
       </div>

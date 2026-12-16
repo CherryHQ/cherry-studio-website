@@ -6,16 +6,16 @@ import { tone } from './tokens'
 
 type Props = {
   panel?: boolean
-  header: ReactNode
+  header?: ReactNode
   children: ReactNode
   bottom?: ReactNode
   tabBar?: ReactNode
-  sheet?: boolean
+  sheetHeight?: number
   className?: string
 }
 
 /** Keep app content between the two system insets, including when presented as a sheet. */
-export function MobileScreenShell({ panel, header, children, bottom, tabBar, sheet, className }: Props) {
+export function MobileScreenShell({ panel, header, children, bottom, tabBar, sheetHeight, className }: Props) {
   // The two enlarged tool panels keep native-size buttons for pointer and keyboard input.
   if (panel)
     return (
@@ -34,20 +34,21 @@ export function MobileScreenShell({ panel, header, children, bottom, tabBar, she
     )
   return (
     <div
-      className={cn('flex h-full flex-col', sheet && 'bg-black/25 group-data-[dark=true]/site:bg-white/10')}
+      className={cn('flex h-full flex-col justify-end', sheetHeight && 'bg-black/35')}
       style={{ paddingTop: STATUS_BAR_HEIGHT }}>
-      {sheet && <div className={cn('mx-4 mt-1 h-3 rounded-t-3xl opacity-60', tone.sheet)} />}
       <div
         className={cn(
-          'flex min-h-0 flex-1 flex-col px-4',
-          sheet && 'rounded-t-[36px] pt-3',
-          sheet ? tone.sheet : tone.background,
+          'flex min-h-0 flex-col px-4',
+          sheetHeight ? cn('rounded-t-[32px]', tone.sheet) : cn('flex-1', tone.background),
           className
         )}
-        style={{ paddingBottom: HOME_INSET }}>
-        <div className="flex h-14 shrink-0 items-center gap-2">{header}</div>
+        style={{ height: sheetHeight, paddingBottom: tabBar ? 0 : HOME_INSET }}>
+        {sheetHeight && (
+          <div className="mx-auto mt-3 mb-1.5 h-1 w-9 shrink-0 rounded-full bg-black/20 group-data-[dark=true]/site:bg-white/20" />
+        )}
+        {header && <div className="flex h-14 shrink-0 items-center gap-2">{header}</div>}
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
-        {bottom && <div className="shrink-0 pt-3">{bottom}</div>}
+        {bottom && <div className={cn('shrink-0', !sheetHeight && 'pt-3')}>{bottom}</div>}
         {tabBar}
       </div>
     </div>

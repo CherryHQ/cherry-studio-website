@@ -559,7 +559,9 @@
       "add": "Add your own MCP server",
       "builtIn": "Built-in tools",
       "ssh": "SSH connections",
-      "addSsh": "Add SSH connection"
+      "addSsh": "Add SSH connection",
+      "search": "Web search",
+      "searchHint": "Search the web for up-to-date information"
     },
     "toolCards": {
       "apps": {
@@ -576,8 +578,7 @@
       "allowed": "Request approved"
     },
     "modelList": {
-      "settings": "Setup",
-      "model": "Models",
+      "sync": "Sync models",
       "find": "Find models",
       "mine": "My models",
       "filters": {
@@ -590,35 +591,17 @@
         "image": "Image models"
       }
     },
-    "permissions": {
-      "agent": "Edit agent",
-      "approval": "Tool approval",
-      "auto": "Auto-approve",
-      "autoDesc": "Automatically approve tools that require confirmation.",
-      "system": "System tools",
-      "manage": "Manage system permissions",
-      "detail": "Permission requested on first use",
-      "tools": {
-        "search": "Web search",
-        "image": "Image generation",
-        "calendar": "Calendar",
-        "reminders": "Reminders",
-        "location": "Location",
-        "health": "Health"
-      }
-    },
     "painting": {
-      "title": "Reading journal cover",
+      "title": "Book journal cover",
       "nodes": "3 nodes",
       "versions": {
         "original": "Afternoon sun",
         "evening": "Evening glow",
         "snow": "Snow outside"
       },
-      "placeholder": "Describe a new scene"
+      "placeholder": "Describe a new image"
     },
     "share": {
-      "title": "Share preview",
       "query": "Make a weekend trip checklist with a to-do list and things to pack.",
       "heading": "Weekend trip checklist",
       "before": "Before leaving",
@@ -654,6 +637,25 @@
       "chat": "Chat",
       "agents": "Agents",
       "more": "More"
+    },
+    "editor": {
+      "title": "Edit agent",
+      "instructions": "Instructions",
+      "edit": "Edit",
+      "mode": "Mode",
+      "standard": "Standard",
+      "model": "Model",
+      "approval": "Tool approval",
+      "ask": "Ask when needed",
+      "description": "Ask only when a tool's policy requires confirmation. Low-risk tools can still run directly.",
+      "ssh": "Default SSH connection",
+      "none": "None",
+      "workspace": "Default workspace folder",
+      "noFolder": "No folder selected",
+      "mcp": "MCP",
+      "addMcp": "Add MCP",
+      "addSkill": "Add Skill",
+      "prompt": "Give concise, practical advice."
     }
   },
   "workspace_home": {

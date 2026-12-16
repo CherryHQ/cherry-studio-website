@@ -1,9 +1,9 @@
-import { ArrowUp, ChevronRight, Ellipsis, Plus, Settings2 } from 'lucide-react'
+import { ChevronRight, Ellipsis } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { MobileScreenShell } from '../MobileScreenShell'
 import { BottomTabBar, type DockLabels } from '../primitives/BottomTabBar'
-import { GlassButton, TopNavBar } from '../primitives/Chrome'
+import { FloatingComposer, TopNavBar } from '../primitives/Chrome'
 import { tone } from '../tokens'
 
 type Board = { title: string; meta: string; covers: string[] }
@@ -25,30 +25,6 @@ function BoardCard({ board }: { board: Board }) {
   )
 }
 
-function DrawingComposer({ placeholder }: { placeholder: string }) {
-  return (
-    <div className="flex items-end gap-2">
-      <GlassButton>
-        <Plus size={22} />
-      </GlassButton>
-      <div
-        className={cn(
-          'flex min-h-24 flex-1 flex-col justify-between rounded-3xl border p-2 shadow-sm',
-          tone.card,
-          tone.border
-        )}>
-        <span className={cn('px-2 pt-1 text-[15px]', tone.placeholder)}>{placeholder}</span>
-        <div className="flex items-center justify-between pl-2">
-          <Settings2 size={20} />
-          <span className="grid size-8 place-items-center rounded-full bg-neutral-500 text-white">
-            <ArrowUp size={19} />
-          </span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function DrawingScreen({
   copy,
   tabs,
@@ -62,9 +38,9 @@ export function DrawingScreen({
 }) {
   return (
     <MobileScreenShell
-      header={<TopNavBar title={copy.title} />}
-      bottom={<DrawingComposer placeholder={copy.placeholder} />}
-      tabBar={<BottomTabBar labels={tabs} active="more" />}>
+      header={<TopNavBar root title={copy.title} />}
+      bottom={<FloatingComposer painting placeholder={copy.placeholder} />}
+      tabBar={<BottomTabBar labels={tabs} active="drawings" />}>
       <div className="mt-5 mb-3 flex items-center justify-between font-semibold">
         {copy.templates}
         <span className={cn('flex items-center gap-1 text-sm font-normal', tone.muted)}>

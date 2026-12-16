@@ -511,7 +511,9 @@
       "add": "添加你自己的 MCP 服务器",
       "builtIn": "内置工具",
       "ssh": "SSH 连接",
-      "addSsh": "添加 SSH 连接"
+      "addSsh": "添加 SSH 连接",
+      "search": "网络搜索",
+      "searchHint": "搜索网页，获取最新信息"
     },
     "toolCards": {
       "apps": {
@@ -528,8 +530,7 @@
       "allowed": "已允许本次请求"
     },
     "modelList": {
-      "settings": "配置",
-      "model": "模型",
+      "sync": "同步模型",
       "find": "搜索模型",
       "mine": "我的模型",
       "filters": {
@@ -542,25 +543,8 @@
         "image": "绘画模型"
       }
     },
-    "permissions": {
-      "agent": "编辑智能体",
-      "approval": "工具审批",
-      "auto": "自动批准",
-      "autoDesc": "自动批准原本需要确认的工具操作。",
-      "system": "系统工具",
-      "manage": "管理系统权限",
-      "detail": "首次使用时请求必要的系统权限",
-      "tools": {
-        "search": "网络搜索",
-        "image": "图片生成",
-        "calendar": "日历",
-        "reminders": "提醒事项",
-        "location": "位置",
-        "health": "健康"
-      }
-    },
     "painting": {
-      "title": "读书笔记封面：木桌上的书",
+      "title": "读书笔记封面",
       "nodes": "3 个节点",
       "versions": {
         "original": "午后阳光",
@@ -570,7 +554,6 @@
       "placeholder": "描述一个新画面"
     },
     "share": {
-      "title": "分享预览",
       "query": "帮我整理一份周末出行清单，分成出门前和随身物品。",
       "heading": "周末出行清单",
       "before": "出门前",
@@ -602,6 +585,25 @@
       "chat": "对话",
       "agents": "智能体",
       "more": "更多"
+    },
+    "editor": {
+      "title": "编辑智能体",
+      "instructions": "指令",
+      "edit": "编辑",
+      "mode": "模式",
+      "standard": "标准",
+      "model": "模型",
+      "approval": "工具审批",
+      "ask": "需要时确认",
+      "description": "仅在工具策略要求时确认；低风险工具仍可直接执行。",
+      "ssh": "默认 SSH 连接",
+      "none": "无",
+      "workspace": "默认工作区文件夹",
+      "noFolder": "未选择文件夹",
+      "mcp": "MCP",
+      "addMcp": "添加 MCP",
+      "addSkill": "添加技能",
+      "prompt": "请给出简洁、具体的建议。"
     }
   },
   "workspace_home": {

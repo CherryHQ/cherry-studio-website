@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUp, Folder, Plus, X } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Plus, Settings2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -14,12 +14,30 @@ export function GlassCapsule({ children, className }: { children: ReactNode; cla
 export function GlassButton({ children }: { children: ReactNode }) {
   return <span className={cn(glass, 'w-[46px]')}>{children}</span>
 }
-export function TopNavBar({ title, end, close = false }: { title: ReactNode; end?: ReactNode; close?: boolean }) {
+export function TopNavBar({
+  title,
+  end,
+  root = false,
+  add = false
+}: {
+  title: ReactNode
+  end?: ReactNode
+  root?: boolean
+  add?: boolean
+}) {
   return (
-    <div className="grid w-full grid-cols-[46px_1fr_46px] items-center gap-3">
-      <GlassButton>{close ? <X size={20} /> : <ArrowLeft size={20} />}</GlassButton>
+    <div
+      className={cn('grid w-full items-center gap-3', add ? 'grid-cols-[88px_1fr_88px]' : 'grid-cols-[46px_1fr_46px]')}>
+      <GlassButton>{root ? <SidebarIcon className="size-[21px]" /> : <ArrowLeft size={20} />}</GlassButton>
       <div className="min-w-0 truncate text-center font-semibold">{title}</div>
-      {end && <GlassButton>{end}</GlassButton>}
+      {add ? (
+        <GlassCapsule className="gap-4 px-3">
+          <Plus size={20} />
+          {end}
+        </GlassCapsule>
+      ) : (
+        end && <GlassButton>{end}</GlassButton>
+      )}
     </div>
   )
 }
@@ -29,25 +47,35 @@ export function ChatHeader({ assistant }: { assistant: string }) {
       <GlassButton>
         <SidebarIcon className="size-[21px]" />
       </GlassButton>
-      <GlassCapsule className="min-w-0 shrink gap-2 px-3 font-medium">
+      <GlassCapsule className="-ml-1 min-w-0 shrink gap-2 px-3 font-medium">
         <span>🍒</span>
         <span className="truncate">{assistant}</span>
       </GlassCapsule>
-      <GlassCapsule className="ml-auto">
-        <Folder size={20} />
-        <NewChatIcon className="size-[21px]" />
-      </GlassCapsule>
+      <span className="ml-auto">
+        <GlassButton>
+          <NewChatIcon className="size-[21px]" />
+        </GlassButton>
+      </span>
     </>
   )
 }
-export function FloatingComposer({ placeholder, disclaimer }: { placeholder: string; disclaimer?: string }) {
+export function FloatingComposer({
+  placeholder,
+  disclaimer,
+  painting
+}: {
+  placeholder: string
+  disclaimer?: string
+  painting?: boolean
+}) {
   return (
     <>
       <GlassCapsule className="h-14 gap-2 px-2">
         <span className={cn('grid size-8 place-items-center rounded-full', tone.secondary)}>
           <Plus size={21} />
         </span>
-        <span className={cn('flex-1', tone.placeholder)}>{placeholder}</span>
+        <span className={cn('min-w-0 flex-1 truncate', painting && 'text-sm', tone.placeholder)}>{placeholder}</span>
+        {painting && <Settings2 size={19} className={tone.muted} />}
         <span className="grid size-8 place-items-center rounded-full bg-neutral-500 text-white">
           <ArrowUp size={19} />
         </span>

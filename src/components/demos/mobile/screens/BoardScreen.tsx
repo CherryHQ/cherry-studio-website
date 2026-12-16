@@ -52,6 +52,7 @@ export function BoardScreen({
     <MobileScreenShell
       header={
         <TopNavBar
+          add
           title={
             <>
               <div className="truncate">{copy.title}</div>
@@ -61,7 +62,7 @@ export function BoardScreen({
           end={<Ellipsis />}
         />
       }
-      bottom={<FloatingComposer placeholder={copy.placeholder} />}>
+      bottom={<FloatingComposer painting placeholder={copy.placeholder} />}>
       <div className="m-auto w-[296px]">
         <SceneNode scene={original} />
         <BranchConnector />

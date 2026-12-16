@@ -15,7 +15,9 @@ export function PluginsScreen({
   custom,
   add,
   builtIn,
-  search
+  search,
+  searchHint,
+  searchProvider
 }: {
   tabs: DockLabels
   ssh: string
@@ -27,9 +29,13 @@ export function PluginsScreen({
   add: string
   builtIn: string
   search: string
+  searchHint: string
+  searchProvider: string
 }) {
   return (
-    <MobileScreenShell header={<TopNavBar title={title} />} tabBar={<BottomTabBar labels={tabs} active="more" />}>
+    <MobileScreenShell
+      header={<TopNavBar root title={title} />}
+      tabBar={<BottomTabBar labels={tabs} active="plugins" />}>
       <h4 className="mt-3 mb-2 pl-3 font-medium">{connect}</h4>
       <GroupedCard>
         {services.map((app) => (
@@ -51,7 +57,7 @@ export function PluginsScreen({
       </GroupedCard>
       <h4 className="mt-4 mb-2 pl-3 font-medium">{builtIn}</h4>
       <GroupedCard>
-        <PluginRow name={search} icon={<Globe size={21} />} />
+        <PluginRow name={search} hint={searchHint} status={searchProvider} icon={<Globe size={21} />} />
       </GroupedCard>
     </MobileScreenShell>
   )
