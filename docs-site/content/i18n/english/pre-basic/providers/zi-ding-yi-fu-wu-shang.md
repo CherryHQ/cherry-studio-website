@@ -47,6 +47,12 @@ After adding, you need to find the provider you just added in the list and confi
     *   If you are unsure of the specific model name, please refer to the official documentation provided by your AI service provider.
     *   Use the settings icon or "−" next to each model to edit or remove models that have already been added.
 
+### Check the request URL and model ID
+
+For example, to use GetAPI with an OpenAI-compatible chat provider, enter `https://api.getapi.pro` as the API address and put the key issued by the provider in the API key field. Cherry Studio appends the path to form `https://api.getapi.pro/v1/chat/completions`. If you see `/v1` twice, remove the version from the address you entered.
+
+When adding a model manually, keep its full ID, such as `openai/gpt-6.3-astra`. The `openai/` namespace belongs in the model ID. Leave it out of the API address.
+
 ## Get Started
 
 After completing the above configuration, you can select your custom AI service provider and model in Cherry Studio's chat interface and start conversing with AI!

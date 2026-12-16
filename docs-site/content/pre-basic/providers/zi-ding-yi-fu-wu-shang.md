@@ -50,6 +50,12 @@ Cherry Studio 不仅集成了主流的 AI 模型服务，还赋予了您强大�
     * 如果您不确定具体的模型名称，请参考您的 AI 服务商提供的官方文档。
     * 您可以点击模型右侧的“-”来删除模型，点击设置按钮来编辑模型的名称、类型、价格等数据。
 
+### 核对请求地址和模型 ID
+
+以 GetAPI 的 OpenAI 兼容聊天接口为例。将 API 地址填为 `https://api.getapi.pro`，在密钥栏填入该服务商签发的密钥。Cherry Studio 自动补全路径后，完整地址应为 `https://api.getapi.pro/v1/chat/completions`。如果看到两段 `/v1`，请去掉手动填写的那一段。
+
+手动添加模型时，保留完整的模型 ID，例如 `openai/gpt-6.3-astra`。这里的 `openai/` 属于模型 ID，无需拼到 API 地址上。
+
 ## 开始使用
 
 完成以上配置后，您就可以在 Cherry Studio 的聊天界面中，选择您自定义的 AI 服务商和模型，开始与 AI 进行对话了！
