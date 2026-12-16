@@ -17,10 +17,7 @@ const benefits = [
   { key: 'freedom', icon: Clock3 },
   { key: 'transparency', icon: Gauge }
 ] as const
-const deepSeekLimits = [
-  { model: 'DeepSeek V4.1 Flash 1214', amount: 20 },
-  { model: 'DeepSeek V4.1 Flash 1017', amount: 80 }
-]
+const deepSeekLimits = [{ model: 'DeepSeek V4.1 Flash 1214', amount: 80 }]
 const usageLimits = [
   ...deepSeekLimits,
   { model: 'GLM 5.3 Flash', amount: 30 },
