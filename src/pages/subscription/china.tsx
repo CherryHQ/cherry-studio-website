@@ -89,11 +89,17 @@ export default function ChinaPricingPage() {
         </section>
 
         <section aria-label={t('plus_page.pricing_label')} className="px-4 pb-20 sm:px-8">
-          <div className="mx-auto max-w-lg rounded-3xl border-2 border-primary/30 bg-card px-6 py-8 text-center shadow-xl sm:p-10">
-            <div className="flex flex-wrap items-baseline justify-center gap-2 tabular-nums">
-              <strong className="text-5xl font-bold tracking-tight sm:text-6xl">¥19.9</strong>
-              <span className="text-lg text-muted-foreground">/ {t('plus_page.per_month')}</span>
+          <div className="mx-auto max-w-lg rounded-3xl border-2 border-primary/30 bg-card px-6 py-8 text-center shadow-xl sm:px-10 sm:py-9">
+            <span className="mb-3 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+              {t('plus_page.offer.title')}
+            </span>
+            <div className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 tabular-nums">
+              <strong className="text-5xl font-bold tracking-tight sm:text-6xl">¥9.9</strong>
+              <span className="text-lg text-muted-foreground">/ {t('plus_page.offer.first_month')}</span>
+              <span className="sr-only">{t('plus_page.offer.original_price')}</span>
+              <del className="text-xl text-muted-foreground/75 decoration-1">¥19.9</del>
             </div>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">{t('plus_page.offer.renewal')}</p>
             <PricingCardBenefits items={cardBenefits} />
             <Button asChild size="lg" className="mt-6 w-full">
               <a href={SUBSCRIPTION_URL} target="_blank" rel="noopener noreferrer">

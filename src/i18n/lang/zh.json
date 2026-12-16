@@ -991,7 +991,13 @@
       }
     },
     "pricing_label": "Plus 月度订阅价格",
-    "per_month": "月",
+    "per_month": "元/月",
+    "offer": {
+      "title": "限时特惠",
+      "first_month": "首月",
+      "original_price": "原价",
+      "renewal": "之后 ¥19.9 / 月"
+    },
     "subscribe": "订阅 Plus",
     "fine_print": "随时取消 · 无隐藏费用",
     "card_benefits": {
