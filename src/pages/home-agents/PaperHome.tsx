@@ -30,7 +30,9 @@ export type PaperCopy = typeof en.paper_home
 
 export function PaperHome({ c, docs, language }: { c: Copy; docs: string; language: string }) {
   const { i18n } = useTranslation()
-  const catalog = useChinaModels(language)
+  const featured = useChinaModels()
+  // Both locales share the logo row. Keep model counts and copy specific to each site.
+  const catalog = language.startsWith('zh') ? featured : null
   const list = catalog?.families
     .slice(0, 3)
     .map(({ label }) => label)
@@ -107,7 +109,7 @@ export function PaperHome({ c, docs, language }: { c: Copy; docs: string; langua
             catalog && '@container md:space-y-[clamp(28px,2.92vw,44px)]'
           )}>
           <Heading tag="AI MODELS" lines={copy.models} modelSection={!!catalog} />
-          <ProviderLogos catalog={catalog} />
+          <ProviderLogos catalog={featured} />
           <div
             className={cn(
               'grid gap-[clamp(14px,1.15vw,22px)] md:grid-cols-3',

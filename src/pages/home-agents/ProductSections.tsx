@@ -10,7 +10,6 @@ import { body, small } from './productStyles'
 export { cardTitle, productContent, small } from './productStyles'
 export const linkLabel =
   'relative after:absolute after:inset-x-0 after:bottom-[0.25em] after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-250 after:ease-out group-hover/link:after:scale-x-100 group-focus-visible/link:after:scale-x-100 group-active/link:after:scale-x-100 motion-reduce:after:transition-none'
-const internationalLogos = ['DeepSeek', 'Qwen', 'Mistral', 'Kimi', 'Ollama', 'GLM', 'Groq']
 export const invert = 'group-data-[dark=true]/site:invert'
 export const label =
   'text-[clamp(11px,.68vw,13px)] font-semibold tracking-[.17em] leading-[1.7] text-[#78746d] group-data-[dark=true]/site:text-[#a3a6b0]'
@@ -77,40 +76,22 @@ export function Heading({
   )
 }
 
-export function ProviderLogos({ catalog }: { catalog: ChinaModels | null }) {
-  if (catalog) {
-    return (
-      <div
-        className={cn(
-          'flex flex-wrap items-center justify-center gap-y-3 md:min-h-[min(4vw,60px)] md:flex-nowrap md:gap-x-[5%]',
-          catalog.families.length > 1 && 'md:justify-between'
-        )}>
-        {catalog.families.map(({ name }) => (
-          <span key={name} className="flex min-w-0 basis-1/4 justify-center md:basis-auto">
-            <img
-              src={paperArt(`${name.toLowerCase()}.svg`)}
-              alt={name}
-              loading="lazy"
-              className={cn(invert, 'h-[clamp(20px,5.7vw,34px)] w-auto object-contain md:h-auto')}
-            />
-          </span>
-        ))}
-      </div>
-    )
-  }
+export function ProviderLogos({ catalog }: { catalog: ChinaModels }) {
   return (
-    <div className="flex min-h-[min(3.13vw,60px)] flex-wrap items-center justify-center gap-x-5 gap-y-2 md:justify-between md:gap-0">
-      {internationalLogos.map((name) => (
-        <img
-          key={name}
-          src={paperArt(`${name.toLowerCase()}.svg`)}
-          alt={name}
-          loading="lazy"
-          className={cn(
-            invert,
-            'h-[clamp(26px,6vw,38px)] w-auto max-w-[30%] object-contain grayscale md:h-auto md:max-w-[12.64%]'
-          )}
-        />
+    <div
+      className={cn(
+        'flex flex-wrap items-center justify-center gap-y-3 md:min-h-[min(4vw,60px)] md:flex-nowrap md:gap-x-[5%]',
+        catalog.families.length > 1 && 'md:justify-between'
+      )}>
+      {catalog.families.map(({ name }) => (
+        <span key={name} className="flex min-w-0 basis-1/4 justify-center md:basis-auto">
+          <img
+            src={paperArt(`${name.toLowerCase()}.svg`)}
+            alt={name}
+            loading="lazy"
+            className={cn(invert, 'h-[clamp(20px,5.7vw,34px)] w-auto object-contain md:h-auto')}
+          />
+        </span>
       ))}
     </div>
   )

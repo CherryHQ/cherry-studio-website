@@ -106,8 +106,8 @@ const modelDemo = [
 ] as const
 
 function Models() {
-  const { language, models, agent, copy } = useMobileData()
-  const catalog = useChinaModels(language)
+  const { models, agent, copy } = useMobileData()
+  const catalog = useChinaModels()
   const timeline = useMobileDemoTimeline(modelDemo)
 
   return (

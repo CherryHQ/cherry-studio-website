@@ -27,12 +27,10 @@ function loadCatalog() {
   return pending
 }
 
-export function useChinaModels(language: string) {
-  const enabled = language.startsWith('zh')
+export function useChinaModels() {
   const [catalog, setCatalog] = useState(snapshot)
   const [order, setOrder] = useState<unknown>()
   useEffect(() => {
-    if (!enabled) return
     let active = true
     loadCatalog().then((value) => {
       if (active) setCatalog(value)
@@ -47,6 +45,6 @@ export function useChinaModels(language: string) {
     return () => {
       active = false
     }
-  }, [enabled])
-  return enabled ? { count: catalog.count, families: featuredChinaModels(catalog, order) } : null
+  }, [])
+  return { count: catalog.count, families: featuredChinaModels(catalog, order) }
 }
