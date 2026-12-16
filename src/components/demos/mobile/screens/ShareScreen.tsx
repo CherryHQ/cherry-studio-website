@@ -1,8 +1,8 @@
-import { Share } from 'lucide-react'
+import { Download, Share } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { MobileScreenShell } from '../MobileScreenShell'
-import { Picker, TopNavBar } from '../primitives/Chrome'
+import { GlassCapsule, TopNavBar } from '../primitives/Chrome'
 import { tone } from '../tokens'
 
 type ShareCopy = {
@@ -14,23 +14,26 @@ type ShareCopy = {
   pack: string
   rows: { category: string; items: string }[]
   picture: string
-  paginated: string
+  save: string
   action: string
 }
 function ShareMenu({ copy }: { copy: ShareCopy }) {
   return (
-    <div className={cn('border-t px-2 pt-4 text-sm', tone.border)}>
-      <div className="mb-5 flex justify-between px-2">
-        <Picker>{copy.picture}</Picker>
-        <Picker>{copy.paginated}</Picker>
-      </div>
-      <div
-        className={cn(
-          'flex h-[52px] items-center justify-center gap-3 rounded-xl text-base font-medium',
-          tone.primary
-        )}>
-        <Share size={20} />
-        {copy.action}
+    <div className="space-y-4 pb-1 text-sm font-medium">
+      <GlassCapsule className="mx-auto w-fit gap-1 p-1">
+        <span className={cn('rounded-full px-4 py-2', tone.secondaryActive, tone.tagBlueText)}>{copy.picture}</span>
+        <span className="px-3">HTML</span>
+        <span className="px-3">Markdown</span>
+      </GlassCapsule>
+      <div className="flex gap-3">
+        <span className={cn('flex h-12 flex-1 items-center justify-center gap-2 rounded-full', tone.secondary)}>
+          <Download size={17} />
+          {copy.save}
+        </span>
+        <span className={cn('flex h-12 flex-1 items-center justify-center gap-2 rounded-full', tone.primary)}>
+          <Share size={17} />
+          {copy.action}
+        </span>
       </div>
     </div>
   )

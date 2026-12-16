@@ -24,10 +24,11 @@ import qwen from '@/assets/images/home/workspace/provider-qwen-logo.svg'
 import dream from '@/assets/images/paintings/dream-stuff.webp'
 import coral from '@/assets/images/paintings/dream-stuff-coral.webp'
 import train from '@/assets/images/paintings/train-window.webp'
-import phoneEn from '@/assets/images/screenshots/mobile/en/iphone-drawing.webp'
-import phoneZh from '@/assets/images/screenshots/mobile/zh/iphone-drawing.webp'
+import PhoneFrame from '@/components/demos/mobile/PhoneFrame'
+import { DrawingScreen } from '@/components/demos/mobile/screens/DrawingScreen'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
+import { useMobileData } from '@/pages/mobile/useMobileCopy'
 import { getEnterprisePortalUrl, trackEnterpriseNavigation } from '@/utils/analytics'
 import { getDocsUrl } from '@/utils/urls'
 import { Compare, type Copy, Library, Research } from './Examples'
@@ -282,6 +283,7 @@ const scene = 'relative aspect-[464/295] overflow-hidden rounded-2xl [container-
 const caption = 'mt-4 flex items-center justify-between text-[17px] font-medium group-hover:text-[#db1533] lg:text-xl'
 
 function Gallery({ copy, language }: PageProps) {
+  const { drawing } = useMobileData()
   return (
     <section className="pt-[70px] lg:pt-28">
       <h2 className={heading}>{copy.more}</h2>
@@ -327,12 +329,9 @@ function Gallery({ copy, language }: PageProps) {
         </Demo>
         <a href="/mobile" className={tile}>
           <div className={cn(scene, 'bg-[#eeeff1] pt-[8%]')}>
-            <img
-              className="mx-auto w-[48%] rounded-[7cqw] border-[1.3cqw] border-[#161616] shadow-xl motion-safe:transition-transform motion-safe:group-hover:-translate-y-2"
-              alt=""
-              loading="lazy"
-              src={language.startsWith('zh') ? phoneZh : phoneEn}
-            />
+            <PhoneFrame className="mx-auto w-[48%] motion-safe:transition-transform motion-safe:group-hover:-translate-y-2">
+              <DrawingScreen {...drawing} />
+            </PhoneFrame>
           </div>
           <span className={caption}>
             {copy.gallery[2]}

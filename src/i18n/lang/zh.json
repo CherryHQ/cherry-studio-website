@@ -421,7 +421,7 @@
       },
       {
         "question": "如何为智能体开启插件和工具？",
-        "answer": "在插件中连接服务并完成授权，再打开智能体编辑页，开启需要的工具并设置审批方式。"
+        "answer": "在插件中连接服务并完成授权，在智能体编辑页选择审批方式。内置工具会根据模型、服务配置和系统权限自动提供。"
       },
       {
         "question": "怎样从已有图片继续创作？",
@@ -460,13 +460,14 @@
       ]
     },
     "drawing": {
-      "title": "我的绘图",
-      "photos": "从系统相册开始",
-      "all": "查看全部",
-      "templates": "从模板创建",
-      "empty": "还没有绘图",
-      "hint": "新建一张，或从上面的相册与模板开始。",
-      "create": "新建绘图"
+      "title": "绘画",
+      "templates": "模板",
+      "all": "全部",
+      "boards": "我的画板",
+      "placeholder": "描述画面，开一个新画板",
+      "journalMeta": "3 次生成 · 12月16日",
+      "poster": "立体海报",
+      "posterMeta": "1 次生成 · 12月14日"
     },
     "templateNames": {
       "train-window": "旅途胶片",
@@ -508,7 +509,9 @@
     "extensions": {
       "custom": "自定义",
       "add": "添加你自己的 MCP 服务器",
-      "builtIn": "内置工具"
+      "builtIn": "内置工具",
+      "ssh": "SSH 连接",
+      "addSsh": "添加 SSH 连接"
     },
     "toolCards": {
       "apps": {
@@ -544,7 +547,7 @@
       "approval": "工具审批",
       "auto": "自动批准",
       "autoDesc": "自动批准原本需要确认的工具操作。",
-      "system": "系统",
+      "system": "系统工具",
       "manage": "管理系统权限",
       "detail": "首次使用时请求必要的系统权限",
       "tools": {
@@ -592,8 +595,13 @@
         }
       ],
       "picture": "图片",
-      "paginated": "分页图片",
-      "action": "分享 1 张图片"
+      "action": "分享",
+      "save": "保存到相册"
+    },
+    "tabs": {
+      "chat": "对话",
+      "agents": "智能体",
+      "more": "更多"
     }
   },
   "workspace_home": {

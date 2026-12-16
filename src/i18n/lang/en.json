@@ -444,7 +444,7 @@
     "switchVersion": "Switch image",
     "assistant": "Cherry Assistant",
     "plugins": "Plugins",
-    "connect": "Connected apps",
+    "connect": "App connections",
     "nav": {
       "overview": "Overview",
       "models": "Models & agents",
@@ -469,7 +469,7 @@
       },
       {
         "question": "How do I enable plugins and tools for an agent?",
-        "answer": "Connect and authorize the service in Plugins. Edit your agent to enable the tools and choose when to ask for approval."
+        "answer": "Connect the service in Plugins and choose an approval mode in the agent editor. Built-in tools depend on the model, configured services and system permissions."
       },
       {
         "question": "How do I edit an existing image?",
@@ -508,13 +508,14 @@
       ]
     },
     "drawing": {
-      "title": "My drawings",
-      "photos": "Start from photos",
-      "all": "See all",
-      "templates": "Create from a template",
-      "empty": "No drawings yet",
-      "hint": "Start with a photo, a template or a blank canvas.",
-      "create": "New drawing"
+      "title": "Drawings",
+      "templates": "Templates",
+      "all": "All",
+      "boards": "My boards",
+      "placeholder": "Describe an image to start a board",
+      "journalMeta": "3 generations · Dec 16",
+      "poster": "3D poster",
+      "posterMeta": "1 generation · Dec 14"
     },
     "templateNames": {
       "train-window": "Travel on film",
@@ -556,7 +557,9 @@
     "extensions": {
       "custom": "Custom",
       "add": "Add your own MCP server",
-      "builtIn": "Built-in tools"
+      "builtIn": "Built-in tools",
+      "ssh": "SSH connections",
+      "addSsh": "Add SSH connection"
     },
     "toolCards": {
       "apps": {
@@ -592,7 +595,7 @@
       "approval": "Tool approval",
       "auto": "Auto-approve",
       "autoDesc": "Automatically approve tools that require confirmation.",
-      "system": "System",
+      "system": "System tools",
       "manage": "Manage system permissions",
       "detail": "Permission requested on first use",
       "tools": {
@@ -644,8 +647,13 @@
         }
       ],
       "picture": "Image",
-      "paginated": "Paginated image",
-      "action": "Share 1 image"
+      "action": "Share",
+      "save": "Save to Photos"
+    },
+    "tabs": {
+      "chat": "Chat",
+      "agents": "Agents",
+      "more": "More"
     }
   },
   "workspace_home": {

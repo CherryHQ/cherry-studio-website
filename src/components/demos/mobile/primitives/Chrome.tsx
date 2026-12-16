@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUp, ChevronDown, Folder, Plus, X } from 'lucide-react'
+import { ArrowLeft, ArrowUp, Folder, Plus, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -54,13 +54,5 @@ export function FloatingComposer({ placeholder, disclaimer }: { placeholder: str
       </GlassCapsule>
       {disclaimer && <p className={cn('mt-1 text-center text-xs', tone.muted)}>{disclaimer}</p>}
     </>
-  )
-}
-export function Picker({ children }: { children: ReactNode }) {
-  return (
-    <span className="flex items-center gap-1">
-      <ChevronDown size={16} />
-      {children}
-    </span>
   )
 }

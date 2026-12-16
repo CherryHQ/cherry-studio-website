@@ -1,38 +1,87 @@
-import { Image, Plus } from 'lucide-react'
+import { ArrowUp, ChevronRight, Ellipsis, Plus, Settings2 } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { MobileScreenShell } from '../MobileScreenShell'
-import { TopNavBar } from '../primitives/Chrome'
+import { BottomTabBar, type DockLabels } from '../primitives/BottomTabBar'
+import { GlassButton, TopNavBar } from '../primitives/Chrome'
 import { tone } from '../tokens'
+
+type Board = { title: string; meta: string; covers: string[] }
+
+function BoardCard({ board }: { board: Board }) {
+  return (
+    <div className="min-w-0">
+      <div className="grid aspect-square grid-flow-col grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-2xl">
+        {board.covers.map((src) => (
+          <img key={src} src={src} className="size-full object-cover first:row-span-2 only:col-span-2" alt="" />
+        ))}
+      </div>
+      <div className="mt-2 flex items-center justify-between gap-1">
+        <span className="truncate text-[15px] font-medium">{board.title}</span>
+        <Ellipsis className="size-4 shrink-0" />
+      </div>
+      <div className={cn('text-xs', tone.muted)}>{board.meta}</div>
+    </div>
+  )
+}
+
+function DrawingComposer({ placeholder }: { placeholder: string }) {
+  return (
+    <div className="flex items-end gap-2">
+      <GlassButton>
+        <Plus size={22} />
+      </GlassButton>
+      <div
+        className={cn(
+          'flex min-h-24 flex-1 flex-col justify-between rounded-3xl border p-2 shadow-sm',
+          tone.card,
+          tone.border
+        )}>
+        <span className={cn('px-2 pt-1 text-[15px]', tone.placeholder)}>{placeholder}</span>
+        <div className="flex items-center justify-between pl-2">
+          <Settings2 size={20} />
+          <span className="grid size-8 place-items-center rounded-full bg-neutral-500 text-white">
+            <ArrowUp size={19} />
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function DrawingScreen({
   copy,
-  templates
+  tabs,
+  templates,
+  boards
 }: {
-  copy: { title: string; photos: string; all: string; templates: string; empty: string; hint: string; create: string }
+  copy: { title: string; all: string; templates: string; boards: string; placeholder: string }
+  tabs: DockLabels
   templates: { src: string }[]
+  boards: Board[]
 }) {
   return (
-    <MobileScreenShell header={<TopNavBar title={copy.title} end={<Plus size={21} />} />}>
-      <div className="mt-6 mb-3 flex items-center justify-between font-semibold">
-        {copy.photos}
-        <span className="text-sm font-normal">{copy.all}</span>
+    <MobileScreenShell
+      header={<TopNavBar title={copy.title} />}
+      bottom={<DrawingComposer placeholder={copy.placeholder} />}
+      tabBar={<BottomTabBar labels={tabs} active="more" />}>
+      <div className="mt-5 mb-3 flex items-center justify-between font-semibold">
+        {copy.templates}
+        <span className={cn('flex items-center gap-1 text-sm font-normal', tone.muted)}>
+          {copy.all}
+          <ChevronRight size={15} />
+        </span>
       </div>
-      <div className={cn('grid size-20 place-items-center rounded-xl', tone.secondary, tone.muted)}>
-        <Image size={24} />
-      </div>
-      <h4 className="mt-7 mb-3 font-semibold">{copy.templates}</h4>
       <div className="flex shrink-0 gap-2 overflow-hidden">
         {templates.map((item) => (
           <img key={item.src} src={item.src} className="h-36 w-[106px] shrink-0 rounded-xl object-cover" alt="" />
         ))}
       </div>
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
-        <span className={cn('mb-2 grid size-14 place-items-center rounded-full', tone.secondary)}>
-          <Image size={25} />
-        </span>
-        <strong className="text-lg">{copy.empty}</strong>
-        <p className={cn('text-sm', tone.muted)}>{copy.hint}</p>
-        <span className={cn('mt-3 rounded-full px-5 py-2', tone.primary)}>{copy.create}</span>
+      <h4 className="mt-7 mb-3 font-semibold">{copy.boards}</h4>
+      <div className="grid grid-cols-2 gap-3">
+        {boards.map((board) => (
+          <BoardCard key={board.title} board={board} />
+        ))}
       </div>
     </MobileScreenShell>
   )

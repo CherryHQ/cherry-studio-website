@@ -9,12 +9,13 @@ type Props = {
   header: ReactNode
   children: ReactNode
   bottom?: ReactNode
+  tabBar?: ReactNode
   sheet?: boolean
   className?: string
 }
 
 /** Keep app content between the two system insets, including when presented as a sheet. */
-export function MobileScreenShell({ panel, header, children, bottom, sheet, className }: Props) {
+export function MobileScreenShell({ panel, header, children, bottom, tabBar, sheet, className }: Props) {
   // The two enlarged tool panels keep native-size buttons for pointer and keyboard input.
   if (panel)
     return (
@@ -47,6 +48,7 @@ export function MobileScreenShell({ panel, header, children, bottom, sheet, clas
         <div className="flex h-14 shrink-0 items-center gap-2">{header}</div>
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">{children}</div>
         {bottom && <div className="shrink-0 pt-3">{bottom}</div>}
+        {tabBar}
       </div>
     </div>
   )

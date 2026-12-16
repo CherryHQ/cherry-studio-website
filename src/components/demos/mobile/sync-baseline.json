@@ -5,7 +5,15 @@
   "syncedAt": "2026-12-16",
   "sharedSources": [
     "packages/design-tokens/src/styles/native.css",
-    "src/frontend/appShell/header/MainHeader/MainHeaderView/MainHeaderView.ios.tsx"
+    "src/frontend/appShell/header/MainHeader/MainHeaderView/MainHeaderView.ios.tsx",
+    "src/app/(drawer)/(content)/(main)/(tabs)/_layout.tsx",
+    "src/frontend/appShell/navigationShell/dockTabs.ts",
+    "src/frontend/appShell/navigationShell/navRouteManifest.ts",
+    "src/frontend/appShell/navigationShell/MainTabsNavigator/MainTabsNavigator.ios.tsx",
+    "src/frontend/appShell/navigationShell/FloatingNavDock.tsx",
+    "src/frontend/appShell/navigationShell/NavRouteHeaderScope.tsx",
+    "src/frontend/appShell/navigationShell/NavIcon.tsx",
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar.ios.tsx"
   ],
   "screens": {
     "chat": {
@@ -19,12 +27,21 @@
     "drawing": {
       "appSources": [
         "src/frontend/features/drawings/DrawingsScreen.tsx",
-        "src/frontend/features/drawings/components/PaintingTemplateStrip.tsx"
+        "src/frontend/features/drawings/components/PaintingTemplateStrip.tsx",
+        "src/frontend/features/drawings/components/PaintingBoardList.tsx",
+        "src/frontend/components/PaintingInput/PaintingInput.tsx",
+        "src/frontend/components/PaintingInput/PaintingWorkspaceEditor.tsx"
       ],
       "syncedAt": "2026-12-16"
     },
     "plugins": {
-      "appSources": ["src/frontend/features/plugin/PluginListScreen.tsx"],
+      "appSources": [
+        "src/frontend/features/plugin/PluginListScreen.tsx",
+        "src/frontend/features/plugin/components/PluginCatalogGroup.tsx",
+        "src/frontend/features/plugin/components/McpServerGroup.tsx",
+        "src/frontend/features/plugin/components/SshConnectionGroup.tsx",
+        "src/frontend/features/plugin/components/BuiltinToolGroup.tsx"
+      ],
       "syncedAt": "2026-12-16"
     },
     "models": {
@@ -37,7 +54,9 @@
     "agent": {
       "appSources": [
         "src/frontend/features/agents/edit/AgentEditScreen.tsx",
-        "src/frontend/components/AgentEditor/components/AgentToolsSection.tsx"
+        "src/frontend/components/AgentEditor/components/AgentToolsSection.tsx",
+        "src/frontend/components/AgentEditor/AgentEditor.tsx",
+        "src/frontend/features/settings/permissions/PermissionsScreen.tsx"
       ],
       "syncedAt": "2026-12-16"
     },
@@ -51,7 +70,8 @@
     "share": {
       "appSources": [
         "src/frontend/features/sharing/ShareScreen.tsx",
-        "src/frontend/features/sharing/components/ShareFormatTabs.tsx"
+        "src/frontend/features/sharing/components/ShareFormatTabs.tsx",
+        "src/frontend/features/sharing/components/DocumentShareSheet.tsx"
       ],
       "syncedAt": "2026-12-16"
     }

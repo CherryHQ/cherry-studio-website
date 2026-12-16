@@ -3,7 +3,7 @@ import { Bell, Calendar, ChevronDown, Globe, HeartPulse, Image, MapPin } from 'l
 import { cn } from '@/lib/utils'
 import { MobileScreenShell } from '../MobileScreenShell'
 import { TopNavBar } from '../primitives/Chrome'
-import { GroupedCard, SettingSwitchRow } from '../primitives/Rows'
+import { CapabilityRow, GroupedCard } from '../primitives/Rows'
 import { tone } from '../tokens'
 
 const icons = { search: Globe, image: Image, calendar: Calendar, reminders: Bell, health: HeartPulse, location: MapPin }
@@ -34,10 +34,10 @@ export function AgentScreen({
         </span>
       </GroupedCard>
       <p className={cn('mt-1 px-2 text-[13px] leading-[18px]', tone.muted)}>{copy.autoDesc}</p>
-      <h4 className="mt-4 mb-2 px-2 font-medium">{copy.system}</h4>
-      <div className="space-y-2">
+      <h4 className="mt-3 mb-1.5 px-2 font-medium">{copy.system}</h4>
+      <div className="space-y-1.5">
         {capabilities.map(({ id, label, permission }, i) => (
-          <SettingSwitchRow
+          <CapabilityRow
             key={id}
             icon={icons[id]}
             label={label}

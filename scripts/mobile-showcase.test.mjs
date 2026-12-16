@@ -24,13 +24,26 @@ for (const [locale, { mobile_showcase: copy }] of Object.entries({ zh, en })) {
       assert.equal(app.request, copy.services[app.id].request)
     }
     assert.deepEqual(data.agent.capabilities.filter((item) => item.permission).map((item) => item.id),
-      ['calendar', 'reminders', 'location', 'health'])
+      ['calendar', 'reminders', 'health', 'location'])
+  })
+
+  test(`${locale} root tabs, boards, plugins and sharing use the compact mobile layout`, () => {
+    for (const screen of [data.chat, data.drawing, data.plugins]) {
+      assert.ok(screen.tabs.chat && screen.tabs.agents && screen.tabs.more)
+    }
+    assert.ok(data.drawing.copy.placeholder && data.drawing.copy.boards)
+    assert.ok(data.drawing.boards.length > 0)
+    assert.equal(data.drawing.boards[0].title, data.board.copy.title)
+    assert.ok(data.plugins.ssh && data.plugins.addSsh)
+    assert.ok(data.share.copy.save && data.share.copy.action)
+    assert.ok(!('paginated' in data.share.copy))
   })
 
   test(`${locale} mobile artwork and service icons exist in the public bundle`, () => {
     const images = [data.board.original, ...data.board.branches, ...data.templates]
+    const covers = data.drawing.boards.flatMap((board) => board.covers)
     const icons = data.plugins.services.map((app) => app.icon)
-    for (const path of [...images.map((image) => image.src), ...icons]) {
+    for (const path of [...images.map((image) => image.src), ...icons, ...covers]) {
       assert.ok(existsSync(new URL(`../public${path}`, import.meta.url)), path)
     }
   })
@@ -44,6 +57,9 @@ test('Mobile model demos use domestic examples for China and retain internationa
 
 test('Every mobile screen has a versioned source mapping', () => {
   assert.match(baseline.appCommit, /^[0-9a-f]{40}$/)
+  for (const source of ['dockTabs.ts', 'navRouteManifest.ts', 'MainTabsNavigator.ios.tsx', 'FloatingNavDock.tsx', 'bottom-tab-bar.ios.tsx']) {
+    assert.ok(baseline.sharedSources.some((path) => path.endsWith('/' + source)), source)
+  }
   for (const screen of ['chat', 'drawing', 'plugins', 'models', 'agent', 'board', 'share']) {
     const mapping = baseline.screens[screen]
     assert.ok(mapping.appSources.length > 0, screen)

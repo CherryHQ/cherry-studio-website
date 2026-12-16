@@ -1,4 +1,4 @@
-import { ChevronRight, Eye, type LucideIcon, Plus } from 'lucide-react'
+import { Check, ChevronRight, Eye, type LucideIcon, Plus } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -20,7 +20,7 @@ export function GroupedCard({ children, className }: { children: ReactNode; clas
 
 export function PluginRow({ icon, name, hint }: { icon: ReactNode; name: string; hint?: string }) {
   return (
-    <div className="flex items-center gap-3 py-2.5">
+    <div className="flex items-center gap-3 py-1.5">
       <span className={cn('grid size-10 shrink-0 place-items-center rounded-[11px] border', tone.border)}>{icon}</span>
       <div className="min-w-0 flex-1">
         <p className="font-medium">{name}</p>
@@ -33,7 +33,7 @@ export function PluginRow({ icon, name, hint }: { icon: ReactNode; name: string;
   )
 }
 
-export function SettingSwitchRow({
+export function CapabilityRow({
   icon: Icon,
   label,
   enabled,
@@ -48,27 +48,19 @@ export function SettingSwitchRow({
 }) {
   return (
     <GroupedCard>
-      <div className="flex items-start gap-3 py-2">
+      <div className="flex items-start gap-3 py-1.5">
         <Icon className="mt-1 size-5 shrink-0" />
         <div className="flex-1">
           <span>{label}</span>
           {detail && <p className={cn('text-xs', tone.muted)}>{detail}</p>}
         </div>
-        <span
-          className={cn(
-            'flex h-[29px] w-[52px] items-center rounded-full p-[2px] motion-safe:transition-colors',
-            enabled ? 'bg-green-500' : tone.secondaryActive
-          )}>
-          <span
-            className={cn(
-              'size-[25px] rounded-full bg-white shadow-sm motion-safe:transition-transform',
-              enabled && 'translate-x-[23px]'
-            )}
-          />
-        </span>
+        <Check
+          size={18}
+          className={cn('mt-1 text-emerald-500 motion-safe:transition-opacity', !enabled && 'opacity-0')}
+        />
       </div>
       {manage && (
-        <div className="flex items-center justify-between py-2 text-sm">
+        <div className="flex items-center justify-between py-1 text-[13px] leading-5">
           {manage}
           <ChevronRight size={15} />
         </div>
