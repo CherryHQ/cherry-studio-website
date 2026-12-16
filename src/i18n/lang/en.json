@@ -358,24 +358,24 @@
     "included": ["Included with Free", "Everything in Free, plus", "Built for organizations"],
     "features": [
       [
-        ["Multi-model chat", "Pick a model or compare responses."],
-        ["Agents and knowledge bases", "Ask questions about your files and pages."],
-        ["Local models", "Run models locally with Ollama."],
-        ["Your own API keys", "Connect your existing model providers."]
+        ["Free usage allowance", "Enough for light office work."],
+        ["Bring your own API keys", "Choose from multiple built-in model providers."],
+        ["Self-hosted remote control", "Run your own Relay server."]
       ],
       [
-        ["Three models in one plan", "Use DeepSeek, Qwen, and GLM without separate provider accounts."],
-        ["Shared monthly allowance", "No rolling windows or daily caps for a limited time."],
-        ["Live usage tracking", "See consumption in the app at published rates."]
+        ["Models selected for value", "Handle over 90% of everyday office tasks."],
+        ["Larger usage allowance", "At list prices, your usage can be worth several times the monthly fee."]
       ],
       [
-        ["Shared workspace", "Share knowledge, assistants, and workflows."],
-        ["Models and keys", "Manage model access for your entire team."],
-        ["Member permissions", "Assign access according to team needs."],
-        ["Usage insights", "Track model usage across the team."]
+        ["Team workspace", "Share knowledge, assistants, and workflows."],
+        ["Models and API keys", "Manage your team’s models and keys in one place."],
+        ["Member permissions", "Assign access according to team needs."]
       ]
     ],
-    "remoteControl": ["Cherry Remote Control", "Control your desktop from your phone across networks."],
+    "remoteControl": [
+      "Cherry Remote Control",
+      "Use your phone to control the desktop app across networks at no extra cost."
+    ],
     "compare": "Compare plans",
     "hide": "Hide comparison",
     "compareLabel": "Compare plans",
