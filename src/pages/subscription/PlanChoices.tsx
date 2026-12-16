@@ -170,6 +170,7 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
                   </div>
                   <p className={cn(muted, 'pt-[.45em] leading-[1.6]')}>{t(`subscription_page.desc.${j}`)}</p>
                   <p className="flex min-h-[5.8em] flex-wrap items-baseline gap-x-2 pt-[1.1em] pb-[.5em]">
+                    {promo && <span className="text-base font-medium">{t('plus_page.offer.first_month')}</span>}
                     <strong
                       className={cn(
                         'font-medium leading-[1.3] tracking-[-.02em]',
@@ -178,10 +179,8 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
                       {prices[j]}
                     </strong>
                     {paid && offer.list && <del className={cn(muted, 'text-[1.2em]')}>{offer.list}</del>}
-                    {j < 2 && (
-                      <span className={cn(muted, 'text-[.94em]')}>
-                        {promo ? t('plus_page.offer.first_month') : t('subscription_page.monthly')}
-                      </span>
+                    {j < 2 && !promo && (
+                      <span className={cn(muted, 'text-[.94em]')}>{t('subscription_page.monthly')}</span>
                     )}
                     {promo && (
                       <span className="ml-1 inline-flex items-center gap-1 self-center rounded-full bg-[#ffe5e7] px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-[#b62843] ring-1 ring-inset ring-[#eb536a]/15 group-data-[dark=true]/site:bg-[#ff657e]/15 group-data-[dark=true]/site:text-[#ff9eaa]">

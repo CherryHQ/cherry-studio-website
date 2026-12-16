@@ -5,7 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_PUBLIC_POSTHOG_KEY?: string
   readonly VITE_PUBLIC_POSTHOG_HOST?: string
   readonly VITE_SUBSCRIPTION_REMOTE_CONTROL_ENABLED?: string
-  readonly VITE_PLUS_OFFER_PREVIEW?: string
   readonly VITE_PLUS_REMOTE_CONTROL_ENABLED?: string
   readonly VITE_FLASH_REMOTE_CONTROL_ENABLED?: string
 }

@@ -947,7 +947,7 @@
     "compare_chatbox": "Cherry Studio vs Chatbox: Which AI Desktop Client Fits You?",
     "compare_deepseek_local": "How to Run DeepSeek Locally with Ollama and Cherry Studio",
     "compare_claude_desktop_app": "Claude Desktop App vs Cherry Studio: Claude and Every Other Model",
-    "plus": "Cherry Plus for China — Everyday work from CNY 19.9/month",
+    "plus": "Cherry Plus for China | CNY 9.9 for your first month",
     "compare_ai_translation": "AI Translation App for Selected Text, Documents and PDFs | Cherry Studio",
     "compare_mcp": "What Is MCP? How to Use MCP Tools in a Desktop AI App | Cherry Studio",
     "compare_ai_knowledge_base": "Build a Local AI Knowledge Base on Your Computer | Cherry Studio",
@@ -979,7 +979,7 @@
     "compare_deepseek_local": "Run DeepSeek-R1 distilled models on your own computer: pick a size for your hardware, pull it with Ollama and chat in Cherry Studio, offline and with your files kept local.",
     "compare_claude_desktop_app": "Compare the Claude desktop app with Cherry Studio: use Claude through your API key or Claude Code subscription, next to GPT, Gemini, DeepSeek and local models.",
     "faq": "Answers about your subscription allowance, cancellations, refunds, and model provider accounts.",
-    "plus": "Cherry Plus for China: one subscription for DeepSeek, Qwen, and GLM at CNY 19.9 per month. Transparent pricing. Cancel anytime.",
+    "plus": "Cherry Plus for China includes DeepSeek, Qwen, and GLM for CNY 9.9 in the first month, then CNY 19.9 per month. Cancel anytime.",
     "compare_ai_translation": "Translate selected text in any app, or drop in images, Word files and PDFs. Pick the translation model yourself: GPT, Claude, Gemini, DeepSeek and more.",
     "compare_mcp": "MCP lets AI call external tools and data. Learn what MCP is and how to add MCP servers in Cherry Studio and hand them to agents.",
     "compare_ai_knowledge_base": "Turn PDFs, Word files, notes and web pages into a knowledge base that answers with sources. Use a local embedding model to keep files on your computer.",
@@ -2123,7 +2123,7 @@
     },
     "cta": {
       "title": "Start with Plus today",
-      "description": "CNY 19.9 per month, with no separate accounts for each model."
+      "description": "{{price}} for your first month, then {{list}}/month. Includes DeepSeek, Qwen and GLM."
     },
     "support": {
       "open": "Contact support",
@@ -2138,7 +2138,6 @@
       "first_month": "First month",
       "original_price": "Original price",
       "renewal": "Then {{list}}/month · Cancel anytime",
-      "description": "{{price}} for your first month, then {{list}}/month. Includes DeepSeek, Qwen and GLM.",
       "ends_on": "Offer ends:",
       "includes": "Included models"
     }
