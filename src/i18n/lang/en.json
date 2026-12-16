@@ -1013,7 +1013,7 @@
     },
     "peak": {
       "title": "DeepSeek peak and off-peak hours",
-      "description": "DeepSeek V4.1 Flash 1214 and 1017 rates depend on the time of use. Peak hours are Monday through Friday, 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese public holidays. Off-peak rates apply at all other times, on weekends, and throughout Chinese public holidays. Qwen and GLM do not have peak and off-peak rates."
+      "description": "DeepSeek V4.1 Flash 1214 rates depend on the time of use. Peak hours are Monday through Friday, 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese public holidays. Off-peak rates apply at all other times, on weekends, and throughout Chinese public holidays. Qwen and GLM do not have peak and off-peak rates."
     },
     "faq": {
       "title": "Questions about your subscription",
