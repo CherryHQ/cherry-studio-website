@@ -2137,7 +2137,8 @@
       "title": "Limited-time offer",
       "first_month": "First month",
       "original_price": "Original price",
-      "renewal": "Then CNY 19.9 / month",
+      "renewal": "Then {{list}}/month · Cancel anytime",
+      "description": "{{price}} for your first month, then {{list}}/month. Includes DeepSeek, Qwen and GLM.",
       "ends_on": "Offer ends:",
       "includes": "Included models"
     }

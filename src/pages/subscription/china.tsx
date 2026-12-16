@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
+import { isPreviewEnvironment } from '@/utils/urls'
 import { content, useSubscriptionCopy } from './SectionHeading'
 import SubscriptionLayout from './SubscriptionLayout'
 import UsageSection, { type ModelRate } from './UsageSection'
 
 const SUBSCRIPTION_URL = 'https://cloud.cherryai.com.cn/account/plans'
+const monthlyPrice = '¥19.9'
 const deepSeekLimits = [
   { model: 'DeepSeek V4.1 Flash 1214', amount: 20 },
   { model: 'DeepSeek V4.1 Flash 1017', amount: 80 }
@@ -43,12 +45,20 @@ function usePlusUsage() {
 export default function ChinaPricingPage() {
   const { t } = useSubscriptionCopy()
   const usage = usePlusUsage()
+  const { search } = useLocation()
+  // Opt in on LAN preview builds. A query string alone cannot change the live site's price.
+  const preview = isPreviewEnvironment() || import.meta.env.VITE_PLUS_OFFER_PREVIEW === 'true'
+  const firstMonthPrice = preview && new URLSearchParams(search).get('promo') === '1' ? '¥9.9' : undefined
   usePageMeta('plus')
   return (
     <SubscriptionLayout
-      offer={{ variant: 'plus', price: '¥19.9', url: SUBSCRIPTION_URL }}
+      offer={{ variant: 'plus', price: monthlyPrice, firstMonthPrice, url: SUBSCRIPTION_URL }}
       {...usage}
-      ctaText={t('plus_page.cta.description')}
+      ctaText={
+        firstMonthPrice
+          ? t('plus_page.offer.description', { price: firstMonthPrice, list: monthlyPrice })
+          : t('plus_page.cta.description')
+      }
     />
   )
 }

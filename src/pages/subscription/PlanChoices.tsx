@@ -1,3 +1,4 @@
+import { Zap } from 'lucide-react'
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
@@ -21,6 +22,7 @@ export interface Offer {
   variant: SubscriptionPlanKey
   url: string
   price: string
+  firstMonthPrice?: string
   list?: string
 }
 
@@ -106,10 +108,16 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
   ]
   const notes = [
     t('subscription_page.meta.0'),
-    t(offer.variant === 'plus' ? 'plus_page.fine_print' : 'pricing.cancel_note'),
+    offer.firstMonthPrice
+      ? t('plus_page.offer.renewal', { list: offer.price })
+      : t(offer.variant === 'plus' ? 'plus_page.fine_print' : 'pricing.cancel_note'),
     t('subscription_page.meta.1')
   ]
-  const prices = [offer.variant === 'plus' ? '¥0' : '$0', offer.price, t('subscription_page.quote')]
+  const prices = [
+    offer.variant === 'plus' ? '¥0' : '$0',
+    offer.firstMonthPrice ?? offer.price,
+    t('subscription_page.quote')
+  ]
   return (
     <>
       <section
@@ -132,6 +140,7 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
           <div className="mx-auto mt-[clamp(40px,4.8vw,92px)] grid max-w-[530px] gap-[clamp(16px,1.15vw,22px)] lg:max-w-none lg:grid-cols-3 lg:grid-rows-[repeat(6,auto)_1fr] lg:gap-y-0">
             {[freeIcon, plusIcon, enterpriseIcon].map((icon, j) => {
               const paid = j === 1
+              const promo = paid && offer.firstMonthPrice
               const features = t(`subscription_page.features.${j}`, { returnObjects: true }) as [string, string][]
               return (
                 <article
@@ -169,7 +178,17 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
                       {prices[j]}
                     </strong>
                     {paid && offer.list && <del className={cn(muted, 'text-[1.2em]')}>{offer.list}</del>}
-                    {j < 2 && <span className={cn(muted, 'text-[.94em]')}>{t('subscription_page.monthly')}</span>}
+                    {j < 2 && (
+                      <span className={cn(muted, 'text-[.94em]')}>
+                        {promo ? t('plus_page.offer.first_month') : t('subscription_page.monthly')}
+                      </span>
+                    )}
+                    {promo && (
+                      <span className="ml-1 inline-flex items-center gap-1 self-center rounded-full bg-[#ffe5e7] px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-[#b62843] ring-1 ring-inset ring-[#eb536a]/15 group-data-[dark=true]/site:bg-[#ff657e]/15 group-data-[dark=true]/site:text-[#ff9eaa]">
+                        <Zap aria-hidden="true" className="size-3.5 fill-current" />
+                        {t('plus_page.offer.title')}
+                      </span>
+                    )}
                   </p>
                   <p className={cn(muted, 'text-[clamp(13px,.76vw,15px)] leading-[1.6]')}>{notes[j]}</p>
                   <div className="grid pt-[1.45em] pb-[1.65em]">
