@@ -972,7 +972,14 @@
       }
     },
     "pricing_label": "Plus monthly subscription for China",
-    "per_month": "month",
+    "per_month": "CNY/month",
+    "offer": {
+      "title": "Limited-time offer",
+      "first_month": "First month",
+      "original_price": "Original price",
+      "renewal": "Then CNY 19.9 / month",
+      "ends_on": "Offer ends:"
+    },
     "subscribe": "Subscribe to Plus",
     "fine_print": "Cancel anytime · No hidden fees",
     "card_benefits": {
