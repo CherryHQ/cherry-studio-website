@@ -1,0 +1,59 @@
+{
+  "appRepo": "CherryHQ/cherry-studio-app",
+  "appVersion": "0.7.1",
+  "appCommit": "bcdb9e856516d0814f65ff4d1d34e3d91ee17af6",
+  "syncedAt": "2026-12-16",
+  "sharedSources": [
+    "packages/design-tokens/src/styles/native.css",
+    "src/frontend/appShell/header/MainHeader/MainHeaderView/MainHeaderView.ios.tsx"
+  ],
+  "screens": {
+    "chat": {
+      "appSources": [
+        "src/frontend/features/chat/ChatScreen.tsx",
+        "src/frontend/features/chat/components/ChatHeader.tsx",
+        "src/frontend/features/chat/components/ChatInput/ChatInputSurface.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "drawing": {
+      "appSources": [
+        "src/frontend/features/drawings/DrawingsScreen.tsx",
+        "src/frontend/features/drawings/components/PaintingTemplateStrip.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "plugins": {
+      "appSources": ["src/frontend/features/plugin/PluginListScreen.tsx"],
+      "syncedAt": "2026-12-16"
+    },
+    "models": {
+      "appSources": [
+        "src/frontend/features/settings/provider/detail/components/ProviderModelList.tsx",
+        "src/frontend/features/settings/provider/models/components/ProviderModelRow.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "agent": {
+      "appSources": [
+        "src/frontend/features/agents/edit/AgentEditScreen.tsx",
+        "src/frontend/components/AgentEditor/components/AgentToolsSection.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "board": {
+      "appSources": [
+        "src/frontend/features/paintings/components/PaintingBoardOverview.tsx",
+        "src/frontend/features/paintings/components/PaintingBoardWorkspace.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "share": {
+      "appSources": [
+        "src/frontend/features/sharing/ShareScreen.tsx",
+        "src/frontend/features/sharing/components/ShareFormatTabs.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    }
+  }
+}

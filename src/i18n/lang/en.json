@@ -416,168 +416,237 @@
     "chip": "Personal"
   },
   "mobile_showcase": {
-    "nav": ["Overview", "Models & agents", "Tools", "Canvas", "Templates", "Sharing", "FAQ"],
     "get": "Get mobile",
     "docs": "Read the docs",
-    "scan": "Scan to download",
-    "intro": "Switch models, work with files, create images, and run tasks on your computer from your phone or tablet.",
-    "explore": "Explore features",
     "hero": "Your AI workspace,\nin your pocket",
-    "work": "From a question to a plan",
-    "tabs": ["Packing list", "Preview HTML", "Organize files"],
-    "captions": [
-      "Ask your agent for a weekend packing list. Preview the checklist and share it with your travel companions.",
-      "Ask your agent for an HTML travel guide. Open it in your chat and check your packing list before you leave.",
-      "Keep your itinerary, tickets, and photos in one folder so they’re easy to find on the go."
-    ],
-    "remote": "Keep your computer working while you’re out",
-    "remoteDesc": "Pair Cherry Studio on your desktop with your phone. Assign tasks, follow progress, and approve actions from your phone.",
-    "remoteLink": "Learn how to pair",
-    "device": "My MacBook Pro",
-    "connected": "Connected",
-    "request": "Summarize this week’s research in a report.",
-    "permission": "Allow writing to this file?",
-    "report": "Weekly research.md",
-    "deny": "Deny",
-    "allow": "Allow",
-    "approved": "Write approved",
-    "denied": "Write canceled",
-    "reset": "Replay demo",
-    "stack": "Make your agent work your way",
+    "desktop": "Explore desktop",
     "models": "Choose a model.\nSet up your agent.",
-    "playModels": "Play model and agent setup demo",
-    "pauseModels": "Pause model and agent setup demo",
     "modelsDesc": "Pick the right chat or image model for each task. Give your agent the tools you use and decide which actions need your approval.",
     "tools": "Bring your apps\ninto the chat.",
     "toolsDesc": "Ask your agent for directions, read documents or catch up on a GitHub project. Connect the services you need and approve each request as it comes in.",
-    "draw": "One idea, many directions",
-    "drawDesc": "Start with a prompt or reference image. Mark what you want to change and keep every version on the canvas.",
-    "art": ["Travel on film", "Sports collage", "Light trails", "3D poster"],
-    "tablet": "Zoom in on every detail",
-    "tabletDesc": "Browse drawing templates on iPad. Preview the image and prompt, then try the style for yourself.",
-    "faq": "Common questions",
-    "questions": [
-      "Can I import models from the desktop app?",
-      "Which devices are supported?",
-      "Do I need my own API key?",
-      "How do I enable plugins and tools for an agent?",
-      "How do I edit an existing image?",
-      "Where can I find attachments and generated images?",
-      "How can I share a chat as an image or a document?"
-    ],
-    "answers": [
-      "Yes. Pair your device with the desktop app to import supported provider settings and models. Pairing leaves chat history on the original device.",
-      "The app supports iPhone, iPad and Android devices. Choose your device on the download page for installation options.",
-      "It depends on the provider. Sign in with a supported account or enter your provider’s API key in model settings.",
-      "Connect and authorize the service in Plugins. Edit your agent to enable the tools and choose when to ask for approval.",
-      "Select the image on the canvas, choose a model that can edit images and describe the changes. The new version branches off the original.",
-      "Open the file library and filter by file type, or return to the original chat.",
-      "Tap Share, select messages and preview the result before saving or sharing. Use images for short excerpts and HTML or Markdown for full text or code."
-    ],
-    "end": "Take Cherry Studio with you.",
-    "platforms": "Available on iOS and Android.",
-    "menu": "Toggle navigation",
-    "zoom": "Enlarge",
-    "close": "Close",
-    "back": "Back to top",
-    "short": "Get app",
-    "assistant": "Cherry Assistant",
-    "deskNav": ["Work", "Chats", "Files", "Settings"],
-    "taskName": "Weekly research",
-    "steps": ["Read the research notes", "Summarize findings and next steps", "Prepare a Markdown report"],
-    "pending": "Waiting for approval",
-    "demo": "Desktop link demo",
-    "chatPlaceholder": "Chat with Cherry Studio",
-    "desktop": "Explore desktop",
     "canvas": "One scene,\ndifferent light.",
     "canvasDesc": "Start with a prompt and edit on the canvas. Keep the original as you try a warm lamp or a snowy view outside the window.",
     "templates": "Start with a style\nyou love.",
     "templatesDesc": "Try your own prompt with film portraits, sports posters and light trail photography.",
     "sharing": "Turn a chat into\na checklist.",
     "sharingDesc": "Select messages, preview an image or document and share it with your travel companions. Find attachments and generated images in your file library.",
+    "faq": "Common questions",
     "faqDesc": "Installation, pairing, models and file sharing.",
+    "end": "Take Cherry Studio with you.",
+    "platforms": "Available on iOS and Android.",
     "github": "View GitHub",
-    "about": "Cherry Studio is a cross-platform AI client that makes everyday AI tools accessible to more people.",
-    "friends": "Partners",
-    "subscription": "Subscription FAQ",
-    "terms": "Terms of use",
-    "privacy": "Privacy policy",
-    "prompt": "Paint a cherry-red cabin by a lake. Mountains in the distance, wildflowers in morning light and a path to the water. A watercolor travel poster on textured paper, no text.",
-    "drawHint": "Describe an image to create or edit",
-    "chatHint": "Message Cherry Studio",
-    "chatQuery": "I have a free afternoon. Give me three creative projects I could finish today.",
-    "time": "Took 7 seconds",
-    "ideas": ["Make a mini zine", "Record an audio diary", "Design a board game"],
-    "ideasDesc": [
-      "Fold paper into eight pages. Add sketches or a short story.",
-      "Record street sounds and add a note to your future self.",
-      "Draw a board, use coins as pieces and test the rules with a friend."
-    ],
-    "plugins": "Plugins",
-    "pluginsDesc": "Connect services to use their tools and data in your chats.",
-    "apps": ["GitHub", "Amap", "Lark", "DingTalk", "Notion"],
-    "appHints": [
-      "Browse code, issues and pull requests.",
-      "Find places, routes and forecasts.",
-      "Access docs, tables, tasks and events.",
-      "Read shared team documents.",
-      "Find notes and update pages."
-    ],
-    "settings": "Setup",
-    "model": "Models",
-    "find": "Find models",
-    "mine": "My models",
-    "filters": ["All", "Chat", "Image"],
-    "groups": ["Agent chat models", "Image models"],
-    "agent": "Edit agent",
-    "approval": "Tool approval",
-    "auto": "Auto-approve",
-    "autoDesc": "Automatically approve tools that require confirmation.",
-    "system": "System",
-    "switches": ["Web search", "Image generation", "Calendar", "Reminders", "Location"],
-    "connect": "Connected apps",
-    "connectHints": [
-      "Follow code, issues and PRs",
-      "Find places, routes and forecasts",
-      "Access docs, tables and tasks"
-    ],
-    "permissionPrompts": [
-      "Read issues from this GitHub repository?",
-      "Look up this route?",
-      "Read this Lark document?"
-    ],
-    "samples": ["CherryHQ / cherry-studio-app", "Hangzhou East → West Lake", "Weekly project report"],
+    "zoom": "Enlarge",
+    "close": "Close",
+    "deny": "Deny",
     "allowOnce": "Allow once",
-    "outcomes": ["Request declined", "Request approved"],
+    "reset": "Replay demo",
     "demoLabel": "Tool approval demo",
-    "cards": ["Connect apps", "Review each action"],
-    "cardHints": [
-      "Find your services in Plugins and follow the prompts to authorize them.",
-      "Review the request before granting access."
-    ],
-    "board": "Reading journal cover",
-    "nodes": "3 nodes",
-    "versions": ["Afternoon sun", "Evening glow", "Snow outside"],
     "switchVersion": "Switch image",
-    "newScene": "Describe a new scene",
-    "shareTitle": "Share preview",
-    "tripQuery": "Make a weekend trip checklist with a to-do list and things to pack.",
-    "tripTitle": "Weekend trip checklist",
-    "before": "Before leaving",
-    "pack": "Packing list",
-    "checklist": [
-      "Check the forecast for rain.",
-      "Check routes and opening hours.",
-      "Charge your phone and power bank."
+    "assistant": "Cherry Assistant",
+    "plugins": "Plugins",
+    "connect": "Connected apps",
+    "nav": {
+      "overview": "Overview",
+      "models": "Models & agents",
+      "tools": "Tools",
+      "canvas": "Canvas",
+      "templates": "Templates",
+      "sharing": "Sharing",
+      "faq": "FAQ"
+    },
+    "faqs": [
+      {
+        "question": "Can I import models from the desktop app?",
+        "answer": "Yes. Pair your device with the desktop app to import supported provider settings and models. Pairing leaves chat history on the original device."
+      },
+      {
+        "question": "Which devices are supported?",
+        "answer": "The app supports iPhone, iPad and Android devices. Choose your device on the download page for installation options."
+      },
+      {
+        "question": "Do I need my own API key?",
+        "answer": "It depends on the provider. Sign in with a supported account or enter your provider’s API key in model settings."
+      },
+      {
+        "question": "How do I enable plugins and tools for an agent?",
+        "answer": "Connect and authorize the service in Plugins. Edit your agent to enable the tools and choose when to ask for approval."
+      },
+      {
+        "question": "How do I edit an existing image?",
+        "answer": "Select the image on the canvas, choose a model that can edit images and describe the changes. The new version branches off the original."
+      },
+      {
+        "question": "Where can I find attachments and generated images?",
+        "answer": "Open the file library and filter by file type, or return to the original chat."
+      },
+      {
+        "question": "How can I share a chat as an image or a document?",
+        "answer": "Tap Share, select messages and preview the result before saving or sharing. Use images for short excerpts and HTML or Markdown for full text or code."
+      }
     ],
-    "table": [
-      ["Category", "Items"],
-      ["Documents", "ID, tickets"],
-      ["Essentials", "Water, tissues, umbrella"],
-      ["Electronics", "Phone, charger, cable"]
-    ],
-    "picture": "Image",
-    "shareOne": "Share 1 image"
+    "play": "Play demo",
+    "pause": "Pause demo",
+    "step": "Next step",
+    "chat": {
+      "prompt": "I have a free afternoon. Give me three creative projects I could finish today.",
+      "time": "Took 7 seconds",
+      "placeholder": "Message Cherry Studio",
+      "disclaimer": "AI-generated content. Verify important details.",
+      "ideas": [
+        {
+          "title": "Make a mini zine",
+          "body": "Fold paper into eight pages. Add sketches or a short story."
+        },
+        {
+          "title": "Record an audio diary",
+          "body": "Record street sounds and add a note to your future self."
+        },
+        {
+          "title": "Design a board game",
+          "body": "Draw a board, use coins as pieces and test the rules with a friend."
+        }
+      ]
+    },
+    "drawing": {
+      "title": "My drawings",
+      "photos": "Start from photos",
+      "all": "See all",
+      "templates": "Create from a template",
+      "empty": "No drawings yet",
+      "hint": "Start with a photo, a template or a blank canvas.",
+      "create": "New drawing"
+    },
+    "templateNames": {
+      "train-window": "Travel on film",
+      "tennis-collage": "Sports collage",
+      "light-trails": "Light trails",
+      "dream-stuff-coral": "3D poster"
+    },
+    "services": {
+      "github": {
+        "name": "GitHub",
+        "hint": "Browse code, issues and pull requests.",
+        "detail": "Follow code, issues and PRs",
+        "request": "Read issues from this GitHub repository?",
+        "sample": "CherryHQ / cherry-studio-app"
+      },
+      "amap": {
+        "name": "Amap",
+        "hint": "Find places, routes and forecasts.",
+        "detail": "Find places, routes and forecasts",
+        "request": "Look up this route?",
+        "sample": "Hangzhou East → West Lake"
+      },
+      "lark": {
+        "name": "Lark",
+        "hint": "Access docs, tables, tasks and events.",
+        "detail": "Access docs, tables and tasks",
+        "request": "Read this Lark document?",
+        "sample": "Weekly project report"
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "hint": "Read shared team documents."
+      },
+      "notion": {
+        "name": "Notion",
+        "hint": "Find notes and update pages."
+      }
+    },
+    "extensions": {
+      "custom": "Custom",
+      "add": "Add your own MCP server",
+      "builtIn": "Built-in tools"
+    },
+    "toolCards": {
+      "apps": {
+        "title": "Connect apps",
+        "hint": "Find your services in Plugins and follow the prompts to authorize them."
+      },
+      "approval": {
+        "title": "Review each action",
+        "hint": "Review the request before granting access."
+      }
+    },
+    "outcomes": {
+      "denied": "Request declined",
+      "allowed": "Request approved"
+    },
+    "modelList": {
+      "settings": "Setup",
+      "model": "Models",
+      "find": "Find models",
+      "mine": "My models",
+      "filters": {
+        "all": "All",
+        "chat": "Chat",
+        "image": "Image"
+      },
+      "groups": {
+        "chat": "Agent chat models",
+        "image": "Image models"
+      }
+    },
+    "permissions": {
+      "agent": "Edit agent",
+      "approval": "Tool approval",
+      "auto": "Auto-approve",
+      "autoDesc": "Automatically approve tools that require confirmation.",
+      "system": "System",
+      "manage": "Manage system permissions",
+      "detail": "Permission requested on first use",
+      "tools": {
+        "search": "Web search",
+        "image": "Image generation",
+        "calendar": "Calendar",
+        "reminders": "Reminders",
+        "location": "Location",
+        "health": "Health"
+      }
+    },
+    "painting": {
+      "title": "Reading journal cover",
+      "nodes": "3 nodes",
+      "versions": {
+        "original": "Afternoon sun",
+        "evening": "Evening glow",
+        "snow": "Snow outside"
+      },
+      "placeholder": "Describe a new scene"
+    },
+    "share": {
+      "title": "Share preview",
+      "query": "Make a weekend trip checklist with a to-do list and things to pack.",
+      "heading": "Weekend trip checklist",
+      "before": "Before leaving",
+      "checklist": [
+        "Check the forecast for rain.",
+        "Check routes and opening hours.",
+        "Charge your phone and power bank."
+      ],
+      "pack": "Packing list",
+      "rows": [
+        {
+          "category": "Category",
+          "items": "Items"
+        },
+        {
+          "category": "Documents",
+          "items": "ID, tickets"
+        },
+        {
+          "category": "Essentials",
+          "items": "Water, tissues, umbrella"
+        },
+        {
+          "category": "Electronics",
+          "items": "Phone, charger, cable"
+        }
+      ],
+      "picture": "Image",
+      "paginated": "Paginated image",
+      "action": "Share 1 image"
+    }
   },
   "workspace_home": {
     "hero": {

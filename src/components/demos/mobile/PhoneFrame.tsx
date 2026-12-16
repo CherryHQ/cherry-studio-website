@@ -1,117 +1,59 @@
-import { RotateCcw } from 'lucide-react'
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/lib/utils'
+import { tone } from './tokens'
 
-/** iPhone 15 Pro logical size; screens are laid out in these points and scaled to the frame width. */
 export const SCREEN_WIDTH = 393
 export const SCREEN_HEIGHT = 852
 export const STATUS_BAR_HEIGHT = 54
 export const HOME_INSET = 34
 
-interface PhoneFrameProps {
-  children: ReactNode
-  /** Rendered above the screen content and below the status bar, e.g. a sheet with its scrim. */
-  overlay?: ReactNode
-  className?: string
-  screenClassName?: string
-  /** `light` draws white status bar glyphs for a dark screen such as the camera. */
-  statusBar?: 'auto' | 'light'
-  onReplay?: () => void
-  /** Hide the replay row, for placements that replay on their own. */
-  bare?: boolean
-}
-
-/**
- * An iPhone bezel whose screen is a 393×852pt canvas scaled to fit, so the app's real point sizes
- * (16pt body, 44pt controls) keep their proportions. Children fill the whole screen under the status bar.
- */
-export default function PhoneFrame({
-  children,
-  overlay,
-  className,
-  screenClassName,
-  statusBar = 'auto',
-  onReplay,
-  bare
-}: PhoneFrameProps) {
-  const { t } = useTranslation()
-  const screen = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(0.76)
-
+/** Decorative 393 × 852 pt viewport. Scale the entire bezel, including radii and safe areas. */
+export default function PhoneFrame({ children, className }: { children: ReactNode; className: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  const bezel = 13
+  const width = SCREEN_WIDTH + 2 * bezel
+  const height = SCREEN_HEIGHT + 2 * bezel
   useLayoutEffect(() => {
-    const node = screen.current
+    const node = ref.current
     if (!node) return
-    const observer = new ResizeObserver(() => setScale(node.clientWidth / SCREEN_WIDTH))
-    observer.observe(node)
-    return () => observer.disconnect()
+    const resize = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / width))
+    setScale(node.getBoundingClientRect().width / width)
+    resize.observe(node)
+    return () => resize.disconnect()
   }, [])
-
-  return (
-    // A set width, not w-full: placed in a flex row the frame would otherwise shrink to its caption's width.
-    <figure className={cn('mx-auto w-[320px] max-w-full min-w-0 lg:w-[350px] 2xl:w-[390px]', className)}>
-      <div className="relative w-full rounded-[52px] p-[10px] bg-[linear-gradient(150deg,#3a3a3e_0%,#1b1b1d_38%,#141416_62%,#2e2e32_100%)] shadow-[0_0_0_1px_rgb(0_0_0/0.35),0_30px_60px_-30px_rgb(0_0_0/0.65)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.22),0_0_90px_-12px_rgb(255_255_255/0.14),0_40px_80px_-30px_rgb(0_0_0/0.9)]">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[3px] rounded-[49px] border border-white/[0.12] dark:border-white/[0.18]"
-        />
-        <div
-          ref={screen}
-          className="relative aspect-[393/852] w-full overflow-hidden rounded-[42px] bg-black ring-1 ring-white/[0.08]">
-          <div
-            style={{ width: SCREEN_WIDTH, height: SCREEN_HEIGHT, transform: `scale(${scale})` }}
-            className={cn(
-              'absolute top-0 left-0 origin-top-left overflow-hidden bg-[#f9f9f9] text-[16px] leading-6 text-[#171717] antialiased [font-family:var(--site-font-zh),-apple-system,BlinkMacSystemFont,"SF_Pro_Text","Segoe_UI",Roboto,"PingFang_SC","Noto_Sans_SC",sans-serif] dark:bg-black dark:text-[#ededed]',
-              screenClassName
-            )}>
-            <div className="absolute inset-0">{children}</div>
-            {overlay}
-            <StatusBar light={statusBar === 'light'} />
-            <span
-              aria-hidden="true"
-              className={cn(
-                'pointer-events-none absolute bottom-2 left-1/2 z-50 h-[5px] w-[139px] -translate-x-1/2 rounded-full',
-                statusBar === 'light' ? 'bg-white' : 'bg-black dark:bg-white'
-              )}
-            />
-          </div>
-        </div>
-      </div>
-      {!bare && onReplay && (
-        <figcaption className="mt-3 flex items-center justify-end gap-3 px-1 text-xs text-muted-foreground">
-          <button
-            type="button"
-            onClick={onReplay}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-sm whitespace-nowrap hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-            <RotateCcw className="size-3" aria-hidden="true" />
-            {t('demos.replay')}
-          </button>
-        </figcaption>
-      )}
-    </figure>
-  )
-}
-
-/** iOS status bar: time left of the Dynamic Island, signal, Wi-Fi and battery to its right. */
-function StatusBar({ light }: { light: boolean }) {
   return (
     <div
+      ref={ref}
       aria-hidden="true"
-      className={cn(
-        'pointer-events-none absolute inset-x-0 top-0 z-50 flex h-[54px] items-center justify-between',
-        light ? 'text-white' : 'text-black dark:text-white'
-      )}>
-      <span className="w-[133px] pt-1 text-center text-[17px] leading-none font-semibold tracking-[-0.02em] tabular-nums">
-        9:41
-      </span>
-      <span className="absolute top-[11px] left-1/2 h-[37px] w-[126px] -translate-x-1/2 rounded-full bg-black" />
-      <PhoneStatusIcons />
+      style={{ aspectRatio: width / height }}
+      className={cn('relative shrink-0 select-none', className)}>
+      <div
+        style={{ width, height, padding: bezel - 3, transform: `scale(${scale})` }}
+        className="absolute left-0 top-0 origin-top-left rounded-[67px] border-[3px] border-[#929194] bg-[#111113] text-left shadow-[0_18px_46px_#1c172b2b]">
+        <div
+          className={cn(
+            'relative size-full overflow-hidden rounded-[54px] text-[16px] leading-6 antialiased [font-family:var(--site-font-zh),system-ui,sans-serif]',
+            tone.background,
+            tone.foreground
+          )}>
+          {children}
+          <div
+            style={{ height: STATUS_BAR_HEIGHT }}
+            className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between">
+            <span className="w-[133px] pt-1 text-center text-[17px] font-semibold tabular-nums">9:41</span>
+            <span className="absolute top-[11px] left-1/2 h-[37px] w-[126px] -translate-x-1/2 rounded-full bg-black" />
+            <PhoneStatusIcons />
+          </div>
+          <span className="pointer-events-none absolute bottom-2 left-1/2 h-[5px] w-[139px] -translate-x-1/2 rounded-full bg-current" />
+        </div>
+      </div>
     </div>
   )
 }
 
-export function PhoneStatusIcons() {
+function PhoneStatusIcons() {
   return (
     <span className="flex w-[133px] items-center justify-center gap-[6px] pt-1">
       <svg viewBox="0 0 18 12" className="h-[11px] w-[17px]" fill="currentColor">

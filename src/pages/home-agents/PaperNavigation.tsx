@@ -47,9 +47,7 @@ export function PaperNavigation({ language, c, dark, toggle, mobile, mainId, onS
       enterpriseHref={getEnterprisePortalUrl(language)}
       onEnterpriseClick={() => trackEnterpriseNavigation('header', language)}
       downloadHref={mobile ? mobileDownload : undefined}
-      sections={
-        mobile ? mobileAnchors.map((id, index) => ({ href: `#${id}`, label: mobile_showcase.nav[index] })) : undefined
-      }
+      sections={mobile ? mobileAnchors.map((id) => ({ href: `#${id}`, label: mobile_showcase.nav[id] })) : undefined}
     />
   )
 }
