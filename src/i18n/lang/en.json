@@ -366,8 +366,7 @@
       [
         ["Three models in one plan", "Use DeepSeek, Qwen, and GLM without separate provider accounts."],
         ["Shared monthly allowance", "No rolling windows or daily caps for a limited time."],
-        ["Live usage tracking", "See consumption in the app at published rates."],
-        ["Cherry Remote Control", "Control your desktop from your phone across networks."]
+        ["Live usage tracking", "See consumption in the app at published rates."]
       ],
       [
         ["Shared workspace", "Share knowledge, assistants, and workflows."],
@@ -376,6 +375,7 @@
         ["Usage insights", "Track model usage across the team."]
       ]
     ],
+    "remoteControl": ["Cherry Remote Control", "Control your desktop from your phone across networks."],
     "compare": "Compare plans",
     "hide": "Hide comparison",
     "compareLabel": "Compare plans",

@@ -141,7 +141,11 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
             {[freeIcon, plusIcon, enterpriseIcon].map((icon, j) => {
               const paid = j === 1
               const promo = paid && offer.firstMonthPrice
-              const features = t(`subscription_page.features.${j}`, { returnObjects: true }) as [string, string][]
+              const included = t(`subscription_page.features.${j}`, { returnObjects: true }) as [string, string][]
+              const features =
+                paid && remote
+                  ? [...included, t('subscription_page.remoteControl', { returnObjects: true }) as [string, string]]
+                  : included
               return (
                 <article
                   key={names[j]}
@@ -217,23 +221,19 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
                     {t(`subscription_page.included.${j}`)}
                   </p>
                   <ul className="grid content-start gap-[1.05em] pt-[1.05em]">
-                    {features.map(([label, detail], i) =>
-                      paid && i === 3 && !remote ? null : (
-                        <li key={label} className="flex gap-[.625em]">
-                          <img
-                            alt=""
-                            src={checkIcon}
-                            className={cn(invert, 'mt-[.22em] size-[1em] shrink-0 self-start')}
-                          />
-                          <div>
-                            <h3 className="font-medium leading-[1.48]">{label}</h3>
-                            <p className={cn(muted, 'mt-[.2em] text-[clamp(13px,.76vw,15px)] leading-[1.6]')}>
-                              {detail}
-                            </p>
-                          </div>
-                        </li>
-                      )
-                    )}
+                    {features.map(([label, detail]) => (
+                      <li key={label} className="flex gap-[.625em]">
+                        <img
+                          alt=""
+                          src={checkIcon}
+                          className={cn(invert, 'mt-[.22em] size-[1em] shrink-0 self-start')}
+                        />
+                        <div>
+                          <h3 className="font-medium leading-[1.48]">{label}</h3>
+                          <p className={cn(muted, 'mt-[.2em] text-[clamp(13px,.76vw,15px)] leading-[1.6]')}>{detail}</p>
+                        </div>
+                      </li>
+                    ))}
                   </ul>
                 </article>
               )
