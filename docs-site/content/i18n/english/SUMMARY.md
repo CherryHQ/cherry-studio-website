@@ -174,7 +174,7 @@
 * **Getting Started**
   * [Mobile Overview](mobile/README.md)
   * [Download and Installation](mobile/installation.md)
-  * [Quick Start](mobile/quick-start.md)
+  * [Quick Start and Bottom Navigation](mobile/quick-start.md)
   * [Accounts and Organization Spaces](mobile/accounts-and-organizations.md)
 * **Everyday Tasks**
   * [Chat and Files](mobile/chat-and-files.md)
