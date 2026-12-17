@@ -41,9 +41,9 @@ export default function PricingCardBenefits({ items }: PricingCardBenefitsProps)
   if (items.length === 0) return null
 
   return (
-    <ul className="mt-5 flex flex-col items-center gap-2 text-sm leading-6 text-foreground">
+    <ul className="mx-auto mt-5 flex w-fit max-w-full flex-col items-start gap-2 text-sm leading-6 text-foreground">
       {items.map((item) => (
-        <li key={item} className="inline-flex max-w-full items-start gap-1.5 text-left">
+        <li key={item} className="flex items-start gap-2 text-left">
           <Check className="mt-1 size-4 shrink-0 text-primary" strokeWidth={2.2} aria-hidden="true" />
           <span>{item}</span>
         </li>

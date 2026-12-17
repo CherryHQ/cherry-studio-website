@@ -11,10 +11,7 @@ import UsageSection, { type ModelRate } from './UsageSection'
 const SUBSCRIPTION_URL = 'https://cloud.cherryai.com.cn/account/plans'
 const monthlyPrice = '¥19.9'
 const firstMonthPrice = '¥9.9'
-const deepSeekLimits = [
-  { model: 'DeepSeek V4.1 Flash 1214', amount: 20 },
-  { model: 'DeepSeek V4.1 Flash 1017', amount: 80 }
-]
+const deepSeekLimits = [{ model: 'DeepSeek V4.1 Flash 1214', amount: 80 }]
 const usageLimits = [
   ...deepSeekLimits,
   { model: 'GLM 5.3 Flash', amount: 30 },
