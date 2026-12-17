@@ -1,11 +1,10 @@
 import * as Popover from '@radix-ui/react-popover'
 import { Laptop, Monitor, Smartphone } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import { fetchNotice, type NoticeResponse } from '@/assets/js/notice'
 import { heroIntro, heroTitle } from '@/components/website/productTypography'
+import { WebsiteNotice } from '@/components/website/WebsiteBanner'
 import { detectPlatform, isMobileDevice } from '@/utils/systemDetection'
 import HeroParticles from './HeroParticles'
 import HeroShowcase from './HeroShowcase'
@@ -22,23 +21,12 @@ const platforms = [
 
 export default function HeroSection() {
   const { i18n } = useTranslation()
-  const [notice, setNotice] = useState<NoticeResponse['data'] | null>(null)
   const isMobile = isMobileDevice()
   const desktopPlatform = detectPlatform()
   const {
     art,
     copy: { hero }
   } = useHomeDesign()
-
-  useEffect(() => {
-    let active = true
-    void fetchNotice().then((result) => {
-      if (active) setNotice(result)
-    })
-    return () => {
-      active = false
-    }
-  }, [i18n.language])
 
   return (
     <section id="hero" className="home-hero relative isolate overflow-hidden pt-[clamp(3rem,5.5vw,5.5rem)] text-center">
@@ -49,11 +37,7 @@ export default function HeroSection() {
           <span>{hero.accent}</span>
           <span className="sr-only"> — Cherry Studio</span>
         </h1>
-        {notice?.status && notice.notice && (
-          <p className="mt-2" style={{ color: notice.text_color, fontSize: notice.text_size }}>
-            {notice.notice}
-          </p>
-        )}
+        <WebsiteNotice />
         <p
           className={`home-hero-reveal [--home-reveal-delay:0.4s] mx-auto mt-4 max-w-[40rem] text-balance ${heroIntro} text-[#b5b5bd] light:text-muted-foreground zh:min-[375px]:whitespace-pre-line md:whitespace-pre-line`}>
           {hero.intro}

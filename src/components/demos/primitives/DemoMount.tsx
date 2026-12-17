@@ -1,6 +1,7 @@
 import { useInView } from 'framer-motion'
 import { type ComponentType, lazy, Suspense, useRef, useState } from 'react'
 
+import LoadBoundary from '@/components/LoadBoundary'
 import { cn } from '@/lib/utils'
 
 interface DemoMountProps {
@@ -19,9 +20,11 @@ export default function DemoMount({ load, className }: DemoMountProps) {
   return (
     <div ref={ref} className={cn('min-w-0', className)}>
       {near ? (
-        <Suspense fallback={placeholder}>
-          <Demo />
-        </Suspense>
+        <LoadBoundary demo>
+          <Suspense fallback={placeholder}>
+            <Demo />
+          </Suspense>
+        </LoadBoundary>
       ) : (
         placeholder
       )}

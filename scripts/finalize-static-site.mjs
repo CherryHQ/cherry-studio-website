@@ -6,7 +6,7 @@ import { marked } from 'marked'
 import { getExploreItems } from '../src/content/compare/explore.ts'
 import { cn } from '../src/lib/utils.ts'
 import { body, cardTitle, productContent, productHeadline, productTheme, small } from '../src/pages/home-agents/productStyles.ts'
-import { landingMarkdown, readLanding } from './landing-markdown.mjs'
+import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
 
 const distDir = join(process.cwd(), 'dist')
 const target = process.env.SITE_LOCALE || process.argv[2] || 'zh'
@@ -129,9 +129,11 @@ const compareRoutes = Object.keys(ARTICLE_CATALOG.articles)
 
 const articlesIndex = { path: '/resources/articles/', key: 'articles', articlesIndex: true, dropSoftwareApplication: true }
 // 应用场景页：中英文都有，一起上线
-const useCaseRoutes = [
-  { path: '/resources/use-cases/ai-ppt', key: 'use_case_ai_ppt', lastmod: '2026-11-23', dropSoftwareApplication: true }
-]
+const useCaseRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, page]) => {
+  const markdown = pageMarkdown(id, target)
+  if (!markdown) throw new Error(`Missing static content for ${page.path} (${target})`)
+  return { ...page, markdown, dropSoftwareApplication: true }
+})
 
 ROUTES[target].push(articlesIndex, ...compareRoutes, ...useCaseRoutes)
 
@@ -164,7 +166,7 @@ SITEMAP[target].push(
   {
     path: articlesIndex.path,
     priority: '0.7',
-    lastmod: ['2026-11-01', ...compareRoutes.map(({ lastmod }) => lastmod)].sort().at(-1)
+    lastmod: ['2026-11-01', ...[...compareRoutes, ...useCaseRoutes].map(({ lastmod }) => lastmod)].sort().at(-1)
   },
   ...compareRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod })),
   ...useCaseRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod }))
@@ -350,9 +352,9 @@ function buildRouteHtml(route) {
     })
   }
 
-  if (route.compare) {
+  if (route.compare || route.markdown) {
     const markdown =
-      landingMarkdown(route.compare, target) ?? readFileSync(join(COMPARE_DIR, target, `${route.compare}.md`), 'utf8')
+      route.markdown ?? landingMarkdown(route.compare, target) ?? readFileSync(join(COMPARE_DIR, target, `${route.compare}.md`), 'utf8')
     const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
     // 正文直接写进 #root：不跑 JS 的爬虫也能读到全文，createRoot 挂载后会整块替换掉
     html = html.replace(

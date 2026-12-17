@@ -1,9 +1,10 @@
 import { useInView } from 'framer-motion'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import github from '@/assets/images/home-agents/paper/social-github.svg'
+import { fetchChannelData, getRandomWechatQRCode } from '@/assets/js/data'
 import ContributorAvatar from '@/components/website/ContributorAvatar'
 import Marquee from '@/components/website/Marquee'
 import { communitySources, platformNames } from '@/content/testimonialSources'
@@ -13,6 +14,54 @@ import { cn } from '@/lib/utils'
 import { repo } from './Navigation'
 import { pill, secondary } from './ProductLayout'
 import { heading, label, productContent } from './ProductSections'
+
+export function CommunityGroups() {
+  const { t } = useTranslation()
+  const [groups, setGroups] = useState<{ wechat: string; qq: string }>()
+  useEffect(() => {
+    let active = true
+    void fetchChannelData().then((channels) => {
+      if (active && channels) setGroups({ wechat: getRandomWechatQRCode(channels), qq: channels.data.qq_group_link })
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return (
+    <section
+      id="Community"
+      className="flex scroll-mt-24 flex-wrap items-center justify-between gap-6 rounded-3xl bg-[var(--tint)] p-7 md:p-10">
+      <div className="space-y-4">
+        <h2 className={cn(heading, 'text-2xl md:text-3xl')}>{t('community.title')}</h2>
+        <p className="text-[var(--sub)]">{t('community.subtitle')}</p>
+        <div className="flex gap-5 underline underline-offset-4">
+          {groups?.qq && (
+            <a href={groups.qq} target="_blank" rel="noopener noreferrer">
+              {t('community.qq_group')}
+            </a>
+          )}
+          <a href="mailto:support@cherry-ai.com">{t('community.contact_us')}</a>
+        </div>
+      </div>
+      {groups?.wechat && (
+        <a
+          href={groups.wechat}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="grid justify-items-center gap-2 text-sm">
+          <img
+            src={groups.wechat}
+            alt={t('community.wechat_qr_alt')}
+            loading="lazy"
+            className="size-44 rounded-xl bg-white object-contain p-2"
+          />
+          {t('community.wechat_scan_prompt')}
+        </a>
+      )}
+    </section>
+  )
+}
 
 const panel =
   'border border-[#eff0f3] bg-[var(--panel)] group-data-[dark=true]/site:border-[var(--edge)] transition-colors hover:bg-[var(--tint)] focus-visible:outline-2 focus-visible:-outline-offset-2'

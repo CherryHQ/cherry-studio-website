@@ -2,9 +2,14 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
+import FooterBar from '@/components/website/FooterBar'
+import { WebsiteNotice } from '@/components/website/WebsiteBanner'
 import { useChangeLanguage } from '@/hooks/useChangeLanguage'
+import { useSiteDark } from '@/hooks/useSiteDark'
+import { useVersionData } from '@/hooks/useVersionData'
 import { cn } from '@/lib/utils'
 import { getEnterprisePortalUrl } from '@/utils/analytics'
+import { isMobileDevice } from '@/utils/systemDetection'
 import { getDocsUrl } from '@/utils/urls'
 import type { Copy } from './assets'
 import { FooterWordmark } from './FooterWordmark'
@@ -33,7 +38,7 @@ export function useProductSettings() {
   const language = useProductLanguage()
   const changeLanguage = useChangeLanguage()
   const zh = language === 'zh-CN'
-  const dark = params.get('theme') === 'dark'
+  const dark = useSiteDark()
   const c = i18n.getFixedT(language)('agents_home', { returnObjects: true }) as Copy
 
   function toggle(param: 'lang' | 'theme', hash = window.location.hash) {
@@ -44,6 +49,17 @@ export function useProductSettings() {
   }
 
   return { language, zh, dark, c, toggle }
+}
+
+function PreviousVersionLink() {
+  const { t } = useTranslation()
+  const { versionData } = useVersionData({ minimumMajorVersion: 2 })
+  if (!versionData) return null
+  return (
+    <a href="/download/v1" className="text-sm text-[var(--sub)] underline underline-offset-4 hover:text-[var(--ink)]">
+      {t('download_v1')}
+    </a>
+  )
 }
 
 export function ProductHero({
@@ -72,23 +88,27 @@ export function ProductHero({
       {paper && <ParticleFlow dark={dark} />}
       <Brand className="gap-[.32em] text-[clamp(18px,1.5vw,24px)] [&>img]:size-[1.25em]" />
       <h1 className={productHeadline(zh)}>{headline}</h1>
-      <div
-        className={cn(
-          'flex flex-wrap justify-center gap-3 text-[clamp(13px,1.04vw,20px)]',
-          paper
-            ? 'max-[420px]:[&>a]:px-3 [&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]'
-            : 'max-[430px]:flex-col'
-        )}>
-        <a href={mobile ? '/' : '/mobile'} className={cn(pill, secondary, 'h-[min(3.23vw,62px)]')}>
-          {alternate}
-          <Glyph name="3-iconArrowUpRight" />
-        </a>
-        <a
-          href={mobile ? mobileDownload : '/download'}
-          className={cn(pill, primary, 'h-[min(3.23vw,62px)] text-[clamp(13px,.94vw,18px)]')}>
-          <Glyph name="3-iconDownload" />
-          {download}
-        </a>
+      {paper && !mobile && <WebsiteNotice />}
+      <div className="flex flex-col items-center gap-3">
+        <div
+          className={cn(
+            'flex flex-wrap justify-center gap-3 text-[clamp(13px,1.04vw,20px)]',
+            paper
+              ? 'max-[420px]:[&>a]:px-3 [&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]'
+              : 'max-[430px]:flex-col'
+          )}>
+          <a href={mobile ? '/' : '/mobile'} className={cn(pill, secondary, 'h-[min(3.23vw,62px)]')}>
+            {alternate}
+            <Glyph name="3-iconArrowUpRight" />
+          </a>
+          <a
+            href={mobile ? mobileDownload : '/download'}
+            className={cn(pill, primary, 'h-[min(3.23vw,62px)] text-[clamp(13px,.94vw,18px)]')}>
+            <Glyph name="3-iconDownload" />
+            {download}
+          </a>
+        </div>
+        {zh && !mobile && !isMobileDevice() && <PreviousVersionLink />}
       </div>
     </section>
   )
@@ -157,7 +177,12 @@ export function ProductFooter({
           ))}
         </div>
       )}
-      {bottom ?? (centered && <FooterWordmark paper={paper} />)}
+      {bottom ?? (
+        <>
+          {centered && <FooterWordmark paper={paper} />}
+          {zh && <FooterBar />}
+        </>
+      )}
     </footer>
   )
 }

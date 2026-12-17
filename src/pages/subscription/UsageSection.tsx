@@ -9,6 +9,7 @@ import zhipuIcon from '@/assets/images/icons/subscription/zhipu.svg'
 import zhipuRate from '@/assets/images/icons/subscription/zhipu-rate.svg'
 import { cn } from '@/lib/utils'
 import { invert, linkLabel, productContent, productLink, section, small } from '@/pages/home-agents/ProductSections'
+import { previewLink } from '@/utils/urls'
 import SectionHeading, { useSubscriptionCopy } from './SectionHeading'
 
 export interface ModelUsage {
@@ -154,7 +155,7 @@ export default function UsageSection({
   plus,
   standalone = false
 }: UsageProps & { plus: boolean; standalone?: boolean }) {
-  const { t } = useSubscriptionCopy()
+  const { language, t } = useSubscriptionCopy()
   return (
     <section className={cn(productContent, section)}>
       <SectionHeading
@@ -165,7 +166,11 @@ export default function UsageSection({
       <Allowances limits={limits} plus={plus} />
       <RateTable rates={rates} plus={plus} />
       {!standalone && (
-        <a href="/subscription/usage" target="_blank" rel="noopener noreferrer" className={productLink}>
+        <a
+          href={previewLink('/subscription/usage', language)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={productLink}>
           <span className={linkLabel}>{t(plus ? 'plus_page.usage.rules' : 'pricing.rules_link')}</span>
           <img src={rulesArrow} alt="" className={cn(invert, 'size-[1.1em]')} />
         </a>

@@ -2,8 +2,29 @@ import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { fetchTopNotice, type NoticeTopResponse } from '@/assets/js/notice'
+import { fetchNotice, fetchTopNotice, type NoticeResponse, type NoticeTopResponse } from '@/assets/js/notice'
 import { cn } from '@/lib/utils'
+
+export function WebsiteNotice() {
+  const { i18n } = useTranslation()
+  const [notice, setNotice] = useState<NoticeResponse['data'] | null>(null)
+  useEffect(() => {
+    let active = true
+    void fetchNotice().then((result) => {
+      if (active) setNotice(result)
+    })
+    return () => {
+      active = false
+    }
+  }, [i18n.language])
+
+  if (!notice?.status || !notice.notice) return null
+  return (
+    <p className="mt-2 max-w-full px-4 wrap-anywhere" style={{ color: notice.text_color, fontSize: notice.text_size }}>
+      {notice.notice}
+    </p>
+  )
+}
 
 function luminance(hex: string) {
   const channels = [1, 3, 5].map((start) => {

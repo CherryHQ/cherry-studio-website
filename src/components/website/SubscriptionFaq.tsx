@@ -4,6 +4,7 @@ import { Trans, useTranslation } from 'react-i18next'
 
 import { cn } from '@/lib/utils'
 import { ProductFAQ } from '@/pages/home-agents/ProductSections'
+import { previewLink } from '@/utils/urls'
 
 const SUPPORT_EMAIL = 'support@cherry-ai.com'
 const PLUS_FAQ_KEYS = ['quota', 'accounts', 'remaining', 'peak', 'cancel', 'invoice', 'refund'] as const
@@ -65,7 +66,7 @@ export default function SubscriptionFaq({
     return (
       <ProductFAQ
         variant={variant}
-        href="/subscription/faq"
+        href={previewLink('/subscription/faq', language ?? i18n.language)}
         lines={[t('subscription_page.faq'), t('subscription_page.faqDesc'), t('subscription_page.help')]}
         items={items.map((item) => ({ ...item, answer: renderAnswer(item) }))}
       />

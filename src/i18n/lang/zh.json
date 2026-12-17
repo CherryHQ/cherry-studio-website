@@ -1,4 +1,5 @@
 {
+  "load_error": { "page": "页面加载失败，请重新加载。", "demo": "演示加载失败。", "reload": "重新加载" },
   "paper_home": {
     "workspaceDemo": {
       "description": "在对话中输入需求，演示文稿设计师生成 PowerPoint 文件并逐页预览。",

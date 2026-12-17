@@ -7,7 +7,7 @@ import type en from '@/i18n/lang/en.json'
 import { cn } from '@/lib/utils'
 import { type Copy, paperArt } from './assets'
 import { repo } from './Navigation'
-import { Contributors, Testimonials } from './PaperCommunity'
+import { CommunityGroups, Contributors, Testimonials } from './PaperCommunity'
 import { Briefing, Knowledge, Research, Tools } from './PaperPanels'
 import {
   cardTitle,
@@ -200,6 +200,7 @@ export function PaperHome({ c, docs, language }: { c: Copy; docs: string; langua
       <Testimonials />
       <div className={productContent}>
         <Contributors />
+        {language.startsWith('zh') && <CommunityGroups />}
         <ProductFAQ lines={copy.faq} href={docs} items={items} />
       </div>
       <ProductCTA

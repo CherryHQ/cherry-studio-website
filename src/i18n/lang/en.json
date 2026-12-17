@@ -1,4 +1,9 @@
 {
+  "load_error": {
+    "page": "This page could not load. Please reload the page.",
+    "demo": "The demo could not load.",
+    "reload": "Reload page"
+  },
   "paper_home": {
     "workspaceDemo": {
       "description": "Slide Designer creates a PowerPoint presentation from a chat message and previews the slides.",

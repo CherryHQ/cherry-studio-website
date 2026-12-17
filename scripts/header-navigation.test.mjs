@@ -120,3 +120,31 @@ test('Full navigation from the docs sets the website theme before the first styl
     }
   }
 })
+
+test('First paint honors explicit theme, then the shared docs preference, even if storage is blocked', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const script = html.match(/<script id="initial-theme">([\s\S]*?)<\/script>/)[1]
+  for (const [query, saved, expected] of [
+    ['', 'dark', 'dark'],
+    ['?theme=light', 'dark', 'light'],
+    ['?theme=dark', 'light', 'dark'],
+    ['?theme=unknown', 'dark', 'dark'],
+    ['', null, 'light'],
+    ['', 'blocked', 'light'],
+    ['?theme=dark', 'blocked', 'dark']
+  ]) {
+    let theme = 'light'
+    runInNewContext(script, {
+      location: { search: query },
+      URLSearchParams,
+      document: { documentElement: { classList: { replace: (_, next) => { theme = next } } } },
+      localStorage: {
+        getItem(key) {
+          if (saved === 'blocked') throw new Error('Storage blocked')
+          return key === 'cherry-docs-theme' ? saved : null
+        }
+      }
+    })
+    assert.equal(theme, expected, query + ' / ' + saved)
+  }
+})

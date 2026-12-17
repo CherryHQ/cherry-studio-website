@@ -428,7 +428,7 @@ export default function MobilePage() {
             mobile
             lines={[t('faq'), t('faqDesc'), t('docs')]}
             href={getMobileDocsUrl(language)}
-            items={copy.faqs.map((item) => ({ id: item.question, ...item }))}
+            items={copy.faqs.map((item, id) => ({ id, ...item }))}
           />
         </div>
         <ProductCTA

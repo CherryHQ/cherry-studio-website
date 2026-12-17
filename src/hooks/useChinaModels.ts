@@ -10,7 +10,8 @@ let expires = 0
 let pending: Promise<ChinaModels> | undefined
 
 function loadCatalog() {
-  if (Date.now() < expires) return Promise.resolve(snapshot)
+  if (Date.now() < expires || typeof AbortSignal === 'undefined' || typeof AbortSignal.timeout !== 'function')
+    return Promise.resolve(snapshot)
   pending ??= fetch('/docs/models-search/zh-cn.json', { signal: AbortSignal.timeout(8000) })
     .then(async (response) => {
       const catalog = response.ok && summarizeChinaModels(await response.json())

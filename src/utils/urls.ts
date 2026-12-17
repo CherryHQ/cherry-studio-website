@@ -35,6 +35,12 @@ export function getPreviewLanguageParam() {
   return previewLanguageParamForHost(getCurrentHostname()) ?? (import.meta.env.DEV ? 'lang' : null)
 }
 
+// New tabs opened with noopener cannot inherit the source tab's preview language.
+export function previewLink(path: string, language: string) {
+  const param = getPreviewLanguageParam()
+  return param ? `${path}?${param}=${language.startsWith('zh') ? 'zh' : 'en'}` : path
+}
+
 // Only branch previews select a different release region when switching languages.
 const previewLanguageParam = getPreviewLanguageParam()
 const previewLanguage = previewLanguageParam && readPreviewLanguage(previewLanguageParam)

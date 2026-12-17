@@ -3,6 +3,7 @@ import { Pause, Play, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
+import WebsiteBanner from '@/components/website/WebsiteBanner'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { getEnterprisePortalUrl } from '@/utils/analytics'
@@ -298,7 +299,7 @@ export default function AgentsHome() {
     if (
       id.startsWith('example-') ||
       id.startsWith('feature-') ||
-      ['workspace', 'practice', 'testimonials', 'contributors'].includes(id)
+      ['workspace', 'practice', 'testimonials', 'contributors', 'Community'].includes(id)
     ) {
       document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
     }
@@ -341,6 +342,7 @@ export default function AgentsHome() {
         />
       )}
       <main id={paper ? 'paper-content' : undefined} tabIndex={paper ? -1 : undefined}>
+        {paper && <WebsiteBanner />}
         {centered && (
           <ProductHero
             zh={zh}

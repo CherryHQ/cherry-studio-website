@@ -5,7 +5,11 @@
   <meta charset="utf-8" />
   <!-- Match the route theme before styles load, including full navigations from /docs. -->
   <script id="initial-theme">
-    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+    let siteTheme = new URLSearchParams(location.search).get('theme')
+    if (siteTheme !== 'dark' && siteTheme !== 'light') {
+      try { siteTheme = localStorage.getItem('cherry-docs-theme') } catch {}
+    }
+    if (siteTheme === 'dark') {
       document.documentElement.classList.replace('light', 'dark')
     }
   </script>

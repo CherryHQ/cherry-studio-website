@@ -20,11 +20,11 @@ import {
 } from 'lucide-react'
 import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
 
 import powerpoint from '@/assets/images/brand/skill/powerpoint.svg'
 import deepseek from '@/assets/images/provider_logo/deepseek-color.svg'
 import { agentDemo } from '@/content/demos/agents'
+import { useSiteDark } from '@/hooks/useSiteDark'
 import type en from '@/i18n/lang/en.json'
 import { cn } from '@/lib/utils'
 import { NewChatIcon } from '../../mobile/primitives/Icons'
@@ -227,7 +227,7 @@ function Conversation({ copy }: { copy: WorkspaceCopy }) {
 /** One desktop coordinate system at every breakpoint, including the pointer and the preview pane. */
 export default function WorkspaceDemo() {
   const { t } = useTranslation()
-  const [params] = useSearchParams()
+  const dark = useSiteDark()
   const copy = t('paper_home.workspaceDemo', { returnObjects: true }) as WorkspaceCopy
   const stage = useRef<HTMLDivElement>(null)
   const { playing, toggle } = useWorkspacePlayback(stage)
@@ -250,7 +250,7 @@ export default function WorkspaceDemo() {
   ]
   return (
     <div
-      className={cn('grid size-full place-items-center', params.get('theme') !== 'dark' && 'light')}
+      className={cn('grid size-full place-items-center', !dark && 'light')}
       role="group"
       aria-label={copy.description}>
       <div className="relative aspect-[1104/722] w-[86.25%] overflow-hidden rounded-[1.45%/2.22%] shadow-[0_14px_42px_#1c172b2e]">
