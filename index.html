@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="dark">
+<html lang="zh-CN" class="light bg-background">
 
 <head>
   <meta charset="utf-8" />
+  <!-- Match the route theme before styles load, including full navigations from /docs. -->
+  <script id="initial-theme">
+    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+      document.documentElement.classList.replace('light', 'dark')
+    }
+  </script>
   <title>Cherry Studio 官方网站 - 开源桌面 AI 工作台</title>
   <link rel="shortcut icon" href="/src/assets/images/favicon.png" type="image/x-icon" />
   <link rel="icon" href="/src/assets/images/favicon.png" type="image/x-icon" />

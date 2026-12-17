@@ -296,6 +296,7 @@ function buildRouteHtml(route) {
       compareRoutes.map(({ compare }) => compare),
       translations
     )
+    const pageClass = (dark) => cn(productTheme(dark), 'pt-[65px] md:pt-[73px] xl:pt-[81px]')
     const { articles } = translations
     const filters = ARTICLE_CATALOG.categories
       .filter((category) => items.some((item) => item.category === category))
@@ -316,7 +317,14 @@ function buildRouteHtml(route) {
     }).join('')
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><div class="${productTheme(false)} pt-[65px] md:pt-[73px] xl:pt-[81px]" data-dark="false" data-zh="${target === 'zh'}">
+      `<div id="root"><div class="${pageClass(false)}" data-dark="false" data-zh="${target === 'zh'}">
+      <script>
+        if (document.documentElement.classList.contains('dark')) {
+          const page = document.currentScript.parentElement
+          page.className = ${JSON.stringify(pageClass(true))}
+          page.dataset.dark = 'true'
+        }
+      </script>
       <main id="explore-content" class="${cn(productContent, style.index)}">
         <h1 class="${cn(productHeadline(target === 'zh'), style.indexTitle)}">${escapeHtml(articles.title)}</h1>
         <p class="${cn(body, style.indexDescription)}">${escapeHtml(articles.description)}</p>

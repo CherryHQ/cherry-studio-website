@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { runInNewContext } from 'node:vm'
 
 import { getHeaderLinks } from '../shared/header-navigation.ts'
 import en from '../src/i18n/lang/en.json' with { type: 'json' }
@@ -68,5 +70,31 @@ test('Only one top-level item is current across sections and their subpages', ()
     if (searchActive) selected.push(en.nav.articles)
     if (more.some((link) => link.active)) selected.push(en.articles.more)
     assert.deepEqual(selected, expected ? [expected] : [], pathname)
+  }
+})
+
+test('Full navigation from the docs sets the website theme before the first stylesheet', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const initial = html.match(/<html[^>]+class="([^"]+)"/)[1].split(/\s+/)
+  const script = html.match(/<script id="initial-theme">([\s\S]*?)<\/script>/)
+  assert.ok(script && script.index < html.indexOf('rel="stylesheet"'))
+
+  for (const dark of [false, true]) {
+    const { links, search, local } = getHeaderLinks({ language: 'en', copy: en, dark, pathname: '/docs/en/' })
+    for (const href of [links[0].href, links[1].href, links[2].href, search, local('/download?platform=mobile')]) {
+      const classes = new Set(initial)
+      const classList = {
+        replace(from, to) {
+          if (classes.delete(from)) classes.add(to)
+        }
+      }
+      runInNewContext(script[1], {
+        document: { documentElement: { classList } },
+        location: new URL(href, 'https://cherryai.com'),
+        URLSearchParams
+      })
+      assert.equal(classes.has('dark'), dark, href)
+      assert.equal(classes.has('light'), !dark, href)
+    }
   }
 })

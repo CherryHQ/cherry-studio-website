@@ -1,6 +1,6 @@
 import { LazyMotion, MotionConfig } from 'framer-motion'
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes, useLocation, useMatch } from 'react-router-dom'
+import { lazy, Suspense, useLayoutEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation, useMatch, useSearchParams } from 'react-router-dom'
 
 import ScrollToTop from '@/components/ScrollToTop'
 import SimpleHeader from '@/components/website/SimpleHeader.tsx'
@@ -34,6 +34,20 @@ function useHomepageDesign() {
   return design === 'light' || design === 'flora' || design === 'workspace' ? design : 'agents'
 }
 
+// Keep the document background in sync even on routes that render their own header.
+function RouteTheme() {
+  const [params] = useSearchParams()
+  const dark = params.get('theme') === 'dark'
+
+  useLayoutEffect(() => {
+    const root = document.documentElement.classList
+    root.toggle('light', !dark)
+    root.toggle('dark', dark)
+  }, [dark])
+
+  return null
+}
+
 function WebsiteHeader() {
   const design = useHomepageDesign()
   const mobile = useMatch('/mobile')
@@ -54,6 +68,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <RouteTheme />
         <ScrollToTop />
         <WebsiteHeader />
         <div id="site-content" tabIndex={-1} className="min-h-dvh">
