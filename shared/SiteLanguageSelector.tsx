@@ -36,6 +36,7 @@ export function SiteLanguageSelector({ language, aria, onChange, footer }: Props
       {languages.map(({ code, label }) => (
         <Dropdown.Item
           key={code}
+          className="mt-1.5 first:mt-0"
           aria-current={code === current.code || undefined}
           onSelect={() => {
             if (code !== current.code) onChange(code)

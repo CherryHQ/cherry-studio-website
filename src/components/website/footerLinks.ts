@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 
+import discordColorIcon from '@/assets/images/icons/discord-color.svg'
 import gitcodeIcon from '@/assets/images/icons/gitcode.svg'
 import gitcodeColorIcon from '@/assets/images/icons/gitcode-color.svg'
 import githubIcon from '@/assets/images/icons/github.svg'
 import githubColorIcon from '@/assets/images/icons/github-color.svg'
+import instagramColorIcon from '@/assets/images/icons/instagram-color.svg'
+import linkedinColorIcon from '@/assets/images/icons/linkedin-color.svg'
 import pIcon from '@/assets/images/icons/p.svg'
 import pColorIcon from '@/assets/images/icons/p-color.svg'
 import tgIcon from '@/assets/images/icons/tg.svg'
@@ -11,6 +14,21 @@ import tgColorIcon from '@/assets/images/icons/tg-color.svg'
 import xIcon from '@/assets/images/icons/x.svg'
 import xColorIcon from '@/assets/images/icons/x-color.svg'
 import { copyRSSLink } from '@/utils'
+
+interface SocialLink {
+  href: string
+  icon: string
+  alt: string
+  colorDarkInvert?: boolean
+}
+
+export const discordLink = { href: 'https://discord.gg/wez8HtpxqQ', icon: discordColorIcon, alt: 'Discord' }
+export const enSocialLinks: SocialLink[] = [
+  discordLink,
+  { href: 'https://www.instagram.com/cherrystudio_official/', icon: instagramColorIcon, alt: 'Instagram' },
+  { href: 'https://www.linkedin.com/company/cherryhq/', icon: linkedinColorIcon, alt: 'LinkedIn' },
+  { href: 'https://x.com/CherryStudioHQ', icon: xColorIcon, alt: 'X', colorDarkInvert: true }
+]
 
 export const socialLinks = [
   { href: 'https://x.com/CherryStudioHQ', icon: xIcon, colorIcon: xColorIcon, alt: 'X', colorDarkInvert: true },

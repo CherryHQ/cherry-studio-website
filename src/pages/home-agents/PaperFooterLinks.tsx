@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { getFriendlyLinks, socialLinks } from '@/components/website/footerLinks'
+import { enSocialLinks, getFriendlyLinks, socialLinks } from '@/components/website/footerLinks'
 import { cn } from '@/lib/utils'
 import { trackEnterpriseNavigation } from '@/utils/analytics'
 import { paperArt } from './assets'
@@ -19,11 +19,18 @@ const socialIcons: Record<string, string> = {
 const title = 'mb-[1.1em] font-semibold text-[var(--ink)]'
 const list = 'grid gap-[.72em]'
 
-export function PaperSocialLinks({ footer = false }: { footer?: boolean }) {
-  const links = footer ? [...socialLinks, { href: 'https://cherry-rss.ocool.online/', alt: 'RSS' }] : socialLinks
+const communityLinks = socialLinks.map(({ href, alt }) => ({ href, alt, icon: paperArt(socialIcons[alt]) }))
+const linkGroups = {
+  zh: communityLinks,
+  en: enSocialLinks,
+  footer: [...communityLinks, { href: 'https://cherry-rss.ocool.online/', alt: 'RSS', icon: paperArt(socialIcons.RSS) }]
+}
+
+export function PaperSocialLinks({ group }: { group: keyof typeof linkGroups }) {
+  const footer = group === 'footer'
   return (
     <div className={cn('flex flex-wrap', footer ? 'gap-[clamp(8px,.52vw,10px)]' : 'justify-center gap-2.5 sm:gap-3')}>
-      {links.map(({ href, alt }) => (
+      {linkGroups[group].map(({ href, alt, icon }) => (
         <a
           key={alt}
           href={href}
@@ -31,7 +38,11 @@ export function PaperSocialLinks({ footer = false }: { footer?: boolean }) {
           rel="noopener noreferrer"
           title={alt}
           className={cn(iconButton, !footer && 'size-11 bg-transparent sm:size-12')}>
-          <img src={paperArt(socialIcons[alt])} alt={alt} className="size-[46.5%] group-data-[dark=true]/site:invert" />
+          <img
+            src={icon}
+            alt={alt}
+            className={cn('size-[46.5%] group-data-[dark=true]/site:invert', group === 'en' && 'brightness-0')}
+          />
         </a>
       ))}
     </div>
@@ -71,7 +82,7 @@ export function PaperFooterLinks({
       <div className="col-span-full flex flex-col items-start gap-[1.33em] xl:col-span-1">
         <Brand className="font-semibold text-[clamp(20px,1.46vw,28px)] leading-[1.94] tracking-normal text-[var(--ink)] gap-[.486em] [&>img]:size-[1.75em]" />
         <p className="max-w-[29.45em] leading-[1.67]">{t('paper_home.footer.description')}</p>
-        <PaperSocialLinks footer />
+        <PaperSocialLinks group="footer" />
       </div>
       {sections.map(({ heading, links }) => (
         <div key={heading}>

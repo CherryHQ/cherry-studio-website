@@ -1234,8 +1234,9 @@
     }
   },
   "community": {
-    "title": "Join the Cherry community",
-    "subtitle": "Share tips and get help from other Cherry Studio users.",
+    "title": "Become Part of the Cherry Family",
+    "subtitle": "Share experiences and grow together with AI enthusiasts worldwide",
+    "discord_prompt": "Ask questions, share setups and get help from the team and other users.",
     "follow_us": "Follow Us",
     "wechat_group": "Discord Group",
     "wechat_qr_alt": "Discord Group QR Code",

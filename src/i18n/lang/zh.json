@@ -1156,6 +1156,7 @@
   "community": {
     "title": "成为 Cherry 社区的一员",
     "subtitle": "与全球 AI 爱好者分享经验、共同成长",
+    "discord_prompt": "在这里提问、分享配置，或向团队和其他用户寻求帮助。",
     "follow_us": "关注我们",
     "wechat_group": "微信群",
     "wechat_qr_alt": "微信群二维码",

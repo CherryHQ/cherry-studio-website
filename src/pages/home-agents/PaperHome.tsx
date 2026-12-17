@@ -202,7 +202,7 @@ export function PaperHome({ c, docs, language }: { c: Copy; docs: string; langua
       <Testimonials />
       <div className={productContent}>
         <Contributors />
-        {language.startsWith('zh') && <CommunityGroups />}
+        <CommunityGroups />
         <ProductFAQ lines={copy.faq} href={docs} items={items} />
       </div>
       <ProductCTA

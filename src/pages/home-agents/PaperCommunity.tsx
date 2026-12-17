@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import github from '@/assets/images/home-agents/paper/social-github.svg'
 import { fetchChannelData, getRandomWechatQRCode } from '@/assets/js/data'
 import ContributorAvatar from '@/components/website/ContributorAvatar'
+import { discordLink } from '@/components/website/footerLinks'
 import Marquee from '@/components/website/Marquee'
 import { communitySources, platformNames } from '@/content/testimonialSources'
 import { type Testimonial, testimonials } from '@/content/testimonials'
@@ -14,10 +15,52 @@ import { useContributors } from '@/hooks/useContributors'
 import { cn } from '@/lib/utils'
 import { repo } from './Navigation'
 import { PaperSocialLinks } from './PaperFooterLinks'
-import { pill, secondary } from './ProductLayout'
+import { pill, primary, secondary } from './ProductLayout'
 import { heading, label, productContent } from './ProductSections'
 
 export function CommunityGroups() {
+  const { t, i18n } = useTranslation()
+  return (
+    <section
+      id="Community"
+      aria-labelledby="community-heading"
+      className="flex scroll-mt-20 flex-col items-center gap-5 py-[clamp(32px,3.13vw,60px)] text-center sm:gap-6">
+      <CommunityHeading
+        id="community-heading"
+        tag="COMMUNITY"
+        title={t('community.title')}
+        intro={t('community.subtitle')}
+      />
+      {i18n.language.startsWith('zh') ? <ChineseCommunity /> : <DiscordCommunity />}
+    </section>
+  )
+}
+
+function DiscordCommunity() {
+  const { t } = useTranslation()
+  return (
+    <>
+      <div className="mt-1 grid justify-items-center gap-3 sm:mt-2 sm:gap-4">
+        <a
+          href={discordLink.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(pill, primary, 'h-[clamp(48px,3vw,56px)] gap-2.5 px-7 text-[clamp(15px,1vw,18px)]')}>
+          <img
+            src={discordLink.icon}
+            alt=""
+            className="size-[1.25em] brightness-0 invert group-data-[dark=true]/site:invert-0"
+          />
+          {t('community.join_discord')}
+        </a>
+        <p className="text-balance text-sm leading-6 text-[var(--sub)]">{t('community.discord_prompt')}</p>
+      </div>
+      <PaperSocialLinks group="en" />
+    </>
+  )
+}
+
+function ChineseCommunity() {
   const { t } = useTranslation()
   const [groups, setGroups] = useState<{ wechat: string; qq: string }>()
   useEffect(() => {
@@ -31,23 +74,19 @@ export function CommunityGroups() {
   }, [])
 
   return (
-    <section
-      id="Community"
-      aria-labelledby="community-heading"
-      className="flex scroll-mt-20 flex-col items-center gap-[clamp(24px,2.08vw,40px)] pt-[clamp(36px,4.69vw,90px)] pb-[clamp(32px,3.13vw,60px)] text-center">
-      <CommunityHeading
-        id="community-heading"
-        tag="COMMUNITY"
-        title={t('community.title')}
-        intro={t('community.subtitle')}
-      />
-      <PaperSocialLinks />
+    <>
+      <div className="mt-1 sm:mt-2">
+        <PaperSocialLinks group="zh" />
+      </div>
       {groups?.wechat && (
         <Dialog.Root>
-          <div className="grid justify-items-center gap-3">
+          <div className="grid justify-items-center gap-2">
             <Dialog.Trigger
               aria-label={t('community.qr_click_to_enlarge')}
-              className="size-[clamp(208px,17vw,264px)] cursor-zoom-in rounded-[24px] border border-[var(--edge)] bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-4">
+              className={cn(
+                'relative size-[clamp(200px,16vw,248px)] cursor-zoom-in rounded-[20px] bg-white p-3 sm:p-3.5',
+                'before:pointer-events-none before:absolute before:top-0 before:left-0 before:size-[200%] before:origin-top-left before:scale-50 before:rounded-[40px] before:border before:border-black/15'
+              )}>
               <img
                 src={groups.wechat}
                 alt={t('community.wechat_qr_alt')}
@@ -56,13 +95,13 @@ export function CommunityGroups() {
                 className="size-full object-contain"
               />
             </Dialog.Trigger>
-            <p className="text-sm text-[var(--sub)] sm:text-base">{t('community.wechat_scan_prompt')}</p>
+            <p className="text-sm leading-6 text-[var(--sub)]">{t('community.wechat_scan_prompt')}</p>
           </div>
           <Dialog.Portal>
             <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm" />
             <Dialog.Content
               aria-describedby={undefined}
-              className="fixed top-1/2 left-1/2 z-[61] w-[min(88vw,78dvh,420px)] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-white p-5 shadow-xl">
+              className="fixed top-1/2 left-1/2 z-[61] w-[min(88vw,78dvh,420px)] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-white p-5">
               <Dialog.Title className="sr-only">{t('community.wechat_scan_prompt')}</Dialog.Title>
               <img
                 src={groups.wechat}
@@ -71,7 +110,7 @@ export function CommunityGroups() {
               />
               <Dialog.Close
                 aria-label={t('community.close_qr')}
-                className="absolute -top-3 -right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-black/10 bg-white text-zinc-900 shadow-sm hover:bg-zinc-100">
+                className="absolute -top-3 -right-3 grid size-11 cursor-pointer place-items-center rounded-full border-[0.5px] border-black/10 bg-white text-zinc-900 hover:bg-zinc-100">
                 <X aria-hidden="true" size={18} />
               </Dialog.Close>
             </Dialog.Content>
@@ -83,7 +122,7 @@ export function CommunityGroups() {
           href={groups.qq}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(pill, secondary, 'h-12 gap-2 px-7')}>
+          className={cn(pill, secondary, 'h-11 gap-1.5 px-6 text-sm sm:h-12 sm:px-7 sm:text-[15px]')}>
           {t('community.qq_group')}
           <ArrowUpRight aria-hidden="true" size={17} />
         </a>
@@ -94,7 +133,7 @@ export function CommunityGroups() {
           </a>
         )
       )}
-    </section>
+    </>
   )
 }
 
