@@ -415,7 +415,7 @@ export default function MobilePage() {
         tabIndex={-1}
         className="overflow-x-clip [&_button]:cursor-pointer [&_section[id]]:scroll-mt-[82px]">
         <div id="overview" className="scroll-mt-[82px]">
-          <ProductHero mobile zh={zh} dark={dark} headline={t('hero')} alternate={t('desktop')} download={t('get')} />
+          <ProductHero mobile zh={zh} dark={dark} headline={t('hero')} alternate={t('desktop')} />
           <PhoneGallery />
         </div>
         <div className={productContent}>

@@ -15,6 +15,7 @@ import ParticleFlow from '@/pages/home-agents/ParticleFlow'
 import { pill, primary, productHeadline } from '@/pages/home-agents/ProductLayout'
 import { ctaPill, invert, linkLabel, productContent, productLink, section } from '@/pages/home-agents/ProductSections'
 import { getEnterprisePortalUrl, trackEnterpriseNavigation } from '@/utils/analytics'
+import { previewLink } from '@/utils/urls'
 import { isRemoteControlBenefitEnabled, type SubscriptionPlanKey } from './RemoteControlBenefit'
 import SectionHeading, { useSubscriptionCopy } from './SectionHeading'
 
@@ -202,7 +203,11 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
                     {paid ? (
                       <Subscribe offer={offer} />
                     ) : j === 0 ? (
-                      <a href="/download" target="_blank" rel="noopener noreferrer" className={secondary}>
+                      <a
+                        href={previewLink('/download', language)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={secondary}>
                         {t('subscription_page.download')}
                       </a>
                     ) : (

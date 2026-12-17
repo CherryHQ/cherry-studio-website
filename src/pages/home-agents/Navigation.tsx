@@ -3,7 +3,8 @@ import { Menu, Moon, Sun } from 'lucide-react'
 import { useState } from 'react'
 
 import { cn } from '@/lib/utils'
-import { Brand, PopMenu, repo } from '../../../shared/SiteHeader'
+import { PopMenu } from '../../../shared/PopMenu'
+import { Brand, repo } from '../../../shared/SiteHeader'
 import { art, type Copy } from './assets'
 
 export { Brand, PopMenu, repo }

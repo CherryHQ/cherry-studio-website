@@ -9,6 +9,7 @@ import { type Copy, paperArt } from './assets'
 import { repo } from './Navigation'
 import { CommunityGroups, Contributors, Testimonials } from './PaperCommunity'
 import { Briefing, Knowledge, Research, Tools } from './PaperPanels'
+import { useProductDownload } from './ProductLayout'
 import {
   cardTitle,
   Heading,
@@ -29,7 +30,8 @@ const illustration = '@container grid grid-cols-1 place-items-center rounded-[cl
 export type PaperCopy = typeof en.paper_home
 
 export function PaperHome({ c, docs, language }: { c: Copy; docs: string; language: string }) {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
+  const download = useProductDownload()
   const featured = useChinaModels()
   // Both locales share the logo row. Keep model counts and copy specific to each site.
   const catalog = language.startsWith('zh') ? featured : null
@@ -205,9 +207,9 @@ export function PaperHome({ c, docs, language }: { c: Copy; docs: string; langua
       </div>
       <ProductCTA
         primaryDownload
-        lines={copy.cta}
-        downloadLabel={c.desktop}
-        downloadHref="/download"
+        lines={download.mobile ? [copy.cta[0], t('mobile_showcase.platforms'), copy.cta[2]] : copy.cta}
+        downloadLabel={download.label}
+        downloadHref={download.href}
         repository={repo}
       />
     </>

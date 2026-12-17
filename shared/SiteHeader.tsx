@@ -2,23 +2,21 @@
 
 import * as Dropdown from '@radix-ui/react-dropdown-menu'
 import { Menu, Sun } from 'lucide-react'
-import { type ComponentPropsWithoutRef, type ComponentType, type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ComponentPropsWithoutRef, type ComponentType, useEffect, useRef, useState } from 'react'
 
 import githubImage from '../src/assets/images/explore/github.svg'
 import moonImage from '../src/assets/images/explore/moon.svg'
 import arrowImage from '../src/assets/images/home-agents/1-iconArrowUpRight.svg'
 import moreImage from '../src/assets/images/home-agents/1-iconChevronDown.svg'
-import languageImage from '../src/assets/images/home-agents/1-iconChevronDown1.svg'
-import globeImage from '../src/assets/images/home-agents/1-iconGlobe.svg'
 import downloadImage from '../src/assets/images/home-agents/3-iconDownload.svg'
 import logoImage from '../src/assets/images/logo.webp'
-import { cn } from '../src/lib/utils'
+import { cn, imageUrl } from '../src/lib/utils'
 import { getHeaderLinks, type HeaderCopy, type HeaderLink } from './header-navigation'
+import { PopMenu, siteMenuTheme } from './PopMenu'
+import { SiteLanguageSelector } from './SiteLanguageSelector'
 
 export type { HeaderLink } from './header-navigation'
 
-// Vite resolves images to URLs, Next.js returns static image metadata.
-const imageUrl = (image: string | { src: string }) => (typeof image === 'string' ? image : image.src)
 const logo = imageUrl(logoImage)
 
 const GITHUB_STARS_CACHE_KEY = 'cherry-studio:github-stars'
@@ -100,54 +98,6 @@ export function Brand({ className }: { className: string }) {
       <img className="size-[1.64em] rounded-[26%]" src={logo} alt="" />
       Cherry Studio
     </div>
-  )
-}
-
-export function PopMenu({
-  title,
-  children,
-  aria,
-  current,
-  className
-}: {
-  title: ReactNode
-  children: ReactNode
-  aria?: string
-  current?: boolean
-  className?: string
-}) {
-  const pointerSelection = useRef(false)
-
-  return (
-    <Dropdown.Root modal={false}>
-      <Dropdown.Trigger
-        aria-label={aria}
-        aria-current={current || undefined}
-        className={cn(
-          'flex cursor-pointer items-center gap-[.42em] rounded-full py-2 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current/60',
-          className
-        )}>
-        {title}
-      </Dropdown.Trigger>
-      <Dropdown.Content
-        sideOffset={10}
-        collisionPadding={16}
-        onPointerUpCapture={(event) => {
-          pointerSelection.current = event.button === 0 && !!(event.target as Element).closest('[role="menuitem"]')
-        }}
-        onKeyDownCapture={() => {
-          pointerSelection.current = false
-        }}
-        onCloseAutoFocus={(event) => {
-          // Radix can transfer :focus-visible from a clicked item back to its trigger.
-          // Keep its normal focus restoration for keyboard selection and Escape.
-          if (pointerSelection.current) event.preventDefault()
-          pointerSelection.current = false
-        }}
-        className="z-50 grid max-h-[75vh] min-w-40 overflow-auto rounded-2xl border border-[var(--edge)] bg-[var(--paper)] p-2 text-[15px] shadow-xl [&>*]:cursor-pointer [&>*]:rounded-xl [&>*]:px-4 [&>*]:py-2.5 [&>*]:outline-none [&>*:focus]:bg-[var(--tint)] [&>[aria-current]]:bg-[var(--nav-hover)]">
-        {children}
-      </Dropdown.Content>
-    </Dropdown.Root>
   )
 }
 
@@ -255,9 +205,7 @@ export function SiteHeader(props: SiteHeaderProps) {
       onFocusCapture={() => setHidden(false)}
       className={cn(
         'site-header group/navbar top-0 z-50 bg-[var(--paper)] pb-px text-[var(--ink)] [font-family:Poppins,var(--site-font-zh),system-ui,sans-serif] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
-        dark
-          ? '[--paper:#0b0c0e] [--ink:#f6f7f8] [--edge:#303239] [--tint:#1c1e23] [--nav-hover:#24262d]'
-          : '[--paper:#fff] [--ink:#15161a] [--edge:#e8e9ec] [--tint:#f5f6f8] [--nav-hover:#f1f2f6]',
+        siteMenuTheme,
         fixed ? 'fixed inset-x-0' : 'sticky',
         hidden && '-translate-y-full'
       )}>
@@ -310,26 +258,7 @@ export function SiteHeader(props: SiteHeaderProps) {
               <img alt="" src={imageUrl(arrowImage)} className={cn(icon, 'size-[.95em]')} />
             </span>
           </a>
-          <PopMenu
-            aria={c.lang}
-            className="min-h-11 min-w-11 justify-center max-[360px]:text-xs max-[360px]:gap-0.5"
-            title={
-              <>
-                <img alt="" src={imageUrl(globeImage)} className={cn(icon, 'size-[1.125em] max-sm:hidden')} />
-                {articles.language}
-                <img alt="" src={imageUrl(languageImage)} className={cn(icon, 'size-[.875em]')} />
-              </>
-            }>
-            {['中文', 'English'].map((label, i) => (
-              <Dropdown.Item
-                key={label}
-                onSelect={() => {
-                  if (language.startsWith('zh') !== (i === 0)) toggle('lang')
-                }}>
-                {label}
-              </Dropdown.Item>
-            ))}
-          </PopMenu>
+          <SiteLanguageSelector language={language} aria={c.lang} onChange={() => toggle('lang')} />
           <button
             type="button"
             aria-pressed={dark}

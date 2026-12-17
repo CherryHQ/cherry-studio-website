@@ -64,13 +64,22 @@ function PreviousVersionLink() {
   )
 }
 
+export function useProductDownload(mobilePage = false) {
+  const { t } = useTranslation()
+  const mobile = mobilePage || isMobileDevice()
+  return {
+    mobile,
+    label: mobile ? t('mobile_showcase.get') : t('agents_home.desktop'),
+    href: mobile ? mobileDownload : '/download'
+  }
+}
+
 export function ProductHero({
   zh,
   dark,
   paper = true,
   headline,
   alternate,
-  download,
   mobile = false
 }: {
   zh: boolean
@@ -78,9 +87,9 @@ export function ProductHero({
   paper?: boolean
   headline: string
   alternate: string
-  download: string
   mobile?: boolean
 }) {
+  const download = useProductDownload(mobile)
   return (
     <section
       className={cn(
@@ -105,7 +114,7 @@ export function ProductHero({
             </a>
           )}
           <a
-            href={mobile ? mobileDownload : '/download'}
+            href={download.href}
             className={cn(
               pill,
               primary,
@@ -113,7 +122,7 @@ export function ProductHero({
               !mobile && 'px-[2em] max-[420px]:px-5'
             )}>
             <Glyph name="3-iconDownload" />
-            {download}
+            {download.label}
           </a>
         </div>
         {!mobile && (
@@ -121,7 +130,7 @@ export function ProductHero({
             <a href="/mobile" className={heroLink}>
               {alternate}
             </a>
-            {zh && !isMobileDevice() && <PreviousVersionLink />}
+            {zh && !download.mobile && <PreviousVersionLink />}
           </div>
         )}
       </div>
@@ -195,7 +204,7 @@ export function ProductFooter({
       {bottom ?? (
         <>
           {centered && <FooterWordmark paper={paper} />}
-          {zh && <FooterBar />}
+          <FooterBar />
         </>
       )}
     </footer>

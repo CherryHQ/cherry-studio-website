@@ -1,99 +1,49 @@
 'use client'
 
-import { ChevronDown, Globe } from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import * as Dropdown from '@radix-ui/react-dropdown-menu'
 
-import { cn } from '../src/lib/utils'
+import languageImage from '../src/assets/images/home-agents/1-iconChevronDown1.svg'
+import globeImage from '../src/assets/images/home-agents/1-iconGlobe.svg'
+import { cn, imageUrl } from '../src/lib/utils'
+import { PopMenu, siteMenuTheme } from './PopMenu'
 
 const languages = [
-  { code: 'zh-cn', name: '简体中文', flag: '🇨🇳', short: 'ZH' },
-  { code: 'en', name: 'English', flag: '🇺🇸', short: 'EN' }
+  { code: 'zh-cn', label: '中文' },
+  { code: 'en', label: 'English' }
 ] as const
 
 interface Props {
   language: string
+  aria: string
   onChange: (code: 'zh-cn' | 'en') => void
-  trigger?: ReactNode
-  inDrawer?: boolean
+  footer?: boolean
 }
 
-export function SiteLanguageSelector({ language, onChange, inDrawer, trigger }: Props) {
-  const [open, setOpen] = useState(false)
-  const root = useRef<HTMLDivElement>(null)
+export function SiteLanguageSelector({ language, aria, onChange, footer }: Props) {
   const current = language.startsWith('zh') ? languages[0] : languages[1]
-
-  useEffect(() => {
-    if (!open) return
-    function closeOutside(event: PointerEvent) {
-      if (!root.current?.contains(event.target as Node)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', closeOutside)
-    return () => document.removeEventListener('pointerdown', closeOutside)
-  }, [open])
-
-  return (
-    <div
-      className="relative"
-      ref={root}
-      onBlur={(event) => {
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && open) {
-          event.preventDefault()
-          setOpen(false)
-          root.current?.querySelector('button')?.focus()
-        }
-      }}>
-      <button
-        className={
-          trigger
-            ? 'flex items-center cursor-pointer gap-[7px] hover:opacity-70'
-            : 'flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-black/10 bg-black/[.03] px-3 text-xs font-semibold tracking-wide text-zinc-900 transition-colors hover:bg-black/5 dark:border-white/10 dark:bg-white/[.04] dark:text-[#f6f6f7] dark:hover:bg-white/10'
-        }
-        onClick={() => setOpen(!open)}
-        type="button"
-        aria-label="Select Language"
-        aria-expanded={open}>
-        {trigger ?? (
-          <>
-            <Globe className="size-4 text-zinc-600 dark:text-[#a3a4ae]" />
-            {current.short}
-            <ChevronDown
-              className={cn(
-                'size-3 text-zinc-600 dark:text-[#a3a4ae] motion-safe:transition-transform',
-                open && 'rotate-180'
-              )}
-            />
-          </>
-        )}
-      </button>
-      {open && (
-        <div
-          className={cn(
-            'absolute z-50 min-w-[160px] rounded-xl border border-black/10 bg-white py-1.5 text-zinc-900 shadow-2xl dark:border-white/10 dark:bg-[#18181b] dark:text-[#f6f6f7]',
-            trigger ? 'top-full mt-3' : 'bottom-full mb-2',
-            inDrawer ? 'left-0' : 'right-0'
-          )}>
-          {languages.map(({ code, name, flag }) => (
-            <button
-              key={code}
-              type="button"
-              className={cn(
-                'flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/10',
-                code === current.code && 'bg-[#ff5664]/10 text-[#b22243] dark:text-[#ff8088]'
-              )}
-              onClick={() => {
-                setOpen(false)
-                onChange(code)
-              }}>
-              <span className="text-lg">{flag}</span>
-              <span className="flex-1">{name}</span>
-              {code === current.code && <span>✓</span>}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+  const selector = (
+    <PopMenu
+      side={footer ? 'top' : 'bottom'}
+      aria={aria}
+      className="min-h-11 min-w-11 justify-center max-[360px]:text-xs max-[360px]:gap-0.5"
+      title={
+        <>
+          <img alt="" src={imageUrl(globeImage)} className="size-[1.125em] max-sm:hidden dark:invert" />
+          {current.label}
+          <img alt="" src={imageUrl(languageImage)} className="size-[.875em] dark:invert" />
+        </>
+      }>
+      {languages.map(({ code, label }) => (
+        <Dropdown.Item
+          key={code}
+          aria-current={code === current.code || undefined}
+          onSelect={() => {
+            if (code !== current.code) onChange(code)
+          }}>
+          {label}
+        </Dropdown.Item>
+      ))}
+    </PopMenu>
   )
+  return footer ? <div className={cn(siteMenuTheme, 'text-[var(--ink)]')}>{selector}</div> : selector
 }

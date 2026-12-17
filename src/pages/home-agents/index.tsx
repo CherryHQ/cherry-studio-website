@@ -343,16 +343,7 @@ export default function AgentsHome() {
       )}
       <main id={paper ? 'paper-content' : undefined} tabIndex={paper ? -1 : undefined}>
         {paper && <WebsiteBanner />}
-        {centered && (
-          <ProductHero
-            zh={zh}
-            dark={dark}
-            paper={paper}
-            headline={c.headline}
-            alternate={c.mobile}
-            download={c.desktop}
-          />
-        )}
+        {centered && <ProductHero zh={zh} dark={dark} paper={paper} headline={c.headline} alternate={c.mobile} />}
         {paper ? (
           <PaperHome c={c} docs={docs} language={language} />
         ) : (

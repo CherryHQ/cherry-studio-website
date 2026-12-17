@@ -9,14 +9,14 @@ import zh from '../../../src/i18n/lang/zh.json'
 
 export function DocsSiteFooter() {
   const { locale = 'en', onChange } = useI18n()
-  const { legal } = locale.startsWith('zh') ? zh : en
+  const { agents_home, legal } = locale.startsWith('zh') ? zh : en
   return (
     <footer>
       <SiteFooterBar
         language={locale}
         labels={{ terms: legal.documents.terms.title, privacy: legal.documents.client_privacy.title }}>
         <a href="/legal">{legal.index_title}</a>
-        <SiteLanguageSelector language={locale} onChange={(code) => onChange?.(code)} />
+        <SiteLanguageSelector footer aria={agents_home.lang} language={locale} onChange={(code) => onChange?.(code)} />
       </SiteFooterBar>
     </footer>
   )
