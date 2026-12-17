@@ -20,13 +20,16 @@ import {
   small
 } from '@/pages/home-agents/productStyles'
 
+// An Explore history entry may include the search anchor even after scrolling through results.
+const listPositions = new Map<string, number>()
+
 export default function ArticlesPage() {
   const { language, c, dark, zh, toggle } = useProductSettings()
   const { i18n } = useTranslation()
   const t = i18n.getFixedT(language)
   usePageMeta('articles')
   const locale: CompareLocale = zh ? 'zh' : 'en'
-  const { hash, search } = useLocation()
+  const { hash, search, key } = useLocation()
   const navigate = useNavigate()
   const input = useRef<HTMLInputElement>(null)
   const navigation = useNavigationType()
@@ -39,8 +42,18 @@ export default function ArticlesPage() {
   }
 
   useLayoutEffect(() => {
-    if (hash === '#explore-search') focusSearch()
-  }, [hash])
+    const saved = navigation === 'POP' ? listPositions.get(key) : undefined
+    if (saved !== undefined) {
+      window.scrollTo({ top: saved, behavior: 'instant' })
+    } else if (hash === '#explore-search' && navigation !== 'REPLACE') {
+      focusSearch()
+    }
+
+    return () => {
+      listPositions.set(key, window.scrollY)
+      if (listPositions.size > 50) listPositions.delete(listPositions.keys().next().value!)
+    }
+  }, [hash, key, navigation])
 
   // Keep typing synchronous while React Router transitions, including IME composition.
   useEffect(() => {

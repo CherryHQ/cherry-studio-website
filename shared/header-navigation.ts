@@ -19,7 +19,7 @@ interface HeaderNavigationOptions {
   language: string
   dark: boolean
   pathname?: string
-  explicitLanguage?: boolean
+  languageParam?: 'lang' | 'locale'
   enterpriseHref?: string
   onEnterpriseClick?: () => string | undefined
 }
@@ -29,7 +29,7 @@ export function getHeaderLinks({
   language,
   dark,
   pathname = '',
-  explicitLanguage,
+  languageParam,
   enterpriseHref,
   onEnterpriseClick
 }: HeaderNavigationOptions) {
@@ -39,7 +39,7 @@ export function getHeaderLinks({
   // Forward presentation preferences only, never the current page's search or campaign parameters.
   function local(path: string) {
     const params = new URLSearchParams()
-    if (explicitLanguage) params.set('lang', chinese ? 'zh' : 'en')
+    if (languageParam) params.set(languageParam, chinese ? 'zh' : 'en')
     if (dark) params.set('theme', 'dark')
     return params.size ? `${path}${path.includes('?') ? '&' : '?'}${params}` : path
   }

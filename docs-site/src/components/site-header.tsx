@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { SiteHeader } from '../../../shared/SiteHeader'
 import en from '../../../src/i18n/lang/en.json'
 import zh from '../../../src/i18n/lang/zh.json'
+import { previewLanguageParamForHost } from '../../../src/i18n/previewLanguage'
 
 export function DocsSiteHeader({ locale }: { locale: string }) {
   const chinese = locale.startsWith('zh')
@@ -23,6 +24,7 @@ export function DocsSiteHeader({ locale }: { locale: string }) {
       mainId="nd-docs-layout"
       copy={chinese ? zh : en}
       language={locale}
+      languageParam={mounted ? (previewLanguageParamForHost(window.location.hostname) ?? undefined) : undefined}
       dark={dark}
       toggle={(param) => {
         if (param === 'lang') onChange?.(chinese ? 'en' : 'zh-cn')

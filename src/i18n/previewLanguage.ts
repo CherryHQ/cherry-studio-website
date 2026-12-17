@@ -17,7 +17,15 @@ function savedPreviewLanguage(): SiteLanguage | null {
   }
 }
 
-type LanguageParam = 'lang' | 'locale'
+export type LanguageParam = 'lang' | 'locale'
+
+export function previewLanguageParamForHost(hostname: string): LanguageParam | null {
+  if (hostname.endsWith('-cherryai-website.cherryai.workers.dev')) return 'locale'
+  if (hostname.endsWith('.localhost') || ['localhost', '127.0.0.1', '0.0.0.0', '::1', '[::1]'].includes(hostname)) {
+    return 'lang'
+  }
+  return null
+}
 
 // An older history entry must not override the last selection on refresh or on the next link.
 export function restorePreviewLanguage(param: LanguageParam): SiteLanguage | null {

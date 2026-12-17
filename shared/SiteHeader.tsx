@@ -163,7 +163,7 @@ interface SiteHeaderProps {
   mainId: string
   fixed?: boolean
   homeAnchor?: string
-  explicitLanguage?: boolean
+  languageParam?: 'lang' | 'locale'
   onSearch?: () => void
   enterpriseHref?: string
   onEnterpriseClick?: () => string | undefined

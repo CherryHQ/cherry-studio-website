@@ -39,7 +39,7 @@ export function PaperNavigation({ language, c, dark, toggle, mobile, mainId, onS
       copy={{ articles, nav, home_page, agents_home: c }}
       dark={dark}
       toggle={toggle}
-      explicitLanguage={params.has('lang')}
+      languageParam={params.has('lang') ? 'lang' : undefined}
       fixed={fixed}
       mainId={mainId ?? (mobile ? 'mobile-content' : 'paper-content')}
       homeAnchor={mobile || mainId ? undefined : '#agents'}

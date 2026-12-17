@@ -1,4 +1,4 @@
-import { readPreviewLanguage, type SiteLanguage } from '@/i18n/previewLanguage'
+import { previewLanguageParamForHost, readPreviewLanguage, type SiteLanguage } from '@/i18n/previewLanguage'
 
 const ENGLISH_DOMAIN = 'cherryai.com'
 const CHINESE_DOMAIN = 'cherryai.com.cn'
@@ -24,39 +24,15 @@ function getCurrentHostname(): string {
   return window.location.hostname.toLowerCase()
 }
 
-function isBranchPreviewHost(hostname: string): boolean {
-  return hostname.endsWith('-cherryai-website.cherryai.workers.dev')
-}
-
-function isLocalDevelopmentHost(hostname: string): boolean {
-  return (
-    import.meta.env.DEV ||
-    hostname === '' ||
-    hostname === 'localhost' ||
-    hostname.endsWith('.localhost') ||
-    hostname === '127.0.0.1' ||
-    hostname === '0.0.0.0' ||
-    hostname === '::1'
-  )
-}
-
 export function isPreviewEnvironment(): boolean {
-  if (typeof window === 'undefined') return false
-  const hostname = getCurrentHostname()
   return (
-    import.meta.env.DEV ||
-    hostname === 'localhost' ||
-    hostname.endsWith('.localhost') ||
-    hostname === '127.0.0.1' ||
-    hostname === '0.0.0.0' ||
-    hostname === '::1' ||
-    isBranchPreviewHost(hostname)
+    typeof window !== 'undefined' && (import.meta.env.DEV || previewLanguageParamForHost(getCurrentHostname()) !== null)
   )
 }
 
 export function getPreviewLanguageParam() {
-  if (!isPreviewEnvironment() || isLanguageRedirectDomain()) return null
-  return isBranchPreviewHost(getCurrentHostname()) ? 'locale' : 'lang'
+  if (typeof window === 'undefined' || isLanguageRedirectDomain()) return null
+  return previewLanguageParamForHost(getCurrentHostname()) ?? (import.meta.env.DEV ? 'lang' : null)
 }
 
 // Only branch previews select a different release region when switching languages.
@@ -98,7 +74,8 @@ export function redirectToLanguageDomain(language: string, options?: { replace?:
   const hostname = getCurrentHostname()
   const targetHostname = getLanguageDomain(language)
 
-  if (isBranchPreviewHost(hostname)) {
+  const param = previewLanguageParamForHost(hostname)
+  if (param === 'locale') {
     const previewUrl = new URL(window.location.href)
     previewUrl.searchParams.set('locale', language.toLowerCase().startsWith('zh') ? 'zh' : 'en')
     if (options?.replace) window.location.replace(previewUrl.toString())
@@ -106,7 +83,7 @@ export function redirectToLanguageDomain(language: string, options?: { replace?:
     return true
   }
 
-  if (isLocalDevelopmentHost(hostname) || hostname === targetHostname) return false
+  if (import.meta.env.DEV || !hostname || param === 'lang' || hostname === targetHostname) return false
 
   const targetUrl = new URL(window.location.href)
   targetUrl.protocol = 'https:'

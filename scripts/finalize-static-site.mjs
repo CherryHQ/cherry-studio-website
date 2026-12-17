@@ -596,7 +596,7 @@ function buildCompareArticleJsonLd(markdown, url, description, lastmod) {
       name: config.publisherName,
       logo: {
         '@type': 'ImageObject',
-        url: `${config.domain}/assets/images/favicon.png`
+        url: `${config.domain}/images/favicon.png`
       }
     }
   }
@@ -626,7 +626,7 @@ function applyIndexTarget() {
   const indexPath = join(distDir, 'index.html')
   let html = readFileSync(indexPath, 'utf8')
   const currentUrl = `${config.domain}/`
-  const socialImage = `${config.domain}/assets/images/social-card.jpg`
+  const socialImage = `${config.domain}/images/social-card.png`
 
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${config.lang}"`)
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${config.title}</title>`)
@@ -662,7 +662,7 @@ function applyIndexTarget() {
   html = replaceJsonLd(html, 'Organization', (data) => ({
     ...data,
     url: config.domain,
-    logo: `${config.domain}/assets/images/favicon.png`,
+    logo: `${config.domain}/images/favicon.png`,
     description: config.description
   }))
 

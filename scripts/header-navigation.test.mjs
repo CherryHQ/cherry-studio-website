@@ -6,6 +6,28 @@ import { runInNewContext } from 'node:vm'
 import { getHeaderLinks } from '../shared/header-navigation.ts'
 import en from '../src/i18n/lang/en.json' with { type: 'json' }
 import zh from '../src/i18n/lang/zh.json' with { type: 'json' }
+import { previewLanguageParamForHost } from '../src/i18n/previewLanguage.ts'
+
+test('Docs forward the selected language only on local and branch previews', () => {
+  for (const [host, query] of [
+    ['localhost', '?lang=zh'],
+    ['127.0.0.1', '?lang=zh'],
+    ['test-cherryai-website.cherryai.workers.dev', '?locale=zh'],
+    ['cherryai.com', ''],
+    ['cherryai.com.cn', '']
+  ]) {
+    const { home, search, links } = getHeaderLinks({
+      language: 'zh-cn',
+      copy: zh,
+      dark: false,
+      pathname: '/docs',
+      languageParam: previewLanguageParamForHost(host) ?? undefined
+    })
+    assert.equal(home, '/' + query, host)
+    assert.equal(search, '/resources/articles' + query + '#explore-search', host)
+    assert.equal(links[4].href, '/docs/zh-cn/')
+  }
+})
 
 for (const [language, copy] of [
   ['zh-cn', zh],
@@ -38,7 +60,7 @@ for (const [language, copy] of [
 }
 
 test('Navigation keeps explicit language and theme with search anchors and mobile download parameters', () => {
-  const { links, search, local } = getHeaderLinks({ language: 'en-US', copy: en, dark: true, explicitLanguage: true })
+  const { links, search, local } = getHeaderLinks({ language: 'en-US', copy: en, dark: true, languageParam: 'lang' })
   assert.equal(links[1].href, '/mobile?lang=en&theme=dark')
   assert.equal(search, '/resources/articles?lang=en&theme=dark#explore-search')
   assert.equal(local('/download?platform=mobile'), '/download?platform=mobile&lang=en&theme=dark')
@@ -64,7 +86,7 @@ test('Only one top-level item is current across sections and their subpages', ()
       language: 'en-US',
       copy: en,
       dark: true,
-      explicitLanguage: true
+      languageParam: 'lang'
     })
     const selected = links.filter((link) => link.active).map((link) => link.label)
     if (searchActive) selected.push(en.nav.articles)

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
+import { productTheme, useProductSettings } from '@/pages/home-agents/ProductLayout'
 import { content, useSubscriptionCopy } from './SectionHeading'
 import SubscriptionLayout from './SubscriptionLayout'
 import UsageSection, { type ModelRate } from './UsageSection'
@@ -54,10 +55,11 @@ export default function ChinaPricingPage() {
 
 export function PlusUsagePage() {
   const { t } = useTranslation()
+  const { dark } = useProductSettings()
   const usage = usePlusUsage()
   usePageMeta('plusUsage')
   return (
-    <main className="relative isolate bg-background pt-28 pb-20 text-foreground [font-family:Poppins,var(--site-font-zh),system-ui,sans-serif]">
+    <main data-dark={dark} className={cn(productTheme(dark), 'relative isolate min-h-dvh pt-28 pb-20')}>
       <PageParticles reading />
       <div className={content}>
         <Link className="text-sm hover:underline" to="/subscription">

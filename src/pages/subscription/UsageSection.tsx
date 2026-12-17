@@ -8,7 +8,6 @@ import usageStarIcon from '@/assets/images/icons/subscription/usage-star.svg'
 import zhipuIcon from '@/assets/images/icons/subscription/zhipu.svg'
 import zhipuRate from '@/assets/images/icons/subscription/zhipu-rate.svg'
 import { cn } from '@/lib/utils'
-import { productTheme } from '@/pages/home-agents/ProductLayout'
 import { invert, linkLabel, productContent, productLink, section, small } from '@/pages/home-agents/ProductSections'
 import SectionHeading, { useSubscriptionCopy } from './SectionHeading'
 
@@ -157,9 +156,7 @@ export default function UsageSection({
 }: UsageProps & { plus: boolean; standalone?: boolean }) {
   const { t } = useSubscriptionCopy()
   return (
-    <section
-      data-dark={standalone || undefined}
-      className={cn(productContent, section, standalone && productTheme(true))}>
+    <section className={cn(productContent, section)}>
       <SectionHeading
         label={t(plus ? 'subscription_page.plus.plan' : 'subscription_page.flash.plan')}
         title={t('subscription_page.usage')}

@@ -1,5 +1,5 @@
 import { Zap } from 'lucide-react'
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
 import badgeIcon from '@/assets/images/icons/subscription/badge.svg'
@@ -100,6 +100,10 @@ export default function PlanChoices({ offer, zh, dark }: { offer: Offer; zh: boo
   const { t, language } = useSubscriptionCopy()
   const { hash, search } = useLocation()
   const [expanded, setExpanded] = useState(hash === '#plan-comparison')
+  useLayoutEffect(() => {
+    setExpanded(hash === '#plan-comparison')
+  }, [hash])
+
   const remote = isRemoteControlBenefitEnabled(offer.variant, search)
   const names = [
     t('subscription_page.free'),
