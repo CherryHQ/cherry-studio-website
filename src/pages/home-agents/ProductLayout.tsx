@@ -91,7 +91,7 @@ export function ProductHero({
       <Brand className="gap-[.32em] text-[clamp(18px,1.5vw,24px)] [&>img]:size-[1.25em]" />
       <h1 className={productHeadline(zh)}>{headline}</h1>
       {paper && !mobile && <WebsiteNotice />}
-      <div className="flex flex-col items-center gap-3">
+      <div className="flex flex-col items-center gap-3.5">
         <div
           className={cn(
             'flex flex-wrap justify-center gap-3 text-[clamp(13px,1.04vw,20px)]',
