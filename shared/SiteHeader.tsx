@@ -1,18 +1,28 @@
 'use client'
 
-import { ArrowUpRight, Menu, Star, X } from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import * as Dropdown from '@radix-ui/react-dropdown-menu'
+import { Menu, Sun } from 'lucide-react'
+import { type ComponentPropsWithoutRef, type ComponentType, useEffect, useRef, useState } from 'react'
 
-import { cn } from '../src/lib/utils'
-import { HeaderDropdown } from './HeaderDropdown'
-import type { HeaderLink } from './header-navigation'
+import githubImage from '../src/assets/images/explore/github.svg'
+import moonImage from '../src/assets/images/explore/moon.svg'
+import arrowImage from '../src/assets/images/home-agents/1-iconArrowUpRight.svg'
+import moreImage from '../src/assets/images/home-agents/1-iconChevronDown.svg'
+import downloadImage from '../src/assets/images/home-agents/3-iconDownload.svg'
+import logoImage from '../src/assets/images/logo.webp'
+import { cn, imageUrl } from '../src/lib/utils'
+import { getHeaderLinks, type HeaderCopy, type HeaderLink } from './header-navigation'
+import { PopMenu, siteMenuTheme } from './PopMenu'
+import { SiteLanguageSelector } from './SiteLanguageSelector'
 
 export type { HeaderLink } from './header-navigation'
+
+const logo = imageUrl(logoImage)
 
 const GITHUB_STARS_CACHE_KEY = 'cherry-studio:github-stars'
 const GITHUB_STARS_CACHE_TTL = 24 * 60 * 60 * 1000
 // Keeps the static docs header complete before hydration or when the GitHub API is unavailable.
-const GITHUB_STARS_FALLBACK = 52_059
+const GITHUB_STARS_FALLBACK = 54_500
 
 interface GitHubStarsCache {
   count: number
@@ -48,85 +58,13 @@ function formatStarCount(count: number) {
   return count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count)
 }
 
-interface LinkProps {
-  href: string
-  className: string
-  children: ReactNode
-  'aria-current'?: 'page'
-}
-interface SiteHeaderProps {
-  logo: string
-  mobileLogo: string
-  githubIcon: string
-  links: HeaderLink[]
-  menuLabel: string
-  closeLabel: string
-  bordered?: boolean
-  mobileControls?: ReactNode
-  renderLink?: (props: LinkProps) => ReactNode
-  onLinkClick?: (item: HeaderLink) => void
-}
-
-/** Shared visual navigation; each app supplies its routing, translations and controls. */
-export function SiteHeader({
-  logo,
-  mobileLogo,
-  githubIcon,
-  links,
-  menuLabel,
-  closeLabel,
-  bordered = false,
-  mobileControls,
-  renderLink = (props) => <a {...props} />,
-  onLinkClick
-}: SiteHeaderProps) {
-  const [scrolled, setScrolled] = useState(false)
+export function useGitHubStars(fallback = GITHUB_STARS_FALLBACK) {
   // Keep the first client render identical to the static HTML; apply cached stars in the effect.
-  const [starCount, setStarCount] = useState(GITHUB_STARS_FALLBACK)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const linkContent = (item: HeaderLink) => (
-    <>
-      {item.label}
-      {item.badge && (
-        <sup className="rounded-full bg-[#e54d4d]/10 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#e54d4d] dark:bg-[#dc2626]/10 dark:text-[#dc2626]">
-          {item.badge}
-        </sup>
-      )}
-    </>
-  )
-  const link = (item: HeaderLink, className: string) =>
-    item.external ? (
-      <a
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(event) => {
-          onLinkClick?.(item)
-          const refreshedHref = item.onClick?.()
-          if (refreshedHref) event.currentTarget.href = refreshedHref
-        }}
-        className={className}>
-        {linkContent(item)}
-        <ArrowUpRight className="h-3 w-3" />
-      </a>
-    ) : (
-      renderLink({
-        href: item.href,
-        className,
-        'aria-current': item.active ? 'page' : undefined,
-        children: linkContent(item)
-      })
-    )
-
+  const [starCount, setStarCount] = useState(fallback)
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
     const cached = readGitHubStarsCache()
     if (cached) setStarCount(cached.count)
-    if (cached && Date.now() - cached.updatedAt < GITHUB_STARS_CACHE_TTL) {
-      return () => window.removeEventListener('scroll', onScroll)
-    }
+    if (cached && Date.now() - cached.updatedAt < GITHUB_STARS_CACHE_TTL) return
     const controller = new AbortController()
     fetch('https://api.github.com/repos/CherryHQ/cherry-studio', { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
@@ -136,121 +74,238 @@ export function SiteHeader({
         writeGitHubStarsCache({ count: data.stargazers_count, updatedAt: Date.now() })
       })
       .catch(() => {})
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      controller.abort()
-    }
+    return () => controller.abort()
   }, [])
 
+  return formatStarCount(starCount)
+}
+
+export interface DesktopNavigationProps {
+  links: HeaderLink[]
+  downloadAction: { href: string; label: string }
+  stars: string
+}
+
+export const repo = 'https://github.com/CherryHQ/cherry-studio'
+
+export function Brand({ className }: { className: string }) {
   return (
-    <>
-      <header
-        className={cn(
-          'site-header fixed inset-x-0 top-0 z-50 flex h-[72px] items-center border-b border-transparent bg-background/80 text-foreground antialiased backdrop-blur-sm',
-          (bordered || scrolled) && 'border-border/50'
-        )}>
-        <div className="mx-auto flex w-full max-w-[97rem] items-center justify-between px-4">
-          <div className="flex min-w-0 items-center gap-8">
-            {renderLink({
-              href: '/',
-              className: 'group flex shrink-0 items-center gap-3',
-              children: (
-                <>
-                  <img src={mobileLogo} alt="Cherry Studio" className="h-8 w-auto sm:hidden" />
-                  <img src={logo} alt="" className="hidden h-8 w-auto rounded-[22%] sm:block" />
-                  <span className="hidden text-lg font-semibold text-foreground sm:block">Cherry Studio</span>
-                </>
-              )
-            })}
-            <nav aria-label={menuLabel} className="hidden shrink-0 items-center gap-1 whitespace-nowrap lg:flex">
-              {links.map((item) => (
-                <span key={item.href}>
-                  {item.children ? (
-                    <HeaderDropdown item={item} renderItem={link} />
-                  ) : (
-                    link(
-                      item,
-                      cn(
-                        'flex items-center gap-1.5 px-3 py-2 text-[15px] leading-5 font-medium transition-colors xl:px-4',
-                        item.active ? 'text-black dark:text-white' : 'text-muted-foreground hover:text-foreground'
-                      )
-                    )
-                  )}
-                </span>
-              ))}
-            </nav>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <a
-              href="https://github.com/CherryHQ/cherry-studio"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub"
-              className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg border border-border/50 bg-secondary/50 px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none">
-              <img src={githubIcon} alt="GitHub" className="h-4 w-4 dark:invert" />
-              <span className="flex w-[3.25rem] shrink-0 items-center gap-1">
-                <Star className="h-3.5 w-3.5 shrink-0 fill-yellow-500 text-yellow-500" />
-                <span className="min-w-[2rem] tabular-nums">{formatStarCount(starCount)}</span>
-              </span>
-            </a>
-            <button
-              type="button"
-              aria-label={menuLabel}
-              aria-haspopup="dialog"
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-accent lg:hidden"
-              onClick={() => dialog.current?.showModal()}>
-              <Menu className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-      </header>
-      <dialog
-        ref={dialog}
-        aria-label={menuLabel}
-        className="site-header-menu fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-transparent p-0 text-foreground antialiased backdrop:bg-black/60"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close()
-        }}>
-        <div className="ml-auto flex h-full w-[280px] max-w-[85vw] flex-col border-l border-border bg-background shadow-xl">
-          <div className="flex items-center justify-between border-b border-border px-4 py-4">
-            <span className="font-semibold">Cherry Studio</span>
-            <button
-              type="button"
-              aria-label={closeLabel}
-              className="flex h-9 w-9 items-center justify-center rounded-[8px] hover:bg-accent"
-              onClick={() => dialog.current?.close()}>
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-          <nav
-            aria-label={menuLabel}
-            className="space-y-1 p-2"
-            onClick={(event) => {
-              if ((event.target as HTMLElement).closest('a')) dialog.current?.close()
-            }}>
-            {links.map((item) => (
-              <div key={item.href}>
-                {item.children ? (
-                  <HeaderDropdown item={item} renderItem={link} mobile />
-                ) : (
-                  link(
-                    item,
-                    cn(
-                      'flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium',
-                      item.active
-                        ? 'bg-accent text-foreground'
-                        : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-                    )
-                  )
-                )}
-              </div>
+    <div
+      className={cn(
+        'flex shrink-0 items-center gap-[.45em] whitespace-nowrap font-medium leading-[1.8] tracking-[-.039em]',
+        className
+      )}>
+      <img className="size-[1.64em] rounded-[26%]" src={logo} alt="" />
+      Cherry Studio
+    </div>
+  )
+}
+
+export type SiteLinkProps = ComponentPropsWithoutRef<'a'> & { href: string }
+
+interface SiteHeaderProps {
+  LinkComponent?: ComponentType<SiteLinkProps>
+  pathname: string
+  copy: HeaderCopy
+  language: string
+  dark: boolean
+  toggle: (param: 'theme' | 'lang') => void
+  mainId: string
+  fixed?: boolean
+  homeAnchor?: string
+  languageParam?: 'lang' | 'locale'
+  onSearch?: () => void
+  enterpriseHref?: string
+  onEnterpriseClick?: () => string | undefined
+  downloadHref?: string
+  sections?: HeaderLink[]
+}
+
+export function SiteHeader(props: SiteHeaderProps) {
+  const Link = props.LinkComponent ?? 'a'
+  const { copy, language, dark, toggle, fixed, mainId, homeAnchor, sections, onSearch } = props
+  const { agents_home: c, articles } = copy
+  const { home, links: primary, more: secondary, search, searchActive, local } = getHeaderLinks(props)
+  const download = local(props.downloadHref ?? '/download')
+  const icon = dark ? 'invert' : ''
+  const header = useRef<HTMLElement>(null)
+  const [hidden, setHidden] = useState(false)
+  const stars = useGitHubStars()
+
+  useEffect(() => {
+    const bar = header.current
+    if (!bar) return
+    let anchor = window.scrollY
+    const handleScroll = () => {
+      // Ignore overscroll bounce and small direction changes from a trackpad.
+      const end = document.documentElement.scrollHeight - window.innerHeight
+      const y = Math.max(0, Math.min(window.scrollY, end))
+      const delta = y - anchor
+      if (y <= bar.offsetHeight || bar.querySelector('[aria-expanded="true"], :focus-visible')) {
+        setHidden(false)
+      } else if (Math.abs(delta) >= 12) {
+        setHidden(delta > 0)
+      } else {
+        return
+      }
+      anchor = y
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const links = primary.map(({ href, label, external, active, onClick }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      onClick={
+        onClick
+          ? (event) => {
+              const tracked = onClick()
+              if (tracked) event.currentTarget.href = tracked
+            }
+          : undefined
+      }
+      className={cn(external && 'flex items-center gap-1')}>
+      {label}
+      {external && <img alt="" className={cn(icon, 'size-[1em]')} src={imageUrl(arrowImage)} />}
+    </Link>
+  ))
+  links.push(
+    onSearch ? (
+      <button
+        key="search"
+        type="button"
+        aria-current={searchActive ? 'page' : undefined}
+        onClick={onSearch}
+        className="cursor-pointer">
+        {copy.nav.articles}
+      </button>
+    ) : (
+      <Link key="search" href={search} aria-current={searchActive ? 'page' : undefined}>
+        {copy.nav.articles}
+      </Link>
+    )
+  )
+  const renderMoreLink = ({ href, label, active }: HeaderLink) => (
+    <Dropdown.Item key={href} asChild>
+      <Link href={href} aria-current={active ? 'page' : undefined}>
+        {label}
+      </Link>
+    </Dropdown.Item>
+  )
+  return (
+    <header
+      ref={header}
+      lang={language}
+      data-zh={language.startsWith('zh')}
+      onFocusCapture={() => setHidden(false)}
+      className={cn(
+        'site-header group/navbar top-0 z-50 bg-[var(--paper)] pb-px text-[var(--ink)] [font-family:Poppins,var(--site-font-zh),system-ui,sans-serif] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
+        siteMenuTheme,
+        fixed ? 'fixed inset-x-0' : 'sticky',
+        hidden && '-translate-y-full'
+      )}>
+      <a
+        href={`#${mainId}`}
+        className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-[var(--paper)] focus:p-3">
+        {copy.home_page.skip}
+      </a>
+      <div className="mx-auto grid h-16 w-[90%] max-w-[1632px] grid-cols-[1fr_auto] items-center gap-x-2 whitespace-nowrap md:h-[72px] md:w-[85%] min-[1200px]:grid-cols-[auto_auto_1fr] min-[1200px]:gap-x-[clamp(30px,2.1vw,40px)] min-[1200px]:group-data-[zh=true]/navbar:gap-x-[clamp(44px,3.6vw,64px)] xl:h-20">
+        <Link className="justify-self-start" href={homeAnchor ?? home}>
+          <Brand className="text-[15px] sm:text-[clamp(18px,1.4vw,24px)]" />
+        </Link>
+        <nav
+          aria-label={c.menu}
+          className={cn(
+            'hidden items-center gap-x-2 text-[clamp(14px,1.06vw,17px)] leading-6 min-[1200px]:flex',
+            language.startsWith('zh')
+              ? '[--nav-pad:clamp(7px,1.25vw_-_8px,14px)]'
+              : '[--nav-pad:clamp(6px,1.25vw_-_11px,12px)]',
+            '-mx-[var(--nav-pad)] [&>:is(a,button)]:inline-flex [&>:is(a,button)]:h-9 [&>:is(a,button)]:items-center [&>:is(a,button)]:rounded-full [&>:is(a,button)]:px-[var(--nav-pad)] pointer-coarse:[&>:is(a,button)]:min-h-11',
+            '[&>[aria-current]]:bg-[var(--nav-hover)]',
+            '[&>:is(a,button)]:hover:bg-[var(--nav-hover)] *:focus-visible:bg-[var(--nav-hover)] *:data-[state=open]:bg-[var(--nav-hover)] motion-safe:*:transition-colors'
+          )}>
+          {links}
+          <PopMenu
+            current={secondary.some((link) => link.active)}
+            className="gap-1 hover:opacity-100 data-[state=open]:[&>img]:rotate-180"
+            title={
+              <>
+                {articles.more}
+                <img
+                  alt=""
+                  src={imageUrl(moreImage)}
+                  className={cn(icon, 'size-[1em] motion-safe:transition-transform')}
+                />
+              </>
+            }>
+            {secondary.map(renderMoreLink)}
+          </PopMenu>
+        </nav>
+        <div className="flex min-w-max items-center justify-self-end text-[clamp(14px,1vw,16px)] leading-6 sm:gap-2 xl:gap-2.5">
+          <a
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mr-2 hidden min-h-11 items-center gap-1.5 font-normal tabular-nums hover:opacity-70 md:flex">
+            <img src={imageUrl(githubImage)} alt="GitHub" className={cn(icon, 'size-[1.25em]')} />
+            <span className="flex items-center gap-1 min-[1200px]:max-[1360px]:group-data-[zh=false]/navbar:hidden">
+              {stars.toUpperCase()}
+              <img alt="" src={imageUrl(arrowImage)} className={cn(icon, 'size-[.95em]')} />
+            </span>
+          </a>
+          <SiteLanguageSelector language={language} aria={c.lang} onChange={() => toggle('lang')} />
+          <button
+            type="button"
+            aria-pressed={dark}
+            aria-label={c.theme}
+            onClick={() => toggle('theme')}
+            className="grid size-11 cursor-pointer place-items-center hover:opacity-70">
+            {dark ? (
+              <Sun className="size-[1.125em]" />
+            ) : (
+              <img alt="" src={imageUrl(moonImage)} className="size-[1.125em]" />
+            )}
+          </button>
+          <Link
+            href={download}
+            className="hidden h-10 items-center gap-2 rounded-full bg-[var(--ink)] px-4 font-medium text-[var(--paper)] hover:opacity-80 pointer-coarse:min-h-11 sm:flex xl:h-11 xl:px-5">
+            <img alt="" className={cn(icon, 'size-[1.125em]')} src={imageUrl(downloadImage)} />
+            {c.download}
+          </Link>
+          <PopMenu
+            aria={c.menu}
+            className="-mr-2 size-11 justify-center min-[1200px]:hidden"
+            title={<Menu size={21} />}>
+            {links.map((link) => (
+              <Dropdown.Item key={link.key} asChild>
+                {link}
+              </Dropdown.Item>
             ))}
-          </nav>
-          {mobileControls && (
-            <div className="mt-auto flex flex-wrap gap-3 border-t border-border p-4">{mobileControls}</div>
-          )}
+            {secondary.map(renderMoreLink)}
+            <Dropdown.Item asChild>
+              <a href={repo}>GitHub</a>
+            </Dropdown.Item>
+            <Dropdown.Item asChild>
+              <Link href={download}>{c.download}</Link>
+            </Dropdown.Item>
+            {sections && (
+              <>
+                <Dropdown.Separator className="my-1 h-px bg-[var(--edge)] py-0!" />
+                {sections.map(({ href, label }) => (
+                  <Dropdown.Item key={href} asChild>
+                    <a href={href}>{label}</a>
+                  </Dropdown.Item>
+                ))}
+              </>
+            )}
+          </PopMenu>
         </div>
-      </dialog>
-    </>
+      </div>
+    </header>
   )
 }

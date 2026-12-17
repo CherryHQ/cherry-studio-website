@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="body" x2="1" y2="0">
+      <stop stop-color="#ae68f7"/><stop offset=".3" stop-color="#e5adff"/><stop offset=".62" stop-color="#b067f9"/><stop offset="1" stop-color="#6629c5"/>
+    </linearGradient>
+    <linearGradient id="cap" x2="1" y2="0">
+      <stop stop-color="#d68bff"/><stop offset=".3" stop-color="#f9caff"/><stop offset="1" stop-color="#a34beb"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="1" y2="0">
+      <stop stop-color="#af9bcc"/><stop offset=".35" stop-color="white"/><stop offset="1" stop-color="#8374b6"/>
+    </linearGradient>
+    <linearGradient id="wood" x2=".95" y2=".22">
+      <stop stop-color="#fff9e6"/><stop offset="1" stop-color="#e49769"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(45 50 50)">
+    <path d="M37 27H63V73H37Z" fill="url(#body)"/>
+    <path d="M37 22V14Q37 6 45 6H55Q63 6 63 14V22Z" fill="url(#cap)"/>
+    <path d="M37 21H63V28H37Z" fill="url(#metal)"/>
+    <path d="M37 73Q41 69 45 73Q50 69 55 73Q59 69 63 73L52 93Q50 96 48 93Z" fill="url(#wood)"/>
+    <path d="M43.5 85H56.5L52 93Q50 96 48 93Z" fill="#7134c9"/>
+    <path d="M40 17V14Q40 9 46 9M39 29V70" fill="none" stroke="#fff" stroke-opacity=".52" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+</svg>

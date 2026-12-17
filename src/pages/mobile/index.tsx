@@ -1,277 +1,444 @@
-import { ArrowRight, Download, Files, ImagePlus, Monitor, Plug, Sparkles, Terminal } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { ArrowUpRight, ChevronRight, Plus } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
-import fileLibraryEn from '@/assets/images/screenshots/mobile/en/file-library.webp'
-import htmlPreviewEn from '@/assets/images/screenshots/mobile/en/html-preview.webp'
-import ipadConversationEn from '@/assets/images/screenshots/mobile/en/ipad-conversation.webp'
-import ipadImagePreviewEn from '@/assets/images/screenshots/mobile/en/ipad-image-preview.webp'
-import iphoneConversationEn from '@/assets/images/screenshots/mobile/en/iphone-conversation.webp'
-import iphoneDrawingEn from '@/assets/images/screenshots/mobile/en/iphone-drawing.webp'
-import sidebarEn from '@/assets/images/screenshots/mobile/en/sidebar.webp'
-import fileLibraryZh from '@/assets/images/screenshots/mobile/zh/file-library.webp'
-import htmlPreviewZh from '@/assets/images/screenshots/mobile/zh/html-preview.webp'
-import ipadConversationZh from '@/assets/images/screenshots/mobile/zh/ipad-conversation.webp'
-import ipadImagePreviewZh from '@/assets/images/screenshots/mobile/zh/ipad-image-preview.webp'
-import iphoneConversationZh from '@/assets/images/screenshots/mobile/zh/iphone-conversation.webp'
-import iphoneDrawingZh from '@/assets/images/screenshots/mobile/zh/iphone-drawing.webp'
-import sidebarZh from '@/assets/images/screenshots/mobile/zh/sidebar.webp'
-import { Button } from '@/components/ui/button'
-import Footer from '@/components/website/Footer'
+import logo from '@/assets/images/logo.webp'
+import { MobileScreenShell } from '@/components/demos/mobile/MobileScreenShell'
+import PhoneFrame from '@/components/demos/mobile/PhoneFrame'
+import { PlaybackControl } from '@/components/demos/mobile/primitives/PlaybackControl'
+import { AgentScreen } from '@/components/demos/mobile/screens/AgentScreen'
+import { BoardScreen } from '@/components/demos/mobile/screens/BoardScreen'
+import { ChatScreen } from '@/components/demos/mobile/screens/ChatScreen'
+import { DrawingScreen } from '@/components/demos/mobile/screens/DrawingScreen'
+import { ModelsScreen } from '@/components/demos/mobile/screens/ModelsScreen'
+import { PluginsScreen } from '@/components/demos/mobile/screens/PluginsScreen'
+import { ShareScreen } from '@/components/demos/mobile/screens/ShareScreen'
+import { tone } from '@/components/demos/mobile/tokens'
+import { useMobileDemoTimeline } from '@/components/demos/mobile/useMobileDemoTimeline'
+import { useChinaModels } from '@/hooks/useChinaModels'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import { cn } from '@/lib/utils'
+import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
+import {
+  mobileDownload,
+  ProductFooter,
+  ProductHero,
+  productTheme,
+  useProductSettings
+} from '@/pages/home-agents/ProductLayout'
+import {
+  cardTitle,
+  Heading,
+  linkLabel,
+  ProductCTA,
+  ProductFAQ,
+  ProviderLogos,
+  productContent,
+  section,
+  small
+} from '@/pages/home-agents/ProductSections'
 import { getMobileDocsUrl } from '@/utils/urls'
+import { Preview } from './components/Preview'
+import { useMobileCopy, useMobileData } from './useMobileCopy'
 
-const screenshotsByLanguage = {
-  zh: {
-    conversation: iphoneConversationZh,
-    drawing: iphoneDrawingZh,
-    sidebar: sidebarZh,
-    files: fileLibraryZh,
-    preview: htmlPreviewZh,
-    tabletConversation: ipadConversationZh,
-    tabletDrawing: ipadImagePreviewZh
-  },
-  en: {
-    conversation: iphoneConversationEn,
-    drawing: iphoneDrawingEn,
-    sidebar: sidebarEn,
-    files: fileLibraryEn,
-    preview: htmlPreviewEn,
-    tabletConversation: ipadConversationEn,
-    tabletDrawing: ipadImagePreviewEn
-  }
+const sections = {
+  models: 'Models & Agents',
+  tools: 'Connected Tools',
+  canvas: 'Image Creation',
+  templates: 'Templates',
+  sharing: 'Files & Sharing'
 }
 
-const capabilities = [
-  { key: 'skills', icon: Sparkles },
-  { key: 'tools', icon: Plug },
-  { key: 'files', icon: Files },
-  { key: 'images', icon: ImagePlus },
-  { key: 'desktop', icon: Monitor },
-  { key: 'ssh', icon: Terminal }
+function MobileHeading({ name }: { name: keyof typeof sections }) {
+  const { t, language } = useMobileCopy()
+  return (
+    <Heading
+      tag={sections[name].toUpperCase()}
+      lines={[t(name), t(`${name}Desc`), t('docs')]}
+      href={name === 'sharing' ? getMobileDocsUrl(language) : undefined}
+    />
+  )
+}
+
+function PhoneGallery() {
+  const { chat, drawing, plugins } = useMobileData()
+  const strip = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const row = strip.current
+    if (!row) return
+    const center = () => {
+      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2
+    }
+    const resize = new ResizeObserver(center)
+    resize.observe(row)
+    return () => resize.disconnect()
+  }, [])
+  return (
+    <div className="relative isolate">
+      <img
+        src="/images/mobile/hero-bg.svg"
+        alt=""
+        className="absolute inset-0 -z-10 h-full w-full object-fill [mask-image:linear-gradient(transparent,black_45%)] group-data-[dark=true]/site:opacity-20"
+      />
+      <div
+        ref={strip}
+        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain pt-5 pb-[clamp(32px,3.7vw,71px)] [scrollbar-width:none]">
+        <div className="mx-auto flex w-[min(215vw,860px)] shrink-0 items-end justify-between max-md:box-content max-md:px-[14vw] md:w-[85%] md:max-w-[1220px]">
+          <PhoneFrame className="mb-[1.82%] w-[30.34%] snap-center">
+            <ChatScreen {...chat} />
+          </PhoneFrame>
+          <PhoneFrame className="w-[34.1%] snap-center">
+            <DrawingScreen {...drawing} />
+          </PhoneFrame>
+          <PhoneFrame className="mb-[1.82%] w-[30.34%] snap-center">
+            <PluginsScreen {...plugins} />
+          </PhoneFrame>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const modelDemo = [
+  { filter: 'all', bound: false, duration: 1400 },
+  { filter: 'chat', bound: false, duration: 1400 },
+  { filter: 'image', bound: false, duration: 1400 },
+  { filter: 'all', bound: true, duration: 2000 }
 ] as const
 
-export default function MobilePage() {
-  const { t, i18n } = useTranslation()
-  const mobileDocsUrl = getMobileDocsUrl(i18n.language)
-  const screenshots = screenshotsByLanguage[(i18n.resolvedLanguage || i18n.language).startsWith('zh') ? 'zh' : 'en']
-  usePageMeta('mobile')
+function Models() {
+  const { models, agent, copy } = useMobileData()
+  const catalog = useChinaModels()
+  const timeline = useMobileDemoTimeline(modelDemo)
 
   return (
-    <div className="min-h-screen bg-white pt-[72px] text-zinc-950 dark:bg-zinc-950 dark:text-white">
-      <main>
-        <section className="overflow-hidden px-4 pt-14 pb-10 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8 lg:pt-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-6">
-            <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
-              <p className="text-primary mb-5 text-sm font-semibold tracking-[0.14em] uppercase">
-                {t('mobile_site.hero.eyebrow')}
-              </p>
-              <h1 className="text-4xl leading-[1.04] font-semibold tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">
-                {t('mobile_site.hero.title')}
-              </h1>
-              <p className="mx-auto mt-6 max-w-lg text-lg leading-8 text-zinc-600 lg:mx-0 dark:text-zinc-300">
-                {t('mobile_site.hero.description')}
-              </p>
-              <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
-                <Button asChild size="lg" className="rounded-full px-7 active:scale-95">
-                  <Link to="/download?platform=mobile">
-                    <Download aria-hidden="true" />
-                    {t('mobile_site.hero.download')}
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="rounded-full px-7 active:scale-95">
-                  <a href={mobileDocsUrl}>
-                    {t('mobile_site.hero.docs')}
-                    <ArrowRight aria-hidden="true" />
-                  </a>
-                </Button>
-              </div>
-              <p className="mt-5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-                {t('mobile_site.hero.platforms')}
-              </p>
-            </div>
+    <section id="models" className={section}>
+      <MobileHeading name="models" />
+      <div
+        ref={timeline.ref}
+        className="relative isolate flex items-center justify-center gap-[4%] overflow-clip rounded-[clamp(16px,2.3vw,44px)] bg-[#ebeffa] py-[7%] group-data-[dark=true]/site:bg-[#10131d] sm:gap-[7.1%] sm:py-[5.39%]">
+        {[
+          '-left-[20.31%] -top-[38.34%] w-[75%]',
+          'left-[22.66%] -top-[47.55%] w-[76.17%]',
+          'left-[11.56%] top-[18.4%] w-[75.47%]',
+          '-left-[32%] top-[22.24%] w-[66.88%]'
+        ].map((position, i) => (
+          <img
+            key={position}
+            src={`/images/mobile/models-${i || 'bg'}.svg`}
+            alt=""
+            loading="lazy"
+            className={cn('absolute -z-10 group-data-[dark=true]/site:opacity-30', position)}
+          />
+        ))}
+        <PhoneFrame className="w-[45%] sm:w-[32.5%]">
+          <ModelsScreen {...models} filter={timeline.frame.filter} />
+        </PhoneFrame>
+        <PhoneFrame className="w-[45%] sm:w-[32.5%]">
+          <AgentScreen {...agent} bound={timeline.reduced || timeline.frame.bound} />
+        </PhoneFrame>
+        <PlaybackControl timeline={timeline} labels={copy} />
+      </div>
+      <ProviderLogos catalog={catalog} />
+    </section>
+  )
+}
 
+function Tools() {
+  const { language, apps, copy } = useMobileData()
+  const timeline = useMobileDemoTimeline(apps.map((app) => ({ ...app, duration: 2400 })))
+  const [outcome, setOutcome] = useState<'denied' | 'allowed' | null>(null)
+  const selected = timeline.index
+  const current = timeline.frame
+
+  return (
+    <section id="tools" className={cn(section, 'lg:py-[min(5.63vw,108px)] lg:space-y-[min(2.86vw,55px)]')}>
+      <MobileHeading name="tools" />
+      <div
+        ref={timeline.ref}
+        className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-6"
+        role="group"
+        aria-label={copy.demoLabel}
+        onFocusCapture={(event) => {
+          if (timeline.playing && event.target.closest('[data-demo-panel]')) timeline.seek(selected)
+        }}>
+        {[
+          { bg: 'tools-c4-d9-ff', card: copy.toolCards.apps },
+          { bg: 'tools-dac9-ff', card: copy.toolCards.approval }
+        ].map(({ bg, card }, i) => (
+          <article key={bg}>
             <div
-              role="group"
-              aria-label={t('mobile_site.screenshots.group_alt')}
-              className="relative mx-auto h-[450px] w-full max-w-[690px] sm:h-[620px]">
-              <div className="bg-primary/10 absolute top-1/2 left-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:h-[480px] sm:w-[480px]" />
+              className={cn(
+                'relative isolate grid min-h-[clamp(302px,35vw,500px)] w-full grid-cols-1 place-items-center overflow-clip rounded-[clamp(20px,1.67vw,32px)] py-5 @container md:py-4',
+                i === 0
+                  ? 'pb-14 md:pb-16 bg-[#edf2fa] group-data-[dark=true]/site:bg-[#182338]'
+                  : 'bg-[#efeaf9] group-data-[dark=true]/site:bg-[#251d32]'
+              )}>
               <img
-                src={screenshots.sidebar}
-                alt={t('mobile_site.screenshots.sidebar')}
-                width={1206}
-                height={2622}
-                loading="eager"
-                className="absolute top-14 left-[1%] w-[145px] -rotate-6 rounded-[1.65rem] shadow-[3px_5px_30px_rgba(0,0,0,0.22)] sm:left-[4%] sm:w-[205px] sm:rounded-[2.25rem]"
-              />
-              <img
-                src={screenshots.drawing}
-                alt={t('mobile_site.screenshots.drawing')}
-                width={1206}
-                height={2622}
-                loading="eager"
-                className="absolute top-14 right-[1%] w-[145px] rotate-6 rounded-[1.65rem] shadow-[3px_5px_30px_rgba(0,0,0,0.22)] sm:right-[4%] sm:w-[205px] sm:rounded-[2.25rem]"
-              />
-              <img
-                src={screenshots.conversation}
-                alt={t('mobile_site.screenshots.conversation')}
-                width={1206}
-                height={2622}
-                loading="eager"
-                fetchPriority="high"
-                className="absolute top-0 left-1/2 z-10 w-[176px] -translate-x-1/2 rounded-[1.9rem] shadow-[3px_5px_30px_rgba(0,0,0,0.22)] sm:w-[250px] sm:rounded-[2.75rem]"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-zinc-950 px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
-          <div className="mx-auto max-w-6xl">
-            <div className="max-w-3xl">
-              <p className="text-primary mb-4 text-sm font-semibold tracking-[0.16em] uppercase">
-                {t('mobile_site.mobile_first.eyebrow')}
-              </p>
-              <h2 className="text-3xl leading-tight font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
-                {t('mobile_site.mobile_first.title')}
-              </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-300">
-                {t('mobile_site.mobile_first.description')}
-              </p>
-            </div>
-            <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {capabilities.map(({ key, icon: Icon }) => (
-                <li key={key} className="min-w-0 border-t border-white/15 pt-6">
-                  <Icon aria-hidden="true" className="text-primary mb-5 h-6 w-6" />
-                  <h3 className="text-lg font-semibold">{t(`mobile_site.mobile_first.items.${key}.title`)}</h3>
-                  <p className="mt-3 leading-7 text-zinc-400">
-                    {t(`mobile_site.mobile_first.items.${key}.description`)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={mobileDocsUrl}
-              className="mt-10 inline-flex items-center gap-2 rounded-sm text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-              {t('mobile_site.mobile_first.docs')}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-          </div>
-        </section>
-
-        <section className="bg-zinc-50 px-4 py-20 sm:px-6 sm:py-28 lg:px-8 dark:bg-zinc-900/60">
-          <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <div className="min-w-0">
-              <p className="text-primary mb-4 text-sm font-semibold tracking-[0.14em]">
-                {t('mobile_site.workflows.eyebrow')}
-              </p>
-              <h2 className="text-3xl leading-tight font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
-                {t('mobile_site.workflows.title')}
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-zinc-600 dark:text-zinc-300">
-                {t('mobile_site.workflows.description')}
-              </p>
-              <ul className="mt-8 space-y-6">
-                {(['accounts', 'steer', 'import'] as const).map((item) => (
-                  <li key={item}>
-                    <h3 className="font-semibold">{t(`mobile_site.workflows.items.${item}.title`)}</h3>
-                    <p className="mt-2 leading-7 text-zinc-600 dark:text-zinc-400">
-                      {t(`mobile_site.workflows.items.${item}.description`)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={mobileDocsUrl}
-                className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
-                {t('mobile_site.workflows.docs')}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
-            </div>
-
-            <div className="mx-auto grid w-full max-w-lg grid-cols-2 items-start gap-4 sm:gap-6">
-              {[
-                { key: 'files', src: screenshots.files },
-                { key: 'preview', src: screenshots.preview }
-              ].map(({ key, src }) => (
-                <figure key={key} className="min-w-0">
-                  <img
-                    src={src}
-                    alt={t(`mobile_site.screenshots.${key}`)}
-                    width={1206}
-                    height={2622}
-                    loading="lazy"
-                    className="block h-auto w-full rounded-2xl shadow-[3px_5px_30px_rgba(0,0,0,0.12)] sm:rounded-3xl"
-                  />
-                  <figcaption className="mt-4 text-center text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                    {t(`mobile_site.workflows.captions.${key}`)}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="overflow-hidden px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-          <div className="mx-auto max-w-6xl">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="text-primary mb-4 text-sm font-semibold tracking-[0.16em] uppercase">
-                {t('mobile_site.tablet.eyebrow')}
-              </p>
-              <h2 className="text-3xl leading-tight font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
-                {t('mobile_site.tablet.title')}
-              </h2>
-              <p className="mt-5 text-lg leading-8 text-zinc-600 dark:text-zinc-300">
-                {t('mobile_site.tablet.description')}
-              </p>
-            </div>
-            <div className="relative mx-auto mt-14 h-[350px] max-w-5xl sm:h-[560px] lg:h-[680px]">
-              <img
-                src={screenshots.tabletDrawing}
-                alt={t('mobile_site.screenshots.tablet_drawing')}
-                width={2064}
-                height={2752}
+                src={`/images/mobile/${bg}.svg`}
+                alt=""
                 loading="lazy"
-                className="absolute top-10 left-0 w-[52%] -rotate-3 rounded-[1.6rem] shadow-[3px_5px_30px_rgba(0,0,0,0.22)] sm:rounded-[2.2rem]"
+                className="absolute top-[19.2%] -left-[5%] -z-10 w-[108%] max-w-none group-data-[dark=true]/site:opacity-20"
               />
-              <img
-                src={screenshots.tabletConversation}
-                alt={t('mobile_site.screenshots.tablet_conversation')}
-                width={2064}
-                height={2752}
-                loading="lazy"
-                className="absolute top-0 right-0 w-[52%] rotate-3 rounded-[1.6rem] shadow-[3px_5px_30px_rgba(0,0,0,0.22)] sm:rounded-[2.2rem]"
-              />
+              {i === 0 ? (
+                <MobileScreenShell
+                  panel
+                  header={
+                    <>
+                      <span>{copy.connect}</span>
+                      <a
+                        className="ml-auto grid size-11 place-items-center rounded-full hover:bg-black/5 group-data-[dark=true]/site:hover:bg-white/10"
+                        href={`${getMobileDocsUrl(language)}plugins/`}
+                        aria-label={copy.plugins}>
+                        <Plus />
+                      </a>
+                    </>
+                  }>
+                  {apps.map((app, index) => (
+                    <button
+                      key={app.id}
+                      type="button"
+                      aria-pressed={selected === index}
+                      onClick={() => {
+                        timeline.seek(index)
+                        setOutcome(null)
+                      }}
+                      className="flex min-h-[4em] w-full items-center gap-[.875em] rounded-xl px-1.5 text-left motion-safe:transition-colors hover:bg-black/5 aria-pressed:bg-blue-500/10 group-data-[dark=true]/site:hover:bg-white/5">
+                      <img
+                        src={app.icon}
+                        alt=""
+                        className="size-[2.625em] shrink-0 rounded-[24%] border border-black/10 bg-white p-1.5"
+                      />
+                      <span className="font-medium">
+                        {app.name}
+                        <span className={cn('mt-0.5 block text-[.875em] font-normal', tone.muted)}>{app.detail}</span>
+                      </span>
+                      <ChevronRight className="ml-auto size-5 shrink-0" />
+                    </button>
+                  ))}
+                </MobileScreenShell>
+              ) : (
+                <MobileScreenShell
+                  panel
+                  header={
+                    <>
+                      <img src={logo} alt="" className="size-8 rounded-[26%]" />
+                      {copy.assistant}
+                    </>
+                  }
+                  bottom={
+                    <div className="flex gap-3 font-medium">
+                      {outcome !== null ? (
+                        <button
+                          type="button"
+                          className={cn('min-h-11 flex-1 rounded-full', tone.primary)}
+                          onClick={() => setOutcome(null)}>
+                          {copy.reset}
+                        </button>
+                      ) : (
+                        (['denied', 'allowed'] as const).map((result) => (
+                          <button
+                            key={result}
+                            type="button"
+                            className={cn(
+                              'min-h-11 flex-1 rounded-full hover:opacity-80',
+                              result === 'allowed' ? tone.primary : tone.secondary
+                            )}
+                            onClick={() => {
+                              timeline.seek(selected)
+                              setOutcome(result)
+                            }}>
+                            {result === 'allowed' ? copy.allowOnce : copy.deny}
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  }>
+                  <div
+                    aria-live={timeline.playing ? 'off' : 'polite'}
+                    className={cn(
+                      'grid min-h-[7em] content-center rounded-[.875em] p-[1em] font-medium',
+                      tone.secondary
+                    )}>
+                    <div
+                      key={current.id}
+                      className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
+                      {outcome ? copy.outcomes[outcome] : current.request}
+                      <p className={cn('mt-2 text-[.875em] font-normal', tone.muted)}>{current.sample}</p>
+                    </div>
+                  </div>
+                </MobileScreenShell>
+              )}
+              {i === 0 && (
+                <PlaybackControl
+                  timeline={{
+                    ...timeline,
+                    toggle: () => {
+                      setOutcome(null)
+                      timeline.toggle()
+                    }
+                  }}
+                  labels={copy}
+                />
+              )}
             </div>
-          </div>
-        </section>
+            <h3 className={cardTitle}>{card.title}</h3>
+            <p className={small}>{card.hint}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
 
-        <section className="bg-zinc-100 px-4 py-20 text-zinc-950 sm:px-6 sm:py-24 lg:px-8 dark:bg-zinc-900 dark:text-white">
-          <div className="mx-auto max-w-6xl text-center">
-            <p className="text-primary text-sm font-semibold tracking-[0.16em] uppercase">
-              {t('mobile_site.cta.eyebrow')}
-            </p>
-            <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
-              {t('mobile_site.cta.title')}
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-300">
-              {t('mobile_site.cta.description')}
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" className="rounded-full px-7 active:scale-95">
-                <Link to="/download?platform=mobile">
-                  <Download aria-hidden="true" />
-                  {t('mobile_site.cta.download')}
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full px-7 active:scale-95">
-                <a href={mobileDocsUrl}>{t('mobile_site.cta.docs')}</a>
-              </Button>
-            </div>
-          </div>
-        </section>
+function Canvas() {
+  const { board, copy } = useMobileData()
+  const timeline = useMobileDemoTimeline(board.branches.map((scene) => ({ ...scene, duration: 2800 })))
+  const next = timeline.index === 0 ? 1 : 0
+  return (
+    <section id="canvas" className={section}>
+      <MobileHeading name="canvas" />
+      <div
+        ref={timeline.ref}
+        className="relative isolate aspect-[1.08] overflow-clip rounded-[clamp(16px,2.3vw,44px)] bg-[#f7f4ef] group-data-[dark=true]/site:bg-[#251d24] sm:aspect-[1280/867]">
+        <img
+          src="/images/mobile/art-e9-caa6.svg"
+          alt=""
+          loading="lazy"
+          className="absolute top-[4%] -left-[20%] -z-10 w-[112%] max-w-none group-data-[dark=true]/site:opacity-30"
+        />
+        <img
+          src="/images/mobile/art-cadced.svg"
+          alt=""
+          loading="lazy"
+          className="absolute -top-[34.6%] left-[45.3%] -z-10 w-[88.3%] group-data-[dark=true]/site:opacity-30"
+        />
+        <button
+          type="button"
+          aria-label={`${copy.switchVersion} · ${board.branches[next].title}`}
+          onClick={() => timeline.seek(next)}
+          className="group/photos pointer-events-none absolute inset-0 focus-visible:outline-none">
+          {board.branches.map((scene, i) => (
+            <img
+              key={scene.src}
+              src={scene.src}
+              alt=""
+              draggable={false}
+              loading="lazy"
+              className={cn(
+                'pointer-events-auto absolute aspect-[361/459] w-[32%] rounded-[7%] bg-white object-cover p-[.63%] shadow-[0_24px_56px_#3716003d] select-none sm:w-[28.3%]',
+                'motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/photos:-translate-y-[2%] motion-safe:group-active/photos:scale-95',
+                i === 1
+                  ? 'top-[17%] left-[6%] -rotate-8 sm:left-[8.4%] motion-safe:group-hover/photos:-translate-x-[5%]'
+                  : 'top-[30%] left-[20%] rotate-7 sm:left-[21.2%] motion-safe:group-hover/photos:translate-x-[5%]',
+                timeline.index === 1 && (i === 1 ? '-rotate-4 scale-[1.03]' : 'rotate-10 scale-95'),
+                i === timeline.index &&
+                  'z-10 group-focus-visible/photos:outline-3 group-focus-visible/photos:outline-offset-4 group-focus-visible/photos:outline-blue-600'
+              )}
+            />
+          ))}
+        </button>
+        <PhoneFrame className="absolute top-[4.62%] left-[57%] w-[39.9%] sm:left-[61.8%] sm:w-[29.25%]">
+          <BoardScreen {...board} active={timeline.frame.src} />
+        </PhoneFrame>
+        <PlaybackControl timeline={timeline} labels={copy} />
+      </div>
+    </section>
+  )
+}
+
+function Templates() {
+  const { templates } = useMobileData()
+  return (
+    <section id="templates" className={section}>
+      <MobileHeading name="templates" />
+      <div className="grid grid-cols-2 gap-[clamp(12px,1.04vw,20px)] md:grid-cols-4">
+        {templates.map(({ id, src, title }) => (
+          <Preview
+            key={id}
+            src={src}
+            alt={title}
+            className={cn(
+              'group/link block w-full self-start text-left rounded-[clamp(16px,1.67vw,32px)] overflow-visible shadow-none transition-opacity hover:opacity-90',
+              id === 'train-window' && '[&_img]:object-[center_42%]',
+              (id === 'light-trails' || id === 'dream-stuff-coral') && '[&_img]:object-[center_3%]'
+            )}
+            caption={
+              <span className="mt-[clamp(12px,1.31vw,25px)] flex items-center justify-between gap-2 font-medium text-[clamp(14px,1.04vw,20px)] leading-[1.56]">
+                <span className={linkLabel}>{title}</span>
+                <ArrowUpRight className="size-[1.35em] shrink-0 motion-safe:transition-transform motion-safe:group-hover/link:translate-x-1" />
+              </span>
+            }
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Sharing() {
+  const { share } = useMobileData()
+  return (
+    <section
+      id="sharing"
+      className="grid grid-cols-1 items-center justify-between gap-7 py-[clamp(36px,5.42vw,104px)] md:grid-cols-[52.35%_40.15%] md:gap-0">
+      <div className="relative isolate order-last flex aspect-[675/654] justify-center overflow-clip rounded-[clamp(20px,1.67vw,32px)] bg-[#e3ebf6] md:order-first group-data-[dark=true]/site:bg-[#182338]">
+        <img
+          src="/images/mobile/share-b2-cdec.svg"
+          alt=""
+          loading="lazy"
+          className="absolute top-[26%] left-[3%] -z-10 w-[126%] max-w-none group-data-[dark=true]/site:opacity-30"
+        />
+        <PhoneFrame className="mt-[3.56%] w-[42.82%] self-start">
+          <ShareScreen {...share} />
+        </PhoneFrame>
+      </div>
+      <MobileHeading name="sharing" />
+    </section>
+  )
+}
+
+export default function MobilePage() {
+  usePageMeta('mobile')
+  const { c, language, zh, dark, toggle } = useProductSettings()
+  const { t, copy } = useMobileCopy()
+
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
+  return (
+    <div lang={language} data-dark={dark} data-zh={zh} className={productTheme(dark)}>
+      <PaperNavigation mobile language={language} c={c} dark={dark} toggle={toggle} />
+      <main
+        id="mobile-content"
+        tabIndex={-1}
+        className="overflow-x-clip [&_button]:cursor-pointer [&_section[id]]:scroll-mt-[82px]">
+        <div id="overview" className="scroll-mt-[82px]">
+          <ProductHero mobile zh={zh} dark={dark} headline={t('hero')} alternate={t('desktop')} />
+          <PhoneGallery />
+        </div>
+        <div className={productContent}>
+          <Models />
+          <Tools />
+          <Canvas />
+          <Templates />
+          <Sharing />
+          <ProductFAQ
+            mobile
+            lines={[t('faq'), t('faqDesc'), t('docs')]}
+            href={getMobileDocsUrl(language)}
+            items={copy.faqs.map((item, id) => ({ id, ...item }))}
+          />
+        </div>
+        <ProductCTA
+          lines={[t('end'), t('platforms'), t('github')]}
+          downloadLabel={t('get')}
+          downloadHref={mobileDownload}
+          repository="https://github.com/CherryHQ/cherry-studio-app"
+        />
       </main>
-
-      <Footer />
+      <ProductFooter mobile language={language} c={c} />
     </div>
   )
 }

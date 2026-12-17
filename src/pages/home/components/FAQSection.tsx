@@ -1,67 +1,57 @@
-import { ChevronDown } from 'lucide-react'
-import { type FC, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useState } from 'react'
 
 import { cn } from '@/lib/utils'
+import { SectionHeading } from './SectionHeading'
+import { useHomeDesign } from './useHomeDesign'
 
-interface FAQItem {
-  question: string
-  answer: string
-}
-
-const FAQSection: FC = () => {
-  const { t, i18n } = useTranslation()
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
-  const isZh = i18n.language.startsWith('zh')
-
-  const faqItems = t('home_faq.items', { returnObjects: true }) as FAQItem[]
-
-  const toggleItem = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index)
-  }
-
+export default function FAQSection() {
+  const {
+    copy: { faq },
+    art
+  } = useHomeDesign()
+  const [open, setOpen] = useState<number | null>(0)
   return (
-    <section className="border-border bg-card border-t px-6 py-24">
-      <div className="mx-auto max-w-[900px]">
-        <div className="mb-12 text-center">
-          <h2 className="text-foreground mb-4 text-3xl font-bold sm:text-4xl">{t('home_faq.title')}</h2>
-          {isZh && <p className="text-muted-foreground text-lg">{t('home_faq.subtitle')}</p>}
-        </div>
-
-        <div className="space-y-4">
-          {faqItems.map((item, index) => (
-            <div
-              key={index}
-              className="border-border bg-secondary/30 overflow-hidden rounded-xl border transition-all duration-200">
-              <button
-                type="button"
-                onClick={() => toggleItem(index)}
-                className="hover:bg-secondary/50 flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left transition-colors">
-                <span className="text-foreground pr-4 font-medium">{item.question}</span>
-                <ChevronDown
-                  className={cn(
-                    'text-muted-foreground h-5 w-5 shrink-0 transition-transform duration-200',
-                    openIndex === index && 'rotate-180'
-                  )}
-                />
-              </button>
+    <section id="faq" className="mx-auto max-w-[840px] scroll-mt-4 px-5 py-12 sm:px-8 lg:py-20">
+      <SectionHeading {...faq} />
+      <div className="mt-9 divide-y divide-foreground/10 border-y border-foreground/10">
+        {faq.items.map(({ question, answer }, index) => {
+          const expanded = open === index
+          const id = `faq-answer-${index}`
+          return (
+            <div key={question}>
+              <h3>
+                <button
+                  type="button"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-[15px] font-medium leading-6 transition-colors hover:text-[#ff898d] sm:text-base"
+                  aria-controls={id}
+                  aria-expanded={expanded}
+                  onClick={() => setOpen(expanded ? null : index)}>
+                  {question}
+                  <img
+                    alt=""
+                    src={expanded ? art.faqMinus : art.faqPlus}
+                    className={cn(
+                      'size-5 shrink-0 light:invert motion-safe:transition-transform motion-safe:duration-300',
+                      expanded && 'rotate-180'
+                    )}
+                  />
+                </button>
+              </h3>
               <div
+                id={id}
+                aria-hidden={!expanded}
                 className={cn(
-                  'grid transition-all duration-200',
-                  openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                  'grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 ease-in-out',
+                  expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                 )}>
-                <div className="overflow-hidden">
-                  <div className="text-muted-foreground border-border border-t px-6 pb-6 pt-4 text-sm leading-relaxed">
-                    {item.answer}
-                  </div>
+                <div className="min-h-0 overflow-hidden">
+                  <p className="max-w-[44rem] pb-5 text-[15px] leading-relaxed text-muted-foreground">{answer}</p>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
+          )
+        })}
       </div>
     </section>
   )
 }
-
-export default FAQSection

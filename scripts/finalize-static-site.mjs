@@ -1,9 +1,11 @@
-import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 import { marked } from 'marked'
 
+import { getExploreItems } from '../src/content/compare/explore.ts'
+import { cn } from '../src/lib/utils.ts'
+import { body, cardTitle, productContent, productHeadline, productTheme, small } from '../src/pages/home-agents/productStyles.ts'
 import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
 
 const distDir = join(process.cwd(), 'dist')
@@ -13,11 +15,11 @@ const configs = {
   zh: {
     lang: 'zh-CN',
     domain: 'https://cherryai.com.cn',
-    title: 'Cherry Studio 官方网站 - 全能 AI 工作站',
-    ogTitle: 'Cherry Studio 官方网站 - 全能 AI 工作站 | 免费开源',
-    shareTitle: 'Cherry Studio - 全能的多模型 AI 助手',
+    title: 'Cherry Studio 官方网站 - 开源桌面 AI 工作台',
+    ogTitle: 'Cherry Studio 官方网站 - 开源桌面 AI 工作台 | 免费开源',
+    shareTitle: 'Cherry Studio - 开源多模型 AI 客户端',
     description:
-      'Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选',
+      'Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。',
     keywords:
       'Cherry Studio, AI 助手, AI 客户端, LLM, ChatGPT, Claude, Gemini, DeepSeek, 人工智能, AI 对话, AI 知识库, AI 绘图, AI 翻译, AI agent, AI智能体, macOS, Windows, Linux, 开源 AI, 多模型 AI, Ollama, LM Studio, 本地大模型',
     ogLocale: 'zh_CN',
@@ -36,11 +38,11 @@ const configs = {
   en: {
     lang: 'en',
     domain: 'https://cherryai.com',
-    title: 'Cherry Studio - The All-in-One AI Workstation',
-    ogTitle: 'Cherry Studio - The All-in-One AI Workstation | Free and Open Source',
-    shareTitle: 'Cherry Studio - All-in-One Multi-Model AI Assistant',
+    title: 'Cherry Studio - Open Source AI Desktop Workspace',
+    ogTitle: 'Cherry Studio - Open Source AI Desktop Workspace | Free',
+    shareTitle: 'Cherry Studio - Open Source Multi-Model AI Client',
     description:
-      'Open-source AI desktop client for Mac, Windows and Linux. Run frontier models from DeepSeek, Qwen, GLM and more, with your data stored locally.',
+      'Open-source AI desktop client for Mac, Windows and Linux. Use models from DeepSeek, Qwen, GLM and more, with your data stored locally.',
     keywords:
       'Cherry Studio, AI assistant, AI client, LLM, ChatGPT, Claude, Gemini, DeepSeek, artificial intelligence, AI chat, AI knowledge base, AI image generation, AI translation, AI agent, macOS, Windows, Linux, open-source AI, multi-model AI, Ollama, LM Studio, local LLM',
     ogLocale: 'en_US',
@@ -63,7 +65,19 @@ if (!config) {
   throw new Error(`Unsupported SITE_LOCALE "${target}". Expected "zh" or "en".`)
 }
 
-const translations = JSON.parse(readFileSync(join(process.cwd(), `src/i18n/lang/${target}.json`), 'utf8'))
+const PRODUCT_STATS = JSON.parse(readFileSync(join(process.cwd(), 'src/content/product-stats.json'), 'utf8')).labels
+// Mirrors i18next defaultVariables so static HTML shows the same product numbers as the hydrated page.
+const interpolateStats = (value) => {
+  if (typeof value === 'string') return value.replace(/\{\{(\w+)\}\}/g, (match, key) => PRODUCT_STATS[key] ?? match)
+  if (Array.isArray(value)) return value.map(interpolateStats)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, interpolateStats(item)]))
+  }
+  return value
+}
+const translations = interpolateStats(
+  JSON.parse(readFileSync(join(process.cwd(), `src/i18n/lang/${target}.json`), 'utf8'))
+)
 
 const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 const NOINDEX_ROBOTS = 'noindex, follow'
@@ -76,17 +90,18 @@ const ROUTES = {
     { path: '/download/v1', key: 'download_v1', canonicalPath: '/download', noindex: true },
     { path: '/download/v2', key: 'download_v2', canonicalPath: '/download' },
     { path: '/subscription', key: 'flash', flashPlan: true },
-    { path: '/subscription/usage', key: 'flash_usage', chineseCounterpart: false, dropSoftwareApplication: true },
+    { path: '/subscription/usage', key: 'flash_usage', dropSoftwareApplication: true },
     { path: '/subscription/faq', key: 'faq', subscriptionFaq: true, dropSoftwareApplication: true },
     { path: '/theme', key: 'theme', dropSoftwareApplication: true }
   ],
   zh: [
     { path: '/subscription', key: 'plus', dropSoftwareApplication: true },
+    { path: '/subscription/usage', key: 'plus_usage', dropSoftwareApplication: true },
     { path: '/subscription/faq', key: 'faq', subscriptionFaq: true, dropSoftwareApplication: true }
   ]
 }
 
-// 文章页：src/content/compare/<locale>/<slug>.md 存在就生成 /resources/articles/<slug>。
+// 只为目录中已登记的文章生成页面，避免把本地副本或草稿发布到网站。
 // 某种语言审核通过前不放文件，该语言站点就不会生成也不会进 sitemap，另一种语言的页面也不输出指向它的 hreflang。
 const COMPARE_DIR = join(process.cwd(), 'src/content/compare')
 const ARTICLE_CATALOG = JSON.parse(readFileSync(join(COMPARE_DIR, 'catalog.json'), 'utf8'))
@@ -94,51 +109,33 @@ const ARTICLE_CATALOG = JSON.parse(readFileSync(join(COMPARE_DIR, 'catalog.json'
 const LEGACY_COMPARE_SLUGS = new Set(['manus', 'chatgpt-desktop-app', 'lm-studio'])
 const style = JSON.parse(readFileSync(join(COMPARE_DIR, 'article-style.json'), 'utf8'))
 
-// 应用场景落地页（src/content/use-cases/<slug>.json）也是文章，正文由 landing-markdown.mjs 从 JSON 生成
 function hasArticle(locale, slug) {
   return existsSync(join(COMPARE_DIR, locale, `${slug}.md`)) || Boolean(readLanding(slug)?.[locale])
 }
 
-function readArticleMarkdown(locale, slug) {
-  return landingMarkdown(slug, locale) ?? readFileSync(join(COMPARE_DIR, locale, `${slug}.md`), 'utf8')
-}
-
-function listCompareSlugs(locale) {
-  return Object.keys(ARTICLE_CATALOG.articles)
-    .filter((slug) => hasArticle(locale, slug))
-    .sort()
-}
-
-function articleMeta(slug) {
-  const meta = ARTICLE_CATALOG.articles[slug]
-  if (!meta) throw new Error(`src/content/compare/catalog.json is missing article "${slug}"`)
-  return meta
-}
-
-const compareRoutes = listCompareSlugs(target).map((slug) => ({
-  path: `/resources/articles/${slug}`,
-  category: articleMeta(slug).category,
-  lastmod: articleMeta(slug).lastmod,
-  key: `compare_${slug.replace(/-/g, '_')}`,
-  compare: slug,
-  chineseCounterpart: hasArticle('zh', slug),
-  englishCounterpart: hasArticle('en', slug),
-  dropSoftwareApplication: true
-}))
+const compareRoutes = Object.keys(ARTICLE_CATALOG.articles)
+  .filter((slug) => hasArticle(target, slug))
+  .sort()
+  .map((slug) => ({
+    path: `/resources/articles/${slug}`,
+    category: ARTICLE_CATALOG.articles[slug].category,
+    lastmod: ARTICLE_CATALOG.articles[slug].lastmod,
+    key: `compare_${slug.replace(/-/g, '_')}`,
+    compare: slug,
+    chineseCounterpart: hasArticle('zh', slug),
+    englishCounterpart: hasArticle('en', slug),
+    dropSoftwareApplication: true
+  }))
 
 const articlesIndex = { path: '/resources/articles/', key: 'articles', articlesIndex: true, dropSoftwareApplication: true }
-// 独立页面（如应用场景页）：中英文都有，一起上线；列表页里排在所属分类的文章前面
-const pageRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, { category, path, key, lastmod }]) => ({
-  path,
-  key,
-  category,
-  lastmod,
-  pageTitle: translations.articles.pages[id.replace(/-/g, '_')],
-  pageMarkdown: pageMarkdown(id, target),
-  dropSoftwareApplication: true
-}))
+// 应用场景页：中英文都有，一起上线
+const useCaseRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, page]) => {
+  const markdown = pageMarkdown(id, target)
+  if (!markdown) throw new Error(`Missing static content for ${page.path} (${target})`)
+  return { ...page, markdown, dropSoftwareApplication: true }
+})
 
-ROUTES[target].push(articlesIndex, ...compareRoutes, ...pageRoutes)
+ROUTES[target].push(articlesIndex, ...compareRoutes, ...useCaseRoutes)
 
 const NOT_FOUND = { path: '/404', key: 'not_found', noindex: true }
 
@@ -160,6 +157,7 @@ const SITEMAP = {
     { path: '/download', priority: '0.9' },
     { path: '/mobile', priority: '0.9' },
     { path: '/subscription', priority: '0.9', lastmod: '2026-11-03' },
+    { path: '/subscription/usage', priority: '0.6' },
     { path: '/subscription/faq', priority: '0.6', lastmod: '2026-11-03' }
   ]
 }
@@ -168,12 +166,10 @@ SITEMAP[target].push(
   {
     path: articlesIndex.path,
     priority: '0.7',
-    lastmod: ['2026-11-01', ...compareRoutes.map(({ lastmod }) => lastmod), ...pageRoutes.map(({ lastmod }) => lastmod)]
-      .sort()
-      .at(-1)
+    lastmod: ['2026-11-01', ...[...compareRoutes, ...useCaseRoutes].map(({ lastmod }) => lastmod)].sort().at(-1)
   },
   ...compareRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod })),
-  ...pageRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod }))
+  ...useCaseRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod }))
 )
 
 function replaceTagAttribute(html, tagPattern, attribute, value) {
@@ -298,62 +294,69 @@ function buildRouteHtml(route) {
   }
 
   if (route.articlesIndex) {
-    // 与 src/pages/resources/articles/index.tsx 保持同样的结构和样式
-    const groups = articleGroups()
-    const sections = groups
-      .map(({ category, routes }) => {
-        const items = routes
-          .map(
-            ({ path, name, key, lastmod }) =>
-              `<li><a href="${path}" class="${style.indexCard}"><h3 class="${style.indexCardTitle}">${escapeHtml(name)}</h3><p class="${style.indexCardDescription}">${escapeHtml(translations.page_description[key])}</p><span class="${style.indexCardFooter}"><time datetime="${lastmod}">${formatArticleDate(lastmod)}</time><span class="${style.indexCardMore}" aria-hidden="true">${escapeHtml(translations.articles.read_more)} →</span></span></a></li>`
-          )
-          .join('')
-        const { title: categoryTitle, description: categoryDescription } = translations.articles.categories[category]
-        return `<section id="${category}" class="${style.indexSection}"><h2 class="${style.indexSectionTitle}">${escapeHtml(categoryTitle)}</h2><p class="${style.indexSectionDescription}">${escapeHtml(categoryDescription)}</p><ul class="${style.indexList}">${items}</ul></section>`
-      })
+    const items = getExploreItems(
+      compareRoutes.map(({ compare }) => compare),
+      translations
+    )
+    const pageClass = (dark) => cn(productTheme(dark), 'pt-[65px] md:pt-[73px] xl:pt-[81px]')
+    const { articles } = translations
+    const filters = ARTICLE_CATALOG.categories
+      .filter((category) => items.some((item) => item.category === category))
+      .map(
+        (category) =>
+          `<a href="#${category}" class="${style.indexFilter} ${style.indexInactive}">${escapeHtml(articles.categories[category].title)}</a>`
+      )
       .join('')
+    const cards = items.map(({ cover, title, description, category, lastmod, path }, i) => {
+      if (!existsSync(join(distDir, cover))) throw new Error(`Missing article cover: ${cover}`)
+      const anchor = items.findIndex((item) => item.category === category) === i ? ` id="${category}"` : ''
+      return `<li${anchor}><a href="${path}" class="${style.indexCard}">
+        <div class="${style.indexCover}"><img class="${style.indexImage}" src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
+        <div class="${style.indexMeta}"><span>${escapeHtml(articles.categories[category].title)}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(lastmod)}</time></div>
+        <h2 class="${cn(cardTitle, style.indexCardTitle)}">${escapeHtml(title)}</h2>
+        <p class="${small}">${escapeHtml(description)}</p>
+      </a></li>`
+    }).join('')
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><main class="${style.index}"><h1 class="${style.indexTitle}">${escapeHtml(translations.articles.title)}</h1>${sections}</main></div></div>`
+      `<div id="root"><div class="${pageClass(false)}" data-dark="false" data-zh="${target === 'zh'}">
+      <script>
+        if (document.documentElement.classList.contains('dark')) {
+          const page = document.currentScript.parentElement
+          page.className = ${JSON.stringify(pageClass(true))}
+          page.dataset.dark = 'true'
+        }
+      </script>
+      <main id="explore-content" class="${cn(productContent, style.index)}">
+        <h1 class="${cn(productHeadline(target === 'zh'), style.indexTitle)}">${escapeHtml(articles.title)}</h1>
+        <p class="${cn(body, style.indexDescription)}">${escapeHtml(articles.description)}</p>
+        <div class="${style.indexToolbar}"><nav class="${style.indexFilters}"><a href="${route.path}" class="${style.indexFilter} ${style.indexActive}">${escapeHtml(articles.all)}</a>${filters}</nav></div>
+        <ul class="${style.indexList}">${cards}</ul>
+      </main></div></div>`
     )
     html = appendJsonLd(html, {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: translations.articles.title,
+      name: articles.title,
       description,
       url: canonicalUrl,
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: groups
-          .flatMap(({ routes }) => routes)
-          .map(({ path, name }, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name,
-            url: `${config.domain}${path}`
-          }))
+        itemListElement: items.map(({ path, title }, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: title,
+          url: `${config.domain}${path}`
+        }))
       }
     })
   }
 
-  if (route.compare) {
-    const markdown = readArticleMarkdown(target, route.compare)
+  if (route.compare || route.markdown) {
+    const markdown =
+      route.markdown ?? landingMarkdown(route.compare, target) ?? readFileSync(join(COMPARE_DIR, target, `${route.compare}.md`), 'utf8')
     const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
     // 正文直接写进 #root：不跑 JS 的爬虫也能读到全文，createRoot 挂载后会整块替换掉
-    html = html.replace(
-      '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
-    )
-    html = appendJsonLd(html, buildCompareArticleJsonLd(markdown, canonicalUrl, description, route.lastmod))
-    html = appendJsonLd(html, buildArticleBreadcrumbJsonLd(route, markdown, canonicalUrl))
-    const faq = extractFaq(markdown)
-    if (faq.length > 0) html = appendJsonLd(html, buildFaqJsonLd(faq))
-  }
-
-  if (route.pageMarkdown) {
-    // 独立页面（如 AI PPT）：和文章一样把全文写进 #root，createRoot 挂载后会被页面组件整块替换
-    const markdown = route.pageMarkdown
-    const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
     html = html.replace(
       '<div id="root"></div>',
       `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
@@ -485,13 +488,9 @@ function articleGroups() {
   return ARTICLE_CATALOG.categories
     .map((category) => ({
       category,
-      routes: [
-        ...pageRoutes.filter((route) => route.category === category).map((route) => ({ ...route, name: route.pageTitle })),
-        ...compareRoutes
-          .filter((route) => route.category === category)
-          .sort((a, b) => order.indexOf(a.compare) - order.indexOf(b.compare))
-          .map((route) => ({ ...route, name: translations.compare.links[route.compare] }))
-      ]
+      routes: compareRoutes
+        .filter((route) => route.category === category)
+        .sort((a, b) => order.indexOf(a.compare) - order.indexOf(b.compare))
     }))
     .filter(({ routes }) => routes.length > 0)
 }
@@ -500,7 +499,7 @@ function articleGroups() {
 function relatedRoutes(route, limit = 6) {
   const others = articleGroups()
     .flatMap(({ routes }) => routes)
-    .filter((other) => other.compare && other.compare !== route.compare)
+    .filter((other) => other.compare !== route.compare)
   return [
     ...others.filter((other) => other.category === route.category),
     ...others.filter((other) => other.category !== route.category)
@@ -599,7 +598,7 @@ function buildCompareArticleJsonLd(markdown, url, description, lastmod) {
       name: config.publisherName,
       logo: {
         '@type': 'ImageObject',
-        url: `${config.domain}/assets/images/favicon.png`
+        url: `${config.domain}/images/favicon.png`
       }
     }
   }
@@ -628,17 +627,10 @@ function writeRouteHtml(route) {
 function applyIndexTarget() {
   const indexPath = join(distDir, 'index.html')
   let html = readFileSync(indexPath, 'utf8')
-  // Keep the blocking theme initializer, but give each version a new URL.
-  // This also bypasses browsers that cached the old fixed URL as immutable.
-  const themeScript = join(distDir, 'theme-init.js')
-  const themeHash = createHash('sha256').update(readFileSync(themeScript)).digest('hex').slice(0, 8)
-  const themeName = `theme-init-${themeHash}.js`
-  renameSync(themeScript, join(distDir, 'assets', themeName))
-  html = html.replace('src="/theme-init.js"', `src="/assets/${themeName}"`)
   const currentUrl = `${config.domain}/`
-  const socialImage = `${config.domain}/assets/images/social-card.jpg`
+  const socialImage = `${config.domain}/images/social-card.png`
 
-  html = html.replace(/<html lang="[^"]*">/, `<html lang="${config.lang}">`)
+  html = html.replace(/<html lang="[^"]*"/, `<html lang="${config.lang}"`)
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${config.title}</title>`)
   html = replaceLinkHref(html, 'canonical', '', currentUrl)
   html = replaceLinkHref(html, 'alternate', '\\s+hreflang="zh-CN"', 'https://cherryai.com.cn/')
@@ -672,7 +664,7 @@ function applyIndexTarget() {
   html = replaceJsonLd(html, 'Organization', (data) => ({
     ...data,
     url: config.domain,
-    logo: `${config.domain}/assets/images/favicon.png`,
+    logo: `${config.domain}/images/favicon.png`,
     description: config.description
   }))
 
@@ -684,11 +676,11 @@ function applyIndexTarget() {
       target === 'zh'
         ? data.featureList
         : [
-            '50+ AI providers',
-            '300+ AI models',
+            `${PRODUCT_STATS.providers} AI providers`,
+            `${PRODUCT_STATS.models} AI models`,
             'Local LLM support with Ollama and LM Studio',
             'AI chat, knowledge base, image generation, and translation',
-            '300+ built-in assistants',
+            `${PRODUCT_STATS.assistants} built-in assistants`,
             'Cross-platform support for Windows, macOS, and Linux',
             'Free and open source'
           ]
@@ -781,7 +773,7 @@ ${entries}${extras ? `\n${extras}` : ''}
 }
 
 const LLMS_INTRO =
-  'Open-source AI desktop client for macOS, Windows and Linux. Run 300+ models from 50+ providers in one app, with conversations stored locally.'
+  `Open-source AI desktop client for macOS, Windows and Linux. Run ${PRODUCT_STATS.models} models from ${PRODUCT_STATS.providers} providers in one app, with conversations stored locally.`
 
 const LLMS_PAGES = ['home', 'download', 'flash', 'flash_usage', 'theme', 'articles', ...compareRoutes.map(({ key }) => key)]
 const LLMS_PATH_BY_KEY = {
@@ -806,11 +798,11 @@ released under the AGPL-3.0 licence.
 - Inline and full-page translation
 - Knowledge base built from local files and web pages
 - Works with text, images, Office documents and PDFs
-- 300+ built-in assistants, no prompt engineering required
+- ${PRODUCT_STATS.assistants} built-in assistants, no prompt engineering required
 
 ## Models and providers
 
-- 300+ models from 50+ providers, including OpenAI, Anthropic, Google, DeepSeek, Qwen and GLM
+- ${PRODUCT_STATS.models} models from ${PRODUCT_STATS.providers} providers, including OpenAI, Anthropic, Google, DeepSeek, Qwen and GLM
 - Local models via Ollama and LM Studio
 - Bring your own API keys, or subscribe to the Flash plan
 
@@ -884,7 +876,7 @@ for (const route of ROUTES[target]) {
 // Keep previously shared pricing links working on static hosts as well as in the SPA.
 for (const [path, key] of [
   ['/flash', target === 'zh' ? 'plus' : 'flash'],
-  ['/flash/usage', 'flash_usage']
+  ['/flash/usage', target === 'zh' ? 'plus_usage' : 'flash_usage']
 ]) {
   const destination = path.replace('/flash', '/subscription')
   writeRouteHtml({
@@ -893,7 +885,6 @@ for (const [path, key] of [
     canonicalPath: destination,
     redirectTo: destination,
     noindex: true,
-    chineseCounterpart: path === '/flash',
     dropSoftwareApplication: true
   })
 }

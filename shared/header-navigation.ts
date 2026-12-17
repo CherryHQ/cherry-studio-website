@@ -1,99 +1,70 @@
 export interface HeaderLink {
   href: string
   label: string
-  badge?: string
   external?: boolean
   active?: boolean
-  analyticsLocation?: string
   onClick?: () => string | undefined
   children?: HeaderLink[]
 }
 
-interface HeaderLabels {
-  desktop: string
-  mobile: string
-  docs: string
-  theme: string
-  more: string
-  articles: string
-  careers: string
-  enterprise: string
-  pricing: string
-  pricing_badge: string
+export interface HeaderCopy {
+  articles: { desktop: string; mobile: string; more: string; language: string }
+  nav: { pricing: string; enterprise: string; docs: string; theme: string; articles: string; careers: string }
+  agents_home: { menu: string; lang: string; theme: string; download: string }
+  home_page: { skip: string }
 }
 
 interface HeaderNavigationOptions {
-  labels: HeaderLabels
+  copy: HeaderCopy
   language: string
-  englishSite: boolean
-  pathname: string
-  docsActive?: boolean
+  dark: boolean
+  pathname?: string
+  languageParam?: 'lang' | 'locale'
   enterpriseHref?: string
   onEnterpriseClick?: () => string | undefined
 }
 
 export function getHeaderLinks({
-  labels,
+  copy: { articles, nav },
   language,
-  englishSite,
-  pathname,
-  docsActive = false,
+  dark,
+  pathname = '',
+  languageParam,
   enterpriseHref,
   onEnterpriseClick
-}: HeaderNavigationOptions): HeaderLink[] {
-  const chinese = language.toLowerCase().startsWith('zh')
-  const desktop: HeaderLink = {
-    href: '/',
-    label: labels.desktop,
-    active: !docsActive && pathname === '/'
+}: HeaderNavigationOptions) {
+  const chinese = language.startsWith('zh')
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const inSection = (base: string) => path === base || path.startsWith(`${base}/`)
+  // Forward presentation preferences only, never the current page's search or campaign parameters.
+  function local(path: string) {
+    const params = new URLSearchParams()
+    if (languageParam) params.set(languageParam, chinese ? 'zh' : 'en')
+    if (dark) params.set('theme', 'dark')
+    return params.size ? `${path}${path.includes('?') ? '&' : '?'}${params}` : path
   }
-  const mobile: HeaderLink = {
-    href: '/mobile',
-    label: labels.mobile,
-    active: !docsActive && pathname.startsWith('/mobile')
-  }
-  const docs: HeaderLink = {
-    href: `/docs/${chinese ? 'zh-cn' : 'en'}/`,
-    label: labels.docs,
-    active: docsActive
-  }
-  const enterprise: HeaderLink = {
-    href: enterpriseHref ?? (chinese ? 'https://enterprise.cherryai.com.cn' : 'https://enterprise.cherryai.com'),
-    label: labels.enterprise,
-    external: true,
-    analyticsLocation: 'header_enterprise',
-    onClick: onEnterpriseClick
-  }
-  const pricing: HeaderLink = {
-    href: '/subscription',
-    label: labels.pricing,
-    badge: englishSite ? labels.pricing_badge : undefined,
-    active: !docsActive && (pathname === '/subscription' || pathname.startsWith('/subscription/'))
-  }
-  const theme: HeaderLink = {
-    href: '/theme',
-    label: labels.theme,
-    active: !docsActive && pathname === '/theme'
-  }
-  const articles: HeaderLink = {
-    href: '/resources/articles/',
-    label: labels.articles,
-    active: !docsActive && (pathname.startsWith('/resources/articles') || pathname.startsWith('/resources/use-cases/'))
-  }
-
-  const links = [desktop, mobile, pricing, enterprise, docs, articles]
-  if (englishSite) return [...links, theme]
-
-  const careers: HeaderLink = {
-    href: '/careers',
-    label: labels.careers,
-    active: !docsActive && pathname === '/careers'
-  }
-  const more: HeaderLink = {
-    href: '#more',
-    label: labels.more,
-    active: theme.active || careers.active,
-    children: [theme, careers]
-  }
-  return [...links, more]
+  const home = local('/')
+  const explore = local('/resources/articles')
+  const links: HeaderLink[] = [
+    { href: home, label: articles.desktop, active: path === '/' },
+    { href: local('/mobile'), label: articles.mobile, active: inSection('/mobile') },
+    {
+      href: local('/subscription'),
+      label: nav.pricing,
+      active: inSection('/subscription')
+    },
+    {
+      href: enterpriseHref ?? (chinese ? 'https://enterprise.cherryai.com.cn' : 'https://enterprise.cherryai.com'),
+      label: nav.enterprise,
+      external: true,
+      onClick: onEnterpriseClick
+    },
+    { href: `/docs/${chinese ? 'zh-cn' : 'en'}/`, label: nav.docs, active: inSection('/docs') }
+  ]
+  const more = [
+    { href: local('/theme'), label: nav.theme, active: path === '/theme' },
+    { href: local('/careers'), label: nav.careers, active: path === '/careers' }
+  ]
+  const searchActive = inSection('/resources/articles') || inSection('/resources/use-cases')
+  return { home, links, more, search: `${explore}#explore-search`, searchActive, local }
 }

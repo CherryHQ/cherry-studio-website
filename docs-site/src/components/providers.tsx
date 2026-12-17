@@ -20,7 +20,7 @@ export function Providers({ locale, children }: { locale: string; children: Reac
   return (
     <RootProvider
       components={{ Link: DocumentationLink }}
-      theme={{ storageKey: 'theme-preference' }}
+      theme={{ defaultTheme: 'light', enableSystem: false, storageKey: 'cherry-docs-theme', hotKey: false }}
       i18n={{
         locale,
         locales: locales.map((item) => ({ name: item.label, locale: item.code })),
@@ -31,7 +31,7 @@ export function Providers({ locale, children }: { locale: string; children: Reac
           const available = routes[next as keyof typeof routes].includes(slug)
           const target = available ? parts.join('/') : `/${next}/`
           // The locale owns the root layout. A full navigation ensures the new
-          // document language, navigation tree and theme bootstrap are loaded together.
+          // document language, navigation tree and translations are loaded together.
           window.location.assign(`/docs${target}`)
         },
         translations: uiTranslations(locale)

@@ -1,8 +1,9 @@
-import { type FC, useMemo } from 'react'
+import { type FC, lazy, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 
 import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import {
   type CompareLocale,
   type CompareSlug,
@@ -18,10 +19,10 @@ import {
 } from '@/content/compare'
 import style from '@/content/compare/article-style.json'
 import { hasLanding, isLandingSlug } from '@/content/use-cases/landing'
-import { usePageMeta } from '@/hooks/usePageMeta'
-import NotFoundPage from '@/pages/not-found'
+import { useArticleMeta } from '@/hooks/useArticleMeta'
 import UseCaseLanding from '@/pages/resources/use-cases/landing'
-import { isEnglishSite } from '@/utils/urls'
+
+const NotFoundPage = lazy(() => import('@/pages/not-found'))
 
 const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: string }> = ({
   slug,
@@ -29,7 +30,7 @@ const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: s
   markdown
 }) => {
   const { t } = useTranslation()
-  usePageMeta(`article:${slug}`)
+  useArticleMeta(slug)
 
   const { header, body } = useMemo(() => splitArticleHtml(renderCompareMarkdown(markdown)), [markdown])
   const category = getArticleCategory(slug)
@@ -37,7 +38,8 @@ const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: s
   const related = getRelatedArticles(locale, slug)
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="relative isolate bg-background min-h-screen">
+      <PageParticles reading />
       <article className={style.article}>
         {/* 结构和 finalize-static-site.mjs 生成的静态 HTML、BreadcrumbList 结构化数据保持一致 */}
         <header className={style.header}>
@@ -93,7 +95,7 @@ const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: s
 const ComparePage: FC = () => {
   const { slug } = useParams()
   const { i18n } = useTranslation()
-  const locale: CompareLocale = isEnglishSite(i18n.resolvedLanguage || i18n.language) ? 'en' : 'zh'
+  const locale: CompareLocale = (i18n.resolvedLanguage || i18n.language).startsWith('en') ? 'en' : 'zh'
   if (slug && isLandingSlug(slug) && hasLanding(locale, slug))
     return <UseCaseLanding key={slug} slug={slug} locale={locale} />
 

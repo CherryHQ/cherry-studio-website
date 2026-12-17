@@ -21,9 +21,8 @@ import {
 } from 'lucide-react'
 import { type CSSProperties, type FC, type ReactNode, useState } from 'react'
 
-import cherryIcon from '@/assets/images/favicon.png'
 import { fill, getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useArticleMeta } from '@/hooks/useArticleMeta'
 import { cn } from '@/lib/utils'
 import {
   DemoWindow,
@@ -313,7 +312,7 @@ const SelectionDemo: FC<{ copy: Copy }> = ({ copy }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className="relative z-10 -mt-4 ml-3 flex w-fit max-w-full items-center gap-0.5 overflow-hidden rounded-xl border border-black/[0.06] bg-white px-1.5 py-1 shadow-[0_8px_24px_-8px_rgb(15_23_42/0.25)] sm:ml-6">
-            <img src={cherryIcon} alt="" className="mr-1 size-6 shrink-0 rounded-full" />
+            <img src="/images/favicon.png" alt="" className="mr-1 size-6 shrink-0 rounded-full" />
             {t.toolbar.map((action, index) => {
               const Icon = TOOLBAR_ICONS[index]
               return (
@@ -658,7 +657,7 @@ const FileDemo: FC<{ copy: Copy }> = ({ copy }) => {
 // ---------- 页面 ----------
 
 export default function AiTranslationLanding({ locale }: { locale: LandingLocale }) {
-  usePageMeta('article:ai-translation')
+  useArticleMeta('ai-translation')
   const copy: Copy = DATA[locale]
   const [source, target]: [PageLang, PageLang] = locale === 'zh' ? ['en', 'zh'] : ['zh', 'en']
   const [mode, setMode] = useState<string>('pdf')

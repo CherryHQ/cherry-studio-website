@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="rim" x2=".25" y2="1">
+      <stop stop-color="#dcfff7"/><stop offset=".52" stop-color="#65f4db"/><stop offset="1" stop-color="#09b8a3"/>
+    </linearGradient>
+    <linearGradient id="sky" x2=".35" y2="1">
+      <stop stop-color="#148e96"/><stop offset="1" stop-color="#33e3b7"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".2" y2="1">
+      <stop stop-color="#77ffe1"/><stop offset="1" stop-color="#0fc6ac"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".45" y2="1">
+      <stop stop-color="#079889"/><stop offset="1" stop-color="#005769"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="22" y="23" width="56" height="53" rx="6"/></clipPath>
+  </defs>
+  <rect x="16" y="18" width="68" height="66" rx="12" fill="#01665f"/>
+  <rect x="16" y="16" width="68" height="66" rx="12" fill="url(#rim)"/>
+  <g clip-path="url(#frame)">
+    <rect x="22" y="23" width="56" height="53" fill="url(#sky)"/>
+    <circle cx="38" cy="38" r="7.4" fill="#fffac1"/>
+    <path d="M20 66 34 52Q37 49 41 52L60 68V78H20Z" fill="url(#ridge)"/>
+    <path d="M26 78 58 43Q62 39 66 43L81 57V78Z" fill="url(#hill)"/>
+    <path d="M32 72 58 43Q62 39 66 43L81 57" fill="none" stroke="#bcfff3" stroke-opacity=".5" stroke-width="1.5"/>
+  </g>
+</svg>

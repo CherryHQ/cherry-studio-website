@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="page" x1=".25" x2=".55" y2="1">
+      <stop stop-color="#92d8ff"/><stop offset=".47" stop-color="#4297ff"/><stop offset="1" stop-color="#2354e4"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#d6f7ff"/><stop offset="1" stop-color="#4873ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="1" y1="0" x2=".15" y2=".85">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b3e2ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 25Q22 15 32 15H54Q57 15 60 18L75 33Q78 36 78 39V75Q78 85 68 85H32Q22 85 22 75Z" fill="#0c319f"/>
+  <path d="M22 23Q22 13 32 13H54Q57 13 60 16L75 31Q78 34 78 37V73Q78 83 68 83H32Q22 83 22 73Z" fill="url(#page)" stroke="url(#edge)" stroke-width="1.4"/>
+  <path d="M55 16V32Q55 38 61 39L78 45V35Z" fill="#0d4dc8" opacity=".52"/>
+  <path d="M55 13Q57 13 60 16L75 31Q78 34 78 36H62Q55 36 55 29Z" fill="url(#fold)"/>
+  <path d="M34 35H43M34 49H65M34 63H57" fill="none" stroke="#eef8ff" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

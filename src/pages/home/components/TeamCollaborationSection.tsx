@@ -2,10 +2,10 @@ import { ArrowUpRight, BarChart3, BrainCircuit, ShieldCheck, UsersRound } from '
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import teamAvatar1 from '@/assets/images/team-avatars/avatar-1-v2.png'
-import teamAvatar2 from '@/assets/images/team-avatars/avatar-2-v2.png'
-import teamAvatar3 from '@/assets/images/team-avatars/avatar-3-v2.png'
-import teamAvatar4 from '@/assets/images/team-avatars/avatar-4-v2.png'
+import teamAvatar1 from '@/assets/images/team-avatars/avatar-1-v2.webp'
+import teamAvatar2 from '@/assets/images/team-avatars/avatar-2-v2.webp'
+import teamAvatar3 from '@/assets/images/team-avatars/avatar-3-v2.webp'
+import teamAvatar4 from '@/assets/images/team-avatars/avatar-4-v2.webp'
 import { goToEnterprise } from '@/utils/analytics'
 
 const capabilities = [

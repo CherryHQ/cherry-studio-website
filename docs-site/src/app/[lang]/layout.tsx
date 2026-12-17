@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { DocsShell } from '@/components/docs-shell'
 import { GoogleAnalytics } from '@/components/google-analytics'
 import { Providers } from '@/components/providers'
+import { DocsSiteFooter } from '@/components/site-footer'
 import { DocsSiteHeader } from '@/components/site-header'
 import { getSectionTree, isLocale, locales } from '@/lib/content'
 import '../styles.css'
@@ -18,7 +19,10 @@ export default async function Layout({ children, params }: { children: ReactNode
   if (!isLocale(lang)) notFound()
   return (
     <html lang={lang} suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col font-sans [--fd-layout-width:97rem] [--color-fd-primary:#e64b6a] dark:[--color-fd-primary:#fb8ca4] [&_#nd-sidebar-mobile]:top-[72px]">
+      <head>
+        <style>{'@view-transition { navigation: auto; }'}</style>
+      </head>
+      <body className="flex min-h-screen flex-col font-sans [--fd-layout-width:97rem] [--color-fd-primary:#e64b6a] dark:[--color-fd-primary:#fb8ca4] [&_#nd-sidebar-mobile]:top-[65px] md:[&_#nd-sidebar-mobile]:top-[73px] xl:[&_#nd-sidebar-mobile]:top-[81px]">
         <GoogleAnalytics />
         <Providers locale={lang}>
           <DocsSiteHeader locale={lang} />
@@ -28,6 +32,7 @@ export default async function Layout({ children, params }: { children: ReactNode
             mobileTree={getSectionTree(lang, 'mobile')}>
             {children}
           </DocsShell>
+          <DocsSiteFooter />
         </Providers>
       </body>
     </html>
