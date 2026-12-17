@@ -51,12 +51,14 @@ export function useProductSettings() {
   return { language, zh, dark, c, toggle }
 }
 
+const heroLink = 'text-sm text-[var(--sub)] underline underline-offset-4 hover:text-[var(--ink)]'
+
 function PreviousVersionLink() {
   const { t } = useTranslation()
   const { versionData } = useVersionData({ minimumMajorVersion: 2 })
   if (!versionData) return null
   return (
-    <a href="/download/v1" className="text-sm text-[var(--sub)] underline underline-offset-4 hover:text-[var(--ink)]">
+    <a href="/download/v1" className={heroLink}>
       {t('download_v1')}
     </a>
   )
@@ -97,10 +99,12 @@ export function ProductHero({
               ? 'max-[420px]:[&>a]:px-3 [&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]'
               : 'max-[430px]:flex-col'
           )}>
-          <a href={mobile ? '/' : '/mobile'} className={cn(pill, secondary, 'h-[min(3.23vw,62px)]')}>
-            {alternate}
-            <Glyph name="3-iconArrowUpRight" />
-          </a>
+          {mobile && (
+            <a href="/" className={cn(pill, secondary, 'h-[min(3.23vw,62px)]')}>
+              {alternate}
+              <Glyph name="3-iconArrowUpRight" />
+            </a>
+          )}
           <a
             href={mobile ? mobileDownload : '/download'}
             className={cn(pill, primary, 'h-[min(3.23vw,62px)] text-[clamp(13px,.94vw,18px)]')}>
@@ -108,7 +112,14 @@ export function ProductHero({
             {download}
           </a>
         </div>
-        {zh && !mobile && !isMobileDevice() && <PreviousVersionLink />}
+        {!mobile && (
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <a href="/mobile" className={heroLink}>
+              {alternate}
+            </a>
+            {zh && !isMobileDevice() && <PreviousVersionLink />}
+          </div>
+        )}
       </div>
     </section>
   )
