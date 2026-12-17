@@ -51,7 +51,7 @@ export function useProductSettings() {
   return { language, zh, dark, c, toggle }
 }
 
-const heroLink = 'text-sm text-[var(--sub)] underline underline-offset-4 hover:text-[var(--ink)]'
+const heroLink = 'text-sm text-[var(--sub)] hover:text-[var(--ink)]'
 
 function PreviousVersionLink() {
   const { t } = useTranslation()
@@ -95,9 +95,8 @@ export function ProductHero({
         <div
           className={cn(
             'flex flex-wrap justify-center gap-3 text-[clamp(13px,1.04vw,20px)]',
-            paper
-              ? 'max-[420px]:[&>a]:px-3 [&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]'
-              : 'max-[430px]:flex-col'
+            paper ? '[&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]' : 'max-[430px]:flex-col',
+            paper && mobile && 'max-[420px]:[&>a]:px-3'
           )}>
           {mobile && (
             <a href="/" className={cn(pill, secondary, 'h-[min(3.23vw,62px)]')}>
@@ -107,7 +106,12 @@ export function ProductHero({
           )}
           <a
             href={mobile ? mobileDownload : '/download'}
-            className={cn(pill, primary, 'h-[min(3.23vw,62px)] text-[clamp(13px,.94vw,18px)]')}>
+            className={cn(
+              pill,
+              primary,
+              'h-[min(3.23vw,62px)] text-[clamp(13px,.94vw,18px)]',
+              !mobile && 'px-[2em] max-[420px]:px-5'
+            )}>
             <Glyph name="3-iconDownload" />
             {download}
           </a>
