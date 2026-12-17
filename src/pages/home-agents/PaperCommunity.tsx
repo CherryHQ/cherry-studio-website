@@ -1,5 +1,6 @@
+import * as Dialog from '@radix-ui/react-dialog'
 import { useInView } from 'framer-motion'
-import { ArrowUpRight, Pause, Play } from 'lucide-react'
+import { ArrowUpRight, Pause, Play, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -12,6 +13,7 @@ import { type Testimonial, testimonials } from '@/content/testimonials'
 import { useContributors } from '@/hooks/useContributors'
 import { cn } from '@/lib/utils'
 import { repo } from './Navigation'
+import { PaperSocialLinks } from './PaperFooterLinks'
 import { pill, secondary } from './ProductLayout'
 import { heading, label, productContent } from './ProductSections'
 
@@ -31,33 +33,66 @@ export function CommunityGroups() {
   return (
     <section
       id="Community"
-      className="flex scroll-mt-24 flex-wrap items-center justify-between gap-6 rounded-3xl bg-[var(--tint)] p-7 md:p-10">
-      <div className="space-y-4">
-        <h2 className={cn(heading, 'text-2xl md:text-3xl')}>{t('community.title')}</h2>
-        <p className="text-[var(--sub)]">{t('community.subtitle')}</p>
-        <div className="flex gap-5 underline underline-offset-4">
-          {groups?.qq && (
-            <a href={groups.qq} target="_blank" rel="noopener noreferrer">
-              {t('community.qq_group')}
-            </a>
-          )}
-          <a href="mailto:support@cherry-ai.com">{t('community.contact_us')}</a>
-        </div>
-      </div>
+      aria-labelledby="community-heading"
+      className="flex scroll-mt-20 flex-col items-center gap-[clamp(24px,2.08vw,40px)] pt-[clamp(36px,4.69vw,90px)] pb-[clamp(32px,3.13vw,60px)] text-center">
+      <CommunityHeading
+        id="community-heading"
+        tag="COMMUNITY"
+        title={t('community.title')}
+        intro={t('community.subtitle')}
+      />
+      <PaperSocialLinks />
       {groups?.wechat && (
+        <Dialog.Root>
+          <div className="grid justify-items-center gap-3">
+            <Dialog.Trigger
+              aria-label={t('community.qr_click_to_enlarge')}
+              className="size-[clamp(208px,17vw,264px)] cursor-zoom-in rounded-[24px] border border-[var(--edge)] bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-4">
+              <img
+                src={groups.wechat}
+                alt={t('community.wechat_qr_alt')}
+                loading="lazy"
+                onError={() => setGroups({ ...groups, wechat: '' })}
+                className="size-full object-contain"
+              />
+            </Dialog.Trigger>
+            <p className="text-sm text-[var(--sub)] sm:text-base">{t('community.wechat_scan_prompt')}</p>
+          </div>
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm" />
+            <Dialog.Content
+              aria-describedby={undefined}
+              className="fixed top-1/2 left-1/2 z-[61] w-[min(88vw,78dvh,420px)] -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-white p-5 shadow-xl">
+              <Dialog.Title className="sr-only">{t('community.wechat_scan_prompt')}</Dialog.Title>
+              <img
+                src={groups.wechat}
+                alt={t('community.wechat_qr_alt')}
+                className="aspect-square w-full object-contain"
+              />
+              <Dialog.Close
+                aria-label={t('community.close_qr')}
+                className="absolute -top-3 -right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-black/10 bg-white text-zinc-900 shadow-sm hover:bg-zinc-100">
+                <X aria-hidden="true" size={18} />
+              </Dialog.Close>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      )}
+      {groups?.qq ? (
         <a
-          href={groups.wechat}
+          href={groups.qq}
           target="_blank"
           rel="noopener noreferrer"
-          className="grid justify-items-center gap-2 text-sm">
-          <img
-            src={groups.wechat}
-            alt={t('community.wechat_qr_alt')}
-            loading="lazy"
-            className="size-44 rounded-xl bg-white object-contain p-2"
-          />
-          {t('community.wechat_scan_prompt')}
+          className={cn(pill, secondary, 'h-12 gap-2 px-7')}>
+          {t('community.qq_group')}
+          <ArrowUpRight aria-hidden="true" size={17} />
         </a>
+      ) : (
+        !groups?.wechat && (
+          <a href="mailto:support@cherry-ai.com" className={cn(pill, secondary, 'h-12 px-7')}>
+            {t('community.contact_us')}
+          </a>
+        )
       )}
     </section>
   )
@@ -69,11 +104,13 @@ const sourceButton =
   'inline-flex h-[clamp(36px,2.2vw,42px)] items-center justify-center rounded-full border border-[var(--edge)] text-[var(--sub)] transition-colors hover:bg-[var(--tint)] hover:text-[var(--ink)]'
 const rows = [testimonials.filter((_, i) => i % 2 === 1), testimonials.filter((_, i) => i % 2 === 0)]
 
-function CommunityHeading({ tag, title, intro }: { tag: string; title: string; intro: string }) {
+function CommunityHeading({ id, tag, title, intro }: { id?: string; tag: string; title: string; intro: string }) {
   return (
     <div className="space-y-[clamp(10px,.78vw,15px)] text-center text-balance">
       <p className={label}>{tag}</p>
-      <h2 className={cn(heading, 'text-[clamp(28px,2.4vw,46px)] leading-[1.26]')}>{title}</h2>
+      <h2 id={id} className={cn(heading, 'text-[clamp(28px,2.4vw,46px)] leading-[1.26]')}>
+        {title}
+      </h2>
       <p className="text-[clamp(15px,1vw,19px)] leading-[1.74] text-[var(--sub)]">{intro}</p>
     </div>
   )

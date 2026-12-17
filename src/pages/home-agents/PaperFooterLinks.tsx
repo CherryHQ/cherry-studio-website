@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 import { getFriendlyLinks, socialLinks } from '@/components/website/footerLinks'
+import { cn } from '@/lib/utils'
 import { trackEnterpriseNavigation } from '@/utils/analytics'
 import { paperArt } from './assets'
 import { Brand, repo } from './Navigation'
@@ -18,6 +19,25 @@ const socialIcons: Record<string, string> = {
 const title = 'mb-[1.1em] font-semibold text-[var(--ink)]'
 const list = 'grid gap-[.72em]'
 
+export function PaperSocialLinks({ footer = false }: { footer?: boolean }) {
+  const links = footer ? [...socialLinks, { href: 'https://cherry-rss.ocool.online/', alt: 'RSS' }] : socialLinks
+  return (
+    <div className={cn('flex flex-wrap', footer ? 'gap-[clamp(8px,.52vw,10px)]' : 'justify-center gap-2.5 sm:gap-3')}>
+      {links.map(({ href, alt }) => (
+        <a
+          key={alt}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={alt}
+          className={cn(iconButton, !footer && 'size-11 bg-transparent sm:size-12')}>
+          <img src={paperArt(socialIcons[alt])} alt={alt} className="size-[46.5%] group-data-[dark=true]/site:invert" />
+        </a>
+      ))}
+    </div>
+  )
+}
+
 export function PaperFooterLinks({
   mobile = false,
   language,
@@ -31,7 +51,6 @@ export function PaperFooterLinks({
 }) {
   const { i18n } = useTranslation()
   const t = i18n.getFixedT(language)
-  const social = [...socialLinks, { href: 'https://cherry-rss.ocool.online/', alt: 'RSS' }]
   const sections = [
     {
       heading: 'Cherry Studio',
@@ -52,17 +71,7 @@ export function PaperFooterLinks({
       <div className="col-span-full flex flex-col items-start gap-[1.33em] xl:col-span-1">
         <Brand className="font-semibold text-[clamp(20px,1.46vw,28px)] leading-[1.94] tracking-normal text-[var(--ink)] gap-[.486em] [&>img]:size-[1.75em]" />
         <p className="max-w-[29.45em] leading-[1.67]">{t('paper_home.footer.description')}</p>
-        <div className="relative flex flex-wrap gap-[clamp(8px,.52vw,10px)]">
-          {social.map((link) => (
-            <a key={link.alt} href={link.href} target="_blank" rel="noopener noreferrer" className={iconButton}>
-              <img
-                src={paperArt(socialIcons[link.alt])}
-                alt={link.alt}
-                className="size-[46.5%] group-data-[dark=true]/site:invert"
-              />
-            </a>
-          ))}
-        </div>
+        <PaperSocialLinks footer />
       </div>
       {sections.map(({ heading, links }) => (
         <div key={heading}>
