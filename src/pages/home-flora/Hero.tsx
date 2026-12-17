@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, CalendarClock, FileText, Sun } from 'lucide-re
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import orchard from '@/assets/images/home/cherry-orchard.png'
+import orchard from '@/assets/images/home/cherry-orchard.webp'
 import deepseek from '@/assets/images/home/orchard/deepseek.svg'
 import grok from '@/assets/images/home/orchard/grok.svg'
 import kimi from '@/assets/images/home/orchard/kimi.svg'

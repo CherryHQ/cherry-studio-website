@@ -6,12 +6,12 @@ import { type ComponentPropsWithoutRef, type ComponentType, type ReactNode, useE
 
 import githubImage from '../src/assets/images/explore/github.svg'
 import moonImage from '../src/assets/images/explore/moon.svg'
-import logoImage from '../src/assets/images/home/workspace/logo.png'
 import arrowImage from '../src/assets/images/home-agents/1-iconArrowUpRight.svg'
 import moreImage from '../src/assets/images/home-agents/1-iconChevronDown.svg'
 import languageImage from '../src/assets/images/home-agents/1-iconChevronDown1.svg'
 import globeImage from '../src/assets/images/home-agents/1-iconGlobe.svg'
 import downloadImage from '../src/assets/images/home-agents/3-iconDownload.svg'
+import logoImage from '../src/assets/images/logo.webp'
 import { cn } from '../src/lib/utils'
 import { getHeaderLinks, type HeaderCopy, type HeaderLink } from './header-navigation'
 

@@ -135,7 +135,7 @@ export function Briefing({ demo }: { demo: PaperCopy['demo'] }) {
   return (
     <div ref={ref} className={cn(panel, 'w-[min(92%,31.56em)] gap-[1em] px-[1.375em] py-[2.06em]')}>
       <div className="flex items-center gap-[.875em]">
-        <Icon file="briefing.png" className="size-[3em] opacity-90" />
+        <Icon file="briefing.webp" className="size-[3em] opacity-90" />
         <div className="min-w-0 w-[18.625em]">
           <p className="font-semibold text-[1.125em]">{demo.briefing[0]}</p>
           <p className={cn(muted, 'mt-[.14em] leading-[1.57]')}>{demo.briefing[1]}</p>
@@ -247,7 +247,7 @@ export function Tools({ c, demo }: { c: Copy; demo: PaperCopy['demo'] }) {
               : 'motion-safe:translate-y-3 motion-safe:opacity-0'
           )}
           style={{ transitionDelay: ready ? `${i * 230}ms` : undefined }}>
-          <Icon file={['folder.png', 'web.png', 'github.png'][i]} className="size-[2.625em]" />
+          <Icon file={['folder.webp', 'web.webp', 'github.webp'][i]} className="size-[2.625em]" />
           <div className="min-w-0 w-[19.75em]">
             <p className="font-medium leading-[1.56]">{name}</p>
             <p className={muted}>{i ? description : demo.filesystem}</p>

@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 
-import logo from '@/assets/images/home/workspace/logo.png'
+import folder from '@/assets/images/home/workspace/tools-folder1.webp'
+import github from '@/assets/images/home/workspace/tools-github1.webp'
+import globe from '@/assets/images/home/workspace/tools-globe1.webp'
+import logo from '@/assets/images/logo.webp'
 import { cn } from '@/lib/utils'
 import { art, type Copy } from './assets'
 
@@ -34,7 +37,7 @@ function Agent({ c, dark }: ArtProps) {
       <div className="absolute inset-x-[72px] top-[67px] flex flex-col gap-[27px] rounded-[25px] border border-[var(--edge)] bg-[var(--panel)] px-[30px] pb-10 shadow-[0_0_40px_#0002]">
         <div className="flex h-12 items-center gap-3 pt-[19px] text-[19px] font-medium">
           <Icon name="PanelsTopLeft" dark={dark} />
-          <img src={art('7-cherry.png')} alt="" className="size-[29px] rounded-lg" />
+          <img src={logo} alt="" className="size-[29px] rounded-lg" />
           {c.assistant}
           <span className="ml-auto text-base font-normal text-[var(--sub)]">DeepSeek</span>
           <Icon name="ChevronDown" dark={dark} size={16} />
@@ -170,7 +173,7 @@ function Tools({ c }: { c: Copy }) {
         </div>
         {c.tools.map(([name, description, status], i) => (
           <div className="flex h-[64px] items-center gap-5 text-[15.5px]" key={name}>
-            <img alt="" src={art(`7-${['folder', 'globe', 'github'][i]}1.png`)} className="size-[58px]" />
+            <img alt="" src={[folder, globe, github][i]} className="size-[58px]" />
             <div>
               <div className="font-medium text-[18px]">{name}</div>
               <p className="text-[#a3a4ae]">{description}</p>

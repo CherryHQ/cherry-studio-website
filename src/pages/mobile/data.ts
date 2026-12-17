@@ -5,22 +5,22 @@ const connected = { github: 'hero-app-git-hub', amap: 'hero-app', lark: 'hero-ap
 const extra = { dingtalk: 'hero-app2', notion: 'hero-app-notion' } as const
 const images = { original: 'art-bg', evening: 'art-1', snow: 'art-2' } as const
 const keys = <T extends object>(record: T) => Object.keys(record) as (keyof T)[]
-const png = (name: string) => `/images/mobile/${name}.png`
+const mobileImage = (name: string) => `/images/mobile/${name}.webp`
 
 export function getMobileData(copy: Copy, zh: boolean) {
   const service = <K extends keyof Copy['services']>(id: K, icon: string) => ({
     id,
-    icon: png(icon),
+    icon: mobileImage(icon),
     ...copy.services[id]
   })
   const apps = keys(connected).map((id) => service(id, connected[id]))
   const services = [...apps, ...keys(extra).map((id) => service(id, extra[id]))]
   const templates = keys(copy.templateNames).map((id) => ({
     id,
-    src: png(`templates-${id}-webp`),
+    src: `/images/templates/${id}.webp`,
     title: copy.templateNames[id]
   }))
-  const scene = (id: keyof typeof images) => ({ src: png(images[id]), title: copy.painting.versions[id] })
+  const scene = (id: keyof typeof images) => ({ src: mobileImage(images[id]), title: copy.painting.versions[id] })
   const branches = [scene('evening'), scene('snow')]
   const models = {
     chat: [
@@ -48,9 +48,13 @@ export function getMobileData(copy: Copy, zh: boolean) {
         {
           title: copy.painting.title,
           meta: copy.drawing.journalMeta,
-          covers: [png(images.original), ...branches.map((branch) => branch.src)]
+          covers: [mobileImage(images.original), ...branches.map((branch) => branch.src)]
         },
-        { title: copy.drawing.poster, meta: copy.drawing.posterMeta, covers: [png('templates-dream-stuff-coral-webp')] }
+        {
+          title: copy.drawing.poster,
+          meta: copy.drawing.posterMeta,
+          covers: ['/images/templates/dream-stuff-coral.webp']
+        }
       ]
     },
     plugins: {

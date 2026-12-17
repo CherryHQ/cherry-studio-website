@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 
-import logo from '@/assets/images/home/workspace/logo.png'
 import model from '@/assets/images/home/workspace/model.svg'
 import modelGroup from '@/assets/images/home/workspace/model-group.svg'
 import modelGroup1 from '@/assets/images/home/workspace/model-group1.svg'
@@ -14,6 +13,7 @@ import model4 from '@/assets/images/home/workspace/model4.svg'
 import model4Zh from '@/assets/images/home/workspace/model4-zh.svg'
 import model5 from '@/assets/images/home/workspace/model5.svg'
 import model6 from '@/assets/images/home/workspace/model6.svg'
+import logo from '@/assets/images/logo.webp'
 import { featureHoldMs, useFeatureSteps } from '@/components/demos/primitives/useCenteredPlayback'
 import { cn } from '@/lib/utils'
 

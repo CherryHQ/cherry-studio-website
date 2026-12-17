@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import fade from '@/assets/images/home/workspace/contributor-fade.png'
+import fade from '@/assets/images/home/workspace/contributor-fade.webp'
 import ContributorAvatar from '@/components/website/ContributorAvatar'
 import { useContributors } from '@/hooks/useContributors'
 import { cn } from '@/lib/utils'

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight, X, ZoomIn } from 'lucide-react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import orchard from '@/assets/images/home/cherry-orchard.png'
+import orchard from '@/assets/images/home/cherry-orchard.webp'
 import agentEn from '@/assets/images/home/how-agents-en.webp'
 import libraryEn from '@/assets/images/home/how-knowledge-en.webp'
 import automationEn from '@/assets/images/home/how-tasks-en.webp'

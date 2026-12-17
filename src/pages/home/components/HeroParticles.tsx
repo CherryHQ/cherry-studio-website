@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-import fallback from '@/assets/images/home/hero-particles.png'
+import fallback from '@/assets/images/home/hero-particles.webp'
 import { cn } from '@/lib/utils'
 
 const defaultColors = [

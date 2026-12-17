@@ -50,7 +50,7 @@ const features = [
   'extensions/mcp'
 ]
 const examples = ['cases', 'cases/brand-image-kit', 'knowledge-content/painting-workflow']
-const images = ['PlanATrip', 'DesignACampaign', 'WriteAPhotoEssay'].map((name) => art(`8-artwork${name}.png`))
+const images = ['train-window', 'tennis-collage', 'light-trails'].map((name) => `/images/templates/${name}.webp`)
 
 function Intro({ c, dark }: { c: Copy; dark: boolean }) {
   const [index, setIndex] = useState(0)

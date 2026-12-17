@@ -1,7 +1,7 @@
 import { ArrowUpRight, ChevronRight, Plus } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 
-import logo from '@/assets/images/home/workspace/logo.png'
+import logo from '@/assets/images/logo.webp'
 import { MobileScreenShell } from '@/components/demos/mobile/MobileScreenShell'
 import PhoneFrame from '@/components/demos/mobile/PhoneFrame'
 import { PlaybackControl } from '@/components/demos/mobile/primitives/PlaybackControl'
