@@ -9,13 +9,13 @@ export function useChangeLanguage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
 
-  return (language: 'zh-CN' | 'en-US', hash = window.location.hash) => {
+  return (language: 'zh-CN' | 'en-US') => {
     if (language === i18n.language || redirectToLanguageDomain(language)) return
 
     savePreviewLanguage(language)
     void i18n.changeLanguage(language)
     const next = new URLSearchParams(params)
     next.set('lang', language === 'zh-CN' ? 'zh' : 'en')
-    navigate({ search: next.toString(), hash }, { replace: true, preventScrollReset: true })
+    navigate({ search: next.toString(), hash: window.location.hash }, { replace: true, preventScrollReset: true })
   }
 }

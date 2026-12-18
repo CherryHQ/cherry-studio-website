@@ -5,9 +5,9 @@ import { BrowserRouter, Route, Routes, useLocation, useMatch } from 'react-route
 import LoadBoundary from '@/components/LoadBoundary'
 import ScrollToTop from '@/components/ScrollToTop'
 import Footer from '@/components/website/Footer'
-import SimpleHeader from '@/components/website/SimpleHeader.tsx'
 import { SiteTheme } from '@/hooks/useSiteDark'
 import AgentsHome from '@/pages/home-agents'
+import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 import LegacySubscriptionRedirect from '@/pages/subscription/legacy-redirect'
 
 // Load each secondary route only when it is visited.
@@ -37,7 +37,7 @@ function WebsiteHeader() {
   const subscription = useMatch('/subscription')
   const articles = useMatch('/resources/articles')
   if (home || mobile || subscription || articles) return null
-  return <SimpleHeader />
+  return <PaperNavigation fixed mainId="site-content" />
 }
 
 function App() {
@@ -45,11 +45,11 @@ function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <SiteTheme>
-          <ScrollToTop />
           <WebsiteHeader />
           <div id="site-content" tabIndex={-1} className="min-h-dvh">
             <RouteBoundary>
               <Suspense fallback={null}>
+                <ScrollToTop />
                 <Routes>
                   <Route path="/" element={<AgentsHome />} />
                   <Route path="/download" element={<DownloadPage />} />

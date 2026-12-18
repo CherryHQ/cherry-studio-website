@@ -408,17 +408,12 @@ function Sharing() {
 
 export default function MobilePage() {
   usePageMeta('mobile')
-  const { c, language, zh, dark, toggle } = useProductSettings()
+  const { language, zh, dark } = useProductSettings()
   const { t, copy } = useMobileCopy()
-
-  useLayoutEffect(() => {
-    const id = window.location.hash.slice(1)
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
-  }, [])
 
   return (
     <div lang={language} data-dark={dark} data-zh={zh} className={productTheme(dark)}>
-      <PaperNavigation mobile language={language} c={c} dark={dark} toggle={toggle} />
+      <PaperNavigation mobile />
       <main
         id="mobile-content"
         tabIndex={-1}

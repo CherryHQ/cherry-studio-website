@@ -3,9 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 
-import { ARTICLE_CATEGORIES, COMPARE_SLUGS, type CompareLocale, formatArticleDate, hasCompare } from '@/content/compare'
+import { publishedArticles } from '@/content/compare'
 import style from '@/content/compare/article-style.json'
-import { getExploreItems } from '@/content/compare/explore'
+import catalog from '@/content/compare/catalog.json'
+import { type CompareLocale, formatArticleDate, getExploreItems } from '@/content/compare/explore'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
@@ -24,7 +25,7 @@ import {
 const listPositions = new Map<string, number>()
 
 export default function ArticlesPage() {
-  const { language, c, dark, zh, toggle } = useProductSettings()
+  const { language, dark, zh } = useProductSettings()
   const { i18n } = useTranslation()
   const t = i18n.getFixedT(language)
   usePageMeta('articles')
@@ -68,9 +69,8 @@ export default function ArticlesPage() {
     navigate({ search: params.toString(), hash }, { replace: true })
   }
 
-  const published = COMPARE_SLUGS.filter((slug) => hasCompare(locale, slug))
-  const items = getExploreItems(published, i18n.getResourceBundle(language, 'translation'))
-  const categories = ARTICLE_CATEGORIES.filter((category) => items.some((item) => item.category === category))
+  const items = getExploreItems(publishedArticles(locale), i18n.getResourceBundle(language, 'translation'))
+  const categories = catalog.categories.filter((category) => items.some((item) => item.category === category))
   const active = categories.find((category) => hash === `#${category}`)
   const terms = query.toLowerCase().trim().split(/\s+/)
   const results = items.filter(({ category, title, description }) => {
@@ -81,14 +81,7 @@ export default function ArticlesPage() {
 
   return (
     <div lang={language} data-zh={zh} data-dark={dark} className={cn(productTheme(dark), 'relative isolate')}>
-      <PaperNavigation
-        mainId="explore-content"
-        language={language}
-        c={c}
-        dark={dark}
-        toggle={toggle}
-        onSearch={focusSearch}
-      />
+      <PaperNavigation mainId="explore-content" onSearch={focusSearch} />
       <ParticleFlow
         dark={dark}
         className="top-[65px] h-[clamp(190px,18vw,340px)] max-md:opacity-60 md:top-[73px] xl:top-[81px]"
