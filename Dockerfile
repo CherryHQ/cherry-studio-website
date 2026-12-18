@@ -34,6 +34,11 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Copy built files from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
+# Precompress immutable bundles once. Keep the originals for clients without gzip.
+RUN cd /usr/share/nginx/html && \
+    find assets docs/_next/static -type f \( -name '*.js' -o -name '*.css' -o -name '*.svg' \) \
+      -size +1024c -exec gzip -9k {} +
+
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]

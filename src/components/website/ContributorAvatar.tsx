@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import savedContributors from '@/content/contributors.json'
+import { responsiveImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 
 const localAvatars = new Map(savedContributors.map(({ login, avatar }) => [login.toLowerCase(), avatar]))
@@ -31,11 +32,10 @@ export default function ContributorAvatar({
   }
   return (
     <img
-      src={avatar}
-      alt=""
       loading="lazy"
+      {...responsiveImage(avatar, { onError: () => setFailed((urls) => [...urls, avatar]) })}
+      alt=""
       className={cn('rounded-full object-cover', className)}
-      onError={() => setFailed((urls) => [...urls, avatar])}
     />
   )
 }

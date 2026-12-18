@@ -143,6 +143,8 @@ export function PaperFooterLinks({
           </a>
           <div className="flex items-center gap-[.89em]">
             <img
+              loading="lazy"
+              decoding="async"
               src={imageUrl(wechat)}
               alt={zh.footer.contact_us.wechat_qr_alt}
               className="size-[clamp(94px,5.625vw,108px)] rounded-[14%] border border-[var(--edge)] bg-white p-1.5"

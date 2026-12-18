@@ -115,7 +115,7 @@ Example:
 
 ```typescript
 import { fetchChannelData } from '@/assets/js/data'
-import SimpleHeader from '@/components/website/SimpleHeader'
+import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 ```
 
 ## Development Proxy

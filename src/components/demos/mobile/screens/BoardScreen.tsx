@@ -1,5 +1,6 @@
 import { Ellipsis, Info } from 'lucide-react'
 
+import { responsiveImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { MobileScreenShell } from '../MobileScreenShell'
 import { FloatingComposer, TopNavBar } from '../primitives/Chrome'
@@ -10,9 +11,9 @@ function SceneNode({ scene, active }: { scene: Scene; active?: boolean }) {
   return (
     <div className="flex min-w-0 flex-col items-center gap-3">
       <img
-        src={scene.src}
-        alt=""
         loading="lazy"
+        {...responsiveImage(scene.src)}
+        alt=""
         className={cn(
           'h-[134px] w-[106px] rounded-[10px] object-cover motion-safe:transition-shadow motion-safe:duration-300',
           active && 'ring-[3px] ring-blue-500/80 ring-offset-2 group-data-[dark=true]/site:ring-offset-black'

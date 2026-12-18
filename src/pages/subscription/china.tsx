@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom'
 
 import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import { useSiteDark } from '@/hooks/useSiteDark'
 import { cn } from '@/lib/utils'
-import { productTheme, useProductSettings } from '@/pages/home-agents/ProductLayout'
-import { content, useSubscriptionCopy } from './SectionHeading'
+import { productTheme, productWidth } from '@/pages/home-agents/productStyles'
+import { useSubscriptionCopy } from './SectionHeading'
 import SubscriptionLayout from './SubscriptionLayout'
 import UsageSection, { type ModelRate } from './UsageSection'
 
@@ -55,13 +56,13 @@ export default function ChinaPricingPage() {
 
 export function PlusUsagePage() {
   const { t } = useTranslation()
-  const { dark } = useProductSettings()
+  const dark = useSiteDark()
   const usage = usePlusUsage()
   usePageMeta('plusUsage')
   return (
     <main data-dark={dark} className={cn(productTheme(dark), 'relative isolate min-h-dvh pt-28 pb-20')}>
       <PageParticles reading />
-      <div className={content}>
+      <div className={productWidth}>
         <Link className="text-sm hover:underline" to="/subscription">
           ← {t('faq_page.back')}
         </Link>
@@ -69,7 +70,7 @@ export function PlusUsagePage() {
         <p className="mt-4 text-muted-foreground">{t('plus_page.usage.note')}</p>
       </div>
       <UsageSection plus standalone {...usage} />
-      <div className={cn(content, 'grid gap-6')}>
+      <div className={cn(productWidth, 'grid gap-6')}>
         {['remaining', 'quota', 'cancel'].map((key) => (
           <section key={key}>
             <h2 className="text-xl font-medium">{t(`plus_page.faq.${key}.question`)}</h2>

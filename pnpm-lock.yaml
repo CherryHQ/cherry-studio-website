@@ -128,6 +128,9 @@ importers:
       globals:
         specifier: ^15.14.0
         version: 15.15.0
+      sharp:
+        specifier: 0.35.5
+        version: 0.35.5(@types/node@22.14.1)
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
@@ -4104,8 +4107,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.2': {}
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.35.5':
     optionalDependencies:
@@ -7066,8 +7068,7 @@ snapshots:
 
   semver@7.7.2: {}
 
-  semver@7.8.5:
-    optional: true
+  semver@7.8.5: {}
 
   set-cookie-parser@2.7.1: {}
 
@@ -7103,7 +7104,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
       '@types/node': 22.14.1
-    optional: true
 
   shebang-command@2.0.0:
     dependencies:

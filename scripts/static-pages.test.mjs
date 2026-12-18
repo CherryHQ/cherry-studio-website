@@ -1,16 +1,45 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
+import sharp from 'sharp'
+import { build } from 'vite'
 
 import catalog from '../src/content/compare/catalog.json' with { type: 'json' }
+import { exploreCoverSizes } from '../src/content/compare/explore.ts'
 import { AI_PPT_COPY } from '../src/content/use-cases/ai-ppt.ts'
+import { responsiveImage } from '../src/lib/images.ts'
+import { websiteImages } from './website-images.ts'
 
 function schemas(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]))
 }
+
+// Exercise the production image plugin without building the whole application.
+const { output } = await build({
+  configFile: false,
+  publicDir: false,
+  logLevel: 'silent',
+  plugins: [websiteImages()],
+  build: { write: false, rollupOptions: { input: 'src/lib/images.ts' } }
+})
+const assets = new Map(output.filter(item => item.type === 'asset').map(item => [item.fileName, item.source]))
+const manifest = assets.get('image-srcsets.json')
+const srcSets = JSON.parse(manifest)
+
+test('Responsive previews have the advertised width and never exceed the original file size', async () => {
+  for (const [url, candidates] of Object.entries(srcSets)) {
+    const original = readFileSync('public' + url)
+    for (const item of candidates.split(', ')) {
+      const [path, width] = item.split(' ')
+      const bytes = path === url ? original : assets.get(path.slice(1))
+      assert.ok(bytes && bytes.length <= original.length, path)
+      assert.equal((await sharp(bytes).metadata()).width + 'w', width, path)
+    }
+  }
+})
 
 for (const locale of ['zh', 'en']) {
   test(`Static ${locale} export includes the AI PPT article, breadcrumbs, FAQ and current subscription data`, (t) => {
@@ -21,12 +50,18 @@ for (const locale of ['zh', 'en']) {
     symlinkSync(resolve('src'), join(cwd, 'src'), 'junction')
     symlinkSync(resolve('public/images'), join(dist, 'images'), 'junction')
     copyFileSync('index.html', join(dist, 'index.html'))
+    const cover = '/images/explore/ai-ppt.webp'
+    const candidates = srcSets[cover]
+    writeFileSync(join(dist, 'image-srcsets.json'), manifest)
     execFileSync(process.execPath, [resolve('scripts/finalize-static-site.mjs')], {
       cwd,
       env: { ...process.env, SITE_LOCALE: locale }
     })
 
     const page = path => readFileSync(join(dist, path + (locale === 'zh' ? '/index.html' : '.html')), 'utf8')
+    const listing = readFileSync(join(dist, 'resources/articles/index.html'), 'utf8')
+    assert.ok(listing.includes(`sizes="${exploreCoverSizes}" srcset="${candidates}" src="${cover}"`))
+    assert.ok(!listing.includes('srcset="undefined"'))
     const { path, lastmod } = catalog.pages['ai-ppt']
     const html = page(path)
     const copy = AI_PPT_COPY[locale]
@@ -52,3 +87,24 @@ for (const locale of ['zh', 'en']) {
     }
   })
 }
+
+test('A missing preview retries the original once and preserves the final error handler', () => {
+  const src = 'https://example.com/original.webp'
+  const srcSet = 'https://example.com/preview.webp 480w'
+  let failures = 0
+  const props = responsiveImage(src, { srcSet, onError: () => failures++ })
+  const image = {
+    src, srcset: srcSet, currentSrc: 'https://example.com/preview.webp',
+    removeAttribute(name) { this[name] = '' }
+  }
+  props.onError({ currentTarget: image })
+  assert.equal(image.srcset, '')
+  assert.equal(failures, 0)
+  image.currentSrc = src
+  props.onError({ currentTarget: image })
+  assert.equal(failures, 1)
+  // The largest candidate may already be the original.
+  image.srcset = srcSet + ', ' + src + ' 960w'
+  props.onError({ currentTarget: image })
+  assert.equal(failures, 2)
+})

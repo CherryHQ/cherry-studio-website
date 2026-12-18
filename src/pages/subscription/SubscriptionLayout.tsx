@@ -1,5 +1,3 @@
-import { useLayoutEffect } from 'react'
-
 import supportIcon from '@/assets/images/icons/subscription/support.svg'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { cn } from '@/lib/utils'
@@ -16,19 +14,14 @@ interface Props extends UsageProps {
 }
 
 export default function SubscriptionLayout({ offer, limits, rates, ctaText }: Props) {
-  const { c, language, dark, zh, toggle } = useProductSettings()
+  const { language, dark, zh } = useProductSettings()
   const { t } = useSubscriptionCopy()
   const plus = offer.variant === 'plus'
   const mainId = `${offer.variant}-main`
 
-  useLayoutEffect(() => {
-    const id = window.location.hash.slice(1)
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
-  }, [])
-
   return (
     <div lang={language} data-zh={zh} data-dark={dark} className={productTheme(dark)}>
-      <PaperNavigation mainId={mainId} language={language} c={c} dark={dark} toggle={toggle} />
+      <PaperNavigation mainId={mainId} />
       <main id={mainId} tabIndex={-1}>
         <PlanChoices offer={offer} zh={zh} dark={dark} />
         <UsageSection limits={limits} rates={rates} plus={plus} />

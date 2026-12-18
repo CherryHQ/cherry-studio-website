@@ -1,5 +1,6 @@
 import { ChevronRight, Ellipsis } from 'lucide-react'
 
+import { responsiveImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { MobileScreenShell } from '../MobileScreenShell'
 import { BottomTabBar, type DockLabels } from '../primitives/BottomTabBar'
@@ -13,7 +14,13 @@ function BoardCard({ board }: { board: Board }) {
     <div className="min-w-0">
       <div className="grid aspect-square grid-flow-col grid-cols-2 grid-rows-2 gap-0.5 overflow-hidden rounded-2xl">
         {board.covers.map((src) => (
-          <img key={src} src={src} className="size-full object-cover first:row-span-2 only:col-span-2" alt="" />
+          <img
+            key={src}
+            sizes={board.covers.length === 1 ? '(max-width: 767px) 120px, 174px' : '100px'}
+            {...responsiveImage(src)}
+            className="size-full object-cover first:row-span-2 only:col-span-2"
+            alt=""
+          />
         ))}
       </div>
       <div className="mt-2 flex items-center justify-between gap-1">
@@ -50,7 +57,13 @@ export function DrawingScreen({
       </div>
       <div className="flex shrink-0 gap-2 overflow-hidden">
         {templates.map((item) => (
-          <img key={item.src} src={item.src} className="h-36 w-[106px] shrink-0 rounded-xl object-cover" alt="" />
+          <img
+            key={item.src}
+            sizes="(max-width: 767px) 74px, 106px"
+            {...responsiveImage(item.src)}
+            className="h-36 w-[106px] shrink-0 rounded-xl object-cover"
+            alt=""
+          />
         ))}
       </div>
       <h4 className="mt-7 mb-3 font-semibold">{copy.boards}</h4>

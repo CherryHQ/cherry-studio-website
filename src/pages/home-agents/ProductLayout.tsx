@@ -1,16 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import arrowIcon from '@/assets/images/home-agents/3-iconArrowUpRight.svg'
 import downloadIcon from '@/assets/images/home-agents/3-iconDownload.svg'
 import { WebsiteNotice } from '@/components/website/WebsiteBanner'
-import { useChangeLanguage } from '@/hooks/useChangeLanguage'
 import { useSiteDark } from '@/hooks/useSiteDark'
 import { useVersionData } from '@/hooks/useVersionData'
 import { cn } from '@/lib/utils'
 import { isMobileDevice } from '@/utils/systemDetection'
 import { Brand } from '../../../shared/SiteHeader'
-import type { Copy } from './assets'
 import ParticleFlow from './ParticleFlow'
 import { productHeadline } from './productStyles'
 
@@ -28,24 +25,9 @@ export function useProductLanguage() {
 }
 
 export function useProductSettings() {
-  const { i18n } = useTranslation()
-  const [params] = useSearchParams()
-  const navigate = useNavigate()
   const language = useProductLanguage()
-  const changeLanguage = useChangeLanguage()
-  const zh = language === 'zh-CN'
   const dark = useSiteDark()
-  const c = i18n.getFixedT(language)('agents_home', { returnObjects: true }) as Copy
-
-  function toggle(param: 'lang' | 'theme') {
-    const { hash } = window.location
-    if (param === 'lang') return changeLanguage(zh ? 'en-US' : 'zh-CN', hash)
-    const next = new URLSearchParams(params)
-    next.set('theme', dark ? 'light' : 'dark')
-    navigate({ search: next.toString(), hash }, { replace: true, preventScrollReset: true })
-  }
-
-  return { language, zh, dark, c, toggle }
+  return { language, dark, zh: language === 'zh-CN' }
 }
 
 const heroLink = 'text-sm text-[var(--sub)] hover:text-[var(--ink)]'

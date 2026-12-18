@@ -1,9 +1,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-import { marked } from 'marked'
-
-import { getExploreItems } from '../src/content/compare/explore.ts'
+import ARTICLE_CATALOG from '../src/content/compare/catalog.json' with { type: 'json' }
+import { COMPARE_SLUGS, exploreCoverSizes, formatArticleDate, getArticle, getExploreItems, getRelatedArticles } from '../src/content/compare/explore.ts'
+import { getReadingMinutes, renderArticle } from '../src/content/compare/markdown.ts'
 import { cn } from '../src/lib/utils.ts'
 import { body, cardTitle, productContent, productHeadline, productTheme, productWidth, small } from '../src/pages/home-agents/productStyles.ts'
 import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
@@ -104,7 +104,6 @@ const ROUTES = {
 // 只为目录中已登记的文章生成页面，避免把本地副本或草稿发布到网站。
 // 某种语言审核通过前不放文件，该语言站点就不会生成也不会进 sitemap，另一种语言的页面也不输出指向它的 hreflang。
 const COMPARE_DIR = join(process.cwd(), 'src/content/compare')
-const ARTICLE_CATALOG = JSON.parse(readFileSync(join(COMPARE_DIR, 'catalog.json'), 'utf8'))
 // 只有最早三篇用过 /compare/<slug> 地址，需要保留旧地址跳转
 const LEGACY_COMPARE_SLUGS = new Set(['manus', 'chatgpt-desktop-app', 'lm-studio'])
 const style = JSON.parse(readFileSync(join(COMPARE_DIR, 'article-style.json'), 'utf8'))
@@ -113,15 +112,11 @@ function hasArticle(locale, slug) {
   return existsSync(join(COMPARE_DIR, locale, `${slug}.md`)) || Boolean(readLanding(slug)?.[locale])
 }
 
-const compareRoutes = Object.keys(ARTICLE_CATALOG.articles)
-  .filter((slug) => hasArticle(target, slug))
+const published = COMPARE_SLUGS.filter((slug) => hasArticle(target, slug))
+const compareRoutes = [...published]
   .sort()
   .map((slug) => ({
-    path: `/resources/articles/${slug}`,
-    category: ARTICLE_CATALOG.articles[slug].category,
-    lastmod: ARTICLE_CATALOG.articles[slug].lastmod,
-    key: `compare_${slug.replace(/-/g, '_')}`,
-    compare: slug,
+    ...getArticle(slug),
     chineseCounterpart: hasArticle('zh', slug),
     englishCounterpart: hasArticle('en', slug),
     dropSoftwareApplication: true
@@ -294,10 +289,9 @@ function buildRouteHtml(route) {
   }
 
   if (route.articlesIndex) {
-    const items = getExploreItems(
-      compareRoutes.map(({ compare }) => compare),
-      translations
-    )
+    const manifest = join(distDir, 'image-srcsets.json')
+    const srcSets = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : {}
+    const items = getExploreItems(published, translations)
     const pageClass = (dark) => cn(productTheme(dark), 'pt-[65px] md:pt-[73px] xl:pt-[81px]')
     const { articles } = translations
     const filters = ARTICLE_CATALOG.categories
@@ -309,10 +303,11 @@ function buildRouteHtml(route) {
       .join('')
     const cards = items.map(({ cover, title, description, category, lastmod, path }, i) => {
       if (!existsSync(join(distDir, cover))) throw new Error(`Missing article cover: ${cover}`)
+      const responsive = srcSets[cover] ? ` sizes="${exploreCoverSizes}" srcset="${escapeHtml(srcSets[cover])}"` : ''
       const anchor = items.findIndex((item) => item.category === category) === i ? ` id="${category}"` : ''
       return `<li${anchor}><a href="${path}" class="${style.indexCard}">
-        <div class="${style.indexCover}"><img class="${style.indexImage}" src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
-        <div class="${style.indexMeta}"><span>${escapeHtml(articles.categories[category].title)}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(lastmod)}</time></div>
+        <div class="${style.indexCover}"><img class="${style.indexImage}"${responsive} src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
+        <div class="${style.indexMeta}"><span>${escapeHtml(articles.categories[category].title)}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(target, lastmod)}</time></div>
         <h2 class="${cn(cardTitle, style.indexCardTitle)}">${escapeHtml(title)}</h2>
         <p class="${small}">${escapeHtml(description)}</p>
       </a></li>`
@@ -352,10 +347,10 @@ function buildRouteHtml(route) {
     })
   }
 
-  if (route.compare || route.markdown) {
+  if (route.id || route.markdown) {
     const markdown =
-      route.markdown ?? landingMarkdown(route.compare, target) ?? readFileSync(join(COMPARE_DIR, target, `${route.compare}.md`), 'utf8')
-    const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
+      route.markdown ?? landingMarkdown(route.id, target) ?? readFileSync(join(COMPARE_DIR, target, `${route.id}.md`), 'utf8')
+    const { header, body } = renderArticle(markdown)
     // 正文直接写进 #root：不跑 JS 的爬虫也能读到全文，createRoot 挂载后会整块替换掉
     html = html.replace(
       '<div id="root"></div>',
@@ -370,7 +365,7 @@ function buildRouteHtml(route) {
   if (route.flashPlan) {
     html = dropJsonLd(html, 'SoftwareApplication')
     html = appendJsonLd(html, buildFlashProductJsonLd(canonicalUrl))
-    html = appendJsonLd(html, buildFlashFaqJsonLd())
+    html = appendJsonLd(html, buildFaqJsonLd(translations.pricing.faq))
   }
 
   if (route.subscriptionFaq) {
@@ -420,29 +415,6 @@ function buildFlashProductJsonLd(url) {
   }
 }
 
-function buildFlashFaqJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: translations.pricing.faq.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer
-      }
-    }))
-  }
-}
-
-// 与 src/content/compare/index.ts 的 renderCompareMarkdown 保持一致
-function renderCompareMarkdown(markdown) {
-  return marked
-    .parse(markdown, { async: false })
-    .replace(/<table>/g, '<div class="overflow-x-auto"><table>')
-    .replace(/<\/table>/g, '</table></div>')
-}
-
 function markdownToPlainText(text) {
   return text
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
@@ -482,65 +454,23 @@ function buildFaqJsonLd(items) {
   }
 }
 
-// 按 catalog.json 的分类顺序分组，组内按 catalog.json 里的书写顺序（和 COMPARE_SLUGS 保持一致）
-function articleGroups() {
-  const order = Object.keys(ARTICLE_CATALOG.articles)
-  return ARTICLE_CATALOG.categories
-    .map((category) => ({
-      category,
-      routes: compareRoutes
-        .filter((route) => route.category === category)
-        .sort((a, b) => order.indexOf(a.compare) - order.indexOf(b.compare))
-    }))
-    .filter(({ routes }) => routes.length > 0)
-}
-
-// 与 src/content/compare/index.ts 的 getRelatedArticles 保持一致：同分类在前，其他分类补足
-function relatedRoutes(route, limit = 6) {
-  const others = articleGroups()
-    .flatMap(({ routes }) => routes)
-    .filter((other) => other.compare !== route.compare)
-  return [
-    ...others.filter((other) => other.category === route.category),
-    ...others.filter((other) => other.category !== route.category)
-  ].slice(0, limit)
-}
-
-// 与 src/content/compare/index.ts 的同名函数保持一致
-function formatArticleDate(date) {
-  return new Intl.DateTimeFormat(target === 'zh' ? 'zh-CN' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(`${date}T00:00:00Z`)
-  )
-}
-
-function getReadingMinutes(markdown) {
-  const text = markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\]\([^)]*\)/g, ']')
-  const units = target === 'zh' ? (text.match(/[\u4e00-\u9fff]/g) ?? []).length : text.split(/\s+/).length
-  return Math.max(1, Math.round(units / (target === 'zh' ? 400 : 220)))
-}
-
-function splitArticleHtml(html) {
-  const index = html.indexOf('<h2')
-  return index === -1 ? { header: '', body: html } : { header: html.slice(0, index), body: html.slice(index) }
-}
-
 // 与 src/pages/compare/index.tsx 的文章头部、面包屑和相关文章保持同样的结构和样式
 function buildArticleHeaderHtml(route, markdown, headerHtml) {
   const { articles } = translations
   const breadcrumb = `<nav aria-label="${escapeHtml(articles.breadcrumb)}"><ol class="${style.breadcrumb}"><li><a href="/resources/articles/" class="${style.breadcrumbLink}">${escapeHtml(articles.title)}</a></li><li aria-hidden="true">/</li><li><a href="/resources/articles/#${route.category}" class="${style.breadcrumbCategory}">${escapeHtml(articles.categories[route.category].title)}</a></li></ol></nav>`
-  const updated = articles.updated.replace('{{date}}', formatArticleDate(route.lastmod))
-  const readingTime = articles.reading_time.replace('{{count}}', String(getReadingMinutes(markdown)))
+  const updated = articles.updated.replace('{{date}}', formatArticleDate(target, route.lastmod))
+  const readingTime = articles.reading_time.replace('{{count}}', String(getReadingMinutes(target, markdown)))
   const meta = `<p class="${style.meta}"><time datetime="${route.lastmod}">${escapeHtml(updated)}</time><span aria-hidden="true">·</span><span>${escapeHtml(readingTime)}</span></p>`
   return `<header class="${style.header}">${breadcrumb}<div>${headerHtml}</div>${meta}</header>`
 }
 
 function buildRelatedHtml(route) {
-  const related = relatedRoutes(route)
+  const related = getRelatedArticles(published, route.category, route.id)
   if (related.length === 0) return ''
   const items = related
     .map(
-      ({ path, compare, category }) =>
-        `<li><a href="${path}" class="${style.relatedCard}"><span class="${style.relatedCategory}">${escapeHtml(translations.articles.categories[category].title)}</span><span class="${style.relatedLinkTitle}">${escapeHtml(translations.compare.links[compare])}</span></a></li>`
+      ({ id, path, category }) =>
+        `<li><a href="${path}" class="${style.relatedCard}"><span class="${style.relatedCategory}">${escapeHtml(translations.articles.categories[category].title)}</span><span class="${style.relatedLinkTitle}">${escapeHtml(translations.compare.links[id])}</span></a></li>`
     )
     .join('')
   return `<nav class="${style.related}" aria-label="${escapeHtml(translations.compare.related)}"><p class="${style.relatedTitle}">${escapeHtml(translations.compare.related)}</p><ul class="${style.relatedList}">${items}</ul></nav>`
@@ -566,7 +496,7 @@ function buildArticleBreadcrumbJsonLd(route, markdown, url) {
       {
         '@type': 'ListItem',
         position: 3,
-        name: markdown.match(/^# (.+)$/m)?.[1].trim() ?? translations.compare.links[route.compare],
+        name: markdown.match(/^# (.+)$/m)?.[1].trim() ?? translations.compare.links[route.id],
         item: url
       }
     ]
@@ -889,9 +819,9 @@ for (const [path, key] of [
   })
 }
 
-for (const route of compareRoutes.filter(({ compare }) => LEGACY_COMPARE_SLUGS.has(compare))) {
+for (const route of compareRoutes.filter(({ id }) => LEGACY_COMPARE_SLUGS.has(id))) {
   writeRouteHtml({
-    path: `/compare/${route.compare}`,
+    path: `/compare/${route.id}`,
     key: route.key,
     canonicalPath: route.path,
     redirectTo: route.path,

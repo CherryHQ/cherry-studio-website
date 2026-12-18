@@ -7,6 +7,7 @@ import { defineConfig } from 'vite'
 
 import modelIndex from './docs-site/public/models-search/zh-cn.json'
 import { legalPages } from './scripts/legal-pages'
+import { websiteImages } from './scripts/website-images'
 import { summarizeChinaModels } from './src/content/chinaModels'
 
 const chinaModels = summarizeChinaModels(modelIndex)
@@ -36,6 +37,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     legalPages(),
+    websiteImages(),
     {
       name: 'event-pages',
       // Production nginx serves /events/<event>/<page> from its directory index; do the same in dev and preview.

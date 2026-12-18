@@ -1,7 +1,8 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
-import { type ReactNode, useRef } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 
+import { responsiveImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { markPreviewReturn } from '../../../../shared/preview-focus'
 import { useMobileCopy } from '../useMobileCopy'
@@ -22,6 +23,7 @@ export function Preview({
 }) {
   const opener = useRef<HTMLButtonElement>(null)
   const { t } = useMobileCopy()
+  const [thumbnail, setThumbnail] = useState<{ url: string; ratio: number }>()
   return (
     <Dialog.Root>
       <Dialog.Trigger
@@ -29,7 +31,17 @@ export function Preview({
         type="button"
         aria-label={`${t('zoom')} · ${alt}`}
         className={cn('cursor-zoom-in data-[preview-return]:outline-none', className)}>
-        <img src={src} alt={alt} loading="lazy" className="aspect-square w-full rounded-[inherit] object-cover" />
+        <img
+          loading="lazy"
+          sizes="(min-width: 1506px) 310px, (min-width: 768px) 21vw, 45vw"
+          {...responsiveImage(src)}
+          alt={alt}
+          onLoad={({ currentTarget }) => {
+            const { currentSrc, naturalWidth, naturalHeight } = currentTarget
+            setThumbnail({ url: currentSrc, ratio: naturalWidth / naturalHeight })
+          }}
+          className="aspect-square w-full rounded-[inherit] object-cover"
+        />
         {caption}
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -42,7 +54,19 @@ export function Preview({
             previewTransition
           )}>
           <Dialog.Title className="sr-only">{alt}</Dialog.Title>
-          <img src={src} alt={alt} className="max-h-[86dvh] max-w-[92vw] rounded-xl object-contain" />
+          {/* Keep the cached thumbnail visible while the original downloads. */}
+          <img
+            src={src}
+            alt={alt}
+            className="max-h-[86dvh] max-w-[92vw] rounded-xl bg-cover object-contain"
+            style={
+              thumbnail && {
+                width: `min(640px, ${86 * thumbnail.ratio}dvh)`,
+                aspectRatio: thumbnail.ratio,
+                backgroundImage: `url("${thumbnail.url}")`
+              }
+            }
+          />
           <Dialog.Close
             aria-label={t('close')}
             className="absolute -top-3 -right-2 grid size-11 place-items-center rounded-full border border-white/20 bg-[#1a1a1c] text-white shadow-xl">
