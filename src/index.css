@@ -676,22 +676,6 @@
   }
 }
 
-.home-design footer h4 {
-  color: var(--foreground);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-
-.home-design footer :is(p, li a, li span) {
-  color: var(--muted-foreground);
-  font-size: 13.5px;
-}
-
-.home-design footer li a:hover {
-  color: var(--foreground);
-}
-
 @keyframes home-feature-enter {
   from {
     opacity: 0;

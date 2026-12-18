@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation, useMatch } from 'react-route
 
 import LoadBoundary from '@/components/LoadBoundary'
 import ScrollToTop from '@/components/ScrollToTop'
+import Footer from '@/components/website/Footer'
 import SimpleHeader from '@/components/website/SimpleHeader.tsx'
 import { SiteTheme } from '@/hooks/useSiteDark'
 import AgentsHome from '@/pages/home-agents'
@@ -94,6 +95,7 @@ function App() {
                   <Route path="/404" element={<NotFoundPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
+                <Footer />
               </Suspense>
             </RouteBoundary>
           </div>

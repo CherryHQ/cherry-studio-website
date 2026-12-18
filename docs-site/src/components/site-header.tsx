@@ -20,7 +20,9 @@ export function DocsSiteHeader({ locale }: { locale: string }) {
   return (
     <SiteHeader
       pathname="/docs"
+      className="border-b border-black/[0.06] pb-0 dark:border-white/[0.08]"
       fixed
+      hideOnScroll={false}
       mainId="nd-docs-layout"
       copy={chinese ? zh : en}
       language={locale}

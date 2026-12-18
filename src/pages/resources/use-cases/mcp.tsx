@@ -269,7 +269,7 @@ export default function McpLanding({ locale }: { locale: LandingLocale }) {
   )
 
   const showcase = (
-    <section className="mx-auto max-w-5xl px-4 pt-24 sm:px-6">
+    <section className="pt-24">
       <div className="text-center">
         <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.showcase.title}</h2>
         <p className="text-muted-foreground mt-2 text-sm">{copy.showcase.hint}</p>

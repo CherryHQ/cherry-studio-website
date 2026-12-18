@@ -5,7 +5,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import ContributorsSection from './components/ContributorsSection'
 import FAQSection from './components/FAQSection'
 import HeroSection from './components/HeroSection'
-import HomeFooter from './components/HomeFooter'
+import HomeDownloadSection from './components/HomeDownloadSection'
 import { AgentSection, ProductSections } from './components/ProductSections'
 import ProvidersSection from './components/ProvidersSection'
 import { useFeatureReveals } from './components/useFeatureReveals'
@@ -32,8 +32,8 @@ const HomePage: FC = () => {
           </Suspense>
           <ContributorsSection />
           <FAQSection />
+          <HomeDownloadSection />
         </main>
-        <HomeFooter />
       </div>
     </HomeDesignContext.Provider>
   )

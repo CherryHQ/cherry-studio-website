@@ -5,6 +5,7 @@
 @import "../../../shared/site-tokens.css";
 @source "../../node_modules/fumadocs-ui/dist/**/*.js";
 @source "../../../shared/**/*.tsx";
+@source "../../../shared/site-theme.ts";
 
 .site-header {
   view-transition-name: site-header;

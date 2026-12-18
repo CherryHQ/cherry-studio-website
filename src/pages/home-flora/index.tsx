@@ -13,7 +13,7 @@ import automation from '@/assets/images/studio-preview/schedule.webp'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import FAQSection from '@/pages/home/components/FAQSection'
-import HomeFooter from '@/pages/home/components/HomeFooter'
+import HomeDownloadSection from '@/pages/home/components/HomeDownloadSection'
 import { BriefingDemo, KnowledgeDemo, ResearchDemo } from '@/pages/home/components/ProductSections'
 import { useFeatureReveals } from '@/pages/home/components/useFeatureReveals'
 import { HomeDesignContext, useLocalizedDesign } from '@/pages/home/components/useHomeDesign'
@@ -181,8 +181,8 @@ export default function FloraHome() {
           <div className="[&_h2]:font-[family-name:var(--orchard-serif)] [&_h2]:text-[clamp(1.85rem,2.8vw,3.25rem)] [&_header>p]:hidden">
             <FAQSection />
           </div>
+          <HomeDownloadSection orchard={orchard} />
         </main>
-        <HomeFooter orchard={orchard} />
       </div>
     </HomeDesignContext.Provider>
   )

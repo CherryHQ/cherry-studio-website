@@ -1,20 +1,14 @@
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
-import FooterBar from '@/components/website/FooterBar'
 import { WebsiteNotice } from '@/components/website/WebsiteBanner'
 import { useChangeLanguage } from '@/hooks/useChangeLanguage'
 import { useSiteDark } from '@/hooks/useSiteDark'
 import { useVersionData } from '@/hooks/useVersionData'
 import { cn } from '@/lib/utils'
-import { getEnterprisePortalUrl } from '@/utils/analytics'
 import { isMobileDevice } from '@/utils/systemDetection'
-import { getDocsUrl } from '@/utils/urls'
 import type { Copy } from './assets'
-import { FooterWordmark } from './FooterWordmark'
-import { Brand, Glyph, repo } from './Navigation'
-import { PaperFooterLinks } from './PaperFooterLinks'
+import { Brand, Glyph } from './Navigation'
 import ParticleFlow from './ParticleFlow'
 import { productHeadline } from './productStyles'
 
@@ -135,78 +129,5 @@ export function ProductHero({
         )}
       </div>
     </section>
-  )
-}
-
-export function ProductFooter({
-  c,
-  language,
-  paper = true,
-  classic = false,
-  mobile = false,
-  bottom
-}: {
-  c: Copy
-  language: string
-  paper?: boolean
-  classic?: boolean
-  mobile?: boolean
-  bottom?: ReactNode
-}) {
-  const { t } = useTranslation()
-  const zh = language.startsWith('zh')
-  const centered = paper || classic
-  const docs = getDocsUrl(language)
-  const enterprise = getEnterprisePortalUrl(language)
-  const destinations = [
-    ['/', '/mobile', '/subscription', enterprise],
-    [docs, '/theme', '/resources/articles', '/subscription/faq'],
-    [repo, 'https://discord.gg/wez8HtpxqQ', `${repo}/issues`, `${repo}/blob/main/CONTRIBUTING.md`],
-    ['/careers', 'mailto:support@cherry-ai.com']
-  ]
-
-  return (
-    <footer
-      className={cn(
-        'mx-auto w-[90%] md:w-[85%] max-w-[1632px]',
-        'flex flex-col gap-9 pt-[clamp(40px,2.92vw,56px)] pb-8 text-[var(--sub)]',
-        paper && 'gap-[24.5px] pb-[clamp(40px,5.52vw,106px)]',
-        bottom && 'gap-[clamp(40px,2.71vw,52px)] pb-0',
-        !centered && 'pt-[clamp(58px,5.2vw,100px)] leading-[1.625] [&_h3]:leading-[1.78]'
-      )}>
-      {paper && zh ? (
-        <PaperFooterLinks mobile={mobile} language={language} docs={docs} enterprise={enterprise} />
-      ) : (
-        <div className="grid grid-cols-2 justify-between gap-x-3 gap-y-8 text-[clamp(13px,1.13vw,21.76px)] md:grid-cols-4 lg:flex">
-          <div className="col-span-full text-[var(--ink)] lg:w-[31.7%]">
-            <Brand className={cn('text-[clamp(20px,1.56vw,30px)]', paper && 'font-semibold')} />
-            <p className="mt-[1em] max-w-[19em] text-[1.06em] text-[var(--sub)]">{c.about}</p>
-          </div>
-          {c.groups.map(([title, ...items], i) => (
-            <div className="flex flex-col items-start gap-[.87em]" key={title}>
-              <h3 className={cn('text-[1.125em] text-[var(--ink)]', paper ? 'font-semibold' : 'font-medium')}>
-                {title}
-              </h3>
-              {items.map((item, j) => (
-                <a className="max-w-full wrap-anywhere hover:text-[var(--ink)]" key={item} href={destinations[i][j]}>
-                  {item}
-                </a>
-              ))}
-              {i === 1 && (
-                <a className="hover:text-[var(--ink)]" href="/legal">
-                  {t('legal.index_title')}
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-      {bottom ?? (
-        <>
-          {centered && <FooterWordmark paper={paper} />}
-          <FooterBar />
-        </>
-      )}
-    </footer>
   )
 }

@@ -13,7 +13,7 @@ import { Glyph, Navigation, repo } from './Navigation'
 import { PaperHome } from './PaperHome'
 import { PaperNavigation } from './PaperNavigation'
 import { ProductArt } from './ProductArt'
-import { ProductFooter, ProductHero, pill, primary, productTheme, secondary, useProductSettings } from './ProductLayout'
+import { ProductHero, pill, primary, productTheme, secondary, useProductSettings } from './ProductLayout'
 import { StudioHero, Workspace } from './Studio'
 
 const wrap = 'mx-auto w-[90%] md:w-[85%] max-w-[1632px]'
@@ -420,7 +420,6 @@ export default function AgentsHome() {
           </>
         )}
       </main>
-      <ProductFooter c={c} language={language} paper={paper} classic={classic} />
       <Dialog.Root
         open={dialog !== null}
         onOpenChange={(open) => {

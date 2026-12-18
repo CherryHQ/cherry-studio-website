@@ -18,13 +18,7 @@ import { useChinaModels } from '@/hooks/useChinaModels'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
-import {
-  mobileDownload,
-  ProductFooter,
-  ProductHero,
-  productTheme,
-  useProductSettings
-} from '@/pages/home-agents/ProductLayout'
+import { mobileDownload, ProductHero, productTheme, useProductSettings } from '@/pages/home-agents/ProductLayout'
 import {
   cardTitle,
   Heading,
@@ -65,12 +59,27 @@ function PhoneGallery() {
   useLayoutEffect(() => {
     const row = strip.current
     if (!row) return
-    const center = () => {
-      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2
+    // A small horizontal trackpad delta can divert the entire vertical gesture into the carousel.
+    const onWheel = (event: WheelEvent) => {
+      const { deltaX, deltaY } = event
+      if (!deltaX || Math.abs(deltaX) >= Math.abs(deltaY) || event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL) return
+      if (!event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      window.scrollBy({ top: deltaY, behavior: 'instant' })
     }
-    const resize = new ResizeObserver(center)
+    const resize = new ResizeObserver(() => {
+      if (row.scrollWidth <= row.clientWidth) {
+        row.removeEventListener('wheel', onWheel)
+        return
+      }
+      row.scrollLeft = (row.scrollWidth - row.clientWidth) / 2
+      row.addEventListener('wheel', onWheel, { passive: false })
+    })
     resize.observe(row)
-    return () => resize.disconnect()
+    return () => {
+      resize.disconnect()
+      row.removeEventListener('wheel', onWheel)
+    }
   }, [])
   return (
     <div className="relative isolate">
@@ -81,7 +90,7 @@ function PhoneGallery() {
       />
       <div
         ref={strip}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain pt-5 pb-[clamp(32px,3.7vw,71px)] [scrollbar-width:none]">
+        className="flex pt-5 pb-[clamp(32px,3.7vw,71px)] max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:[scrollbar-width:none]">
         <div className="mx-auto flex w-[min(215vw,860px)] shrink-0 items-end justify-between max-md:box-content max-md:px-[14vw] md:w-[85%] md:max-w-[1220px]">
           <PhoneFrame className="mb-[1.82%] w-[30.34%] snap-center">
             <ChatScreen {...chat} />
@@ -438,7 +447,6 @@ export default function MobilePage() {
           repository="https://github.com/CherryHQ/cherry-studio-app"
         />
       </main>
-      <ProductFooter mobile language={language} c={c} />
     </div>
   )
 }

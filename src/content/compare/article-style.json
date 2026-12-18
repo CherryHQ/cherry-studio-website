@@ -1,6 +1,6 @@
 {
   "_comment": "文章页和文章列表页的样式类。src/pages/compare、src/pages/resources/articles 和 scripts/finalize-static-site.mjs 共用，保证静态 HTML 和挂载后的页面样式一致。正文 Markdown 在第一个 h2 处拆开：之前的 H1 和导语进 header，之后的进 body。",
-  "article": "mx-auto max-w-3xl px-4 pt-28 pb-20 sm:px-6 sm:pt-36",
+  "article": "pt-28 pb-20 sm:pt-36",
   "breadcrumb": "text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-sm",
   "breadcrumbLink": "hover:text-foreground transition-colors focus-visible:outline-2",
   "breadcrumbCategory": "text-primary bg-primary/10 hover:bg-primary/15 rounded-full px-3 py-1 font-medium transition-colors focus-visible:outline-2",

@@ -1,9 +1,9 @@
 import { useMotionValueEvent, useReducedMotion, useSpring } from 'framer-motion'
 import { type PointerEvent, useRef, useState } from 'react'
 
-import { spring } from '@/lib/motion'
+import { spring } from '../src/lib/motion'
 
-export function FooterWordmark({ paper }: { paper: boolean }) {
+export function FooterWordmark() {
   const reducedMotion = useReducedMotion()
   const highlight = useRef<HTMLDivElement>(null)
   const highlightX = useSpring(0, spring.settle)
@@ -25,7 +25,7 @@ export function FooterWordmark({ paper }: { paper: boolean }) {
   }
 
   const letters = (
-    <svg viewBox={paper ? '0 0 1632 303' : '0 0 1632 308'} className="w-full overflow-visible fill-none stroke-current">
+    <svg viewBox="0 0 1632 303" className="w-full overflow-visible fill-none stroke-current">
       <text
         x="-5"
         dx="0 0 0 0 0 13"

@@ -343,55 +343,6 @@ function Gallery({ copy, language }: PageProps) {
   )
 }
 
-function Footer({ copy, language }: PageProps) {
-  const groups = [
-    {
-      name: copy.product,
-      items: [
-        [copy.desktop, '/'],
-        [copy.mobile, '/mobile'],
-        [copy.pricing, '/subscription']
-      ]
-    },
-    {
-      name: copy.resources,
-      items: [
-        [copy.docs, getDocsUrl(language)],
-        [copy.articles, '/resources/articles'],
-        [copy.themes, '/theme']
-      ]
-    },
-    {
-      name: copy.company,
-      items: [
-        ['GitHub', github],
-        [copy.enterprise, getEnterprisePortalUrl(language)],
-        [copy.jobs, '/careers']
-      ]
-    }
-  ]
-  return (
-    <footer className="flex flex-col justify-between gap-9 border-t border-black/10 py-10 text-sm lg:flex-row lg:py-[70px] lg:text-[15px]">
-      <div>
-        <Brand />
-        <p className="mt-5 text-sm text-[#616161]">© {new Date().getFullYear()} Cherry Studio</p>
-      </div>
-      <div className="flex flex-wrap gap-x-10 gap-y-8 sm:gap-x-20 lg:gap-x-[10vw]">
-        {groups.map(({ name, items }) => (
-          <div key={name} className="grid gap-3.5">
-            <h3 className="font-medium">{name}</h3>
-            {items.map(([label, href]) => (
-              <a key={href} className="text-[#616161] hover:text-black" href={href}>
-                {label}
-              </a>
-            ))}
-          </div>
-        ))}
-      </div>
-    </footer>
-  )
-}
-
 export default function LightHome() {
   usePageMeta('home')
   const { t, i18n } = useTranslation()
@@ -454,7 +405,6 @@ export default function LightHome() {
             <Actions {...props} />
           </section>
         </main>
-        <Footer {...props} />
       </div>
     </div>
   )

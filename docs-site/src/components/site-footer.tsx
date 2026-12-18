@@ -1,23 +1,22 @@
 'use client'
 
 import { useI18n } from 'fumadocs-ui/contexts/i18n'
+import { useTheme } from 'fumadocs-ui/provider/base'
+import { useEffect, useState } from 'react'
 
-import { SiteFooterBar } from '../../../shared/SiteFooterBar'
-import { SiteLanguageSelector } from '../../../shared/SiteLanguageSelector'
-import en from '../../../src/i18n/lang/en.json'
-import zh from '../../../src/i18n/lang/zh.json'
+import { SiteFooter } from '../../../shared/SiteFooter'
 
 export function DocsSiteFooter() {
   const { locale = 'en', onChange } = useI18n()
-  const { agents_home, legal } = locale.startsWith('zh') ? zh : en
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
   return (
-    <footer>
-      <SiteFooterBar
-        language={locale}
-        labels={{ terms: legal.documents.terms.title, privacy: legal.documents.client_privacy.title }}>
-        <a href="/legal">{legal.index_title}</a>
-        <SiteLanguageSelector footer aria={agents_home.lang} language={locale} onChange={(code) => onChange?.(code)} />
-      </SiteFooterBar>
-    </footer>
+    <SiteFooter
+      language={locale}
+      dark={mounted && resolvedTheme === 'dark'}
+      onLanguageChange={(code) => onChange?.(code)}
+    />
   )
 }
