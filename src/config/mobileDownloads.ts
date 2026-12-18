@@ -34,7 +34,7 @@ export const mobileReleaseSource: MobileReleaseSource = isChinaSite
     }
 
 // Keep a published APK fallback; useMobileDownloads resolves newer releases from the same regional source.
-// Each platform has one primary channel, shared by the download page and hover-card QR codes.
+// Each platform has one primary channel, shared by the download buttons and QR codes.
 export const mobileDownloads: MobileDownload[] = [
   {
     platform: 'ios',

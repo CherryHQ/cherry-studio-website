@@ -136,20 +136,6 @@ export function trackEnterpriseNavigation(
   return getEnterprisePortalUrl(language)
 }
 
-/** Backward-compatible helpers for the community landing section and footer. */
-export function capture(event: string, properties?: Record<string, unknown>): void {
-  capturePosthog(event, properties)
-}
-
-export function getEnterpriseUrl(): string {
-  return getEnterprisePortalUrl(getSiteRegion() === 'global' ? 'en-US' : 'zh-CN')
-}
-
-export function goToEnterprise(location: string, properties?: Record<string, unknown>): void {
-  capturePosthog(EV_CTA_TO_ENTERPRISE, { location, source: 'community_website', ...properties })
-  window.open(getEnterpriseUrl(), '_blank', 'noopener')
-}
-
 /**
  * 下载按钮用 window.location.href 跳到安装包，不是 <a> 链接，
  * GA4 增强型衡量的 file_download 抓不到，所以单独上报。

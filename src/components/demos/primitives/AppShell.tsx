@@ -8,19 +8,14 @@ import {
   Palette,
   Plus,
   Search,
-  Settings,
-  Store,
   X
 } from 'lucide-react'
-import type { ReactNode, SVGProps } from 'react'
-import { useTranslation } from 'react-i18next'
+import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
 
-export type AppNav = 'agents' | 'assistants' | 'tasks' | 'translate' | 'paintings' | 'knowledge' | 'marketplace'
-
 // Default sidebar shortcuts, in preference order (preferenceSchemas `ui.sidebar_shortcut`).
-const SIDEBAR_APPS: { id: Exclude<AppNav, 'marketplace'>; icon: LucideIcon }[] = [
+const SIDEBAR_APPS: { id: string; icon: LucideIcon }[] = [
   { id: 'agents', icon: MousePointerClick },
   { id: 'assistants', icon: MessageSquare },
   { id: 'tasks', icon: Clock },
@@ -28,15 +23,6 @@ const SIDEBAR_APPS: { id: Exclude<AppNav, 'marketplace'>; icon: LucideIcon }[] =
   { id: 'paintings', icon: Palette },
   { id: 'knowledge', icon: FileSearch }
 ]
-
-export function SidebarCollapseIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden="true" {...props}>
-      <rect x="3.5" y="4" width="17" height="16" rx="4" />
-      <path d="M8.2 8v8" strokeLinecap="round" />
-    </svg>
-  )
-}
 
 /** The bundled default user avatar (renderer/assets/images/avatar.svg). */
 export function DefaultAvatar({ className }: { className?: string }) {
@@ -72,11 +58,6 @@ export function EmojiIcon({ emoji, size }: { emoji: string; size: number }) {
   )
 }
 
-/** Strips the "Cherry Studio — " window-title prefix the demos use for their tab label. */
-export function tabTitle(windowTitle: string) {
-  return windowTitle.replace(/^Cherry Studio\s*[—-]\s*/, '')
-}
-
 interface DesktopTab {
   title: string
   icon: ReactNode
@@ -110,134 +91,38 @@ function MacTabStrip({ tabs }: { tabs: DesktopTab[] }) {
   )
 }
 
-interface AppShellProps {
-  active: AppNav
-  showcase?: boolean
-  tab: { title: string; emoji?: string } | DesktopTab[]
-  children: ReactNode
-}
-
-// The marketing showcase uses the desktop app's expanded sidebar layout.
-function ExpandedSidebar({ active }: { active: AppNav }) {
-  const { t } = useTranslation()
-  const labels = {
-    agents: t('workspace_home.workspace.work'),
-    assistants: t('workspace_home.workspace.chat'),
-    tasks: t('workspace_home.workspace.schedule'),
-    translate: t('workspace_home.workspace.translate'),
-    paintings: t('workspace_home.workspace.images'),
-    knowledge: t('workspace_home.workspace.library')
-  }
-  return (
-    <aside className="flex w-[136px] shrink-0 flex-col px-2 text-[13px] text-muted-foreground" aria-hidden="true">
-      <div className="flex h-11 items-center gap-2 pl-2">
-        <span className="size-3 rounded-full bg-[#ff5f57]" />
-        <span className="size-3 rounded-full bg-[#febc2e]" />
-        <span className="size-3 rounded-full bg-[#28c840]" />
-      </div>
-      <div className="flex flex-1 flex-col gap-0.5">
-        {SIDEBAR_APPS.map(({ id, icon: Icon }) => (
-          <span
-            key={id}
-            className={cn(
-              'flex h-8 items-center gap-2.5 rounded-full px-2.5',
-              id === active && 'bg-sidebar-foreground/12 font-medium text-sidebar-foreground'
-            )}>
-            <Icon className="size-4" strokeWidth={1.7} fill={id === active ? 'currentColor' : 'none'} />
-            {labels[id]}
-          </span>
-        ))}
-      </div>
-      <div className="flex items-center gap-2 px-2 pb-3">
-        <DefaultAvatar className="size-6.5" />
-        <span className="flex-1 truncate text-sidebar-foreground">{t('workspace_home.workspace.user')}</span>
-        <Settings className="size-4.5" strokeWidth={1.6} />
-      </div>
-    </aside>
-  )
-}
-
 /**
  * Desktop window chrome from the renderer AppShell: 50px icon rail (with the macOS window controls in its top band),
  * a 44px tab bar, and the rounded content card the page renders into.
  */
-export default function AppShell({ active, tab, children, showcase }: AppShellProps) {
-  const mac = Array.isArray(tab)
-  // Marketplace opens as a tab with its own icon and is not one of the default rail shortcuts.
-  const ActiveIcon =
-    active === 'marketplace' ? Store : (SIDEBAR_APPS.find((app) => app.id === active)?.icon ?? MessageSquare)
-
+export default function AppShell({ tabs, children }: { tabs: DesktopTab[]; children: ReactNode }) {
   return (
-    <div
-      className={cn(
-        'app-surface flex h-full bg-sidebar text-foreground',
-        showcase &&
-          '[font-family:system-ui,sans-serif] dark:bg-linear-to-br dark:from-[#29292f] dark:via-[#222226] dark:to-[#292932]'
-      )}>
-      {showcase ? (
-        <ExpandedSidebar active={active} />
-      ) : (
-        <aside
-          className={cn('w-[50px] shrink-0 flex-col items-center', mac ? 'flex' : 'hidden sm:flex')}
-          aria-hidden="true">
-          {mac ? (
-            <div className="flex h-11 w-[50px] shrink-0 items-center gap-[9px] pl-3">
-              <span className="size-3.5 shrink-0 rounded-full border border-black/10 bg-[#ff5f57]" />
-              <span className="size-3.5 shrink-0 rounded-full border border-black/10 bg-[#febc2e]" />
-              <span className="size-3.5 shrink-0 rounded-full border border-black/10 bg-[#28c840]" />
-            </div>
-          ) : (
-            <div className="flex h-11 shrink-0 items-center gap-1.5 pl-1">
-              <span className="size-2.5 rounded-full bg-foreground/20" />
-              <span className="size-2.5 rounded-full bg-foreground/20" />
-              <span className="size-2.5 rounded-full bg-foreground/20" />
-            </div>
-          )}
-          <div className={cn('flex flex-1 flex-col items-center gap-1 px-1.5', mac && 'pt-1')}>
-            {SIDEBAR_APPS.map(({ id, icon: Icon }) => (
-              <span
-                key={id}
-                className={cn(
-                  'flex size-9 items-center justify-center rounded-full text-muted-foreground',
-                  id === active && 'bg-sidebar-foreground/12 text-sidebar-foreground'
-                )}>
-                <Icon
-                  className="size-[18px]"
-                  strokeWidth={1.6}
-                  fill={id === active && id === 'assistants' ? 'currentColor' : 'none'}
-                />
-              </span>
-            ))}
-          </div>
-          <span className={cn('flex size-9 items-center justify-center', mac ? 'mb-2.5' : 'pb-2.5')}>
-            <DefaultAvatar className="size-6.5" />
-          </span>
-        </aside>
-      )}
-
+    <div className="app-surface flex h-full bg-sidebar text-foreground">
+      <aside className="flex w-[50px] shrink-0 flex-col items-center" aria-hidden="true">
+        <div className="flex h-11 w-[50px] shrink-0 items-center gap-[9px] pl-3">
+          <span className="size-3.5 shrink-0 rounded-full border border-black/10 bg-[#ff5f57]" />
+          <span className="size-3.5 shrink-0 rounded-full border border-black/10 bg-[#febc2e]" />
+          <span className="size-3.5 shrink-0 rounded-full border border-black/10 bg-[#28c840]" />
+        </div>
+        <div className="flex flex-1 flex-col items-center gap-1 px-1.5 pt-1">
+          {SIDEBAR_APPS.map(({ id, icon: Icon }) => (
+            <span
+              key={id}
+              className={cn(
+                'flex size-9 items-center justify-center rounded-full text-muted-foreground',
+                id === 'agents' && 'bg-sidebar-foreground/12 text-sidebar-foreground'
+              )}>
+              <Icon className="size-[18px]" strokeWidth={1.6} />
+            </span>
+          ))}
+        </div>
+        <span className="mb-2.5 flex size-9 items-center justify-center">
+          <DefaultAvatar className="size-6.5" />
+        </span>
+      </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        {mac ? (
-          <MacTabStrip tabs={tab} />
-        ) : (
-          <div className="flex h-11 shrink-0 items-center gap-1 pl-1.5 sm:pl-0" aria-hidden="true">
-            <span className="flex h-[30px] min-w-[56px] max-w-[180px] items-center gap-1.5 rounded-[10px] bg-sidebar-foreground/12 px-2 text-sidebar-foreground">
-              {tab.emoji ? (
-                <EmojiIcon emoji={tab.emoji} size={14} />
-              ) : (
-                <ActiveIcon className="size-3.5 shrink-0" strokeWidth={1.8} />
-              )}
-              <span className="min-w-0 flex-1 truncate text-xs font-medium">{tab.title}</span>
-              <X className="size-2.5 shrink-0" />
-            </span>
-            <span className="ml-0.5 flex size-7 items-center justify-center text-muted-foreground">
-              <Plus className="size-3.5" />
-            </span>
-            <span className="mr-2 ml-auto flex size-8 items-center justify-center text-muted-foreground">
-              <Search className="size-4" strokeWidth={1.8} />
-            </span>
-          </div>
-        )}
-        <div className={cn('flex min-h-0 flex-1 pr-1.5 pb-1.5', !mac && 'pl-1.5 sm:pl-0')}>
+        <MacTabStrip tabs={tabs} />
+        <div className="flex min-h-0 flex-1 pr-1.5 pb-1.5">
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[12px] border-[0.5px] border-border bg-background">
             {children}
           </div>

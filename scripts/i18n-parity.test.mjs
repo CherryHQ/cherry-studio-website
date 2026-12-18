@@ -15,7 +15,6 @@ const EN_ONLY = new Set([
   'contribution.description',
   'contribution.title',
   'download_page.join_discord',
-  'footer.community.title',
   'page_description.compare_claude_desktop_app',
   'page_title.compare_claude_desktop_app'
 ])
@@ -23,7 +22,6 @@ const ZH_ONLY_SUBTREES = [
   'agents',
   'compare.links.claude-code',
   'contribution',
-  'home_faq.subtitle',
   'page_description.compare_claude_code',
   'page_title.compare_claude_code'
 ]

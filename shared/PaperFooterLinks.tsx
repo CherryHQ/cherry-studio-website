@@ -7,23 +7,48 @@ import GitHub from '../src/assets/images/home-agents/paper/social-github.svg'
 import Telegram from '../src/assets/images/home-agents/paper/telegram.svg'
 import wechat from '../src/assets/images/home-agents/paper/wechat.webp'
 import X from '../src/assets/images/home-agents/paper/x.svg'
-import { enSocialLinks, getFriendlyLinks, socialLinks } from '../src/components/website/footerLinks'
+import Discord from '../src/assets/images/icons/discord-color.svg'
+import Instagram from '../src/assets/images/icons/instagram-color.svg'
+import LinkedIn from '../src/assets/images/icons/linkedin-color.svg'
+import XColor from '../src/assets/images/icons/x-color.svg'
 import zh from '../src/i18n/lang/zh.json'
 import { cn, imageUrl } from '../src/lib/utils'
 import { Brand, repo } from './SiteHeader'
 
 const iconButton =
   'relative grid size-[clamp(36px,2.35vw,45px)] cursor-pointer place-items-center rounded-[30%] border border-[#e4e4e8] bg-[#fafafa] group-data-[dark=true]/site:border-[var(--edge)] group-data-[dark=true]/site:bg-[var(--panel)] transition-colors hover:bg-[var(--tint)]'
-const socialIcons: Record<string, string> = { X, Telegram, GitHub, GitCode, 'Product Hunt': ProductHunt }
 const title = 'mb-[1.1em] font-semibold text-[var(--ink)]'
 const list = 'grid gap-[.72em]'
 
-const communityLinks = socialLinks.map(({ href, alt }) => ({ href, alt, icon: socialIcons[alt] }))
+export const discordLink = { href: 'https://discord.gg/wez8HtpxqQ', icon: Discord, alt: 'Discord' }
+
+const gitCode = 'https://gitcode.com/CherryHQ/cherry-studio'
+const twitter = 'https://x.com/CherryStudioHQ'
+const communityLinks = [
+  { href: twitter, icon: X, alt: 'X' },
+  { href: 'https://t.me/CherryStudioAI', icon: Telegram, alt: 'Telegram' },
+  { href: repo, icon: GitHub, alt: 'GitHub' },
+  { href: gitCode, icon: GitCode, alt: 'GitCode' },
+  { href: 'https://www.producthunt.com/products/cherry-studio', icon: ProductHunt, alt: 'Product Hunt' }
+]
 const linkGroups = {
   zh: communityLinks,
-  en: enSocialLinks,
+  en: [
+    discordLink,
+    { href: 'https://www.instagram.com/cherrystudio_official/', icon: Instagram, alt: 'Instagram' },
+    { href: 'https://www.linkedin.com/company/cherryhq/', icon: LinkedIn, alt: 'LinkedIn' },
+    { href: twitter, icon: XColor, alt: 'X' }
+  ],
   footer: [...communityLinks, { href: 'https://cherry-rss.ocool.online/', alt: 'RSS', icon: RSS }]
 }
+
+const friendlyLinks = [
+  { href: 'https://www.newapi.ai/zh', label: 'New API' },
+  { href: 'https://poe.com/', label: 'Poe' },
+  { href: 'https://suanleme.cn', label: '算了么' },
+  { href: 'https://gongke.net/', label: '攻壳智能体' },
+  { href: 'https://lizhi.shop/', label: '数码荔枝正版软件' }
+]
 
 export function PaperSocialLinks({ group }: { group: keyof typeof linkGroups }) {
   const footer = group === 'footer'
@@ -66,13 +91,13 @@ export function PaperFooterLinks({
         { href: enterprise, label: zh.footer.cherry_studio.enterprise },
         mobile ? { href: '/', label: zh.articles.desktop } : { href: '/mobile', label: zh.agents_home.groups[0][2] },
         { href: repo, label: 'GitHub' },
-        { href: 'https://gitcode.com/CherryHQ/cherry-studio', label: 'GitCode' },
+        { href: gitCode, label: 'GitCode' },
         { href: docs, label: zh.footer.cherry_studio.docs },
         { href: '/subscription/faq', label: zh.faq_page.link },
         { href: '/legal', label: zh.legal.index_title }
       ]
     },
-    { heading: zh.paper_home.footer.friends, links: getFriendlyLinks(true) }
+    { heading: zh.paper_home.footer.friends, links: friendlyLinks }
   ]
   return (
     <div className="grid grid-cols-2 justify-between gap-x-5 gap-y-9 text-[clamp(14px,.9375vw,18px)] text-[#70717d] leading-[1.5] group-data-[dark=true]/site:text-[var(--sub)] md:grid-cols-[1fr_1fr_2fr] xl:grid-cols-[32.72%_18.63%_19%_max-content] [&_a:hover]:text-[var(--ink)]">

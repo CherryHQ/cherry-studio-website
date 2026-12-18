@@ -1,12 +1,10 @@
 import { useMotionValueEvent, useReducedMotion, useSpring } from 'framer-motion'
 import { type PointerEvent, useRef, useState } from 'react'
 
-import { spring } from '../src/lib/motion'
-
 export function FooterWordmark() {
   const reducedMotion = useReducedMotion()
   const highlight = useRef<HTMLDivElement>(null)
-  const highlightX = useSpring(0, spring.settle)
+  const highlightX = useSpring(0, { damping: 31.5, mass: 1, stiffness: 248 })
   const [active, setActive] = useState(false)
 
   useMotionValueEvent(highlightX, 'change', (x) => {

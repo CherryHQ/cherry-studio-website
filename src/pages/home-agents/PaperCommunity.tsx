@@ -7,14 +7,13 @@ import { useTranslation } from 'react-i18next'
 import github from '@/assets/images/home-agents/paper/social-github.svg'
 import { fetchChannelData, getRandomWechatQRCode } from '@/assets/js/data'
 import ContributorAvatar from '@/components/website/ContributorAvatar'
-import { discordLink } from '@/components/website/footerLinks'
 import Marquee from '@/components/website/Marquee'
 import { communitySources, platformNames } from '@/content/testimonialSources'
 import { type Testimonial, testimonials } from '@/content/testimonials'
 import { useContributors } from '@/hooks/useContributors'
 import { cn } from '@/lib/utils'
-import { PaperSocialLinks } from '../../../shared/PaperFooterLinks'
-import { repo } from './Navigation'
+import { discordLink, PaperSocialLinks } from '../../../shared/PaperFooterLinks'
+import { repo } from '../../../shared/SiteHeader'
 import { pill, primary, secondary } from './ProductLayout'
 import { heading, label, productContent } from './ProductSections'
 
@@ -169,7 +168,7 @@ function ReviewCard({ review, hidden }: { review: Testimonial; hidden: boolean }
         tabIndex={hidden ? -1 : undefined}
         className={cn(
           panel,
-          'flex w-full flex-col justify-between gap-5 rounded-[clamp(18px,1.25vw,24px)] p-5 sm:min-h-[226px] sm:px-[26px] sm:py-[23px]'
+          'relative flex w-full flex-col justify-between gap-5 rounded-[clamp(18px,1.25vw,24px)] p-5 sm:min-h-[226px] sm:px-[26px] sm:py-[23px]'
         )}>
         <blockquote className="text-pretty text-[14px] leading-[1.65] text-[var(--ink)]/85 sm:text-base zh:sm:text-[17px]">
           “{content[i18n.language.startsWith('zh') ? 'zh' : 'en']}”
@@ -306,7 +305,7 @@ export function Contributors() {
                 {login}
               </span>
               <span className="mt-0.5 text-[clamp(12px,.73vw,14px)] leading-[1.57] text-[var(--sub)]">
-                {t('home_page.design.commits', { count: contributions })}
+                {t('contributors.commits', { count: contributions })}
               </span>
             </a>
           </li>

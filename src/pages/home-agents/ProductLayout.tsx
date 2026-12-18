@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
+import arrowIcon from '@/assets/images/home-agents/3-iconArrowUpRight.svg'
+import downloadIcon from '@/assets/images/home-agents/3-iconDownload.svg'
 import { WebsiteNotice } from '@/components/website/WebsiteBanner'
 import { useChangeLanguage } from '@/hooks/useChangeLanguage'
 import { useSiteDark } from '@/hooks/useSiteDark'
 import { useVersionData } from '@/hooks/useVersionData'
 import { cn } from '@/lib/utils'
 import { isMobileDevice } from '@/utils/systemDetection'
+import { Brand } from '../../../shared/SiteHeader'
 import type { Copy } from './assets'
-import { Brand, Glyph } from './Navigation'
 import ParticleFlow from './ParticleFlow'
 import { productHeadline } from './productStyles'
 
@@ -35,7 +37,8 @@ export function useProductSettings() {
   const dark = useSiteDark()
   const c = i18n.getFixedT(language)('agents_home', { returnObjects: true }) as Copy
 
-  function toggle(param: 'lang' | 'theme', hash = window.location.hash) {
+  function toggle(param: 'lang' | 'theme') {
+    const { hash } = window.location
     if (param === 'lang') return changeLanguage(zh ? 'en-US' : 'zh-CN', hash)
     const next = new URLSearchParams(params)
     next.set('theme', dark ? 'light' : 'dark')
@@ -71,40 +74,34 @@ export function useProductDownload(mobilePage = false) {
 export function ProductHero({
   zh,
   dark,
-  paper = true,
   headline,
   alternate,
   mobile = false
 }: {
   zh: boolean
   dark: boolean
-  paper?: boolean
   headline: string
   alternate: string
   mobile?: boolean
 }) {
   const download = useProductDownload(mobile)
   return (
-    <section
-      className={cn(
-        'flex min-h-[clamp(460px,47.03vw,903px)] flex-col items-center justify-center gap-[clamp(28px,2.65vw,51px)] px-3 pb-[min(4.48vw,86px)] text-center',
-        paper && 'relative isolate min-h-[clamp(390px,41.2vw,791px)] pb-0 md:pt-[min(2.4vw,46px)]'
-      )}>
-      {paper && <ParticleFlow dark={dark} />}
+    <section className="relative isolate flex min-h-[clamp(390px,41.2vw,791px)] flex-col items-center justify-center gap-[clamp(28px,2.65vw,51px)] px-3 pb-0 text-center md:pt-[min(2.4vw,46px)]">
+      <ParticleFlow dark={dark} />
       <Brand className="gap-[.32em] text-[clamp(18px,1.5vw,24px)] [&>img]:size-[1.25em]" />
       <h1 className={productHeadline(zh)}>{headline}</h1>
-      {paper && !mobile && <WebsiteNotice />}
+      {!mobile && <WebsiteNotice />}
       <div className="flex flex-col items-center gap-3.5">
         <div
           className={cn(
             'flex flex-wrap justify-center gap-3 text-[clamp(13px,1.04vw,20px)]',
-            paper ? '[&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]' : 'max-[430px]:flex-col',
-            paper && mobile && 'max-[420px]:[&>a]:px-3'
+            '[&_img]:size-[1.1em] [&>a:last-child_img]:size-[1.0556em]',
+            mobile && 'max-[420px]:[&>a]:px-3'
           )}>
           {mobile && (
             <a href="/" className={cn(pill, secondary, 'h-[min(3.23vw,62px)]')}>
               {alternate}
-              <Glyph name="3-iconArrowUpRight" />
+              <img alt="" src={arrowIcon} className="size-[1.15em] shrink-0 group-data-[dark=true]/site:invert" />
             </a>
           )}
           <a
@@ -115,7 +112,7 @@ export function ProductHero({
               'h-[min(3.23vw,62px)] text-[clamp(13px,.94vw,18px)]',
               !mobile && 'px-[2em] max-[420px]:px-5'
             )}>
-            <Glyph name="3-iconDownload" />
+            <img alt="" src={downloadIcon} className="size-[1.15em] shrink-0 group-data-[dark=true]/site:invert" />
             {download.label}
           </a>
         </div>

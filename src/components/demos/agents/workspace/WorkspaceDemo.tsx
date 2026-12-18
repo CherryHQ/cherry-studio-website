@@ -23,14 +23,12 @@ import { useTranslation } from 'react-i18next'
 
 import powerpoint from '@/assets/images/brand/skill/powerpoint.svg'
 import deepseek from '@/assets/images/provider_logo/deepseek-color.svg'
-import { agentDemo } from '@/content/demos/agents'
 import { useSiteDark } from '@/hooks/useSiteDark'
 import type en from '@/i18n/lang/en.json'
 import { cn } from '@/lib/utils'
 import { NewChatIcon } from '../../mobile/primitives/Icons'
 import AppShell, { DefaultAvatar, EmojiIcon } from '../../primitives/AppShell'
 import { PlaybackButton } from '../../primitives/PlaybackButton'
-import { useDemoLocale } from '../../primitives/useDemoLocale'
 import { AgentSessionBar } from '../parts'
 import { PresentationPreview, Slide } from './Presentation'
 import { useWorkspacePlayback } from './useWorkspacePlayback'
@@ -91,13 +89,11 @@ function ComposerActions({ compact = false }: { compact?: boolean }) {
 }
 
 function Composer({ copy, compact = false }: { copy: WorkspaceCopy; compact?: boolean }) {
-  const { locale } = useDemoLocale()
-  const agent = agentDemo[locale]
   if (compact)
     return (
       <div className="absolute inset-x-[45px] bottom-3 flex items-center gap-2 rounded-[20px] border-[0.5px] border-border bg-composer px-2 py-1 text-sm text-muted-foreground shadow-sm">
         <Plus className="mx-1.5 size-[18px] shrink-0" />
-        <span className="flex-1 truncate opacity-70">{agent.placeholder}</span>
+        <span className="flex-1 truncate opacity-70">{copy.placeholder}</span>
         <ComposerActions compact />
       </div>
     )
@@ -108,10 +104,10 @@ function Composer({ copy, compact = false }: { copy: WorkspaceCopy; compact?: bo
       <span className="absolute top-[5px] right-[5px] size-3 rounded-tr-[16px] border-t-[1.5px] border-r-[1.5px] border-foreground/60 opacity-70" />
       <div className="grid h-[46px] items-start px-[15px] pt-1.5 text-sm leading-[1.4] [&>span]:col-start-1 [&>span]:row-start-1">
         <span data-part="idle" className="text-muted-foreground/70">
-          {agent.placeholder}
+          {copy.placeholder}
         </span>
         <span data-part="busy" className="text-muted-foreground/70 opacity-0">
-          {agent.placeholderBusy}
+          {copy.placeholderBusy}
         </span>
         <span data-part="input" className="w-fit overflow-hidden border-r border-blue-500 whitespace-pre opacity-0">
           {copy.prompt}
@@ -167,7 +163,7 @@ function Conversation({ copy }: { copy: WorkspaceCopy }) {
   const name = copy.agents[1]
   return (
     <div className="relative flex min-w-0 flex-1 flex-col">
-      <AgentSessionBar agentName={name} avatar={avatars[1]} workspace={copy.workspace} picking={false} />
+      <AgentSessionBar agentName={name} avatar={avatars[1]} workspace={copy.workspace} />
       {/* Desktop MessageList and ComposerSurface share a 24px base plus 21px anchor gutter at this width. */}
       <div className="relative flex min-h-0 flex-1 flex-col px-[45px] pb-3 text-sm">
         <div
@@ -258,7 +254,7 @@ export default function WorkspaceDemo() {
           ref={stage}
           aria-hidden="true"
           className="absolute top-0 left-0 h-[722px] w-[1104px] origin-top-left select-none [font-family:'Desktop_Ubuntu',-apple-system,BlinkMacSystemFont,system-ui,sans-serif] [--radius:10px]">
-          <AppShell active="agents" tab={tabs}>
+          <AppShell tabs={tabs}>
             <div className="flex h-full min-h-0">
               <AgentList copy={copy} />
               <Conversation copy={copy} />

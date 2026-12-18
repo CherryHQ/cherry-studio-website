@@ -3,7 +3,7 @@ import type { MouseEventHandler } from 'react'
 import en from '../src/i18n/lang/en.json'
 import zh from '../src/i18n/lang/zh.json'
 import { FooterWordmark } from './FooterWordmark'
-import { PaperFooterLinks } from './PaperFooterLinks'
+import { discordLink, PaperFooterLinks } from './PaperFooterLinks'
 import { SiteFooterBar } from './SiteFooterBar'
 import { Brand, repo } from './SiteHeader'
 import { SiteLanguageSelector } from './SiteLanguageSelector'
@@ -22,7 +22,7 @@ function EnglishFooterLinks({
   const destinations = [
     ['/', '/mobile', '/subscription', enterprise],
     [docs, '/theme', '/resources/articles', '/subscription/faq'],
-    [repo, 'https://discord.gg/wez8HtpxqQ', `${repo}/issues`, `${repo}/blob/main/CONTRIBUTING.md`],
+    [repo, discordLink.href, `${repo}/issues`, `${repo}/blob/main/CONTRIBUTING.md`],
     ['/careers', 'mailto:support@cherry-ai.com']
   ]
 

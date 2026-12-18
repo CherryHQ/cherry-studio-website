@@ -2,7 +2,6 @@ import { type ReactNode, useRef, useState } from 'react'
 
 import type { ChinaModels } from '@/content/chinaModels'
 import { cn } from '@/lib/utils'
-import { moveHighlight } from '@/pages/home/components/useFeatureReveals'
 import { paperArt } from './assets'
 import BannerStars from './BannerStars'
 import { body, small } from './productStyles'
@@ -179,7 +178,11 @@ export function ProductBanner({
     <section
       ref={banner}
       onPointerMove={(event) => {
-        if (event.pointerType === 'mouse') moveHighlight(event)
+        if (event.pointerType !== 'mouse') return
+        const { currentTarget, clientX, clientY } = event
+        const { left, top } = currentTarget.getBoundingClientRect()
+        currentTarget.style.setProperty('--mx', `${clientX - left}px`)
+        currentTarget.style.setProperty('--my', `${clientY - top}px`)
       }}
       className="group/banner relative isolate mx-auto mb-[clamp(16px,4.12vw,79px)] flex min-h-[clamp(310px,24.48vw,470px)] w-[calc(100%-24px)] max-w-[1888px] flex-col items-center justify-center overflow-hidden rounded-[clamp(22px,2.4vw,46px)] bg-[#040508] px-4 py-8 text-center text-white lg:w-[98.333%]">
       <div
