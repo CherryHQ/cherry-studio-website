@@ -49,7 +49,7 @@ const documents: Array<
     category: 'studio',
     key: 'client_privacy',
     sources: {
-      zh: { file: 'zh/privacy.md', versionDate: '2026-11-26' },
+      zh: { file: 'zh/privacy.md', versionDate: '2026-12-18' },
       en: { file: 'en/privacy.md', versionDate: '2026-11-26' }
     }
   },
@@ -60,7 +60,7 @@ const documents: Array<
     category: 'account',
     key: 'account_privacy',
     sources: {
-      zh: { file: 'zh/account-privacy.html', versionDate: '2026-12-12' },
+      zh: { file: 'zh/account-privacy.html', versionDate: '2026-12-18' },
       en: { file: 'en/account-privacy.html', versionDate: '2026-08-25', pendingUpdate: true }
     }
   },
