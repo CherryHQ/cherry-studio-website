@@ -4,10 +4,9 @@ import { useTranslation } from 'react-i18next'
 
 import { fetchWebsiteConfigs, safePublicURL } from '@/assets/js/website-api'
 import { Button } from '@/components/ui/button'
-import FooterBar from '@/components/website/FooterBar'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
-import { ProductFooter, useProductSettings } from '@/pages/home-agents/ProductLayout'
+import { useProductSettings } from '@/pages/home-agents/ProductLayout'
 import { productTheme } from '@/pages/home-agents/productStyles'
 import { ThemeCard } from './ThemeCard'
 import { type Category, categories, pageSize, searchParams, useThemes } from './useThemes'
@@ -699,7 +698,7 @@ function ThemeResults({ query, category, count, loadMore, reset, onFilter }: The
 
 export default function ThemePage() {
   const { t } = useTranslation()
-  const { language, c, dark, zh } = useProductSettings()
+  const { language, dark, zh } = useProductSettings()
   usePageMeta('theme')
   const [category, setCategory] = useState<Category>('all')
   const [count, setCount] = useState(pageSize)
@@ -863,9 +862,6 @@ export default function ThemePage() {
           isOpen={submitModalOpen}
           onClose={() => setSubmitModalOpen(false)}
         />
-        <div className="border-t border-[var(--edge)]">
-          <ProductFooter language={language} c={c} bottom={<FooterBar />} />
-        </div>
       </div>
     </ErrorBoundary>
   )

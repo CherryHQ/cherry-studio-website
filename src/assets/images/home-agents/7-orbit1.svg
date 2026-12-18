@@ -1,6 +1,0 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="750" height="390" viewBox="0 0 750 390" fill="none" xmlns="http://www.w3.org/2000/svg">
-<mask id="stroke0_0_123" fill="white">
-<path d="M750 195C750 302.696 582.107 390 375 390C167.893 390 0 302.696 0 195C0 87.3045 167.893 0 375 0C582.107 0 750 87.3045 750 195Z"/>
-</mask>
-<ellipse id="Orbit / 1" cx="375" cy="195" rx="375" ry="195" stroke-width="3" stroke="#74B8FF" stroke-opacity="0.25" mask="url(#stroke0_0_123)"/>
-</svg>

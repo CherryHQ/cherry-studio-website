@@ -22,7 +22,7 @@ export default async function Layout({ children, params }: { children: ReactNode
       <head>
         <style>{'@view-transition { navigation: auto; }'}</style>
       </head>
-      <body className="flex min-h-screen flex-col font-sans [--fd-layout-width:97rem] [--color-fd-primary:#e64b6a] dark:[--color-fd-primary:#fb8ca4] [&_#nd-sidebar-mobile]:top-[65px] md:[&_#nd-sidebar-mobile]:top-[73px] xl:[&_#nd-sidebar-mobile]:top-[81px]">
+      <body className="flex min-h-screen flex-col font-sans [--color-fd-primary:#e64b6a] dark:[--color-fd-primary:#fb8ca4] [&_#nd-sidebar-mobile]:top-[65px] md:[&_#nd-sidebar-mobile]:top-[73px] xl:[&_#nd-sidebar-mobile]:top-[81px]">
         <GoogleAnalytics />
         <Providers locale={lang}>
           <DocsSiteHeader locale={lang} />

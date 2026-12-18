@@ -2,7 +2,6 @@ import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
 import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { isEnglishSite } from '@/utils/urls'
@@ -200,8 +199,6 @@ function UsageContent() {
           </Link>
         </p>
       </article>
-
-      <Footer />
     </div>
   )
 }

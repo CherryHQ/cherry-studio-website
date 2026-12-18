@@ -2,7 +2,6 @@ import { type FC, lazy, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
 import PageParticles from '@/components/website/PageParticles'
 import {
   type CompareLocale,
@@ -20,6 +19,8 @@ import {
 import style from '@/content/compare/article-style.json'
 import { hasLanding, isLandingSlug } from '@/content/use-cases/landing'
 import { useArticleMeta } from '@/hooks/useArticleMeta'
+import { cn } from '@/lib/utils'
+import { productWidth } from '@/pages/home-agents/productStyles'
 import UseCaseLanding from '@/pages/resources/use-cases/landing'
 
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
@@ -40,7 +41,7 @@ const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: s
   return (
     <div className="relative isolate bg-background min-h-screen">
       <PageParticles reading />
-      <article className={style.article}>
+      <article className={cn(productWidth, style.article)}>
         {/* 结构和 finalize-static-site.mjs 生成的静态 HTML、BreadcrumbList 结构化数据保持一致 */}
         <header className={style.header}>
           <nav aria-label={t('articles.breadcrumb')}>
@@ -86,8 +87,6 @@ const CompareArticle: FC<{ slug: CompareSlug; locale: CompareLocale; markdown: s
           </nav>
         )}
       </article>
-
-      <Footer />
     </div>
   )
 }

@@ -1,7 +1,19 @@
-import { useReducedMotion } from 'framer-motion'
-import { useEffect, useRef, useState } from 'react'
+import { useInView, useReducedMotion } from 'framer-motion'
+import { type RefObject, useEffect, useRef, useState } from 'react'
 
-import { useDemoPlayback } from '../primitives/useDemoScript'
+/** True while the demo is on screen and the tab is visible. */
+function useDemoPlayback(ref: RefObject<Element | null>) {
+  const inView = useInView(ref, { amount: 0.35 })
+  const [visible, setVisible] = useState(() => typeof document === 'undefined' || !document.hidden)
+
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden)
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [])
+
+  return inView && visible
+}
 
 /** Play once in view. A manual selection stays pinned until playback is explicitly resumed. */
 export function useMobileDemoTimeline<T extends { duration: number }>(frames: readonly T[]) {

@@ -20,18 +20,10 @@ import {
 import { useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import FooterBar from '@/components/website/FooterBar'
 import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
-import {
-  ProductFooter,
-  pill,
-  primary,
-  productTheme,
-  secondary,
-  useProductSettings
-} from '@/pages/home-agents/ProductLayout'
+import { pill, primary, productTheme, secondary, useProductSettings } from '@/pages/home-agents/ProductLayout'
 
 const JD_COLLECTION_URL = 'https://mcnnox2fhjfq.feishu.cn/wiki/SnERwz76Zi9HPEkMuG5cSTHanVd'
 const APPLICATION_EMAIL = 'join@cherry-ai.com'
@@ -158,7 +150,7 @@ function OpenPositions() {
 
 export default function CareersPage() {
   const { t } = useTranslation()
-  const { dark, language, c } = useProductSettings()
+  const { dark, language } = useProductSettings()
   usePageMeta('careers')
 
   return (
@@ -215,7 +207,6 @@ export default function CareersPage() {
           <ApplicationLinks />
         </section>
       </main>
-      <ProductFooter c={c} language={language} bottom={<FooterBar />} />
     </div>
   )
 }

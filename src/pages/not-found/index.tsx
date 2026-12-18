@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
-import Footer from '@/components/website/Footer'
 import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
@@ -34,7 +33,6 @@ const NotFoundPage: FC = () => {
           </Button>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

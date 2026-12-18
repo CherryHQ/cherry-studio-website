@@ -4,10 +4,10 @@ import { type FC, Fragment, type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
 import PageParticles from '@/components/website/PageParticles'
 import type { LandingCommon, LandingLocale } from '@/content/use-cases/landing'
 import { cn } from '@/lib/utils'
+import { productWidth } from '@/pages/home-agents/productStyles'
 import { CherrySteps } from '@/pages/resources/use-cases/cherry-steps'
 
 // 应用场景落地页的共用骨架，样式和 AI PPT 页（ai-ppt.tsx）保持一致：
@@ -161,7 +161,7 @@ const ScreenshotGallery: FC<{ screenshots: LandingCommon['screenshots'] }> = ({ 
   const items = screenshots.items
   const current = items[index] ?? items[0]
   return (
-    <section className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
+    <section className="pt-20">
       <figure className="border-primary/15 from-primary/10 rounded-3xl border bg-linear-to-b to-transparent p-3 sm:p-5">
         {items.length > 1 && (
           <div className="mb-3 flex flex-wrap justify-center gap-1" role="tablist" aria-label={screenshots.title}>
@@ -211,41 +211,39 @@ export const UseCaseLayout: FC<{
   const labels = LABELS[locale]
 
   return (
-    <div className="bg-background min-h-screen overflow-x-hidden">
-      <main>
+    <div className="relative isolate bg-background min-h-screen overflow-x-hidden">
+      <PageParticles reading />
+      <main className={productWidth}>
         {/* 首屏：左边说明和选项，右边演示 */}
-        <section className="relative isolate">
-          <PageParticles reading />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 lg:grid-cols-[1fr_1.05fr] lg:px-8">
-            <div className="min-w-0">
-              <nav aria-label={t('articles.breadcrumb')} className="text-muted-foreground text-sm">
-                <Link to="/resources/articles/" className="hover:text-foreground transition-colors">
-                  {t('articles.title')}
-                </Link>
-                <span className="mx-2">/</span>
-                <Link to="/resources/articles/#use-cases" className="hover:text-foreground transition-colors">
-                  {t('articles.categories.use-cases.title')}
-                </Link>
-              </nav>
-              <h1 className="text-foreground mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-                {copy.h1.lead}
-                <span className="text-primary">{copy.h1.highlight}</span>
-                {/* tail 里的 \n 是建议的换行位置，只在宽屏生效 */}
-                {copy.h1.tail.split('\n').map((part, index) => (
-                  <Fragment key={part}>
-                    {index > 0 && <br className="hidden sm:block" />}
-                    {part}
-                  </Fragment>
-                ))}
-              </h1>
-              <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-8 text-pretty">{copy.intro}</p>
-              {heroAside}
-            </div>
-            <div className="min-w-0">{heroDemo}</div>
+        <section className="relative grid items-center gap-12 pt-28 pb-16 sm:pt-36 lg:grid-cols-[1fr_1.05fr]">
+          <div className="min-w-0">
+            <nav aria-label={t('articles.breadcrumb')} className="text-muted-foreground text-sm">
+              <Link to="/resources/articles/" className="hover:text-foreground transition-colors">
+                {t('articles.title')}
+              </Link>
+              <span className="mx-2">/</span>
+              <Link to="/resources/articles/#use-cases" className="hover:text-foreground transition-colors">
+                {t('articles.categories.use-cases.title')}
+              </Link>
+            </nav>
+            <h1 className="text-foreground mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+              {copy.h1.lead}
+              <span className="text-primary">{copy.h1.highlight}</span>
+              {/* tail 里的 \n 是建议的换行位置，只在宽屏生效 */}
+              {copy.h1.tail.split('\n').map((part, index) => (
+                <Fragment key={part}>
+                  {index > 0 && <br className="hidden sm:block" />}
+                  {part}
+                </Fragment>
+              ))}
+            </h1>
+            <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-8 text-pretty">{copy.intro}</p>
+            {heroAside}
           </div>
+          <div className="min-w-0">{heroDemo}</div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
+        <section className="pt-20">
           <h2 className="text-foreground text-center text-3xl font-semibold tracking-tight">{copy.steps.title}</h2>
           <CherrySteps steps={copy.steps.items} />
         </section>
@@ -254,7 +252,7 @@ export const UseCaseLayout: FC<{
 
         <ScreenshotGallery screenshots={copy.screenshots} />
 
-        <section className="mx-auto max-w-5xl px-4 pt-24 sm:px-6">
+        <section className="pt-24">
           <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.features.title}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {copy.features.items.map(({ title, body }, index) => {
@@ -288,7 +286,7 @@ export const UseCaseLayout: FC<{
           )}
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 pt-24 sm:px-6">
+        <section className="pt-24">
           <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.faq.title}</h2>
           <div className="divide-border border-border mt-6 divide-y border-y">
             {copy.faq.items.map(({ q, a }) => (
@@ -303,7 +301,7 @@ export const UseCaseLayout: FC<{
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 pt-24 pb-24 sm:px-6">
+        <section className="pt-24 pb-24">
           <h2 className="text-foreground text-xl font-semibold">{copy.more.title}</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-3">
             {copy.more.items.map(({ to, title, body }) => (
@@ -337,7 +335,6 @@ export const UseCaseLayout: FC<{
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   )
 }

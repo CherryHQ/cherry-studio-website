@@ -3,7 +3,6 @@ import { type FC, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
 import PageParticles from '@/components/website/PageParticles'
 import { mobileReleaseSource } from '@/config/mobileDownloads'
 import { useMobileRelease } from '@/hooks/useMobileDownloads'
@@ -253,7 +252,6 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
           </div>
         </div>
       </section>
-      <Footer />
     </div>
   )
 }

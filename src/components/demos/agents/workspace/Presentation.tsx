@@ -15,6 +15,7 @@ import {
   ZoomOut
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import glass from '@/assets/images/home-agents/cherry-glass.webp'
 import deepseek from '@/assets/images/provider_logo/deepseek-color.svg'
@@ -24,7 +25,6 @@ import ollama from '@/assets/images/provider_logo/ollama.svg'
 import openai from '@/assets/images/provider_logo/openai.svg'
 import qwen from '@/assets/images/provider_logo/qwen-color.svg'
 import { chineseModelFamilies } from '@/content/demos/modelFamilies'
-import { useDemoLocale } from '../../primitives/useDemoLocale'
 import type { WorkspaceCopy } from './WorkspaceDemo'
 
 const providers = {
@@ -39,7 +39,8 @@ const team = [
 
 /** The same 16:9 slide is used at both thumbnail and PowerPoint preview sizes. */
 export function Slide({ copy, index }: { copy: WorkspaceCopy; index: number }) {
-  const { locale } = useDemoLocale()
+  const { i18n } = useTranslation()
+  const locale = (i18n.resolvedLanguage || i18n.language).startsWith('en') ? 'en' : 'zh'
   return (
     <div className="@container relative aspect-video w-full overflow-hidden bg-[radial-gradient(circle_at_90%_24%,#a72149,transparent_58%),radial-gradient(circle_at_75%_108%,#eb4f63,transparent_49%)] bg-[#210815] font-[Helvetica_Neue,Arial,sans-serif] text-white">
       <div className="absolute inset-x-[6.75%] top-[8%] flex justify-between text-[1.8cqw] font-medium text-[#f2bbc9]">

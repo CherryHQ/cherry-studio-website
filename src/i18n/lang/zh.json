@@ -1,5 +1,9 @@
 {
-  "load_error": { "page": "页面加载失败，请重新加载。", "demo": "演示加载失败。", "reload": "重新加载" },
+  "load_error": {
+    "page": "页面加载失败，请重新加载。",
+    "demo": "演示加载失败。",
+    "reload": "重新加载"
+  },
   "paper_home": {
     "workspaceDemo": {
       "description": "在对话中输入需求，演示文稿设计师生成 PowerPoint 文件并逐页预览。",
@@ -35,7 +39,9 @@
       "openWith": "打开方式",
       "preview": "打开预览",
       "slides": ["开源 AI 工作空间", "一个工作空间，多种模型", "让智能体分工协作"],
-      "domain": "cherryai.com.cn"
+      "domain": "cherryai.com.cn",
+      "placeholder": "输入消息，输入 / 搜索路径或命令，输入 @ 引用文件或会话",
+      "placeholderBusy": "智能体运行中 — Return 排队发送，⌘Return 立即引导"
     },
     "demo": {
       "briefing": ["AI 行业晨报", "每周一至周五 · 08:30", "已启用"],
@@ -105,47 +111,12 @@
     "cta": ["打开 Cherry Studio，开始工作。", "支持 macOS、Windows 和 Linux。", "查看 GitHub"]
   },
   "agents_home": {
-    "nav": ["产品", "使用场景", "订阅", "企业版", "资源"],
     "download": "下载",
-    "news": "上新",
-    "announcement": "用 Cherry Studio 移动版，随时在手机上操控桌面智能体。",
     "mobile": "了解移动版",
     "headline": "全能 AI 工作站\n汇集你的所有 AI 智能体",
-    "studio": {
-      "news": "在手机上远程操作桌面智能体",
-      "title": "所有 AI，\n一个工作台",
-      "subtitle": "把常用模型和本地文件接入同一个开源工作台，让智能体帮你查资料、做分析、写报告。",
-      "watch": "观看演示",
-      "platforms": "支持 macOS、Windows 和 Linux",
-      "catalog": "{{providers}} 家服务商，{{models}} 个模型",
-      "workspace": "探索工作台",
-      "cases": "使用场景"
-    },
     "desktop": "下载桌面版",
-    "intro": "在 Cherry Studio，把 AI 模型、文件和智能体\n放进同一个开源工作台。",
-    "tour": [
-      [
-        "Cherry 智能体",
-        "把调研任务交给智能体。你可以随时查看它找到了哪些资料、如何对比数据，最后拿到一份演示文稿。",
-        "了解智能体"
-      ],
-      ["AI 模型", "用 DeepSeek 分析数据，再用通义千问润色结论。切换模型时，之前的对话依然保留。", "了解模型"],
-      ["知识库", "把 PDF、文件夹和网页加入知识库。点击回答中的引用，就能回到原文核对依据。", "了解知识库"],
-      ["MCP 工具", "连接 GitHub、网页搜索和本地文件夹。由你决定智能体能使用哪些工具、访问哪些文件。", "了解工具"]
-    ],
-    "start": "开始使用",
-    "assistant": "Cherry 小助手",
-    "request": "把上季度的电池市场数据做成六页演示文稿。",
-    "steps": [["查找行业报告", "12 份资料"], ["对比出货量与市场份额", "3 张图表"], ["生成演示文稿", "6 页"]],
-    "report": "电池市场概览.pptx",
-    "follow": "继续提问…",
-    "providers": "{{providers}} 家服务商",
-    "models": "{{models}} 个模型",
-    "library": "设计资料库",
-    "files": ["交互规范.pdf", "组件状态.md", "移动端布局.pdf", "设计评审记录", "无障碍设计.pdf"],
     "guidelines": "产品设计规范",
     "question": "移动端按钮最小要做多大？",
-    "answer": "根据项目规范，按钮的触控区域至少为 44 × 44 pt。图标可以小一些，周围留出足够的点击空间。",
     "source": "交互规范.pdf    ·    第 12 页",
     "search": "搜索 MCP 工具",
     "tools": [
@@ -153,18 +124,6 @@
       ["Fetch", "获取网页正文", "已启用"],
       ["GitHub", "查阅仓库和议题", "添加"]
     ],
-    "practice": "用 Cherry Studio 做些什么？",
-    "cases": [
-      ["规划旅行", "把手机里零散的旅行笔记整理成每日行程和行李清单，分享给同行的朋友。"],
-      ["设计宣传海报", "生成一组海报方案，并排比较不同配色和构图，选出适合这次活动的风格。"],
-      ["撰写摄影随笔", "把照片和随手记下的见闻放在一起，再换一个模型润色图片说明。"]
-    ],
-    "choices": [
-      ["个人使用", "接入自己的模型，直接处理本地文件。", "下载桌面版"],
-      ["团队协作", "在自己的基础设施上部署 Cherry Studio。", "了解企业版"]
-    ],
-    "build": "用 Cherry Studio 开始创作",
-    "github": "前往 GitHub",
     "about": "一个开源 AI 工作台，汇集你的模型、智能体和知识库。",
     "groups": [
       ["产品", "桌面版", "移动版", "订阅", "企业版"],
@@ -172,131 +131,9 @@
       ["社区", "GitHub", "Discord", "提交反馈", "参与贡献"],
       ["联系我们", "加入我们", "support@cherry-ai.com"]
     ],
-    "terms": "使用条款",
-    "privacy": "隐私政策",
-    "pause": "暂停产品介绍",
-    "play": "播放产品介绍",
-    "close": "关闭",
-    "prev": "上一个案例",
-    "next": "下一个案例",
     "theme": "切换明暗主题",
     "lang": "切换语言",
-    "more": "查看使用指南",
-    "menu": "菜单",
-    "stepsLabel": "操作步骤",
-    "examples": [
-      ["粘贴旅行笔记和出行日期，请智能体按天规划路线。", "补充预算和交通偏好，再生成可分享的行李清单。"],
-      ["上传参考图片，描述主色、画面比例和活动主题。", "保留主体，尝试两种构图和三组配色，再选出最终方案。"],
-      ["上传照片和现场笔记，按拍摄顺序整理图文。", "切换模型润色图注，再对照笔记核对时间和地名。"]
-    ]
-  },
-  "flora_home": {
-    "title": "你的开源 AI 工作台",
-    "explore": "探索功能",
-    "examples": "任务示例",
-    "show": "查看演示",
-    "scenarios": "从一句话，到一份成果",
-    "choose": "选一个任务，看看 Cherry Studio 怎么做。",
-    "tasks": [
-      [
-        "智能体",
-        "拆解任务，制作调研报告",
-        "帮我分析这份市场数据，做成六页演示文稿。",
-        "市场数据.xlsx",
-        "3 个工作表 · 已读取",
-        "市场趋势分析.pptx"
-      ],
-      [
-        "知识库",
-        "查阅项目资料，核对每条引用",
-        "查一下设计规范，移动端按钮最小要做多大？",
-        "交互规范.pdf",
-        "已检索 6 条资料",
-        "第 12 页 · 按钮尺寸"
-      ],
-      [
-        "定时任务",
-        "每个工作日，自动整理一份晨报",
-        "每个工作日早上八点半，帮我整理 AI 行业动态。",
-        "AI 行业简报",
-        "工作日 · 08:30",
-        "今日简报 · 8 条资讯"
-      ]
-    ],
-    "details": [
-      ["把整项调研交给智能体", "从查找资料到整理数据，随时查看进度，接手编辑生成的演示文稿。"],
-      ["让答案有出处", "把 PDF、网页和文件夹加入知识库。提问时，Cherry Studio 会检索相关段落，点击引用就能回到原文。"],
-      [
-        "每天早上，收到一份简报",
-        "设定时间和任务要求，让智能体按时整理资讯、汇总项目进展。在工作台里查看每次运行的结果。"
-      ]
-    ]
-  },
-  "light_home": {
-    "product": "产品",
-    "docs": "使用文档",
-    "enterprise": "企业版",
-    "pricing": "订阅方案",
-    "download": "下载",
-    "get": "下载 Cherry Studio",
-    "mobile": "移动版",
-    "desktop": "桌面版",
-    "announcement": "在手机上远程操作桌面智能体",
-    "learn": "了解更多",
-    "headline": "你的开源\nAI 工作台",
-    "links": ["对比多个模型的回答", "让智能体完成调研", "从知识库中追溯原文"],
-    "short": ["多模型对话", "智能体", "知识库"],
-    "features": "相关功能",
-    "watch": "观看演示",
-    "close": "关闭演示",
-    "chapters": [
-      {
-        "title": "同一个问题，\n听听不同模型的答案",
-        "body": "一次提问，让多个模型并排回答。比较它们的思路，选一个继续追问。",
-        "list": ["多模型并行对话", "本地模型与云端模型", "自定义模型服务商"]
-      },
-      {
-        "title": "把调研交给智能体，\n回来直接看报告",
-        "body": "交代目标和范围，智能体就能拆解任务、检索网页，把结论和来源整理成文档。",
-        "list": ["网页搜索与阅读", "MCP 工具调用", "本地文件读写"]
-      },
-      {
-        "title": "从一条回答，\n回到资料里的那一页",
-        "body": "把文档、笔记和网页放进知识库。提问后，沿着回答中的引用就能核对原文。",
-        "list": ["文件与网页导入", "语义检索", "引用溯源"]
-      }
-    ],
-    "compare": {
-      "name": "多模型对话",
-      "prompt": "给一款专注计时器写一句开场白。",
-      "answers": ["只做一件事，让接下来的 25 分钟属于你。", "关掉杂音，给自己留一刻安静。"],
-      "follow": "继续提问…"
-    },
-    "report": {
-      "name": "调研助手",
-      "title": "一周专注时长分析",
-      "unit": "每日专注时长（分钟）",
-      "steps": ["读取本周的专注记录", "查阅注意力研究资料", "汇总数据，生成报告"],
-      "file": "专注时长周报.md",
-      "days": ["一", "二", "三", "四", "五", "六", "日"]
-    },
-    "library": {
-      "title": "产品知识库",
-      "files": ["用户访谈纪要.pdf", "专注模式设计.md", "产品路线图.docx"],
-      "question": "用户为什么需要专注模式？",
-      "answer": "受访者最常提到的是消息打断。重新进入工作状态，往往比处理消息本身更耗时。",
-      "source": "第 4 页"
-    },
-    "more": "探索更多用法",
-    "gallery": ["用文字创作图像", "让任务定时运行", "在手机上继续对话"],
-    "schedule": "工作日 · 09:00",
-    "digest": "整理每日简报",
-    "cta": "开始使用 Cherry Studio",
-    "resources": "资源",
-    "company": "关于我们",
-    "articles": "文章",
-    "themes": "主题",
-    "jobs": "加入我们"
+    "menu": "菜单"
   },
   "subscription_page": {
     "title": "选择适合你的方案",
@@ -601,257 +438,6 @@
       "prompt": "请给出简洁、具体的建议。"
     }
   },
-  "workspace_home": {
-    "hero": {
-      "title": "你的开源",
-      "accent": "AI 工作台",
-      "intro": "在 Cherry Studio 里切换模型、查阅自己的资料，\n把调研、写报告等多步骤任务交给智能体。",
-      "download": "下载桌面版",
-      "more": "其他平台",
-      "support": "支持 macOS、Windows 和 Linux",
-      "providers": "接入 {{providers}} 家模型服务商，使用 900 多个模型"
-    },
-    "workspace": {
-      "title": "Cherry Assistant",
-      "initial": "简",
-      "work": "工作",
-      "chat": "对话",
-      "schedule": "定时任务",
-      "translate": "翻译",
-      "images": "绘画",
-      "library": "知识库",
-      "user": "用户",
-      "disclaimer": "内容由 AI 生成，仅供参考",
-      "add": "添加智能体",
-      "assistant": "Cherry 小助手",
-      "guide": "Cherry 小助手入门指南",
-      "task": "新任务",
-      "feedback": "产品反馈",
-      "provider": "DeepSeek V4.1 Flash 1214 | CherryAI",
-      "directory": "不使用工作目录",
-      "hello": "你好",
-      "model": "DeepSeek V4.1 Flash 1214",
-      "done": "已处理  ·",
-      "seconds": "8 秒",
-      "intro": "你好！我是 Cherry Assistant，负责帮你把 Cherry Studio 用得顺手一些。",
-      "options": "有这几件事我可以直接帮上忙：",
-      "setup": "上手操作",
-      "setupDetail": "：比如怎么配置模型服务商、怎么用助手/智能体、知识库怎么建、快捷键在哪。",
-      "fix": "排查问题",
-      "fixDetail": "：报错、连不上模型、配置异常，我可以先查当前安装包的实际情况再给方案。",
-      "share": "整理反馈",
-      "shareDetail": "：遇到 Bug 或想提功能建议，我帮你写成清晰、可执行的描述。",
-      "end": "想从哪一件开始？直接说你遇到的问题或想做的事就行，不用先想好怎么描述。",
-      "tokens": "9852 Tokens · 49.2 Token/秒",
-      "prompt": "输入消息，输入 / 搜索路径或命令，输入 @ 引用文件或会话",
-      "mode": "默认",
-      "timestamp": "12/09 19:08"
-    },
-    "agent": {
-      "title": "从一句需求到一份报告",
-      "intro": "把任务交给智能体，随时查看进度，也可以让它按计划重复执行。",
-      "research": "跟进调研的每一步",
-      "progress": "从检索网页到生成演示文稿，随时查看任务进度。",
-      "prompt": "整理上季度的电池市场数据，做成六页演示文稿。",
-      "steps": [["查找行业报告", "12 个来源"], ["比较出货量与市场份额", "3 张图表"], ["生成演示文稿", "6 页"]],
-      "file": "动力电池市场分析.pptx",
-      "briefing": "让晨报按时送达",
-      "schedule": "设置好时间，每个工作日打开电脑就能读到最新进展。",
-      "news": "AI 行业晨报",
-      "repeat": "每周一至周五 · 08:30",
-      "active": "已启用",
-      "runs": [["今天 08:30", "已整理 8 条资讯"], ["昨天 08:30", "已整理 6 条资讯"], ["周三 08:30", "已整理 7 条资讯"]]
-    },
-    "quick": {
-      "title": "随时唤出快捷助手",
-      "intro": "选中一段文字，按下全局快捷键，翻译、润色或提炼重点。",
-      "action": "翻译成中文",
-      "languages": "中英互译",
-      "examples": [
-        {
-          "source": "The team will review the prototype on Friday. Please try the new sign-up flow on your phone and leave a comment wherever you get stuck.",
-          "result": "团队将在周五评审原型。请用手机试试新的注册流程，遇到不顺畅的地方，直接在对应的页面上留言。"
-        },
-        {
-          "source": "Five of the six people we interviewed wanted to pick up where they left off. Let’s try showing recent drafts on the home screen.",
-          "result": "六位受访者中，有五位希望能接着上次的进度继续工作。我们可以试试在首页展示最近编辑的草稿。"
-        },
-        {
-          "source": "The new search is ready to test. You can now find a document by typing a few words from it, even if you’ve forgotten the file name.",
-          "result": "新版搜索功能可以试用了。即使忘了文件名，你也能输入文档里记得的几个词，找到那份文档。"
-        }
-      ],
-      "placeholder": "继续提问，或输入新的指令…"
-    },
-    "knowledge": {
-      "title": "让答案有出处",
-      "intro": "把 PDF、网页和文件夹加入知识库。提问时，Cherry Studio 会检索相关段落，点击引用就能回到原文。",
-      "link": "了解知识库",
-      "library": "产品设计规范",
-      "question": "移动端按钮最小要做多大？",
-      "searching": "正在检索产品设计规范",
-      "answer": "根据项目规范，按钮的触控区域至少为 44 × 44 pt。图标可以小一些，周围留出可点击的空间。",
-      "file": "交互规范.pdf · 第 12 页"
-    },
-    "models": {
-      "title": "一个对话，切换不同模型",
-      "intro": "用 DeepSeek 分析数据，让通义千问帮你改写结论。切换模型后保留对话上下文，无需反复粘贴资料。",
-      "cloud": "云端模型",
-      "cloudText": "填入模型服务商提供的 API 密钥，即可在对话中使用 DeepSeek、通义千问等模型。",
-      "local": "本地模型",
-      "localText": "连接在电脑上运行的模型，和云端模型共用同一个对话界面。",
-      "link": "查看支持的模型服务商"
-    },
-    "tools": {
-      "title": "让智能体用上你的工具",
-      "intro": "从 MCP 工具市场添加服务。让智能体搜索网页、读取指定文件夹，或把整理好的内容写入文件。",
-      "setup": "添加 MCP 服务",
-      "setupText": "从市场选择现有服务，或连接自己的 MCP 服务器。",
-      "link": "MCP 配置指南",
-      "agent": "分配给智能体",
-      "agentText": "为每个智能体单独选择它能使用的工具和服务。",
-      "agentLink": "智能体工具指南",
-      "search": "搜索 MCP 工具",
-      "filesystem": "Filesystem",
-      "files": "读写指定目录中的文件",
-      "active": "已启用",
-      "fetch": "Fetch",
-      "web": "获取网页正文",
-      "enabled": "已启用",
-      "github": "GitHub",
-      "issues": "查阅仓库和议题",
-      "add": "添加"
-    },
-    "privacy": {
-      "title": "数据存在哪，由你决定",
-      "intro": "聊天记录保存在本机，模型和备份方式由你选择。",
-      "items": [
-        {
-          "title": "聊天记录保存在本机",
-          "body": "桌面端将聊天记录和配置存放在本地。更换设备时，可以导出备份，再在新设备上恢复。"
-        },
-        {
-          "title": "自己选择模型服务",
-          "body": "使用云端模型时，提问内容会发送给所选服务商。你也可以选择本地模型。"
-        },
-        {
-          "title": "在本地检索知识库",
-          "body": "配置本地嵌入模型后，文档索引和检索都能在本机完成。需要哪些文件，由你添加。"
-        },
-        {
-          "title": "按需备份数据",
-          "body": "你可以将数据备份到本地文件，也可以连接自己的 WebDAV 服务，选择备份位置。"
-        }
-      ]
-    },
-    "faq": {
-      "title": "常见问题",
-      "intro": "关于安装、模型接入、使用费用和备份",
-      "items": [
-        {
-          "question": "Cherry Studio 可以免费使用吗？",
-          "answer": "桌面客户端可免费下载。模型服务的免费额度和调用费用以对应服务商为准。"
-        },
-        {
-          "question": "Cherry Studio 是什么？",
-          "answer": "Cherry Studio 是一款开源 AI 工作台，集成了多模型对话、智能体、知识库和翻译等功能。"
-        },
-        {
-          "question": "支持哪些操作系统？",
-          "answer": "桌面端支持 macOS、Windows 和 Linux。移动端可在下载页查看安装方式。"
-        },
-        {
-          "question": "可以用本地模型吗？",
-          "answer": "可以。在电脑上启动本地模型服务，然后在 Cherry Studio 中配置服务地址并选择模型。"
-        },
-        {
-          "question": "一定要配置 API Key 吗？",
-          "answer": "使用内置免费模型服务时，可以直接开始。接入第三方模型时，按所选服务商的要求配置 API Key 或登录。"
-        },
-        {
-          "question": "智能体可以定时运行吗？",
-          "answer": "可以。设定时间后，智能体会按计划生成简报、汇总资料或执行其他重复任务。"
-        },
-        {
-          "question": "可以用自己的文件做知识库吗？",
-          "answer": "可以。添加文档或网页后，就能围绕这些资料提问，并查看回答引用的来源。"
-        },
-        {
-          "question": "聊天记录和设置可以备份吗？",
-          "answer": "可以。Cherry Studio 支持本地备份，也可以通过 WebDAV 备份数据。"
-        }
-      ]
-    },
-    "footer": {
-      "title": "开始使用 Cherry Studio",
-      "download": "下载桌面版",
-      "intro": "开源的 AI 工作台，把模型、知识库和智能体放在一起。",
-      "product": "产品",
-      "subscription": "Cherry Plus",
-      "resources": "资源",
-      "docs": "使用文档",
-      "articles": "精选文章",
-      "community": "开源社区",
-      "report": "提交反馈",
-      "contribute": "参与贡献",
-      "contact": "联系我们",
-      "careers": "加入我们",
-      "terms": "开源协议",
-      "privacy": "隐私政策"
-    }
-  },
-  "studio_preview": {
-    "intro": "你的开源 AI 工作台。切换模型、查阅资料，把整项任务交给智能体。",
-    "agent": [
-      "从一句需求，\n到一份演示文稿。",
-      "告诉智能体你需要什么。它会拆解任务、查找资料、整理数据，生成可以继续编辑的报告或演示文稿。",
-      "查看智能体指南"
-    ],
-    "automation": [
-      "把重复工作，\n交给定时任务。",
-      "设定执行时间和任务要求。让智能体每天整理资讯，每周汇总项目进展，完成后在工作台查看结果。",
-      "了解定时任务"
-    ],
-    "library": [
-      "让不同模型，\n读懂同一份资料。",
-      "把 PDF、网页和文件夹加入知识库。用一个模型查找证据，再用另一个模型整理结论，切换时保留上下文。",
-      "查看知识库指南"
-    ],
-    "desktop": [
-      "把常用工具放在一个窗口里",
-      "从左侧切换对话、定时任务和知识库。在当前工作区直接提问，或新建一个智能体处理复杂任务。"
-    ],
-    "research": ["逐步查看任务进度", "从检索行业报告到生成幻灯片，每一步都能查看来源和进度。"],
-    "briefing": ["先定好时间，再等晨报", "设置运行时间，每个工作日早上自动汇总 AI 行业动态。"],
-    "source": ["在原文中核对答案", "把项目文档放进知识库，点击回答里的引用就能回到对应段落。"],
-    "translate": ["不用切换窗口，直接翻译", "选中文字，按下全局快捷键，随时翻译、润色或提炼要点。"],
-    "schedule": [
-      "每天、每周，或每月",
-      "为每项任务设置独立的执行计划。打开运行记录，查看上次生成的文件和下一次执行时间。"
-    ],
-    "knowledge": ["从回答回到原文", "想确认按钮尺寸的依据？打开引用，直接查看设计规范中的对应页面。"],
-    "models": [
-      "接入 {{providers}} 家服务商，选择 900 多个模型",
-      "在同一段对话中切换模型，比较不同回答。也可以接入本地模型。"
-    ],
-    "tools": ["用 MCP 连接常用工具", "让智能体读取指定文件夹、搜索网页或查看 GitHub 议题。"],
-    "explore": [
-      "在手机上，\n继续使用 AI。",
-      "给工作台换上\n喜欢的主题。",
-      "为日常工作\n选择模型服务。",
-      "让团队共享\n知识与模型。"
-    ],
-    "openSource": "Cherry Studio 由开源社区共同维护。",
-    "contribute": "在 GitHub 参与贡献",
-    "cta": "在你的桌面，\n开始使用 Cherry Studio。",
-    "mobile": "查看移动端",
-    "groups": ["产品", "资源", "社区", "关于我们"],
-    "service": "Cherry Plus",
-    "feedback": "提交反馈",
-    "privacy": "隐私政策",
-    "expand": "放大查看",
-    "close": "关闭图片"
-  },
   "page_title": {
     "articles": "探索 | Cherry Studio",
     "use_case_ai_ppt": "AI 生成 PPT：一句话让智能体做好整套幻灯片 | Cherry Studio",
@@ -964,127 +550,6 @@
     },
     "download_banner": "把模型、技能与工具带在身边。"
   },
-  "mobile_site": {
-    "hero": {
-      "eyebrow": "Cherry Studio Mobile",
-      "title": "把你的 AI 工作台，装进口袋",
-      "description": "把常用模型、智能体、技能和工具放在一起。在手机和平板上查资料、处理文件、创作图片，也能连接电脑继续处理任务。",
-      "download": "下载移动版",
-      "docs": "查看移动端文档",
-      "platforms": "支持 Android、iPhone 与 iPad，可通过官方商店或下载页安装。"
-    },
-    "screenshots": {
-      "trip": "周末出行清单的分享预览",
-      "editing": "画板中的图片编辑与画幅选择",
-      "board": "画板中同一张图片的两个修改分支",
-      "models": "移动端对话模型和绘画模型列表",
-      "model_detail": "模型信息、上下文长度和模型能力",
-      "plugins": "插件与 MCP 服务列表",
-      "capabilities": "智能体可用的系统工具与权限",
-      "group_alt": "Cherry Studio Mobile 对话、绘画与导航界面",
-      "conversation": "Cherry Studio Mobile 的 AI 对话界面",
-      "drawing": "Cherry Studio Mobile 的绘画模板界面",
-      "sidebar": "Cherry Studio Mobile 的导航与对话列表",
-      "tablet_conversation": "Cherry Studio Mobile 的 iPad 对话界面",
-      "tablet_drawing": "Cherry Studio Mobile 的 iPad 图片预览界面",
-      "files": "Cherry Studio Mobile 的文件库与项目文件夹",
-      "preview": "Cherry Studio Mobile 中的 HTML 文件预览示例"
-    },
-    "mobile_first": {
-      "eyebrow": "随身的 AI 工作站",
-      "title": "从一句话开始，把事情做完",
-      "description": "从查找资料到交付文件，把模型、常用流程和外部工具接到一起，让智能体在你的授权范围内完成任务。",
-      "docs": "了解这些功能怎么用",
-      "items": {
-        "skills": {
-          "title": "把常用流程保存成技能",
-          "description": "发现并安装技能，把调研、写作和整理资料等常用流程交给智能体反复使用。"
-        },
-        "tools": {
-          "title": "连接服务与设备能力",
-          "description": "连接飞书、Notion，或通过 MCP 连接远程工具，也能按需使用日历与提醒事项；账号授权、系统权限和工具审批由你掌握。"
-        },
-        "files": {
-          "title": "把资料变成可以带走的成果",
-          "description": "用文件库、文件夹和对话工作区组织附件与生成文件，预览、修改后继续分享或导出。"
-        },
-        "images": {
-          "title": "在画板里展开创作",
-          "description": "配合支持的图片模型，从文字、参考图或模板开始，在画板中生成、编辑并整理不同版本。"
-        },
-        "desktop": {
-          "title": "电脑上的任务，手机接着处理",
-          "description": "配对兼容的桌面端，在手机上发送任务、查看会话、回答追问和处理审批；任务由电脑执行。"
-        },
-        "ssh": {
-          "title": "连上你的远程服务器",
-          "description": "通过 SSH 保存服务器连接，浏览、预览与传输远程文件，也可在确认后让智能体执行远程命令。"
-        }
-      }
-    },
-    "workflows": {
-      "eyebrow": "围绕你的工作方式",
-      "title": "开始更简单，任务继续向前",
-      "description": "首次设置带你完成隐私、权限、账号和模型配置。日常使用中，随时编辑智能体、补充任务要求，让对话、资料和成果接在一起。",
-      "items": {
-        "accounts": {
-          "title": "在个人与组织空间之间切换",
-          "description": "支持企业及私有部署登录、组织切换。个人空间与组织空间分别保留本机数据，组织提供的资源遵循组织配置。"
-        },
-        "steer": {
-          "title": "执行中，也能补充方向",
-          "description": "任务进行中可以先排队补充消息，再点“引导”交给当前任务，继续调整处理方向。"
-        },
-        "import": {
-          "title": "带上原来的 DeepSeek 对话",
-          "description": "粘贴 DeepSeek 导出的下载链接，把可读取的会话导入一个新的 DeepSeek 智能体，保留已有对话。"
-        }
-      },
-      "docs": "查看使用教程",
-      "captions": {
-        "files": "按项目整理资料与文件",
-        "preview": "HTML 文件预览示例"
-      }
-    },
-    "tablet": {
-      "eyebrow": "iPhone 与 iPad",
-      "title": "小屏随身，大屏展开",
-      "description": "同一套核心体验会根据设备空间自然展开，在手机上快速处理，在平板上更从容地阅读与创作。"
-    },
-    "cta": {
-      "eyebrow": "现在开始",
-      "title": "下一次灵感，不必等到回到电脑前",
-      "description": "下载 Cherry Studio Mobile，或先阅读安装与模型配置文档。",
-      "download": "获取移动版",
-      "docs": "阅读移动端文档"
-    },
-    "picker": {
-      "eyebrow": "模型选择",
-      "title": "所有模型，拇指一划就到",
-      "description": "在服务商索引上滑动，就能在服务商之间快速跳转；松手前先预览，抽屉高度随手调整。"
-    },
-    "painting": {
-      "eyebrow": "画板",
-      "title": "指哪改哪，每一版都留在画板上",
-      "description": "每次生成都会落在画板上，并连向它的来源图。选中一张就能接着改：长按想改的位置留下标注，新版本会接在原图后面生成，等待时也能继续翻看画板。"
-    },
-    "pairing": {
-      "eyebrow": "桌面互联",
-      "title": "配对一次，桌面随身带",
-      "description": "用手机扫描电脑上 Cherry Studio 的二维码，核对六位验证码，就能导入服务商和模型；之后还能在手机上和桌面智能体对话，并审批它的每一步操作。"
-    },
-    "remote_hero": {
-      "title": "在手机上，指挥电脑里的 Agent",
-      "description": "扫码配对电脑上的 Cherry Studio，随时派任务、看进度、批准每一步操作。任务在你的电脑上执行。",
-      "highlights": {
-        "remote": "遥控电脑 Agent",
-        "ssh": "SSH 远程服务器",
-        "tools": "技能与 MCP 插件",
-        "spaces": "个人与组织空间",
-        "deepseek": "导入 DeepSeek 对话"
-      }
-    }
-  },
   "stable_badge": "正式版",
   "theme": "主题",
   "agents": "助手",
@@ -1110,48 +575,6 @@
     "your_personal_assistant": "做您最贴心的助手",
     "knowledge_base_description": "Cherry Studio 目前已上线知识库功能，支持多种格式文件的导入和网页导入等来组件您的个性化知识库。",
     "download_client": "下载客户端"
-  },
-  "team_collaboration": {
-    "eyebrow": "团队协作能力",
-    "title": "让 AI 真正成为团队生产力",
-    "description": "统一模型、知识与权限，让团队共享同一套 AI 工作方式，把个人效率自然扩展为组织效率。",
-    "cta": "了解企业版",
-    "activity": "限时活动：注册企业版赠送 88 元体验金",
-    "mockup": {
-      "title": "团队 AI 工作空间",
-      "subtitle": "统一管理 · 协同使用",
-      "status": "实时协作中",
-      "members": "团队成员共同使用同一套工作空间"
-    },
-    "capabilities": {
-      "workspace": {
-        "title": "共享工作空间",
-        "description": "沉淀团队知识、助手与工作流，减少重复配置。"
-      },
-      "models": {
-        "title": "统一模型与权限",
-        "description": "按组织需要管理模型、密钥和成员访问权限。"
-      },
-      "insights": {
-        "title": "掌握使用情况",
-        "description": "了解团队使用趋势，让 AI 投入更可衡量。"
-      }
-    }
-  },
-  "project": {
-    "title": "项目相关",
-    "intro": {
-      "title": "项目简介",
-      "description": "Cherry Studio 是一个支持多平台的 AI 客户端，支持 Windows、macOS、Linux、Android、iPhone 与 iPad。项目自 2024 年 7 月至今已迭代数百个版本,我们致力于打造一个更加高效、安全、易用的客户端，让更多人能够享受到 AI 带来的便利。"
-    },
-    "goal": {
-      "title": "Cherry Studio 的目标",
-      "description": "Cherry Studio 致力于让用户专注于创作或享受 AI 带来的便利，而不是让很多小白用户被各种繁琐的配置拒之门外。因此您只需要填写秘钥即可马上使用。同时我们也提供了详细的使用文档供您参考学习。我们的社群也非常活跃，可以快速帮您解决各种使用上的问题。"
-    },
-    "contribution": {
-      "title": "我想为项目做一些贡献，都能做什么？",
-      "description": "如果您喜欢我们的项目，欢迎在<1>GitHub</1>给我们一个 star 来简单的支持我们，如果您是技术大佬欢迎成为我们的贡献者之一，当然您也可以参与到我们的文档编辑当中，将您的使用经验分享给大家或者在社群为其他用户答疑解惑。如果您有任何想法或建议，欢迎通过 GitHub Issues 或在官方社群与我们联系。"
-    }
   },
   "community": {
     "title": "成为 Cherry 社区的一员",
@@ -1238,19 +661,9 @@
     "view_position": "查看岗位详情"
   },
   "footer": {
-    "rss_copied": "已复制 RSS 地址",
-    "description": "Cherry Studio 是一款开源桌面 AI 工作台，支持 macOS、Windows 和 Linux。在一个应用里使用主流模型、运行智能体，并用自己的资料问答。",
     "cherry_studio": {
-      "title": "Cherry Studio",
       "enterprise": "企业版",
-      "mobile": "移动端",
-      "github": "GitHub",
-      "gitcode": "GitCode",
-      "docs": "使用文档",
-      "feedback": "问题反馈"
-    },
-    "friendly_links": {
-      "title": "相关链接"
+      "docs": "使用文档"
     },
     "contact_us": {
       "wechat_qr_alt": "微信公众号二维码",
@@ -1258,18 +671,7 @@
       "support_email": "技术支持：",
       "business_email": "商务合作：",
       "feedback": "功能建议"
-    },
-    "copyright": "Copyright © 2026 上海千彗科技有限公司 <0>沪ICP备2021031071号-3</0>"
-  },
-  "statistics": {
-    "days_online": "上线天数",
-    "contributors": "贡献者",
-    "stars": "收藏量",
-    "forks": "复刻"
-  },
-  "providers": {
-    "title": "一个入口，接入主流大模型",
-    "subtitle": "{{providers}} 家服务商的 {{models}} 个模型，对话中随时切换。"
+    }
   },
   "download_page": {
     "click_download": "点此下载",
@@ -1333,37 +735,7 @@
     "project_contributors": "和社区一起打造 Cherry Studio",
     "project_contributors_subtitle": "感谢每一位提交代码、完善文档、反馈问题的贡献者。",
     "view_all_on_github": "在 GitHub 查看贡献者",
-    "doc_contributors": "文档贡献者",
-    "contribution_stats": "贡献: {{contributions}} commits ({{rate}}%)",
-    "partial": "(部分)"
-  },
-  "highlights": {
-    "title": "为什么选择 Cherry Studio",
-    "subtitle": "Agent、对话、绘画和你自己的知识库，都在一个桌面应用里，数据留在你的电脑上。",
-    "agents": {
-      "title": "自主 Agent",
-      "description": "把多步骤任务交给 Agent，它会自己规划、调用工具并汇报结果。还能通过 <highlight>MCP 服务器和小程序</highlight>接入你自己的工具。"
-    },
-    "multi_model": {
-      "title": "多模型自由切换",
-      "description": "在 <highlight>{{providers}} 家服务商的 {{models}} 个模型</highlight>之间自由切换，DeepSeek、通义千问、Kimi、智谱 GLM 等国产模型一应俱全，也支持本地部署，用你自己的 API Key。"
-    },
-    "knowledge": {
-      "title": "你自己的知识库",
-      "description": "把<highlight>本地文件和网页</highlight>建成可检索的知识库，再直接向它提问。文档始终留在你的电脑上。"
-    },
-    "images": {
-      "title": "AI 绘画",
-      "description": "用<highlight>多种绘画模型</highlight>创作和编辑图片，不用离开应用，也不用另外订阅。"
-    },
-    "assistants": {
-      "title": "{{assistants}} 个现成助手",
-      "description": "内置 <highlight>{{assistants}} 个预配置助手</highlight>，覆盖写作、编程、学习、翻译、营销等场景，<highlight>无需编写提示词</highlight>，开箱即用。"
-    },
-    "documents": {
-      "title": "文档与翻译",
-      "description": "支持文本、图片、Office 文档和 PDF。内置<highlight>划词翻译与整页翻译</highlight>、Mermaid 图表和代码高亮。"
-    }
+    "commits": "{{count, number}} 次提交"
   },
   "testimonials": {
     "title": "用户怎么用 Cherry Studio",
@@ -1375,157 +747,9 @@
     "view_on": "在 {{platform}} 查看"
   },
   "home_page": {
-    "design": {
-      "hero_title": "你的开源",
-      "hero_accent": "AI 工作台",
-      "hero_intro": "在 Cherry Studio 切换常用模型，用自己的资料问答，把调研、写报告等多步骤任务交给智能体。",
-      "hero_download_os": "下载 {{platform}} 版",
-      "download_desktop": "下载桌面版",
-      "more_platforms": "查看其他平台",
-      "nav_service": "订阅",
-      "nav_career": "加入我们",
-      "nav_docs": "使用文档",
-      "providers": "接入你常用的模型服务，使用 {{models}} 个模型。",
-      "how_title": "Cherry Studio 能帮你做什么",
-      "how_subtitle": "从查资料到交付报告，看看这些任务怎么完成。",
-      "features": {
-        "agents": {
-          "title": "把整项任务交给智能体",
-          "description": "说清你想要的结果，智能体会拆解任务、查找资料、调用工具，最后交付报告或演示文稿。",
-          "image_alt": "智能体调研电动车电池市场，生成六页演示文稿。"
-        },
-        "tasks": {
-          "title": "让日报和周报按时生成",
-          "description": "设定运行时间，让智能体按计划整理资讯、生成简报。你可以在 Cherry Studio 里查看运行记录和结果。",
-          "image_alt": "晨间简报按时运行，打开通知即可查看当天的结果。"
-        },
-        "knowledge": {
-          "title": "用自己的资料回答问题",
-          "description": "把文档和网页加入知识库，让 AI 从资料里找答案，再沿着引用回到原文。",
-          "image_alt": "智能体整理定价评审记录，并引用知识库回答有关套餐的问题。"
-        },
-        "creation": {
-          "title": "把创作灵感画成图",
-          "description": "描述你想画的主角、场景和风格，选择绘图模型生成插画。想换个配色或构图？调整提示词，再生成一个版本。",
-          "image_alt": "选择网球拼贴模板后，绘图模型根据提示词生成海报。"
-        }
-      },
-      "workspace_title": "在一个工作台完成整项任务",
-      "workspace_subtitle": "选模型、查资料、调用工具，都可以在 Cherry Studio 里完成。",
-      "preview": {
-        "plan": "规划任务",
-        "search": "搜索网页",
-        "read": "查阅文档",
-        "write": "撰写报告",
-        "reasoning": "推理",
-        "writing": "写作",
-        "vision": "视觉理解",
-        "coding": "编程",
-        "indexed": "知识库索引已建立"
-      },
-      "cards": {
-        "models": {
-          "title": "在同一个对话里切换模型",
-          "body": "接入 DeepSeek、通义千问、Kimi、GLM 或本地模型。聊到一半也能切换，比较不同模型的回答。"
-        },
-        "agents": {
-          "title": "从拆解任务到交付结果",
-          "body": "智能体可以规划步骤、调用 MCP 工具并生成结果。执行进度随时可查看，需要授权的操作由你确认。"
-        },
-        "knowledge": {
-          "title": "让答案有出处",
-          "body": "添加 PDF、网页或文件夹，让 AI 根据资料回答并附上引用。配置本地嵌入模型后，就能在本地建立索引和检索。"
-        },
-        "market": {
-          "title": "MCP 工具市场",
-          "body": "浏览 200 多款工具，一键连接。"
-        },
-        "translate": {
-          "title": "即时翻译",
-          "body": "支持 {{translateLanguages}} 种语言，输入内容即可翻译。"
-        },
-        "quick": {
-          "title": "快捷助手",
-          "body": "按下全局快捷键，随时唤出 AI 助手。"
-        },
-        "sync": {
-          "title": "跨设备使用与备份",
-          "body": "连接桌面端和移动端，也可通过 WebDAV 备份数据。"
-        }
-      },
-      "commits": "{{count, number}} 次提交",
-      "faq_title": "常见问题",
-      "faq_subtitle": "了解使用费用、模型接入和数据备份。"
-    },
-    "title_first": "你的 Agent。",
-    "title_second": "你的 AI 工作台。",
-    "intro": "在一个开源桌面应用里切换主流大模型，和 AI 对话，让 Agent 处理多步骤任务，也能用自己的资料构建知识库。",
-    "download_desktop": "下载桌面版",
-    "platforms": "开源 · macOS / Windows / Linux",
-    "providers": "支持的模型服务商",
-    "skip": "跳到内容",
-    "cta_download": "下载 Cherry Studio",
-    "stat_providers": "服务商",
-    "stat_models": "模型",
-    "stat_assistants": "智能助手",
-    "capabilities": {
-      "eyebrow": "走进 Cherry Studio",
-      "title": "真正把活干完的 Agent",
-      "subtitle": "下面每个窗口都能点，直接上手试试。",
-      "chapters": {
-        "agents": {
-          "nav": "Agent",
-          "title": "把整件事交给 Agent",
-          "description": "要调研、要报告、要一份 PPT，Agent 会先做计划，再让多个子 Agent 并行干活，最后交回可以一键预览的成品文件。",
-          "points": ["后台子 Agent 并行工作", "计划、进度和上下文都在会话详情里", "PPT、文档、报告，成品直接预览"]
-        },
-        "knowledge": {
-          "nav": "知识库",
-          "title": "会自己更新的知识库",
-          "description": "Agent 读取你的知识库，也会把学到的东西写回去，让它像团队 Wiki 一样不断生长。",
-          "points": ["Agent 边干活边新增和更新页面", "回答会标出引用的页面", "支持 PDF、Office、Markdown、网址和文件夹"]
-        },
-        "create": {
-          "nav": "创作",
-          "title": "一个画板，多种绘图模型",
-          "description": "从绘画模板出发，用多个绘图模型生成图片，再接着修改，每个版本都留在一起。",
-          "points": ["多个绘图模型共用的绘画模板", "支持参考图和图片编辑", "每个版本并排保留"]
-        },
-        "browser": {
-          "nav": "浏览器",
-          "title": "替你上网办事的 Agent",
-          "description": "Agent 在内置浏览器里打开网页、点击、滚动、读取内容，每一步都用指针标给你看。",
-          "points": ["每个操作实时可见", "页面变了也能找准位置", "调试时可查看控制台和网络请求"]
-        },
-        "marketplace": {
-          "nav": "市场",
-          "title": "技能、Agent、MCP 都在一个市场里",
-          "description": "浏览技能目录、Agent 模板和 MCP 服务，按引导一步装好。",
-          "points": ["技能目录和外部技能源", "开箱即用的 Agent 模板", "所有 MCP 服务集中管理"]
-        },
-        "tasks": {
-          "nav": "定时任务",
-          "title": "你不在，任务照样跑",
-          "description": "给 Agent 定个时间表，结果送进通知抽屉，每次运行都有自己的对话记录。",
-          "points": ["每天、每周或自定义时间", "未读结果一眼可见", "每个任务都有运行历史"]
-        }
-      }
-    },
-    "everywhere": {
-      "eyebrow": "在桌面的任何地方",
-      "title": "选中什么，就问 Agent 什么",
-      "subtitle": "在任意应用里划词交给 Agent，每个回答都在独立小窗里打开，可以收成胶囊，也能接着在主窗口继续。",
-      "stats": {
-        "mcp": "个内置 MCP 服务器",
-        "mini_apps": "个小程序",
-        "translate": "种翻译语言",
-        "locales": "种界面语言"
-      }
-    }
+    "skip": "跳到内容"
   },
   "home_faq": {
-    "title": "常见问题",
-    "subtitle": "关于 Cherry Studio 的常见疑问解答",
     "items": [
       {
         "question": "Cherry Studio 是什么？",
@@ -2031,9 +1255,6 @@
       "renewal": "次月起 {{list}} / 月 · 随时取消",
       "includes": "包含模型"
     }
-  },
-  "demos": {
-    "replay": "重播"
   },
   "legal": {
     "index_title": "协议与政策",

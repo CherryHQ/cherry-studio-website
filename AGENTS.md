@@ -37,7 +37,7 @@ pnpm release
 
 The application uses React Router v7 with these routes:
 
-- `/` - Home page ([src/pages/home/index.tsx](src/pages/home/index.tsx))
+- `/` - Home page ([src/pages/home-agents/index.tsx](src/pages/home-agents/index.tsx))
 - `/download` - Download page with auto-detection and version info ([src/pages/download/index.tsx](src/pages/download/index.tsx))
 - `/theme` - Theme showcase ([src/pages/theme/index.tsx](src/pages/theme/index.tsx))
 - `/enterprise` - Enterprise edition information ([src/pages/enterprise/index.tsx](src/pages/enterprise/index.tsx))

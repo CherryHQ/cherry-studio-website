@@ -5,7 +5,7 @@ import { marked } from 'marked'
 
 import { getExploreItems } from '../src/content/compare/explore.ts'
 import { cn } from '../src/lib/utils.ts'
-import { body, cardTitle, productContent, productHeadline, productTheme, small } from '../src/pages/home-agents/productStyles.ts'
+import { body, cardTitle, productContent, productHeadline, productTheme, productWidth, small } from '../src/pages/home-agents/productStyles.ts'
 import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
 
 const distDir = join(process.cwd(), 'dist')
@@ -359,7 +359,7 @@ function buildRouteHtml(route) {
     // 正文直接写进 #root：不跑 JS 的爬虫也能读到全文，createRoot 挂载后会整块替换掉
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
+      `<div id="root"><div class="bg-background min-h-screen"><article class="${cn(productWidth, style.article)}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
     )
     html = appendJsonLd(html, buildCompareArticleJsonLd(markdown, canonicalUrl, description, route.lastmod))
     html = appendJsonLd(html, buildArticleBreadcrumbJsonLd(route, markdown, canonicalUrl))

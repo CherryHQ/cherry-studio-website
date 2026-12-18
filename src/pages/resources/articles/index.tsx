@@ -10,7 +10,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
 import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 import ParticleFlow from '@/pages/home-agents/ParticleFlow'
-import { ProductFooter, useProductSettings } from '@/pages/home-agents/ProductLayout'
+import { useProductSettings } from '@/pages/home-agents/ProductLayout'
 import {
   body,
   cardTitle,
@@ -164,7 +164,6 @@ export default function ArticlesPage() {
           ))}
         </ul>
       </main>
-      <ProductFooter language={language} c={c} />
     </div>
   )
 }

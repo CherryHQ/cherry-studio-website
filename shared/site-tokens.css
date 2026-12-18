@@ -38,6 +38,7 @@
 :root {
   --site-font-zh: "Alibaba PuHuiTi 2.0 Web";
   --site-layout-width: 85rem;
+  --site-frame-width: min(90%, 1632px);
   --site-header-height: 60px;
   /* Monochrome ink-and-paper palette: the accent is the ink itself, never a hue. */
   --cherry-ink: #17181a;
@@ -45,4 +46,10 @@
   /* Chart accent, and the reasoning-effort peak hue mirrored from the app. */
   --cherry-blue: oklch(0.62 0.09 250);
   --cherry-violet: oklch(0.77 0.208 300);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --site-frame-width: min(85%, 1632px);
+  }
 }

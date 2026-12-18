@@ -104,6 +104,7 @@ export function Brand({ className }: { className: string }) {
 export type SiteLinkProps = ComponentPropsWithoutRef<'a'> & { href: string }
 
 interface SiteHeaderProps {
+  className?: string
   LinkComponent?: ComponentType<SiteLinkProps>
   pathname: string
   copy: HeaderCopy
@@ -112,6 +113,7 @@ interface SiteHeaderProps {
   toggle: (param: 'theme' | 'lang') => void
   mainId: string
   fixed?: boolean
+  hideOnScroll?: boolean
   homeAnchor?: string
   languageParam?: 'lang' | 'locale'
   onSearch?: () => void
@@ -123,7 +125,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader(props: SiteHeaderProps) {
   const Link = props.LinkComponent ?? 'a'
-  const { copy, language, dark, toggle, fixed, mainId, homeAnchor, sections, onSearch } = props
+  const { copy, language, dark, toggle, fixed, mainId, homeAnchor, sections, onSearch, hideOnScroll = true } = props
   const { agents_home: c, articles } = copy
   const { home, links: primary, more: secondary, search, searchActive, local } = getHeaderLinks(props)
   const download = local(props.downloadHref ?? '/download')
@@ -134,7 +136,7 @@ export function SiteHeader(props: SiteHeaderProps) {
 
   useEffect(() => {
     const bar = header.current
-    if (!bar) return
+    if (!hideOnScroll || !bar) return
     let anchor = window.scrollY
     const handleScroll = () => {
       // Ignore overscroll bounce and small direction changes from a trackpad.
@@ -152,7 +154,7 @@ export function SiteHeader(props: SiteHeaderProps) {
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [hideOnScroll])
 
   const links = primary.map(({ href, label, external, active, onClick }) => (
     <Link
@@ -207,14 +209,15 @@ export function SiteHeader(props: SiteHeaderProps) {
         'site-header group/navbar top-0 z-50 bg-[var(--paper)] pb-px text-[var(--ink)] [font-family:Poppins,var(--site-font-zh),system-ui,sans-serif] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out',
         siteMenuTheme,
         fixed ? 'fixed inset-x-0' : 'sticky',
-        hidden && '-translate-y-full'
+        hideOnScroll && hidden && '-translate-y-full',
+        props.className
       )}>
       <a
         href={`#${mainId}`}
         className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-[var(--paper)] focus:p-3">
         {copy.home_page.skip}
       </a>
-      <div className="mx-auto grid h-16 w-[90%] max-w-[1632px] grid-cols-[1fr_auto] items-center gap-x-2 whitespace-nowrap md:h-[72px] md:w-[85%] min-[1200px]:grid-cols-[auto_auto_1fr] min-[1200px]:gap-x-[clamp(30px,2.1vw,40px)] min-[1200px]:group-data-[zh=true]/navbar:gap-x-[clamp(44px,3.6vw,64px)] xl:h-20">
+      <div className="mx-auto grid h-16 w-(--site-frame-width) grid-cols-[1fr_auto] items-center gap-x-2 whitespace-nowrap md:h-[72px] min-[1200px]:grid-cols-[auto_auto_1fr] min-[1200px]:gap-x-[clamp(30px,2.1vw,40px)] min-[1200px]:group-data-[zh=true]/navbar:gap-x-[clamp(44px,3.6vw,64px)] xl:h-20">
         <Link className="justify-self-start" href={homeAnchor ?? home}>
           <Brand className="text-[15px] sm:text-[clamp(18px,1.4vw,24px)]" />
         </Link>

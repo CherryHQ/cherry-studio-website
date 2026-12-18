@@ -1,9 +1,10 @@
-import { LazyMotion, MotionConfig } from 'framer-motion'
+import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useMatch } from 'react-router-dom'
 
 import LoadBoundary from '@/components/LoadBoundary'
 import ScrollToTop from '@/components/ScrollToTop'
+import Footer from '@/components/website/Footer'
 import SimpleHeader from '@/components/website/SimpleHeader.tsx'
 import { SiteTheme } from '@/hooks/useSiteDark'
 import AgentsHome from '@/pages/home-agents'
@@ -24,17 +25,6 @@ const SubscriptionUsagePage = lazy(() => import('@/pages/subscription/usage'))
 const ThemePage = lazy(() => import('@/pages/theme'))
 const NotFoundPage = lazy(() => import('@/pages/not-found'))
 const MobilePage = lazy(() => import('@/pages/mobile'))
-const LightHome = lazy(() => import('@/pages/home-light'))
-const FloraHome = lazy(() => import('@/pages/home-flora'))
-const WorkspaceHome = lazy(() => import('@/pages/home'))
-const loadMotionFeatures = () => import('@/lib/motion-features').then((module) => module.default)
-
-function useHomepageDesign() {
-  const { pathname, search } = useLocation()
-  if (pathname !== '/') return null
-  const design = new URLSearchParams(search).get('design')
-  return design === 'light' || design === 'flora' || design === 'workspace' ? design : 'agents'
-}
 
 function RouteBoundary({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -42,19 +32,12 @@ function RouteBoundary({ children }: { children: React.ReactNode }) {
 }
 
 function WebsiteHeader() {
-  const design = useHomepageDesign()
+  const home = useMatch('/')
   const mobile = useMatch('/mobile')
   const subscription = useMatch('/subscription')
   const articles = useMatch('/resources/articles')
-  if (mobile || subscription || articles || design === 'light' || design === 'agents') return null
+  if (home || mobile || subscription || articles) return null
   return <SimpleHeader />
-}
-
-function Homepage() {
-  const design = useHomepageDesign()
-  if (design === 'workspace') return <WorkspaceHome />
-  if (design === 'flora') return <FloraHome />
-  return design === 'light' ? <LightHome /> : <AgentsHome />
 }
 
 function App() {
@@ -68,14 +51,7 @@ function App() {
             <RouteBoundary>
               <Suspense fallback={null}>
                 <Routes>
-                  <Route
-                    path="/"
-                    element={
-                      <LazyMotion features={loadMotionFeatures} strict>
-                        <Homepage />
-                      </LazyMotion>
-                    }
-                  />
+                  <Route path="/" element={<AgentsHome />} />
                   <Route path="/download" element={<DownloadPage />} />
                   <Route path="/download/v1" element={<DownloadPage edition="v1" />} />
                   <Route path="/download/v2" element={<DownloadPage edition="v2" />} />
@@ -94,6 +70,7 @@ function App() {
                   <Route path="/404" element={<NotFoundPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
+                <Footer />
               </Suspense>
             </RouteBoundary>
           </div>

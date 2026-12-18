@@ -4,7 +4,7 @@ import supportIcon from '@/assets/images/icons/subscription/support.svg'
 import SubscriptionFaq from '@/components/website/SubscriptionFaq'
 import { cn } from '@/lib/utils'
 import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
-import { ProductFooter, productTheme, useProductSettings } from '@/pages/home-agents/ProductLayout'
+import { productTheme, useProductSettings } from '@/pages/home-agents/ProductLayout'
 import { ctaPill, ProductBanner, productContent } from '@/pages/home-agents/ProductSections'
 import PlanChoices, { type Offer, Subscribe } from './PlanChoices'
 import { useSubscriptionCopy } from './SectionHeading'
@@ -43,7 +43,6 @@ export default function SubscriptionLayout({ offer, limits, rates, ctaText }: Pr
           </a>
         </ProductBanner>
       </main>
-      <ProductFooter language={language} c={c} />
     </div>
   )
 }

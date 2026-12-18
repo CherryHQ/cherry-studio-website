@@ -72,9 +72,9 @@ export function DocsShell({
     <DocsLayout
       key={mobile ? 'mobile' : 'desktop'}
       containerProps={{
-        // Let the browser size and position the directory scrollbar within its viewport.
+        // Fumadocs adds 1rem of inline padding on each outer edge of its grid.
         className:
-          'mt-[var(--fd-banner-height)] min-h-[calc(100dvh-var(--fd-banner-height))] [--fd-banner-height:65px] md:[--fd-banner-height:73px] xl:[--fd-banner-height:81px] [&_[id^=nd-sidebar]]:min-h-0 [&_[id^=nd-sidebar]]:overflow-hidden [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]]:overflow-y-auto! [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]]:[scrollbar-width:thin]! [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]]:[scrollbar-color:var(--color-fd-border)_transparent] [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]::-webkit-scrollbar]:block! [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]::-webkit-scrollbar]:w-1.5 [&_[id^=nd-sidebar]_[data-orientation=vertical]]:hidden [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]_p]:font-semibold'
+          '[--fd-layout-width:calc(var(--site-frame-width)+2rem)] xl:[&:lang(en)]:[--fd-sidebar-width:288px]! mt-[var(--fd-banner-height)] min-h-[calc(100dvh-var(--fd-banner-height))] [--fd-banner-height:65px] md:[--fd-banner-height:73px] xl:[--fd-banner-height:81px] [&_[id^=nd-sidebar]]:min-h-0 [&_[id^=nd-sidebar]]:overflow-hidden [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]]:overflow-y-auto! [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]]:[scrollbar-width:thin]! [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]]:[scrollbar-color:var(--color-fd-border)_transparent] [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]::-webkit-scrollbar]:block! [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]::-webkit-scrollbar]:w-1.5 [&_[id^=nd-sidebar]_[data-orientation=vertical]]:hidden [&_[id^=nd-sidebar]_[data-radix-scroll-area-viewport]_p]:font-semibold'
       }}
       tree={mobile ? mobileTree : desktopTree}
       nav={{
@@ -83,7 +83,8 @@ export function DocsShell({
       }}
       slots={{ sidebar: { provider: SidebarProvider, root: DocsSidebar, trigger: SidebarTrigger, useSidebar } }}
       sidebar={{
-        className: 'border-border/50 bg-transparent data-[collapsed=true]:bg-fd-background',
+        className:
+          'border-border/50 bg-transparent data-[collapsed=false]:box-content data-[collapsed=true]:bg-fd-background',
         banner: <SectionSwitch locale={locale} labels={labels} mobile={mobile} />
       }}
       themeSwitch={{ mode: 'light-dark' }}
