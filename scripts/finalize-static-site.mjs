@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 import ARTICLE_CATALOG from '../src/content/compare/catalog.json' with { type: 'json' }
-import { COMPARE_SLUGS, formatArticleDate, getArticle, getExploreItems, getRelatedArticles } from '../src/content/compare/explore.ts'
+import { COMPARE_SLUGS, exploreCoverSizes, formatArticleDate, getArticle, getExploreItems, getRelatedArticles } from '../src/content/compare/explore.ts'
 import { getReadingMinutes, renderArticle } from '../src/content/compare/markdown.ts'
 import { cn } from '../src/lib/utils.ts'
 import { body, cardTitle, productContent, productHeadline, productTheme, productWidth, small } from '../src/pages/home-agents/productStyles.ts'
@@ -289,6 +289,8 @@ function buildRouteHtml(route) {
   }
 
   if (route.articlesIndex) {
+    const manifest = join(distDir, 'image-srcsets.json')
+    const srcSets = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : {}
     const items = getExploreItems(published, translations)
     const pageClass = (dark) => cn(productTheme(dark), 'pt-[65px] md:pt-[73px] xl:pt-[81px]')
     const { articles } = translations
@@ -301,9 +303,10 @@ function buildRouteHtml(route) {
       .join('')
     const cards = items.map(({ cover, title, description, category, lastmod, path }, i) => {
       if (!existsSync(join(distDir, cover))) throw new Error(`Missing article cover: ${cover}`)
+      const responsive = srcSets[cover] ? ` sizes="${exploreCoverSizes}" srcset="${escapeHtml(srcSets[cover])}"` : ''
       const anchor = items.findIndex((item) => item.category === category) === i ? ` id="${category}"` : ''
       return `<li${anchor}><a href="${path}" class="${style.indexCard}">
-        <div class="${style.indexCover}"><img class="${style.indexImage}" src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
+        <div class="${style.indexCover}"><img class="${style.indexImage}"${responsive} src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
         <div class="${style.indexMeta}"><span>${escapeHtml(articles.categories[category].title)}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(target, lastmod)}</time></div>
         <h2 class="${cn(cardTitle, style.indexCardTitle)}">${escapeHtml(title)}</h2>
         <p class="${small}">${escapeHtml(description)}</p>

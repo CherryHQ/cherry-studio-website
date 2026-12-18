@@ -3,6 +3,9 @@ import catalog from './catalog.json' with { type: 'json' }
 export type CompareLocale = 'en' | 'zh'
 export type CompareSlug = keyof typeof catalog.articles
 
+export const exploreCoverSizes =
+  '(min-width: 1506px) 411px, (min-width: 1024px) calc(28.33vw - 16px), (min-width: 768px) calc(42.5vw - 12px), (min-width: 640px) calc(45vw - 12px), 90vw'
+
 export const COMPARE_SLUGS = Object.keys(catalog.articles) as CompareSlug[]
 
 export function getArticle(slug: CompareSlug) {

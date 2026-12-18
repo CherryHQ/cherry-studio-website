@@ -16,6 +16,7 @@ import { tone } from '@/components/demos/mobile/tokens'
 import { useMobileDemoTimeline } from '@/components/demos/mobile/useMobileDemoTimeline'
 import { useChinaModels } from '@/hooks/useChinaModels'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import { responsiveImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 import { mobileDownload, ProductHero, productTheme, useProductSettings } from '@/pages/home-agents/ProductLayout'
@@ -329,10 +330,10 @@ function Canvas() {
           {board.branches.map((scene, i) => (
             <img
               key={scene.src}
-              src={scene.src}
+              loading="lazy"
+              {...responsiveImage(scene.src)}
               alt=""
               draggable={false}
-              loading="lazy"
               className={cn(
                 'pointer-events-auto absolute aspect-[361/459] w-[32%] rounded-[7%] bg-white object-cover p-[.63%] shadow-[0_24px_56px_#3716003d] select-none sm:w-[28.3%]',
                 'motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/photos:-translate-y-[2%] motion-safe:group-active/photos:scale-95',

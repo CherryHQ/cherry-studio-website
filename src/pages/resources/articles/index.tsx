@@ -6,8 +6,9 @@ import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-
 import { publishedArticles } from '@/content/compare'
 import style from '@/content/compare/article-style.json'
 import catalog from '@/content/compare/catalog.json'
-import { type CompareLocale, formatArticleDate, getExploreItems } from '@/content/compare/explore'
+import { type CompareLocale, exploreCoverSizes, formatArticleDate, getExploreItems } from '@/content/compare/explore'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import { responsiveImage } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 import ParticleFlow from '@/pages/home-agents/ParticleFlow'
@@ -137,10 +138,11 @@ export default function ArticlesPage() {
                 <div className={style.indexCover}>
                   <img
                     className={style.indexImage}
-                    src={cover}
                     width="960"
                     height="540"
                     loading={i < 3 ? 'eager' : 'lazy'}
+                    sizes={exploreCoverSizes}
+                    {...responsiveImage(cover)}
                     alt=""
                   />
                 </div>

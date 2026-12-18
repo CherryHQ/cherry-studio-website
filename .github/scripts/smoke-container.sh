@@ -13,6 +13,14 @@ base=http://127.0.0.1:8080
 curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 \
   --max-time 2 --retry-max-time 15 "$base/" -o /tmp/website-home.html
 grep -q '<html lang="zh-CN"' /tmp/website-home.html
+# A precompressed response has a known size and must decode to the same JS.
+bundle=$(grep -Eo '/assets/main-[A-Za-z0-9_-]+\.js' /tmp/website-home.html)
+curl -fsS "$base$bundle" -o /tmp/website-main.js
+curl -fsS -H 'Accept-Encoding: gzip' -D /tmp/website-main-headers "$base$bundle" |
+  gzip -dc | cmp - /tmp/website-main.js
+grep -qi '^Content-Encoding: gzip' /tmp/website-main-headers
+grep -qi '^Content-Length:' /tmp/website-main-headers
+grep -qi '^Vary: Accept-Encoding' /tmp/website-main-headers
 curl --fail --silent --show-error "$base/.well-known/org.flathub.VerifiedApps.txt" |
   cmp - public/.well-known/org.flathub.VerifiedApps.txt
 curl --fail --silent --show-error "$base/download" -o /tmp/website-download.html

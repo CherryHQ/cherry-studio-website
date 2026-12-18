@@ -18,6 +18,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import glass from '@/assets/images/home-agents/cherry-glass.webp'
+import smallGlass from '@/assets/images/home-agents/cherry-glass.webp?small&url'
 import deepseek from '@/assets/images/provider_logo/deepseek-color.svg'
 import google from '@/assets/images/provider_logo/google-color.svg'
 import mistral from '@/assets/images/provider_logo/mistral-color.svg'
@@ -25,6 +26,7 @@ import ollama from '@/assets/images/provider_logo/ollama.svg'
 import openai from '@/assets/images/provider_logo/openai.svg'
 import qwen from '@/assets/images/provider_logo/qwen-color.svg'
 import { chineseModelFamilies } from '@/content/demos/modelFamilies'
+import { responsiveImage } from '@/lib/images'
 import type { WorkspaceCopy } from './WorkspaceDemo'
 
 const providers = {
@@ -49,7 +51,12 @@ export function Slide({ copy, index }: { copy: WorkspaceCopy; index: number }) {
       </div>
       {index === 0 ? (
         <>
-          <img src={glass} alt="" className="absolute top-[10%] left-[46%] w-1/2 -rotate-3" />
+          <img
+            sizes="(min-width: 1506px) 425px, 30vw"
+            {...responsiveImage(glass, { srcSet: `${smallGlass} 480w, ${glass} 960w` })}
+            alt=""
+            className="absolute top-[10%] left-[46%] w-1/2 -rotate-3"
+          />
           <div className="absolute top-[37%] left-[6.5%] text-[7.125cqw] leading-tight font-bold tracking-[-.045em]">
             Cherry Studio
           </div>
