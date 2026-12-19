@@ -2,6 +2,7 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
 import productStats from '@/content/product-stats.json'
+import { resolveLanguageSwitchPath } from '@/utils/article-path'
 import {
   getDomainDefaultLanguage,
   getInitialSiteLanguage,
@@ -47,7 +48,11 @@ const shouldRedirectLanguageDomain = !domainDefaultLanguage && isLanguageRedirec
 const initialLanguage = getInitialSiteLanguage()
 
 if (shouldRedirectLanguageDomain) {
-  redirectToLanguageDomain(initialLanguage, { replace: true })
+  const pathname =
+    typeof window === 'undefined'
+      ? undefined
+      : resolveLanguageSwitchPath(window.location.pathname, resources[initialLanguage].translation)
+  redirectToLanguageDomain(initialLanguage, { replace: true, pathname })
 }
 
 const previewLanguageParam = getPreviewLanguageParam()

@@ -74,7 +74,10 @@ export function getLanguageDomain(language: string): string {
   return language.toLowerCase().startsWith('zh') ? CHINESE_DOMAIN : ENGLISH_DOMAIN
 }
 
-export function redirectToLanguageDomain(language: string, options?: { replace?: boolean }): boolean {
+export function redirectToLanguageDomain(
+  language: string,
+  options?: { replace?: boolean; pathname?: string }
+): boolean {
   if (typeof window === 'undefined') return false
 
   const hostname = getCurrentHostname()
@@ -83,6 +86,10 @@ export function redirectToLanguageDomain(language: string, options?: { replace?:
   const param = previewLanguageParamForHost(hostname)
   if (param === 'locale') {
     const previewUrl = new URL(window.location.href)
+    if (options?.pathname) {
+      if (previewUrl.pathname !== options.pathname) previewUrl.hash = ''
+      previewUrl.pathname = options.pathname
+    }
     previewUrl.searchParams.set('locale', language.toLowerCase().startsWith('zh') ? 'zh' : 'en')
     if (options?.replace) window.location.replace(previewUrl.toString())
     else window.location.assign(previewUrl.toString())
@@ -94,6 +101,10 @@ export function redirectToLanguageDomain(language: string, options?: { replace?:
   const targetUrl = new URL(window.location.href)
   targetUrl.protocol = 'https:'
   targetUrl.host = targetHostname
+  if (options?.pathname) {
+    if (targetUrl.pathname !== options.pathname) targetUrl.hash = ''
+    targetUrl.pathname = options.pathname
+  }
 
   // Plus has no Chinese counterpart. Language switching returns to the Chinese homepage.
   if (targetHostname === CHINESE_DOMAIN && /^\/plus\/?$/i.test(targetUrl.pathname)) {
