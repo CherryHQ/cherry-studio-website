@@ -58,7 +58,17 @@ export const engraved = (dark: boolean): CSSProperties =>
     : { textShadow: '0 1px 0 rgb(255 255 255 / 0.85), 0 -1px 0 rgb(0 0 0 / 0.08)' }
 
 /** Laser-etched mono label that works on both plate finishes. */
-export function Etch({ dark = false, children, size = 18 }: { dark?: boolean; children: ReactNode; size?: number }) {
+export function Etch({
+  dark = false,
+  children,
+  size = 18,
+  style
+}: {
+  dark?: boolean
+  children: ReactNode
+  size?: number
+  style?: CSSProperties
+}) {
   return (
     <span
       style={{
@@ -69,7 +79,8 @@ export function Etch({ dark = false, children, size = 18 }: { dark?: boolean; ch
         textTransform: 'uppercase',
         color: dark ? '#9a9a95' : '#4a4a46',
         whiteSpace: 'nowrap',
-        ...engraved(dark)
+        ...engraved(dark),
+        ...style
       }}>
       {children}
     </span>
@@ -303,12 +314,35 @@ const SEG_PATHS: Record<string, string> = {
   g: 'M10 50 L16 45 L44 45 L50 50 L44 55 L16 55 Z'
 }
 
-/** Seven-segment digits (and '.'): unlit segments ghosted, lit segments with a hairline same-colour halo. */
-export function Seg7({ text, height, color }: { text: string; height: number; color: string }) {
+/**
+ * Seven-segment digits, '.' and ':' (blinking with `blinkColon`, via EventKeyframes' `ev-blink`): unlit segments
+ * ghosted, lit segments with a hairline same-colour halo.
+ */
+export function Seg7({
+  text,
+  height,
+  color,
+  blinkColon
+}: {
+  text: string
+  height: number
+  color: string
+  blinkColon?: boolean
+}) {
   return (
     <span role="img" className="inline-flex items-center" style={{ gap: height * 0.08 }} aria-label={text}>
       {[...text].map((ch, i) =>
-        ch === '.' ? (
+        ch === ':' ? (
+          <svg
+            key={i}
+            width={height * 0.2}
+            height={height}
+            viewBox="0 0 20 100"
+            className={blinkColon ? 'ev-blink' : undefined}>
+            <circle cx="10" cy="32" r="5" fill={color} stroke={color} strokeOpacity="0.35" strokeWidth="3" />
+            <circle cx="10" cy="68" r="5" fill={color} stroke={color} strokeOpacity="0.35" strokeWidth="3" />
+          </svg>
+        ) : ch === '.' ? (
           <svg key={i} width={height * 0.14} height={height} viewBox="0 0 14 100">
             <circle cx="7" cy="92" r="6" fill={color} stroke={color} strokeOpacity="0.35" strokeWidth="3" />
           </svg>

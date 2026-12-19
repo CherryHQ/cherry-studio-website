@@ -6,7 +6,7 @@ const routes = new Map([
   ['/api/website/theme-submissions', ['POST']]
 ])
 const maximumBody = 6 * 1024 * 1024
-// Same cap as nginx.conf's client_max_body_size for event signups.
+// Same cap as nginx.conf's client_max_body_size for the event routes.
 const maximumEventBody = 64 * 1024
 
 // Printed 12.27 event QR links that have no page yet. Temporary: remove once the event home / recap exist (mirrors nginx.conf).
@@ -16,8 +16,8 @@ const eventRedirects = new Map([
   ['/events/2026-12-27-shanghai', eventJoin],
   ['/events/2026-12-27-shanghai/recap', eventJoin]
 ])
-// Event signups go to Ops like the other public routes: /api/events/<slug>/register.
-const eventSignup = /^\/api\/events\/[a-z0-9-]+\/register$/
+// Event signup, on-site survey and voucher redeem go to Ops like the other public routes (POST only).
+const eventRoute = /^\/api\/events\/[a-z0-9-]+\/(register|survey|redeem)$/
 
 export default {
   async fetch(request, env) {
@@ -25,7 +25,7 @@ export default {
     const redirect = eventRedirects.get(url.pathname.replace(/\/$/, ''))
     if (redirect) return Response.redirect(new URL(redirect + url.search, url).href, 302)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
-    const methods = routes.get(url.pathname) ?? (eventSignup.test(url.pathname) ? ['POST'] : undefined)
+    const methods = routes.get(url.pathname) ?? (eventRoute.test(url.pathname) ? ['POST'] : undefined)
     if (!methods) return new Response('Not found', { status: 404 })
     if (!methods.includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: methods.join(', ') } })
     const headers = new Headers({ Accept: 'application/json' })
@@ -36,7 +36,7 @@ export default {
     // CF-Connecting-IP is set by Cloudflare, never trust the caller's XFF chain.
     const ip = request.headers.get('CF-Connecting-IP')
     if (ip) headers.set('X-Forwarded-For', ip)
-    const limit = eventSignup.test(url.pathname) ? maximumEventBody : maximumBody
+    const limit = eventRoute.test(url.pathname) ? maximumEventBody : maximumBody
     let body
     if (request.method === 'POST' && request.body) {
       if (Number(request.headers.get('Content-Length')) > limit) return new Response('Request too large', { status: 413 })
