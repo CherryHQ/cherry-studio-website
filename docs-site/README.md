@@ -50,7 +50,7 @@ The TypeScript React path mappings keep React 18 types from the parent Vite app 
 
 Deploy the **complete `dist` directory**. The root release command includes docs before running rsync with `--delete`. Docker installs both workspaces and builds the same combined artifact. Document generation does not require Git or access to the former documentation repository.
 
-`nginx.conf` gives `/docs` its own static-file handling and 404, before the marketing SPA fallback. `/docs` and `/docs/` redirect to `zh-cn` on the Chinese domain and `en` otherwise. Both hosts serve all languages. Other hosting platforms must implement the same directory-index and 404 rules. A static redirect page is included as a fallback.
+`nginx.conf` gives `/docs` its own static-file handling and 404, before the marketing SPA fallback. `/docs` and `/docs/` redirect to `zh-cn` on the Chinese domain and `en` otherwise. Both exports include all languages, but a docs URL whose locale belongs to the other language domain redirects to that canonical domain on production hosts. Other hosting platforms must implement the same directory-index and 404 rules. A static redirect page is included as a fallback.
 
 Chinese pages use `cherryai.com.cn` as canonical; all other languages use `cherryai.com`. Both exports include all languages; their docs sitemaps list only the host's canonical, translated pages. Language alternates omit missing translations.
 

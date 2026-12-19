@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import { SiteHeader } from '../../../shared/SiteHeader'
 import en from '../../../src/i18n/lang/en.json'
 import zh from '../../../src/i18n/lang/zh.json'
-import { previewLanguageParamForHost } from '../../../src/i18n/previewLanguage'
+import { previewLanguageParamForHost, savePreviewLanguage } from '../../../src/i18n/previewLanguage'
 
 export function DocsSiteHeader({ locale }: { locale: string }) {
   const chinese = locale.startsWith('zh')
@@ -15,6 +15,10 @@ export function DocsSiteHeader({ locale }: { locale: string }) {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
+  useEffect(() => {
+    if (!previewLanguageParamForHost(window.location.hostname)) return
+    savePreviewLanguage(chinese ? 'zh-CN' : 'en-US')
+  }, [chinese])
   const dark = mounted && resolvedTheme === 'dark'
 
   return (
