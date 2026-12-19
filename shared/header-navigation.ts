@@ -9,7 +9,15 @@ export interface HeaderLink {
 
 export interface HeaderCopy {
   articles: { desktop: string; mobile: string; more: string; language: string }
-  nav: { pricing: string; enterprise: string; docs: string; theme: string; articles: string; careers: string }
+  nav: {
+    pricing: string
+    enterprise: string
+    docs: string
+    theme: string
+    articles: string
+    videos: string
+    careers: string
+  }
   agents_home: { menu: string; lang: string; theme: string; download: string }
   home_page: { skip: string }
 }
@@ -62,6 +70,7 @@ export function getHeaderLinks({
     { href: `/docs/${chinese ? 'zh-cn' : 'en'}/`, label: nav.docs, active: inSection('/docs') }
   ]
   const more = [
+    { href: local('/resources/videos/'), label: nav.videos, active: path === '/resources/videos' },
     { href: local('/theme'), label: nav.theme, active: path === '/theme' },
     { href: local('/careers'), label: nav.careers, active: path === '/careers' }
   ]

@@ -59,6 +59,11 @@ for (const locale of ['zh', 'en']) {
     })
 
     const page = path => readFileSync(join(dist, path + (locale === 'zh' ? '/index.html' : '.html')), 'utf8')
+    const videos = readFileSync(join(dist, 'resources/videos/index.html'), 'utf8')
+    const domain = locale === 'zh' ? 'https://cherryai.com.cn' : 'https://cherryai.com'
+    assert.ok(videos.includes(`<title>${locale === 'zh' ? '视频教程' : 'Video tutorials'} | Cherry Studio</title>`))
+    assert.ok(videos.includes(`rel="canonical" href="${domain}/resources/videos/"`))
+    assert.ok(readFileSync(join(dist, 'sitemap.xml'), 'utf8').includes(`<loc>${domain}/resources/videos/</loc>`))
     const listing = readFileSync(join(dist, 'resources/articles/index.html'), 'utf8')
     assert.ok(listing.includes(`sizes="${exploreCoverSizes}" srcset="${candidates}" src="${cover}"`))
     assert.ok(!listing.includes('srcset="undefined"'))

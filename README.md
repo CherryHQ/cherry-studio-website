@@ -65,6 +65,16 @@ including canonical URLs, language alternates, structured data and the sitemap.
 Published `/compare/<slug>` links redirect to the new paths through `nginx.conf` in the container and
 `public/_redirects` on Cloudflare. The build also emits static redirect pages for other hosts.
 
+## Video tutorials
+
+Run `pnpm videos:sync` to refresh both Bilibili series on `/resources/videos/`. Review the generated
+`src/pages/resources/videos/catalog.json` and `public/images/videos/` together. Add titles by BVID under
+`videos.titles` in both `src/i18n/lang/zh.json` and `src/i18n/lang/en.json`. Until translated, new videos
+fall back to their original title.
+Sync downloads Bilibili covers only for missing files, preserving custom artwork. To replace a cover,
+save an 800 × 450 WebP as `public/images/videos/<BVID>.webp`.
+The website build uses these local files without contacting Bilibili.
+
 ## Browser caching
 
 Cloudflare Pages uses `public/_headers` (copied into `dist/_headers`); the container uses `nginx.conf`. HTML, documentation RSC payloads, search indexes, and fixed-name files must revalidate on every request. Only fingerprinted files in `/assets/`, `/docs/_next/static/`, and `/docs/content-assets/` receive a one-year immutable cache. Keep fixed-name public resources outside those directories. The build fingerprints the blocking theme initializer as well.

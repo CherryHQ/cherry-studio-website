@@ -49,11 +49,11 @@ for (const [language, copy] of [
     assert.equal(search, '/resources/articles#explore-search')
     assert.deepEqual(
       more.map((item) => item.href),
-      ['/theme', '/careers']
+      ['/resources/videos/', '/theme', '/careers']
     )
     assert.deepEqual(
       more.map((item) => item.label),
-      [copy.nav.theme, copy.nav.careers]
+      [copy.nav.videos, copy.nav.theme, copy.nav.careers]
     )
     for (const item of [...links, ...more]) assert.ok(item.label)
   })
@@ -76,6 +76,7 @@ test('Only one top-level item is current across sections and their subpages', ()
     ['/resources/articles/', en.nav.articles],
     ['/resources/articles/deepseek-api', en.nav.articles],
     ['/resources/use-cases/ai-ppt', en.nav.articles],
+    ['/resources/videos/', en.articles.more],
     ['/theme', en.articles.more],
     ['/careers', en.articles.more],
     ['/subscription/faq', en.nav.pricing],
