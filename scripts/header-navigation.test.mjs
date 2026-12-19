@@ -114,6 +114,7 @@ test('Full navigation from the docs sets the website theme before the first styl
       runInNewContext(script[1], {
         document: { documentElement: { classList } },
         location: new URL(href, 'https://cherryai.com'),
+        matchMedia: () => ({ matches: false }),
         URLSearchParams
       })
       assert.equal(classes.has('dark'), dark, href)
@@ -125,19 +126,25 @@ test('Full navigation from the docs sets the website theme before the first styl
 test('First paint honors explicit theme, then the shared docs preference, even if storage is blocked', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
   const script = html.match(/<script id="initial-theme">([\s\S]*?)<\/script>/)[1]
-  for (const [query, saved, expected] of [
-    ['', 'dark', 'dark'],
-    ['?theme=light', 'dark', 'light'],
-    ['?theme=dark', 'light', 'dark'],
-    ['?theme=unknown', 'dark', 'dark'],
-    ['', null, 'light'],
-    ['', 'blocked', 'light'],
-    ['?theme=dark', 'blocked', 'dark']
+  for (const [query, saved, systemDark, expected] of [
+    ['', 'dark', false, 'dark'],
+    ['?theme=light', 'dark', false, 'light'],
+    ['?theme=dark', 'light', false, 'dark'],
+    ['?theme=unknown', 'dark', false, 'dark'],
+    ['', null, false, 'light'],
+    ['', null, true, 'dark'],
+    ['', 'system', false, 'light'],
+    ['', 'system', true, 'dark'],
+    ['', 'blocked', false, 'light'],
+    ['', 'blocked', true, 'dark'],
+    ['?theme=dark', 'blocked', false, 'dark'],
+    ['?theme=light', 'blocked', true, 'light']
   ]) {
     let theme = 'light'
     runInNewContext(script, {
       location: { search: query },
       URLSearchParams,
+      matchMedia: () => ({ matches: systemDark }),
       document: { documentElement: { classList: { replace: (_, next) => { theme = next } } } },
       localStorage: {
         getItem(key) {
@@ -146,6 +153,6 @@ test('First paint honors explicit theme, then the shared docs preference, even i
         }
       }
     })
-    assert.equal(theme, expected, query + ' / ' + saved)
+    assert.equal(theme, expected, query + ' / ' + saved + ' / ' + systemDark)
   }
 })
