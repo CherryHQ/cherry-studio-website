@@ -7,6 +7,6 @@ export function resolveLanguageSwitchPath(pathname: string, translation: unknown
   const match = /^\/resources\/articles\/([^/]+)\/?$/.exec(pathname)
   if (!match) return pathname
   const links = (translation as LanguageCopy | undefined)?.compare?.links
-  if (!links || Object.hasOwn(links, match[1])) return pathname
+  if (!links || Object.keys(links).includes(match[1])) return pathname
   return '/resources/articles/'
 }
