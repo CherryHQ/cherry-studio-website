@@ -1102,7 +1102,7 @@
     "count": "{{count}} episodes",
     "desktop": "Desktop",
     "enterprise": "Enterprise",
-    "episode": "Episode {{number}}",
+    "episode": "Episode {{count}}",
     "collection": "View series on Bilibili",
     "play": "Watch on Bilibili in a new tab",
     "titles": {

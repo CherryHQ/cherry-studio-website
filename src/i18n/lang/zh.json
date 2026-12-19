@@ -1077,14 +1077,25 @@
     "count": "共 {{count}} 集",
     "desktop": "客户端使用",
     "enterprise": "企业版部署",
-    "episode": "第 {{number}} 集",
+    "episode": "第 {{count}} 集",
     "collection": "在哔哩哔哩查看合集",
     "play": "在新标签页打开哔哩哔哩播放",
     "titles": {
+      "BV1QmhP6yESY": "Cherry Studio V2安装与模型配置",
       "BV1guhP6rEdj": "智能体入门",
       "BV15FhP6mES4": "智能体权限设置",
       "BV19AhP61ECX": "智能体与本地知识库联动",
-      "BV1KEhP6vEVG": "智能体自动配图"
+      "BV1KEhP6vEVG": "智能体自动配图",
+      "BV1PWhP6wENh": "OCR、Skill与MCP的组合使用",
+      "BV1qGhG6rEbC": "频道与定时任务",
+      "BV162zsBvEtg": "安装部署",
+      "BV1c2zsBiEto": "license导入",
+      "BV1jWzhB1EdZ": "配置模型",
+      "BV1QCFhzWEEW": "用户配置",
+      "BV1oWzhByEtN": "助手配置",
+      "BV1truq6GE8h": "知识库",
+      "BV1jWzhB1EoT": "MCP、小程序、联网搜索、OCR功能配置",
+      "BV1truq6GEh2": "智能体设置"
     }
   },
   "articles": {

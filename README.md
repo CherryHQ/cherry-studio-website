@@ -68,8 +68,9 @@ Published `/compare/<slug>` links redirect to the new paths through `nginx.conf`
 ## Video tutorials
 
 Run `pnpm videos:sync` to refresh both Bilibili series on `/resources/videos/`. Review the generated
-`src/pages/resources/videos/catalog.json` and `public/images/videos/` together. Add English titles by
-BVID under `videos.titles` in `src/i18n/lang/en.json`. New videos fall back to their original title.
+`src/pages/resources/videos/catalog.json` and `public/images/videos/` together. Add titles by BVID under
+`videos.titles` in both `src/i18n/lang/zh.json` and `src/i18n/lang/en.json`. Until translated, new videos
+fall back to their original title.
 Sync downloads Bilibili covers only for missing files, preserving custom artwork. To replace a cover,
 save an 800 × 450 WebP as `public/images/videos/<BVID>.webp`.
 The website build uses these local files without contacting Bilibili.

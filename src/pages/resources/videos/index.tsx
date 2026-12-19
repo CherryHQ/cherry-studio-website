@@ -70,7 +70,7 @@ export default function VideosPage() {
                       </div>
                       <div className={style.indexMeta}>
                         <span className="font-medium text-[var(--accent-ink)]">
-                          {t('videos.episode', { number: index + 1 })}
+                          {t('videos.episode', { count: index + 1 })}
                         </span>
                         <time className={style.indexDate} dateTime={date}>
                           {formatArticleDate(zh ? 'zh' : 'en', date)}
