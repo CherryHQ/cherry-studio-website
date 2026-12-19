@@ -505,7 +505,7 @@
     "compare_remote_control_from_phone": "用手机远程控制电脑上的 AI 智能体：看进度、发任务、点审批。Cherry Studio v2.2.7 设备互联支持局域网 / VPN 直连、Cherry Relay（Cherry Plus 权益）和自建 Relay 三种连接方式。"
   },
   "nav": {
-    "videos": "视频教程",
+    "videos": "视频",
     "articles": "探索",
     "download": "下载",
     "desktop": "桌面端",
@@ -1099,6 +1099,11 @@
     }
   },
   "articles": {
+    "find": "搜索文章和视频",
+    "noMatches": "没有找到匹配的文章或视频",
+    "matches": "共 {{count}} 条结果",
+    "allVideos": "全部视频",
+    "jump": "跳到视频",
     "title": "探索",
     "description": "对比 AI 工具，学习如何接入模型，看看 Cherry Studio 在实际工作中的用法。",
     "all": "全部",
@@ -1112,7 +1117,10 @@
     "desktop": "桌面版",
     "mobile": "移动版",
     "dark": "深色模式",
+    "guides": "图文教程",
     "summaries": {
+      "workbuddy": "比较两款工具的模型选择、办公协作和手机操作，找到适合自己的工作方式。",
+      "remote-control-from-phone": "用手机给电脑上的智能体派任务、看进度，随时审批操作。",
       "claude-code": "用已有的 Claude Code 订阅运行智能体，在同一窗口对比 Claude、GPT 和本地模型的回答。",
       "deepseek-api": "从申请 API 密钥到发出第一条消息，跟着步骤接入 DeepSeek，导入原有聊天记录。",
       "kimi-api": "在 Cherry Studio 里接入 Kimi，试试让它读长文档、理解图片和编写代码。",

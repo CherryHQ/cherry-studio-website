@@ -5,7 +5,8 @@ import ARTICLE_CATALOG from '../src/content/compare/catalog.json' with { type: '
 import { COMPARE_SLUGS, exploreCoverSizes, formatArticleDate, getArticle, getExploreItems, getRelatedArticles } from '../src/content/compare/explore.ts'
 import { getReadingMinutes, renderArticle } from '../src/content/compare/markdown.ts'
 import { cn } from '../src/lib/utils.ts'
-import { body, cardTitle, productContent, productHeadline, productTheme, productWidth, small } from '../src/pages/home-agents/productStyles.ts'
+import { cardTitle, productTheme, productWidth, small } from '../src/pages/home-agents/productStyles.ts'
+import videoSeries from '../src/pages/resources/videos/catalog.json' with { type: 'json' }
 import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
 
 const distDir = join(process.cwd(), 'dist')
@@ -295,12 +296,13 @@ function buildRouteHtml(route) {
     const srcSets = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : {}
     const items = getExploreItems(published, translations)
     const pageClass = (dark) => cn(productTheme(dark), 'pt-[65px] md:pt-[73px] xl:pt-[81px]')
-    const { articles } = translations
+    const { articles, videos, nav } = translations
+    const categoryTitle = (category) => category === 'tutorials' ? articles.guides : articles.categories[category].title
     const filters = ARTICLE_CATALOG.categories
       .filter((category) => items.some((item) => item.category === category))
       .map(
         (category) =>
-          `<a href="#${category}" class="${style.indexFilter} ${style.indexInactive}">${escapeHtml(articles.categories[category].title)}</a>`
+          `<a href="#${category}" class="${style.indexFilter} ${style.indexInactive}">${escapeHtml(categoryTitle(category))}</a>`
       )
       .join('')
     const cards = items.map(({ cover, title, description, category, lastmod, path }, i) => {
@@ -309,10 +311,27 @@ function buildRouteHtml(route) {
       const anchor = items.findIndex((item) => item.category === category) === i ? ` id="${category}"` : ''
       return `<li${anchor}><a href="${path}" class="${style.indexCard}">
         <div class="${style.indexCover}"><img class="${style.indexImage}"${responsive} src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
-        <div class="${style.indexMeta}"><span>${escapeHtml(articles.categories[category].title)}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(target, lastmod)}</time></div>
-        <h2 class="${cn(cardTitle, style.indexCardTitle)}">${escapeHtml(title)}</h2>
-        <p class="${small}">${escapeHtml(description)}</p>
+        <div class="${style.indexMeta}"><span>${escapeHtml(categoryTitle(category))}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(target, lastmod)}</time></div>
+        <h2 class="${cn(cardTitle, style.indexCardTitle, style.indexSplitTitle)}">${escapeHtml(title)}</h2>
+        <p class="${small} line-clamp-2">${escapeHtml(description)}</p>
       </a></li>`
+    }).join('')
+    const playlists = videoSeries.map(({ key, videos: episodes }) => {
+      const rows = episodes.map(({ bvid, title, duration }, index) => {
+        const name = videos.titles[bvid] ?? title.replace(/^第[0-9一二三四五六七八九十百]+集[-\s]*/, '')
+        const time = `${Math.floor(duration / 60)}:${String(duration % 60).padStart(2, '0')}`
+        return `<li><a class="${style.indexVideoLink}" href="https://www.bilibili.com/video/${bvid}/" target="_blank" rel="noopener noreferrer">
+          <div class="${style.indexThumb}"><div class="${style.indexCover} relative">
+            <img class="${style.indexImage}" src="/images/videos/${bvid}.webp" width="800" height="450" alt="" loading="${index < 3 ? 'eager' : 'lazy'}">
+            <span class="absolute right-1 bottom-1 rounded bg-black/75 px-1.5 py-0.5 text-[11px] text-white">${time}</span>
+          </div></div>
+          <div><p class="mb-1 text-[13px] text-[var(--sub)]">${escapeHtml(videos.episode.replace('{{count}}', index + 1))}</p>
+          <h4 class="${style.indexVideoTitle}">${escapeHtml(name)}</h4></div>
+        </a></li>`
+      }).join('')
+      return `<div><h3 class="mb-4 flex items-center gap-2 text-[17px] font-medium">${escapeHtml(videos[key])}
+        <span class="text-sm font-normal text-[var(--sub)]">${escapeHtml(videos.count.replace('{{count}}', episodes.length))}</span>
+        </h3><ol class="grid gap-4 xl:gap-5">${rows}</ol></div>`
     }).join('')
     html = html.replace(
       '<div id="root"></div>',
@@ -324,11 +343,25 @@ function buildRouteHtml(route) {
           page.dataset.dark = 'true'
         }
       </script>
-      <main id="explore-content" class="${cn(productContent, style.index)}">
-        <h1 class="${cn(productHeadline(target === 'zh'), style.indexTitle)}">${escapeHtml(articles.title)}</h1>
-        <p class="${cn(body, style.indexDescription)}">${escapeHtml(articles.description)}</p>
-        <div class="${style.indexToolbar}"><nav class="${style.indexFilters}"><a href="${route.path}" class="${style.indexFilter} ${style.indexActive}">${escapeHtml(articles.all)}</a>${filters}</nav></div>
-        <ul class="${style.indexList}">${cards}</ul>
+      <main id="explore-content" class="${style.index}">
+        <div class="${style.indexToolbar}">
+          <h1 class="${style.indexTitle}">${escapeHtml(articles.title)}</h1>
+          <a class="flex min-h-11 items-center text-sm lg:hidden" href="#explore-videos">${escapeHtml(articles.jump)}</a>
+          <div class="${style.indexSearch} text-[var(--sub)]">${escapeHtml(articles.find)}</div>
+        </div>
+        <div class="grid items-start gap-y-10 ${style.indexSplit}">
+          <div class="min-w-0">
+            <nav class="${style.indexFilters} mb-6"><a href="${route.path}" class="${style.indexFilter} ${style.indexActive}">${escapeHtml(articles.back)}</a>${filters}</nav>
+            <ul class="${cn(style.indexList, style.indexSplitList)}">${cards}</ul>
+          </div>
+          <section id="explore-videos" class="min-w-0 scroll-mt-24 ${style.indexSidebar}">
+            <div class="mb-6 flex min-h-11 items-center justify-between gap-3">
+              <h2 class="text-xl font-semibold xl:text-2xl">${escapeHtml(nav.videos)}</h2>
+              <a class="${small}" href="${videosIndex.path}">${escapeHtml(articles.allVideos)}</a>
+            </div>
+            <div class="grid gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-1">${playlists}</div>
+          </section>
+        </div>
       </main></div></div>`
     )
     html = appendJsonLd(html, {

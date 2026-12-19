@@ -9,6 +9,7 @@ import { build } from 'vite'
 
 import catalog from '../src/content/compare/catalog.json' with { type: 'json' }
 import { exploreCoverSizes } from '../src/content/compare/explore.ts'
+import videoSeries from '../src/pages/resources/videos/catalog.json' with { type: 'json' }
 import { AI_PPT_COPY } from '../src/content/use-cases/ai-ppt.ts'
 import { responsiveImage } from '../src/lib/images.ts'
 import { websiteImages } from './website-images.ts'
@@ -66,6 +67,10 @@ for (const locale of ['zh', 'en']) {
     assert.ok(readFileSync(join(dist, 'sitemap.xml'), 'utf8').includes(`<loc>${domain}/resources/videos/</loc>`))
     const listing = readFileSync(join(dist, 'resources/articles/index.html'), 'utf8')
     assert.ok(listing.includes(`sizes="${exploreCoverSizes}" srcset="${candidates}" src="${cover}"`))
+    const episodes = videoSeries.flatMap(series => series.videos)
+    const linked = [...listing.matchAll(/href="https:\/\/www\.bilibili\.com\/video\/(BV\w+)\/"/g)]
+    assert.deepEqual(linked.map(match => match[1]), episodes.map(video => video.bvid))
+    for (const { bvid } of episodes) assert.ok(listing.includes(`src="/images/videos/${bvid}.webp"`))
     assert.ok(!listing.includes('srcset="undefined"'))
     const { path, lastmod } = catalog.pages['ai-ppt']
     const html = page(path)
