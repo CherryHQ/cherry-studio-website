@@ -4,9 +4,10 @@ interface SiteFooterBarProps {
   language: string
   labels: { terms: string; privacy: string }
   children: ReactNode
+  hrefFor: (href: string) => string
 }
 
-export function SiteFooterBar({ language, labels, children }: SiteFooterBarProps) {
+export function SiteFooterBar({ language, labels, children, hrefFor }: SiteFooterBarProps) {
   const chinese = language.startsWith('zh')
 
   return (
@@ -25,8 +26,8 @@ export function SiteFooterBar({ language, labels, children }: SiteFooterBarProps
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-            <a href="/legal/cherrystudio/terms">{labels.terms}</a>
-            <a href="/legal/cherrystudio/privacy">{labels.privacy}</a>
+            <a href={hrefFor('/legal/cherrystudio/terms')}>{labels.terms}</a>
+            <a href={hrefFor('/legal/cherrystudio/privacy')}>{labels.privacy}</a>
           </div>
           {children}
         </div>

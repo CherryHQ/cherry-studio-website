@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import type { ComponentProps, ReactNode } from 'react'
 
 import { uiTranslations } from '@/lib/ui-translations'
+import { getDocsLocaleSwitchUrl } from '../../../shared/language-navigation'
 import routes from '../../generated/routes.json'
 import locales from '../../locales.json'
 
@@ -25,14 +26,16 @@ export function Providers({ locale, children }: { locale: string; children: Reac
         locale,
         locales: locales.map((item) => ({ name: item.label, locale: item.code })),
         onLocaleChange: (next) => {
-          const parts = pathname.replace(/^\/docs(?=\/)/, '').split('/')
-          parts[1] = next
-          const slug = decodeURIComponent(parts.slice(2).join('/').replace(/\/$/, ''))
-          const available = routes[next as keyof typeof routes].includes(slug)
-          const target = available ? parts.join('/') : `/${next}/`
           // The locale owns the root layout. A full navigation ensures the new
           // document language, navigation tree and translations are loaded together.
-          window.location.assign(`/docs${target}`)
+          window.location.assign(
+            getDocsLocaleSwitchUrl({
+              pathname,
+              nextLocale: next,
+              hostname: window.location.hostname,
+              hasSlug: (slug) => routes[next as keyof typeof routes].includes(slug)
+            })
+          )
         },
         translations: uiTranslations(locale)
       }}

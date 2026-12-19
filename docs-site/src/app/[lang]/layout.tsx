@@ -7,6 +7,7 @@ import { Providers } from '@/components/providers'
 import { DocsSiteFooter } from '@/components/site-footer'
 import { DocsSiteHeader } from '@/components/site-header'
 import { getSectionTree, isLocale, locales } from '@/lib/content'
+import { getDocsDomainRedirectScript } from '../../../../shared/language-navigation'
 import '../styles.css'
 
 export function generateStaticParams() {
@@ -20,6 +21,7 @@ export default async function Layout({ children, params }: { children: ReactNode
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: getDocsDomainRedirectScript() }} />
         <style>{'@view-transition { navigation: auto; }'}</style>
       </head>
       <body className="flex min-h-screen flex-col font-sans [--color-fd-primary:#e64b6a] dark:[--color-fd-primary:#fb8ca4] [&_#nd-sidebar-mobile]:top-[65px] md:[&_#nd-sidebar-mobile]:top-[73px] xl:[&_#nd-sidebar-mobile]:top-[81px]">
