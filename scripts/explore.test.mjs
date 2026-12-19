@@ -19,6 +19,7 @@ for (const locale of ['zh', 'en']) {
       ...Object.values(catalog.pages).map((page) => page.path)
     ]
     assert.deepEqual(items.map((item) => item.path).sort(), paths.sort())
+    assert.deepEqual(Object.keys(copy.compare.links).sort(), [...published].sort())
     for (const [index, item] of items.entries()) {
       assert.ok(item.title && item.description && copy.articles.categories[item.category]?.title, item.id)
       assert.ok(statSync(`public${item.cover}`).size > 0)
