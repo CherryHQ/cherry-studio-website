@@ -17,6 +17,7 @@
     "docs:build": "pnpm --dir docs-site build",
     "docs:test": "pnpm --dir docs-site test",
     "dev:website": "vite",
+    "videos:sync": "node scripts/sync-videos.mjs",
     "docs:verify": "node docs-site/scripts/verify-output.mjs",
     "docs:generate": "pnpm --dir docs-site generate",
     "docs:lint": "node docs-site/scripts/lint-links.mjs && node docs-site/scripts/lint-shadowed.mjs",

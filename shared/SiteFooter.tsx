@@ -45,9 +45,14 @@ function EnglishFooterLinks({
             </a>
           ))}
           {i === 1 && (
-            <a className="hover:text-[var(--ink)]" href="/legal">
-              {en.legal.index_title}
-            </a>
+            <>
+              <a className="hover:text-[var(--ink)]" href="/resources/videos/">
+                {en.nav.videos}
+              </a>
+              <a className="hover:text-[var(--ink)]" href="/legal">
+                {en.legal.index_title}
+              </a>
+            </>
           )}
         </div>
       ))}

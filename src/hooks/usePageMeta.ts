@@ -18,6 +18,7 @@ export type PageType =
   | 'plusUsage'
   | 'faq'
   | 'articles'
+  | 'videos'
   | 'useCaseAiPpt'
   | 'notFound'
 
@@ -47,6 +48,7 @@ const PAGE_META: Record<PageType, PageMetaConfig> = {
   flashUsage: { path: '/subscription/usage', translationKey: 'flash_usage' },
   plusUsage: { path: '/subscription/usage', translationKey: 'plus_usage' },
   faq: { path: '/subscription/faq' },
+  videos: { path: '/resources/videos/' },
   articles: { path: '/resources/articles/' },
   useCaseAiPpt: { path: '/resources/use-cases/ai-ppt', translationKey: 'use_case_ai_ppt' },
   notFound: { path: '/404', translationKey: 'not_found', noindex: true }

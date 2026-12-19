@@ -461,6 +461,7 @@
   },
   "page_title": {
     "faq": "Subscription FAQ | Cherry Studio",
+    "videos": "Video tutorials | Cherry Studio",
     "articles": "Explore | Cherry Studio",
     "use_case_ai_ppt": "AI PPT Generator: Let an Agent Build Your Slide Deck | Cherry Studio",
     "home": "Cherry Studio - Open Source AI Desktop Workspace",
@@ -492,6 +493,7 @@
     "compare_remote_control_from_phone": "Control Your Desktop AI Agents from Your Phone, from Any Network | Cherry Studio"
   },
   "page_description": {
+    "videos": "Learn to set up Cherry Studio, configure models and deploy the Enterprise edition. Videos are in Mandarin.",
     "articles": "Explore Cherry Studio with product comparisons, step-by-step tutorials and practical ways to use AI in your daily work.",
     "use_case_ai_ppt": "Generate PowerPoint slides with a Cherry Studio agent: drop your files in a folder, describe the deck in one sentence, and get an editable .pptx. Includes prompt templates in four styles.",
     "home": "Cherry Studio is a free, open source AI desktop client for Windows, macOS and Linux. Agents, chat, image generation and a knowledge base in one app, with models from {{providers}} providers and your data stored locally.",
@@ -524,6 +526,7 @@
     "compare_remote_control_from_phone": "Check progress, send tasks and approve steps for the AI agents on your computer from your phone. Cherry Studio v2.2.7 connects over LAN / VPN, Cherry Relay (included with Cherry Flash) or a self-hosted Relay."
   },
   "nav": {
+    "videos": "Video tutorials",
     "articles": "Explore",
     "download": "Download",
     "desktop": "Desktop",
@@ -1094,6 +1097,31 @@
     "description": "The link may be outdated or mistyped. Head back to the homepage, or grab the latest build.",
     "back_home": "Back to home",
     "download": "Download Cherry Studio"
+  },
+  "videos": {
+    "count": "{{count}} episodes",
+    "desktop": "Desktop",
+    "enterprise": "Enterprise",
+    "episode": "Episode {{number}}",
+    "collection": "View series on Bilibili",
+    "play": "Watch on Bilibili in a new tab",
+    "titles": {
+      "BV1QmhP6yESY": "Install Cherry Studio V2 and configure models",
+      "BV1guhP6rEdj": "Get started with Agents",
+      "BV15FhP6mES4": "Set Agent permissions",
+      "BV19AhP61ECX": "Connect an Agent to a local knowledge base",
+      "BV1KEhP6vEVG": "Add illustrations with an Agent",
+      "BV1PWhP6wENh": "Combine OCR, Skills and MCP",
+      "BV1qGhG6rEbC": "Channels and scheduled tasks",
+      "BV162zsBvEtg": "Install and deploy Enterprise",
+      "BV1c2zsBiEto": "Import a license",
+      "BV1jWzhB1EdZ": "Configure models",
+      "BV1QCFhzWEEW": "Set up users",
+      "BV1oWzhByEtN": "Configure assistants",
+      "BV1truq6GE8h": "Set up a knowledge base",
+      "BV1jWzhB1EoT": "Configure MCP, mini apps, web search and OCR",
+      "BV1truq6GEh2": "Configure Agents"
+    }
   },
   "articles": {
     "title": "Explore",

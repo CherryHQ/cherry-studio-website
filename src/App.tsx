@@ -11,6 +11,7 @@ import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 import LegacySubscriptionRedirect from '@/pages/subscription/legacy-redirect'
 
 // Load each secondary route only when it is visited.
+const VideosPage = lazy(() => import('@/pages/resources/videos'))
 const ArticlesPage = lazy(() => import('@/pages/resources/articles'))
 const AiPptUseCasePage = lazy(() => import('@/pages/resources/use-cases/ai-ppt'))
 const CareersPage = lazy(() => import('@/pages/careers'))
@@ -63,6 +64,7 @@ function App() {
                   <Route path="/subscription/faq" element={<SubscriptionFaqPage />} />
                   <Route path="/theme" element={<ThemePage />} />
                   <Route path="/careers" element={<CareersPage />} />
+                  <Route path="/resources/videos" element={<VideosPage />} />
                   <Route path="/resources/articles" element={<ArticlesPage />} />
                   <Route path="/resources/articles/:slug" element={<ComparePage />} />
                   <Route path="/resources/use-cases/ai-ppt" element={<AiPptUseCasePage />} />

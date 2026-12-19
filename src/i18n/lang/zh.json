@@ -439,6 +439,7 @@
     }
   },
   "page_title": {
+    "videos": "视频教程 | Cherry Studio",
     "articles": "探索 | Cherry Studio",
     "use_case_ai_ppt": "AI 生成 PPT：一句话让智能体做好整套幻灯片 | Cherry Studio",
     "home": "Cherry Studio 官方网站 - 开源桌面 AI 工作台",
@@ -471,6 +472,7 @@
     "compare_remote_control_from_phone": "手机远程控制电脑 AI 智能体：Cherry Studio 设备互联跨网络连接教程 | Cherry Studio"
   },
   "page_description": {
+    "videos": "从安装客户端、配置模型到部署企业版，跟着视频一步步上手 Cherry Studio。",
     "articles": "探索 Cherry Studio 的产品对比、实用教程和使用场景，了解如何选择 AI 工具并用它们完成日常工作。",
     "use_case_ai_ppt": "用 Cherry Studio 的智能体生成 PPT：把资料放进文件夹，一句话说清需求，读完你的文件后做出可直接编辑的 .pptx，附四种风格的提示词模板。",
     "home": "Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。",
@@ -503,6 +505,7 @@
     "compare_remote_control_from_phone": "用手机远程控制电脑上的 AI 智能体：看进度、发任务、点审批。Cherry Studio v2.2.7 设备互联支持局域网 / VPN 直连、Cherry Relay（Cherry Plus 权益）和自建 Relay 三种连接方式。"
   },
   "nav": {
+    "videos": "视频教程",
     "articles": "探索",
     "download": "下载",
     "desktop": "桌面端",
@@ -1069,6 +1072,20 @@
     "description": "链接可能已失效或输入有误。请回到首页，或下载最新版本。",
     "back_home": "返回首页",
     "download": "下载 Cherry Studio"
+  },
+  "videos": {
+    "count": "共 {{count}} 集",
+    "desktop": "客户端使用",
+    "enterprise": "企业版部署",
+    "episode": "第 {{number}} 集",
+    "collection": "在哔哩哔哩查看合集",
+    "play": "在新标签页打开哔哩哔哩播放",
+    "titles": {
+      "BV1guhP6rEdj": "智能体入门",
+      "BV15FhP6mES4": "智能体权限设置",
+      "BV19AhP61ECX": "智能体与本地知识库联动",
+      "BV1KEhP6vEVG": "智能体自动配图"
+    }
   },
   "articles": {
     "title": "探索",

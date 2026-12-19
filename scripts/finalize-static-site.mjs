@@ -122,6 +122,7 @@ const compareRoutes = [...published]
     dropSoftwareApplication: true
   }))
 
+const videosIndex = { path: '/resources/videos/', key: 'videos', dropSoftwareApplication: true }
 const articlesIndex = { path: '/resources/articles/', key: 'articles', articlesIndex: true, dropSoftwareApplication: true }
 // 应用场景页：中英文都有，一起上线
 const useCaseRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, page]) => {
@@ -130,7 +131,7 @@ const useCaseRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, page]) => 
   return { ...page, markdown, dropSoftwareApplication: true }
 })
 
-ROUTES[target].push(articlesIndex, ...compareRoutes, ...useCaseRoutes)
+ROUTES[target].push(videosIndex, articlesIndex, ...compareRoutes, ...useCaseRoutes)
 
 const NOT_FOUND = { path: '/404', key: 'not_found', noindex: true }
 
@@ -158,6 +159,7 @@ const SITEMAP = {
 }
 
 SITEMAP[target].push(
+  { path: videosIndex.path, priority: '0.7' },
   {
     path: articlesIndex.path,
     priority: '0.7',

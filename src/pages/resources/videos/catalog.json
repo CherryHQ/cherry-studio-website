@@ -1,0 +1,104 @@
+[
+  {
+    "key": "desktop",
+    "url": "https://space.bilibili.com/3546657515898892/lists/7284697?type=season",
+    "videos": [
+      {
+        "bvid": "BV1QmhP6yESY",
+        "title": "第1集-Cherry Studio V2安装与模型配置",
+        "duration": 110,
+        "date": "2026-08-24"
+      },
+      {
+        "bvid": "BV1guhP6rEdj",
+        "title": "第2集-Agent入门",
+        "duration": 136,
+        "date": "2026-08-25"
+      },
+      {
+        "bvid": "BV15FhP6mES4",
+        "title": "第3集-Agent权限设置",
+        "duration": 146,
+        "date": "2026-08-26"
+      },
+      {
+        "bvid": "BV19AhP61ECX",
+        "title": "第4集-Agent和本地知识库的联动",
+        "duration": 152,
+        "date": "2026-08-27"
+      },
+      {
+        "bvid": "BV1KEhP6vEVG",
+        "title": "第5集-Agent自动配图",
+        "duration": 156,
+        "date": "2026-08-28"
+      },
+      {
+        "bvid": "BV1PWhP6wENh",
+        "title": "第6集-OCR、Skill与MCP的组合使用",
+        "duration": 155,
+        "date": "2026-08-29"
+      },
+      {
+        "bvid": "BV1qGhG6rEbC",
+        "title": "第7集-频道与定时任务",
+        "duration": 134,
+        "date": "2026-08-30"
+      }
+    ]
+  },
+  {
+    "key": "enterprise",
+    "url": "https://space.bilibili.com/3546657515898892/lists/7231304?type=season",
+    "videos": [
+      {
+        "bvid": "BV162zsBvEtg",
+        "title": "第一集-安装部署",
+        "duration": 184,
+        "date": "2026-01-22"
+      },
+      {
+        "bvid": "BV1c2zsBiEto",
+        "title": "第二集-license导入",
+        "duration": 95,
+        "date": "2026-01-22"
+      },
+      {
+        "bvid": "BV1jWzhB1EdZ",
+        "title": "第三集-配置模型",
+        "duration": 86,
+        "date": "2026-01-26"
+      },
+      {
+        "bvid": "BV1QCFhzWEEW",
+        "title": "第四集 用户配置",
+        "duration": 92,
+        "date": "2026-02-05"
+      },
+      {
+        "bvid": "BV1oWzhByEtN",
+        "title": "第五集-助手配置",
+        "duration": 131,
+        "date": "2026-01-26"
+      },
+      {
+        "bvid": "BV1truq6GE8h",
+        "title": "第六集-知识库",
+        "duration": 105,
+        "date": "2026-08-11"
+      },
+      {
+        "bvid": "BV1jWzhB1EoT",
+        "title": "第七集-MCP、小程序、联网搜索、OCR功能配置",
+        "duration": 119,
+        "date": "2026-01-26"
+      },
+      {
+        "bvid": "BV1truq6GEh2",
+        "title": "第八集-智能体设置",
+        "duration": 182,
+        "date": "2026-08-11"
+      }
+    ]
+  }
+]

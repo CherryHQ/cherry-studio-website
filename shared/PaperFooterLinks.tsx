@@ -93,6 +93,7 @@ export function PaperFooterLinks({
         { href: repo, label: 'GitHub' },
         { href: gitCode, label: 'GitCode' },
         { href: docs, label: zh.footer.cherry_studio.docs },
+        { href: '/resources/videos/', label: zh.nav.videos },
         { href: '/subscription/faq', label: zh.faq_page.link },
         { href: '/legal', label: zh.legal.index_title }
       ]
