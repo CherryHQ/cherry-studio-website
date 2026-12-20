@@ -45,14 +45,9 @@ function EnglishFooterLinks({
             </a>
           ))}
           {i === 1 && (
-            <>
-              <a className="hover:text-[var(--ink)]" href="/resources/videos/">
-                {en.nav.videos}
-              </a>
-              <a className="hover:text-[var(--ink)]" href="/legal">
-                {en.legal.index_title}
-              </a>
-            </>
+            <a className="hover:text-[var(--ink)]" href="/resources/videos/">
+              {en.nav.videos}
+            </a>
           )}
         </div>
       ))}
@@ -94,7 +89,6 @@ export function SiteFooter({
         <SiteFooterBar
           language={language}
           labels={{ terms: legal.documents.terms.title, privacy: legal.documents.client_privacy.title }}>
-          <a href="/legal">{legal.index_title}</a>
           <SiteLanguageSelector footer aria={agents_home.lang} language={language} onChange={onLanguageChange} />
         </SiteFooterBar>
       </div>

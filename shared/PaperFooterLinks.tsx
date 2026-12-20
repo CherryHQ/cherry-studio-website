@@ -94,8 +94,7 @@ export function PaperFooterLinks({
         { href: gitCode, label: 'GitCode' },
         { href: docs, label: zh.footer.cherry_studio.docs },
         { href: '/resources/videos/', label: zh.nav.videos },
-        { href: '/subscription/faq', label: zh.faq_page.link },
-        { href: '/legal', label: zh.legal.index_title }
+        { href: '/subscription/faq', label: zh.faq_page.link }
       ]
     },
     { heading: zh.paper_home.footer.friends, links: friendlyLinks }
