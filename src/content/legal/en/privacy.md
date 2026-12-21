@@ -1,6 +1,6 @@
-**Updated Date:** November 26, 2026
+**Updated Date:** December 21, 2026
 
-**Effective Date:** November 26, 2026
+**Effective Date:** December 21, 2026
 
 Welcome to Cherry Studio (hereinafter referred to as "this Software" or "we"). We place a high priority on protecting your privacy. This Privacy Policy explains how we handle and protect your personal information and data. Please read and understand this policy carefully before using this Software.
 
@@ -21,6 +21,7 @@ To continue improving the product experience, we collect the following informati
 
 1. Model usage: model service type, model name, and token usage.
 2. Errors and crashes: error logs, crash stack traces, and similar information generated while the Software is running, used to troubleshoot issues and improve stability. For native crashes, the diagnostic report may also include a crash dump.
+3. Feature usage: information about how you interact with the Software, used to evaluate and improve the product experience.
 
 This information does not include your conversation content, API keys, knowledge base content, or text you enter.
 
