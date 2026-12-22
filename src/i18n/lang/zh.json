@@ -1080,6 +1080,49 @@
     "episode": "第 {{count}} 集",
     "collection": "在哔哩哔哩查看合集",
     "play": "在新标签页打开哔哩哔哩播放",
+    "request": {
+      "title": "申请补充教程",
+      "minimize": "收起问卷",
+      "product": "相关产品",
+      "products": {
+        "desktop": "客户端",
+        "enterprise": "企业版",
+        "mobile": "移动版",
+        "other": "其他"
+      },
+      "topic": "你想看什么教程？",
+      "examples": {
+        "desktop": "例如，如何用 MCP 连接飞书多维表格",
+        "enterprise": "例如，如何给不同部门分配模型权限",
+        "mobile": "例如，如何同步手机和电脑上的对话",
+        "other": "例如，如何选择适合自己的模型"
+      },
+      "description": "补充说明",
+      "descriptionHint": "你想完成什么？在哪一步遇到了困难？",
+      "optional": "选填",
+      "email": "通知邮箱",
+      "emailHint": "仅用于在教程上线时发送观看链接。",
+      "privacy": "请勿填写 API 密钥等敏感信息",
+      "submit": "提交申请",
+      "verifying": "安全验证中…",
+      "sending": "提交中…",
+      "success": {
+        "title": "已收到你的教程申请",
+        "thanks": "谢谢你告诉我们想学什么！",
+        "withEmail": "若教程上线，我们会发邮件通知你。",
+        "dismiss": "关闭提示",
+        "continue": "继续浏览"
+      },
+      "errors": {
+        "product": "请选择相关产品。",
+        "topic": "请填写 1 到 {{count}} 字的单行教程主题。",
+        "description": "补充说明最多 {{count}} 字，请检查长度和格式。",
+        "email": "请填写有效的邮箱地址，或留空。",
+        "captcha": "安全验证未通过，请重试。",
+        "rateLimited": "提交太频繁，请稍后再试。",
+        "failed": "暂时无法确认提交结果，填写内容已保留，请稍后重试。"
+      }
+    },
     "titles": {
       "BV1QmhP6yESY": "Cherry Studio V2安装与模型配置",
       "BV1guhP6rEdj": "智能体入门",

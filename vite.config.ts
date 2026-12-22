@@ -14,6 +14,10 @@ const chinaModels = summarizeChinaModels(modelIndex)
 if (!chinaModels) throw new Error('Missing domestic models in the local model index')
 
 const publicAPIProxy = {
+  '^/api/captcha/challenge(?:[?]|$)': {
+    target: process.env.OPS_API_TARGET || 'http://localhost:3388',
+    changeOrigin: false
+  },
   '/api/configs': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
   '/api/website/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
   '/api/events/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false }
