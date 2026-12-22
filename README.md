@@ -75,6 +75,28 @@ Sync downloads Bilibili covers only for missing files, preserving custom artwork
 save an 800 × 450 WebP as `public/images/videos/<BVID>.webp`.
 The website build uses these local files without contacting Bilibili.
 
+### Tutorial requests
+
+Use `submitTutorialRequest` from `src/pages/resources/videos/tutorialRequest.ts`. It posts JSON to
+`/api/website/tutorial-requests` on the current origin. Deploy the Ops handler before enabling the form.
+
+```json
+{
+  "product": "desktop",
+  "topic": "How do I use a local knowledge base?",
+  "details": "I have already imported a PDF.",
+  "email": "reader@example.org"
+}
+```
+
+Only `topic` is required (1–120 characters after trimming). Product defaults to `desktop` and also accepts
+`enterprise`, `mobile` and `other`. Details allow up to 500 characters. A blank email opts out of notifications.
+Keep all fields in the request body. Both production proxies limit bodies to 64 KiB.
+
+Clear the draft only on `saved` (HTTP 200 with `{"ok":true}`). Show field errors for `invalid_product`,
+`invalid_topic`, `invalid_details` and `invalid_email`. Preserve the draft for retry on `rate_limited` or `failed`.
+The endpoint returns no records or tracking IDs. Submission does not send an email or trigger a video sync.
+
 ## Browser caching
 
 Cloudflare Pages uses `public/_headers` (copied into `dist/_headers`); the container uses `nginx.conf`. HTML, documentation RSC payloads, search indexes, and fixed-name files must revalidate on every request. Only fingerprinted files in `/assets/`, `/docs/_next/static/`, and `/docs/content-assets/` receive a one-year immutable cache. Keep fixed-name public resources outside those directories. The build fingerprints the blocking theme initializer as well.
