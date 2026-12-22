@@ -1,6 +1,7 @@
+import type { AltchaWidgetElement } from 'altcha'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Check, LockKeyhole, MessageSquareHeart, Minus, Sparkle, X } from 'lucide-react'
-import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { createElement, type FormEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/lib/utils'
@@ -69,7 +70,10 @@ export function TutorialRequestWidget() {
   const expanded = panel !== 'closed'
   const confirmed = panel === 'sent' || panel === 'sentWithEmail'
   const [draft, setDraft] = useState(emptyDraft)
-  const [sending, setSending] = useState(false)
+  const [phase, setPhase] = useState<'submit' | 'verifying' | 'sending'>('submit')
+  const sending = phase !== 'submit'
+  const submitting = useRef(false)
+  const captcha = useRef<AltchaWidgetElement>(null)
   const [error, setError] = useState<RequestError>()
   const launcher = useRef<HTMLButtonElement>(null)
   const form = useRef<HTMLFormElement>(null)
@@ -126,24 +130,43 @@ export function TutorialRequestWidget() {
     }
   }, [expanded, confirmed])
 
+  const formError = error === 'failed' || error === 'rateLimited' || error === 'captcha'
+
   function update(change: Partial<TutorialRequest>) {
     setDraft((previous) => ({ ...previous, ...change }))
-    if (error && (error in change || error === 'failed' || error === 'rateLimited')) setError(undefined)
+    if (error && (error in change || formError)) setError(undefined)
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (sending) return
-    setSending(true)
+    if (submitting.current) return
+    submitting.current = true
+    setPhase('verifying')
     setError(undefined)
-    const result = await submitTutorialRequest(draft)
-    setSending(false)
-    if (result === 'saved') {
-      setDraft(emptyDraft)
-      const success = draft.email.trim() ? 'sentWithEmail' : 'sent'
-      setPanel((current) => (current === 'form' ? success : current))
-    } else {
-      setError(result)
+    const widget = captcha.current
+    try {
+      const result = await submitTutorialRequest(
+        draft,
+        async (challenge) => {
+          await import('altcha')
+          if (!widget?.isConnected) return
+          await widget.configure({ challenge })
+          const result = await widget.verify()
+          return widget.isConnected ? result?.payload : undefined
+        },
+        () => setPhase('sending')
+      )
+      if (result === 'saved') {
+        setDraft(emptyDraft)
+        const success = draft.email.trim() ? 'sentWithEmail' : 'sent'
+        setPanel((current) => (current === 'form' ? success : current))
+      } else {
+        setError(result)
+      }
+    } finally {
+      submitting.current = false
+      setPhase('submit')
+      widget?.reset?.()
     }
   }
 
@@ -174,6 +197,7 @@ export function TutorialRequestWidget() {
         'ph-no-capture fixed z-40 [--gap:12px] sm:[--gap:clamp(20px,2.15vw,36px)]',
         'right-[max(var(--gap),env(safe-area-inset-right))] bottom-[calc(max(var(--gap),env(safe-area-inset-bottom))+var(--keyboard,0px))]'
       )}>
+      {createElement('altcha-widget', { ref: captcha, hidden: true, display: 'invisible', auto: 'off', workers: 4 })}
       <motion.div
         key={confirmed ? 'confirmation' : 'request'}
         layout={!confirmed && !reducedMotion}
@@ -345,7 +369,7 @@ export function TutorialRequestWidget() {
               </div>
             </div>
             <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--edge)] px-[var(--pad)] py-3 sm:py-3.5">
-              {error === 'failed' || error === 'rateLimited' ? (
+              {formError ? (
                 message
               ) : (
                 <span className="flex items-center gap-1.5 text-xs text-[var(--sub)]">
@@ -357,7 +381,7 @@ export function TutorialRequestWidget() {
                 type="submit"
                 disabled={sending}
                 className="inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full bg-[var(--ink)] px-4 text-sm font-medium text-[var(--paper)] transition-opacity hover:opacity-85 disabled:cursor-wait disabled:opacity-60 sm:px-5">
-                {t(sending ? 'sending' : 'submit')}
+                {t(phase)}
               </button>
             </div>
           </form>

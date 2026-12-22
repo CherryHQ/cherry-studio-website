@@ -77,11 +77,14 @@ The website build uses these local files without contacting Bilibili.
 
 ### Tutorial requests
 
-The videos page submits JSON to the same-origin `POST /api/website/tutorial-requests` endpoint.
-Nginx and the Cloudflare Worker allow only this exact path and limit the body to 16 KiB.
+After validating the fields, the videos page fetches a fresh, uncached `GET /api/captcha/challenge`
+and solves it with the invisible ALTCHA widget. It includes the resulting `altcha` payload in the
+JSON sent to `POST /api/website/tutorial-requests` (16 KiB limit). Both paths are same-origin.
+Deploy the matching Ops handler first. It must verify each proof before saving and exclude it
+from the deduplication key. Only Ops holds the verification token. Retries require a new challenge.
 For local testing, point `OPS_API_TARGET` at a local Ops service (default `http://localhost:3388`).
 
-Only `topic` is required (one line, 1–120 Unicode code points). The form sends `product`
+Only `topic` is required from the visitor (one line, 1–120 Unicode code points). The form sends `product`
 (`desktop`, `enterprise`, `mobile` or `other`), optional `description` (up to 500 code points)
 and an optional `email` (up to 254 bytes). The draft stays in memory when minimized.
 Only HTTP 200 with `{"ok":true}` clears it. On failure, keep the draft for retry and use

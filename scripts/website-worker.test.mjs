@@ -69,7 +69,7 @@ test('tutorial submissions use the exact POST route and the 16 KiB Ops limit', a
     'Content-Type': 'application/json', Origin: 'https://cherryai.com',
     Cookie: 'private', Authorization: 'private', 'CF-Connecting-IP': '192.0.2.10'
   }
-  const body = JSON.stringify({ topic: '知识库', description: '使用 PDF' })
+  const body = JSON.stringify({ topic: '知识库', description: '使用 PDF', altcha: 'proof' })
   let calls = 0
   globalThis.fetch = async (target, init) => {
     calls++
@@ -93,11 +93,81 @@ test('tutorial submissions use the exact POST route and the 16 KiB Ops limit', a
   assert.equal(calls, 1)
 })
 
+
+test('only the exact challenge GET is forwarded without credentials or caching', async () => {
+  const url = 'https://cherryai.com/api/captcha/challenge'
+  let calls = 0
+  globalThis.fetch = async (target, init) => {
+    calls++
+    assert.equal(target, 'https://ops.cherry-ai.com/api/captcha/challenge')
+    assert.equal(init.method, 'GET')
+    assert.equal(init.cache, 'no-store')
+    assert.equal(init.headers.has('Cookie'), false)
+    assert.equal(init.headers.has('Authorization'), false)
+    return new Response(null, { status: 429, headers: { 'Retry-After': '60' } })
+  }
+  const response = await worker.fetch(new Request(url, { headers: { Authorization: 'private', Cookie: 'private' } }), {})
+  assert.equal(response.status, 429)
+  assert.equal(response.headers.get('Retry-After'), '60')
+  assert.equal(response.headers.get('Cache-Control'), 'no-store')
+  for (const method of ['HEAD', 'POST']) {
+    assert.equal((await worker.fetch(new Request(url, { method }), {})).status, 405)
+  }
+  assert.equal((await worker.fetch(new Request(url + '/other'), {})).status, 404)
+  assert.equal((await worker.fetch(new Request('https://cherryai.com/api/captcha/verify'), {})).status, 404)
+  assert.equal(calls, 1)
+})
+
+const challenge = { parameters: { nonce: 'test' }, signature: 'signature' }
+function mockTutorialPost(post) {
+  globalThis.fetch = (url, init) => url === '/api/captcha/challenge' ? Response.json(challenge) : post(url, init)
+}
+
+test('tutorial validation precedes solving, failures block POST and retries obtain fresh challenges', async () => {
+  const { submitTutorialRequest } = await import('../src/pages/resources/videos/tutorialRequest.ts')
+  const draft = { product: 'desktop', topic: 'example', description: '', email: '' }
+  let calls = 0
+  let sending = 0
+  let posts = 0
+  const submit = solve => submitTutorialRequest(draft, solve, () => sending++)
+  globalThis.fetch = async (url, init) => {
+    if (url === '/api/captcha/challenge') {
+      calls++
+      assert.equal(init.cache, 'no-store')
+      assert.equal(init.credentials, 'omit')
+      if (calls === 1) return new Response(null, { status: 429 })
+      if (calls === 2) return new Response(null, { status: 503 })
+      return Response.json({ ...challenge, parameters: { nonce: String(calls) } })
+    }
+    posts++
+    assert.equal(sending, posts)
+    assert.equal(JSON.parse(init.body).altcha, String(calls))
+    if (posts === 1) return Response.json({ error: { code: 'captcha_invalid' } }, { status: 400 })
+    if (posts === 2) return Response.json({ error: { code: 'captcha_unavailable' } }, { status: 503 })
+    return Response.json({ ok: true })
+  }
+  const solve = async challenge => challenge.parameters.nonce
+  assert.equal(await submitTutorialRequest({ ...draft, topic: '' }, solve, () => sending++), 'topic')
+  assert.equal(calls, 0)
+  assert.equal(await submit(solve), 'rateLimited')
+  assert.equal(await submit(solve), 'captcha')
+  assert.equal(await submit(async () => { throw new Error('worker failed') }), 'captcha')
+  assert.equal(await submit(async () => ' '), 'captcha')
+  assert.equal(posts, 0)
+  assert.equal(sending, 0)
+  assert.equal(await submit(solve), 'captcha')
+  assert.equal(await submit(solve), 'captcha')
+  assert.equal(await submit(solve), 'saved')
+  assert.equal(calls, 7)
+  assert.equal(posts, 3)
+})
+
 test('tutorial requests send the Ops fields and count Unicode code points rather than UTF-16 units', async () => {
   const { submitTutorialRequest } = await import('../src/pages/resources/videos/tutorialRequest.ts')
+  const submit = draft => submitTutorialRequest(draft, async () => 'proof', () => {})
   const draft = { product: 'mobile', topic: ' 🍒 ', description: ' one\r\ntwo ', email: ' viewer@example.org ' }
   const submissions = []
-  globalThis.fetch = async (url, init) => {
+  mockTutorialPost(async (url, init) => {
     assert.equal(url, '/api/website/tutorial-requests')
     assert.equal(init.method, 'POST')
     assert.equal(init.credentials, 'omit')
@@ -105,38 +175,39 @@ test('tutorial requests send the Ops fields and count Unicode code points rather
     assert.equal(init.headers['Content-Type'], 'application/json')
     submissions.push(JSON.parse(init.body))
     return Response.json({ ok: true })
-  }
-  assert.equal(await submitTutorialRequest(draft), 'saved')
-  assert.deepEqual(submissions[0], { product: 'mobile', topic: '🍒', description: 'one\ntwo', email: 'viewer@example.org' })
+  })
+  assert.equal(await submit(draft), 'saved')
+  assert.deepEqual(submissions[0], { product: 'mobile', topic: '🍒', description: 'one\ntwo', email: 'viewer@example.org', altcha: 'proof' })
   const max = { product: 'desktop', topic: '🍒'.repeat(120), description: '🍒'.repeat(500), email: '' }
-  assert.equal(await submitTutorialRequest(max), 'saved')
-  assert.deepEqual(submissions[1], max)
+  assert.equal(await submit(max), 'saved')
+  assert.deepEqual(submissions[1], { ...max, altcha: 'proof' })
   for (const [field, value] of [
     ['topic', '   '], ['topic', 'one\ntwo'], ['topic', max.topic + 'x'],
     ['description', max.description + 'x'], ['email', 'bad'], ['email', '字'.repeat(82) + '@example.org']
   ]) {
-    assert.equal(await submitTutorialRequest({ ...draft, [field]: value }), field)
+    assert.equal(await submit({ ...draft, [field]: value }), field)
   }
   assert.equal(submissions.length, 2)
 })
 
 test('tutorial drafts are saved only on an explicit acknowledgment and errors use known fields', async () => {
   const { submitTutorialRequest } = await import('../src/pages/resources/videos/tutorialRequest.ts')
+  const submit = draft => submitTutorialRequest(draft, async () => 'proof', () => {})
   const draft = { product: 'enterprise', topic: '部署', description: '', email: '' }
   for (const field of ['topic', 'product', 'description', 'email', 'unknown']) {
     const error = { code: 'invalid_request', details: { field } }
-    globalThis.fetch = async () => Response.json({ error }, { status: 400 })
-    assert.equal(await submitTutorialRequest(draft), field === 'unknown' ? 'failed' : field)
+    mockTutorialPost(async () => Response.json({ error }, { status: 400 }))
+    assert.equal(await submit(draft), field === 'unknown' ? 'failed' : field)
   }
-  globalThis.fetch = async () => new Response(null, { status: 429 })
-  assert.equal(await submitTutorialRequest(draft), 'rateLimited')
+  mockTutorialPost(async () => new Response(null, { status: 429 }))
+  assert.equal(await submit(draft), 'rateLimited')
   for (const response of [
     new Response('<html>'), Response.json({}), Response.json({ ok: 'true' }),
     Response.json({ ok: true }, { status: 201 }), Response.json({ ok: true }, { status: 503 })
   ]) {
-    globalThis.fetch = async () => response
-    assert.equal(await submitTutorialRequest(draft), 'failed')
+    mockTutorialPost(async () => response)
+    assert.equal(await submit(draft), 'failed')
   }
-  globalThis.fetch = async () => { throw new Error('offline') }
-  assert.equal(await submitTutorialRequest(draft), 'failed')
+  mockTutorialPost(async () => { throw new Error('offline') })
+  assert.equal(await submit(draft), 'failed')
 })

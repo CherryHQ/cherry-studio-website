@@ -1,7 +1,9 @@
 // The international deployment uses Workers Static Assets instead of Nginx.
 // Keep the public API allowlist identical to nginx.conf; never proxy admin routes.
 const tutorialRequests = '/api/website/tutorial-requests'
+const challenge = '/api/captcha/challenge'
 const routes = new Map([
+  [challenge, ['GET']],
   ['/api/configs', ['GET', 'HEAD']],
   ['/api/website/themes', ['GET', 'HEAD']],
   ['/api/website/theme-submissions', ['POST']],
@@ -61,6 +63,7 @@ export default {
     }
     try {
       const response = await fetch(`https://ops.cherry-ai.com${url.pathname}${url.search}`, {
+        ...(url.pathname === challenge ? { cache: 'no-store' } : {}),
         method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(request.method === 'POST' ? 120_000 : 15_000)
       })
       const result = new Headers()

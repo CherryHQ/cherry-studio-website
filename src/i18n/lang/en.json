@@ -1129,6 +1129,7 @@
       "emailHint": "Only used to send the link after publication.",
       "privacy": "Keep API keys private.",
       "submit": "Submit request",
+      "verifying": "Verifying…",
       "sending": "Submitting…",
       "success": {
         "title": "We got your request",
@@ -1142,6 +1143,7 @@
         "topic": "Enter a one-line topic of 1 to {{count}} characters.",
         "description": "Check the format and keep details within {{count}} characters.",
         "email": "Enter a valid email address or leave it blank.",
+        "captcha": "Verification failed. Please try again.",
         "rateLimited": "Too many requests. Please try again later.",
         "failed": "We could not confirm your submission. Your draft is still here. Please try again later."
       }
