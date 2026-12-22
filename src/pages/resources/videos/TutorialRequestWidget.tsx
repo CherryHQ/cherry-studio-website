@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
-import { LockKeyhole, Minus } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Check, LockKeyhole, MessageSquareHeart, Minus, Sparkle, X } from 'lucide-react'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -14,6 +14,7 @@ import {
 } from './tutorialRequest'
 
 const emptyDraft: TutorialRequest = { product: 'desktop', topic: '', description: '', email: '' }
+type Panel = 'closed' | 'form' | 'sent' | 'sentWithEmail'
 const label = 'block text-sm leading-6 font-medium'
 const note = 'text-[13px] font-normal leading-5 text-[var(--sub)]'
 const input = cn(
@@ -38,30 +39,69 @@ function RequestIcon() {
   )
 }
 
+function SuccessIcon() {
+  const reducedMotion = useReducedMotion()
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={reducedMotion ? false : { scale: 0.65, rotate: -12 }}
+      animate={{ scale: 1, rotate: 0 }}
+      transition={{ type: 'spring', stiffness: 270, damping: 14 }}
+      className="relative mx-auto grid size-16 place-items-center rounded-full bg-[#fff0ef] text-[#dc4555] dark:bg-[#46252a] dark:text-[#ff8793]">
+      <MessageSquareHeart
+        size={34}
+        strokeWidth={1.9}
+        className="fill-white dark:fill-[#46252a] [&>path:last-child]:fill-current"
+      />
+      <span className="absolute right-0 -bottom-0.5 grid size-6 place-items-center rounded-full border-[2.5px] border-[var(--surface)] bg-[#198660] text-white">
+        <Check size={13} strokeWidth={3.1} />
+      </span>
+      <Sparkle strokeWidth={1.8} className="absolute top-1 -right-3.5 size-3.5 fill-[#ffcc56] text-[#d79819]" />
+      <Sparkle strokeWidth={1.8} className="absolute bottom-3 -left-4 size-3 fill-[#ffacb1] text-[#e96272]" />
+    </motion.div>
+  )
+}
+
 export function TutorialRequestWidget() {
   const { t } = useTranslation('translation', { keyPrefix: 'videos.request' })
-  const [open, setOpen] = useState(false)
+  const reducedMotion = useReducedMotion()
+  const [panel, setPanel] = useState<Panel>('closed')
+  const expanded = panel !== 'closed'
+  const confirmed = panel === 'sent' || panel === 'sentWithEmail'
   const [draft, setDraft] = useState(emptyDraft)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<RequestError>()
   const launcher = useRef<HTMLButtonElement>(null)
   const form = useRef<HTMLFormElement>(null)
   const dock = useRef<HTMLDivElement>(null)
-  const wasOpen = useRef(false)
+  const done = useRef<HTMLButtonElement>(null)
+  const restoreFocus = useRef(false)
 
   useEffect(() => {
-    if (!open) {
-      if (wasOpen.current) launcher.current?.focus({ preventScroll: true })
+    if (!confirmed) return
+    function dismissOutside(event: MouseEvent) {
+      if (!dock.current || event.composedPath().includes(dock.current)) return
+      // Leave focus on the link or control the visitor clicked.
+      restoreFocus.current = false
+      setPanel('closed')
+    }
+    document.addEventListener('click', dismissOutside, true)
+    return () => document.removeEventListener('click', dismissOutside, true)
+  }, [confirmed])
+
+  useEffect(() => {
+    if (!expanded) {
+      if (restoreFocus.current) launcher.current?.focus({ preventScroll: true })
       return
     }
-    wasOpen.current = true
+    restoreFocus.current = true
     const desktop = window.matchMedia('(pointer: fine) and (min-width: 700px)').matches
     const target = desktop ? form.current?.querySelector<HTMLInputElement>('input[name="topic"]') : null
-    const focusTarget = target ?? form.current
+    const focusTarget = confirmed ? done.current : (target ?? form.current)
     focusTarget?.focus({ preventScroll: true })
 
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing) setOpen(false)
+      if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing) setPanel('closed')
     }
 
     // Keep the controls above a mobile keyboard without locking the video list.
@@ -84,7 +124,7 @@ export function TutorialRequestWidget() {
       container?.style.removeProperty('--keyboard')
       container?.style.removeProperty('--available')
     }
-  }, [open])
+  }, [expanded, confirmed])
 
   function update(change: Partial<TutorialRequest>) {
     setDraft((previous) => ({ ...previous, ...change }))
@@ -100,18 +140,19 @@ export function TutorialRequestWidget() {
     setSending(false)
     if (result === 'saved') {
       setDraft(emptyDraft)
-      setOpen(false)
+      const success = draft.email.trim() ? 'sentWithEmail' : 'sent'
+      setPanel((current) => (current === 'form' ? success : current))
     } else {
       setError(result)
     }
   }
 
   useEffect(() => {
-    if (!open || !error) return
+    if (panel !== 'form' || !error) return
     const field = form.current?.querySelector<HTMLElement>('[aria-invalid=true]')
     field?.focus({ preventScroll: true })
     field?.scrollIntoView({ block: 'nearest' })
-  }, [open, error])
+  }, [panel, error])
 
   const optional = <span className={cn(note, 'ml-2')}>{t('optional')}</span>
   const message = error && (
@@ -134,23 +175,51 @@ export function TutorialRequestWidget() {
         'right-[max(var(--gap),env(safe-area-inset-right))] bottom-[calc(max(var(--gap),env(safe-area-inset-bottom))+var(--keyboard,0px))]'
       )}>
       <motion.div
-        layout
-        layoutDependency={open}
-        role={open ? 'dialog' : undefined}
-        aria-labelledby={open ? 'tutorial-title' : undefined}
-        transition={{ layout: { duration: 0.26, ease: [0.2, 0.78, 0.18, 1] } }}
+        key={confirmed ? 'confirmation' : 'request'}
+        layout={!confirmed && !reducedMotion}
+        layoutDependency={expanded}
+        initial={confirmed && !reducedMotion ? { opacity: 0, scale: 0.96, y: 4 } : false}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        role={expanded ? 'dialog' : undefined}
+        aria-labelledby={expanded ? 'tutorial-title' : undefined}
+        aria-describedby={confirmed ? 'tutorial-confirmation' : undefined}
+        transition={{ duration: 0.24, ease: [0.2, 0.78, 0.18, 1] }}
         className={cn(
           'border border-[var(--ink)]/10 bg-[var(--surface)] text-[var(--ink)] dark:shadow-black/40',
-          open
+          expanded
             ? 'rounded-[23px] shadow-[0_18px_52px_-10px_#0e162531,0_3px_10px_#15182b0c]'
             : 'rounded-full shadow-[0_10px_32px_-7px_#161c3026,0_2px_7px_#1719280e]'
         )}>
-        {!open ? (
+        {confirmed ? (
+          <div className="relative w-[min(334px,calc(100vw-2*var(--gap)-2px))] max-h-[calc(var(--available,100dvh)-2*var(--gap)-2px)] overflow-y-auto px-4 pt-7 pb-5 text-center sm:px-6">
+            <button
+              type="button"
+              aria-label={t('success.dismiss')}
+              onClick={() => setPanel('closed')}
+              className="absolute top-2 right-2 grid size-10 cursor-pointer place-items-center rounded-full text-[var(--sub)] hover:bg-[var(--tint)] hover:text-[var(--ink)]">
+              <X size={17} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            <SuccessIcon />
+            <h2 id="tutorial-title" className="mt-4 text-xl leading-7 font-semibold tracking-tight">
+              {t('success.title')}
+            </h2>
+            <p id="tutorial-confirmation" className="mt-1.5 text-sm leading-[22px] text-pretty text-[var(--sub)]">
+              {t(panel === 'sentWithEmail' ? 'success.withEmail' : 'success.thanks')}
+            </p>
+            <button
+              ref={done}
+              type="button"
+              onClick={() => setPanel('closed')}
+              className="mt-[22px] min-h-11 cursor-pointer rounded-full bg-[var(--ink)] px-6 text-sm font-medium text-[var(--paper)] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2">
+              {t('success.continue')}
+            </button>
+          </div>
+        ) : !expanded ? (
           <button
             ref={launcher}
             type="button"
             aria-haspopup="dialog"
-            onClick={() => setOpen(true)}
+            onClick={() => setPanel('form')}
             className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full pr-4 pl-3.5 text-sm font-medium whitespace-nowrap sm:h-[50px] sm:gap-2.5 sm:pr-5 sm:pl-4 sm:text-[15px] motion-safe:[&>svg]:transition-transform motion-safe:hover:[&>svg]:-rotate-6">
             <RequestIcon />
             {t('title')}
@@ -175,7 +244,7 @@ export function TutorialRequestWidget() {
               <button
                 type="button"
                 aria-label={t('minimize')}
-                onClick={() => setOpen(false)}
+                onClick={() => setPanel('closed')}
                 className="-mr-2.5 ml-auto grid size-10 cursor-pointer place-items-center rounded-full text-[var(--sub)] hover:bg-[var(--tint)]">
                 <Minus size={20} aria-hidden="true" />
               </button>

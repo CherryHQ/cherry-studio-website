@@ -1130,6 +1130,13 @@
       "privacy": "Keep API keys private.",
       "submit": "Submit request",
       "sending": "Submitting…",
+      "success": {
+        "title": "We got your request",
+        "thanks": "Thanks for sharing what you’d like to learn!",
+        "withEmail": "If we publish the tutorial, we’ll email you a link.",
+        "dismiss": "Dismiss confirmation",
+        "continue": "Back to videos"
+      },
       "errors": {
         "product": "Choose a product.",
         "topic": "Enter a one-line topic of 1 to {{count}} characters.",
