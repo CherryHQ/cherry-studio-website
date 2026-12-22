@@ -1327,7 +1327,7 @@
     },
     "enterprise_editions": {
       "team": "Cherry Studio SaaS Team",
-      "enterprise": "Cherry Studio SaaS Express",
+      "enterprise": "Cherry Studio Enterprise",
       "flagship": "Cherry Studio SaaS Flagship"
     },
     "version_date": "Version date",
@@ -1339,11 +1339,11 @@
         "description": "Terms for registering for and using a Cherry Studio account and related services."
       },
       "client_privacy": {
-        "title": "Cherry Studio Privacy Policy",
+        "title": "Cherry Studio Privacy Policy (Client Edition)",
         "description": "How the Cherry Studio app handles your personal information."
       },
       "account_privacy": {
-        "title": "Cherry Studio Privacy Policy",
+        "title": "Cherry Studio Privacy Policy (Account System Edition)",
         "description": "How we handle personal information when you register for an account or use related services."
       },
       "subscription": {
@@ -1363,16 +1363,16 @@
         "description": "Agreement template for Cherry Studio SaaS Flagship."
       },
       "saas_express": {
-        "title": "Cherry Studio SaaS Express Technical Service Agreement",
-        "description": "Agreement template for Cherry Studio SaaS Express."
+        "title": "Cherry Studio Enterprise Technical Service Agreement",
+        "description": "Agreement template for Cherry Studio Enterprise."
       },
       "saas_flagship_compliance": {
         "title": "Cherry Studio SaaS Flagship Compliance Commitment",
         "description": "Compliance commitment for Cherry Studio SaaS Flagship."
       },
       "saas_express_compliance": {
-        "title": "Cherry Studio SaaS Express Compliance Commitment",
-        "description": "Compliance commitment for Cherry Studio SaaS Express."
+        "title": "Cherry Studio Enterprise Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio Enterprise."
       }
     }
   }
