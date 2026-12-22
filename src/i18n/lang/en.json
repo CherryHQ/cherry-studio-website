@@ -1105,6 +1105,40 @@
     "episode": "Episode {{count}}",
     "collection": "View series on Bilibili",
     "play": "Watch on Bilibili in a new tab",
+    "request": {
+      "title": "Request a tutorial",
+      "minimize": "Minimize form",
+      "product": "Product",
+      "products": {
+        "desktop": "Desktop",
+        "enterprise": "Enterprise",
+        "mobile": "Mobile",
+        "other": "Other"
+      },
+      "topic": "What would you like to learn?",
+      "examples": {
+        "desktop": "Connect MCP to Feishu",
+        "enterprise": "Set model permissions by department",
+        "mobile": "Sync chats across devices",
+        "other": "Choose a model for a specific task"
+      },
+      "description": "Details",
+      "descriptionHint": "What are you trying to do? Where did you get stuck?",
+      "optional": "Optional",
+      "email": "Notification email",
+      "emailHint": "Only used to send the link after publication.",
+      "privacy": "Keep API keys private.",
+      "submit": "Submit request",
+      "sending": "Submitting…",
+      "errors": {
+        "product": "Choose a product.",
+        "topic": "Enter a one-line topic of 1 to {{count}} characters.",
+        "description": "Check the format and keep details within {{count}} characters.",
+        "email": "Enter a valid email address or leave it blank.",
+        "rateLimited": "Too many requests. Please try again later.",
+        "failed": "We could not confirm your submission. Your draft is still here. Please try again later."
+      }
+    },
     "titles": {
       "BV1QmhP6yESY": "Install Cherry Studio V2 and configure models",
       "BV1guhP6rEdj": "Get started with Agents",

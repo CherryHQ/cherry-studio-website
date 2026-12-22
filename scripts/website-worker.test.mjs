@@ -61,3 +61,82 @@ test('printed 12.27 event links redirect while the event pages fall through to s
   const page = await worker.fetch(new Request('https://cherryai.com.cn/events/2026-12-27-shanghai/join'), { ASSETS: assets })
   assert.equal(await page.text(), '/events/2026-12-27-shanghai/join')
 })
+
+test('tutorial submissions use the exact POST route and the 16 KiB Ops limit', async () => {
+  const path = '/api/website/tutorial-requests'
+  const url = 'https://cherryai.com' + path
+  const headers = {
+    'Content-Type': 'application/json', Origin: 'https://cherryai.com',
+    Cookie: 'private', Authorization: 'private', 'CF-Connecting-IP': '192.0.2.10'
+  }
+  const body = JSON.stringify({ topic: '知识库', description: '使用 PDF' })
+  let calls = 0
+  globalThis.fetch = async (target, init) => {
+    calls++
+    assert.equal(target, 'https://ops.cherry-ai.com' + path)
+    assert.equal(init.method, 'POST')
+    assert.equal(init.headers.get('Content-Type'), 'application/json')
+    assert.equal(init.headers.get('X-Forwarded-For'), '192.0.2.10')
+    assert.equal(init.headers.get('Origin'), headers.Origin)
+    assert.equal(init.headers.has('Cookie'), false)
+    assert.equal(init.headers.has('Authorization'), false)
+    assert.equal(new TextDecoder().decode(init.body).trim(), body)
+    return Response.json({ ok: true })
+  }
+  const send = data => worker.fetch(new Request(url, { method: 'POST', headers, body: data }), {})
+  const response = await send(body + ' '.repeat(16384 - Buffer.byteLength(body)))
+  assert.deepEqual(await response.json(), { ok: true })
+  assert.equal(response.headers.get('Cache-Control'), 'no-store')
+  assert.equal((await worker.fetch(new Request(url), {})).status, 405)
+  assert.equal((await worker.fetch(new Request(url + '/123'), {})).status, 404)
+  assert.equal((await send(new Uint8Array(16385))).status, 413)
+  assert.equal(calls, 1)
+})
+
+test('tutorial requests send the Ops fields and count Unicode code points rather than UTF-16 units', async () => {
+  const { submitTutorialRequest } = await import('../src/pages/resources/videos/tutorialRequest.ts')
+  const draft = { product: 'mobile', topic: ' 🍒 ', description: ' one\r\ntwo ', email: ' viewer@example.org ' }
+  const submissions = []
+  globalThis.fetch = async (url, init) => {
+    assert.equal(url, '/api/website/tutorial-requests')
+    assert.equal(init.method, 'POST')
+    assert.equal(init.credentials, 'omit')
+    assert.equal(init.redirect, 'error')
+    assert.equal(init.headers['Content-Type'], 'application/json')
+    submissions.push(JSON.parse(init.body))
+    return Response.json({ ok: true })
+  }
+  assert.equal(await submitTutorialRequest(draft), 'saved')
+  assert.deepEqual(submissions[0], { product: 'mobile', topic: '🍒', description: 'one\ntwo', email: 'viewer@example.org' })
+  const max = { product: 'desktop', topic: '🍒'.repeat(120), description: '🍒'.repeat(500), email: '' }
+  assert.equal(await submitTutorialRequest(max), 'saved')
+  assert.deepEqual(submissions[1], max)
+  for (const [field, value] of [
+    ['topic', '   '], ['topic', 'one\ntwo'], ['topic', max.topic + 'x'],
+    ['description', max.description + 'x'], ['email', 'bad'], ['email', '字'.repeat(82) + '@example.org']
+  ]) {
+    assert.equal(await submitTutorialRequest({ ...draft, [field]: value }), field)
+  }
+  assert.equal(submissions.length, 2)
+})
+
+test('tutorial drafts are saved only on an explicit acknowledgment and errors use known fields', async () => {
+  const { submitTutorialRequest } = await import('../src/pages/resources/videos/tutorialRequest.ts')
+  const draft = { product: 'enterprise', topic: '部署', description: '', email: '' }
+  for (const field of ['topic', 'product', 'description', 'email', 'unknown']) {
+    const error = { code: 'invalid_request', details: { field } }
+    globalThis.fetch = async () => Response.json({ error }, { status: 400 })
+    assert.equal(await submitTutorialRequest(draft), field === 'unknown' ? 'failed' : field)
+  }
+  globalThis.fetch = async () => new Response(null, { status: 429 })
+  assert.equal(await submitTutorialRequest(draft), 'rateLimited')
+  for (const response of [
+    new Response('<html>'), Response.json({}), Response.json({ ok: 'true' }),
+    Response.json({ ok: true }, { status: 201 }), Response.json({ ok: true }, { status: 503 })
+  ]) {
+    globalThis.fetch = async () => response
+    assert.equal(await submitTutorialRequest(draft), 'failed')
+  }
+  globalThis.fetch = async () => { throw new Error('offline') }
+  assert.equal(await submitTutorialRequest(draft), 'failed')
+})

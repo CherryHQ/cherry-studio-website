@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { useProductSettings } from '@/pages/home-agents/ProductLayout'
 import { cardTitle, productTheme, small } from '@/pages/home-agents/productStyles'
 import catalog from './catalog.json'
+import { TutorialRequestWidget } from './TutorialRequestWidget'
 import { VideoCover, videoTitle } from './VideoCover'
 
 export default function VideosPage() {
@@ -71,6 +72,7 @@ export default function VideosPage() {
           </section>
         ))}
       </main>
+      <TutorialRequestWidget />
     </div>
   )
 }

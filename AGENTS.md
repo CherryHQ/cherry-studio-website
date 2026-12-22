@@ -120,7 +120,7 @@ import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 
 ## Development Proxy
 
-Public website API requests are proxied to `OPS_API_TARGET` (default `http://localhost:3388`) in development and preview. Production Nginx (and the Cloudflare worker) forward only the public config, theme, theme-submission and event-signup (`/api/events/<slug>/register`) routes to Ops.
+Public website API requests are proxied to `OPS_API_TARGET` (default `http://localhost:3388`) in development and preview. Production Nginx (and the Cloudflare worker) forward only the public config, theme, theme-submission, tutorial-request (`POST /api/website/tutorial-requests`) and event-signup (`/api/events/<slug>/register`) routes to Ops.
 
 ## Styling Approach
 

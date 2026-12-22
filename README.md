@@ -75,6 +75,18 @@ Sync downloads Bilibili covers only for missing files, preserving custom artwork
 save an 800 × 450 WebP as `public/images/videos/<BVID>.webp`.
 The website build uses these local files without contacting Bilibili.
 
+### Tutorial requests
+
+The videos page submits JSON to the same-origin `POST /api/website/tutorial-requests` endpoint.
+Nginx and the Cloudflare Worker allow only this exact path and limit the body to 16 KiB.
+For local testing, point `OPS_API_TARGET` at a local Ops service (default `http://localhost:3388`).
+
+Only `topic` is required (one line, 1–120 Unicode code points). The form sends `product`
+(`desktop`, `enterprise`, `mobile` or `other`), optional `description` (up to 500 code points)
+and an optional `email` (up to 254 bytes). The draft stays in memory when minimized.
+Only HTTP 200 with `{"ok":true}` clears it. On failure, keep the draft for retry and use
+`error.details.field` for field-specific feedback. The form has no status lookup or email sender.
+
 ## Browser caching
 
 Cloudflare Pages uses `public/_headers` (copied into `dist/_headers`); the container uses `nginx.conf`. HTML, documentation RSC payloads, search indexes, and fixed-name files must revalidate on every request. Only fingerprinted files in `/assets/`, `/docs/_next/static/`, and `/docs/content-assets/` receive a one-year immutable cache. Keep fixed-name public resources outside those directories. The build fingerprints the blocking theme initializer as well.

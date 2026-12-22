@@ -1,13 +1,16 @@
 // The international deployment uses Workers Static Assets instead of Nginx.
 // Keep the public API allowlist identical to nginx.conf; never proxy admin routes.
+const tutorialRequests = '/api/website/tutorial-requests'
 const routes = new Map([
   ['/api/configs', ['GET', 'HEAD']],
   ['/api/website/themes', ['GET', 'HEAD']],
-  ['/api/website/theme-submissions', ['POST']]
+  ['/api/website/theme-submissions', ['POST']],
+  [tutorialRequests, ['POST']]
 ])
 const maximumBody = 6 * 1024 * 1024
-// Same cap as nginx.conf's client_max_body_size for event signups.
+// Match the route-specific client_max_body_size limits in nginx.conf.
 const maximumEventBody = 64 * 1024
+const maximumTutorialBody = 16 * 1024
 
 // Printed 12.27 event QR links that have no page yet. Temporary: remove once the event home / recap exist (mirrors nginx.conf).
 const eventJoin = '/events/2026-12-27-shanghai/join'
@@ -36,7 +39,9 @@ export default {
     // CF-Connecting-IP is set by Cloudflare, never trust the caller's XFF chain.
     const ip = request.headers.get('CF-Connecting-IP')
     if (ip) headers.set('X-Forwarded-For', ip)
-    const limit = eventSignup.test(url.pathname) ? maximumEventBody : maximumBody
+    const limit = url.pathname === tutorialRequests
+      ? maximumTutorialBody
+      : eventSignup.test(url.pathname) ? maximumEventBody : maximumBody
     let body
     if (request.method === 'POST' && request.body) {
       if (Number(request.headers.get('Content-Length')) > limit) return new Response('Request too large', { status: 413 })
