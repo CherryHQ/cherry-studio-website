@@ -4,7 +4,7 @@ Data comes from the model catalog bundled with Cherry Studio ([provider-registry
 
 Context length and max output are abbreviated with K / M and rounded (1K is roughly 1,000–1,024 tokens, 1M roughly one million), e.g. 131,072 and 128,000 both read 128K. Hover a value to see the exact number; confirm limits with the model provider.
 
-> **Data updated**: 2026-12-16 18:47:19 UTC / 2026-12-17 02:47:19 CST (Beijing time)
+> **Data updated**: 2026-12-22 15:41:59 UTC / 2026-12-22 23:41:59 CST (Beijing time)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:Function calling,Reasoning,Image recognition,Speech recognition,Video understanding,Structured output,File input,Computer use,File search;in:5:Text input=Text,Image input=Image,Audio input=Audio,Video input=Video">
 
@@ -83,11 +83,13 @@ Context length and max output are abbreviated with K / M and rounded (1K is roug
 | Claude Opus 5 (Fast)<br><code>claude-opus-5-fast</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, File input | Text, Image | Text |
 | Claude Opus 5.5<br><code>claude-opus-5-5</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Structured output, File input | Text, Image | Text |
 | Claude Opus 5.5 (Fast)<br><code>claude-opus-5-5-fast</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, File input | Text, Image | Text |
+| Claude Opus 5.6<br><code>claude-opus-5-6</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Structured output, File input | Text, Image | Text |
 | Claude Sonnet 4<br><code>claude-sonnet-4</code> | anthropic | <span title="200,000">200K</span> | <span title="64,000">64K</span> | Function calling, Reasoning, Image recognition, File input | Text, Image | Text |
 | Claude Sonnet 4.5<br><code>claude-sonnet-4-5</code> | anthropic | <span title="1,000,000">1M</span> | <span title="64,000">64K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | Claude Sonnet 4.6<br><code>claude-sonnet-4-6</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | Claude Sonnet 5<br><code>claude-sonnet-5</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | Claude Sonnet 5.5<br><code>claude-sonnet-5-5</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Structured output, File input | Text, Image | Text |
+| Claude Sonnet 5.6<br><code>claude-sonnet-5-6</code> | anthropic | <span title="1,000,000">1M</span> | <span title="128,000">128K</span> | Reasoning, Function calling, Image recognition, Structured output, File input | Text, Image | Text |
 | Baidu: ERNIE 4.5 VL 424B A47B <br><code>ernie-4-5-vl-424b-a47b</code> | baidu | <span title="123,000">123K</span> | - | Reasoning, Image recognition | Text, Image | Text |
 | ERNIE 4.5 Turbo VL<br><code>ernie-4-5-turbo-vl</code> | baidu | <span title="32,768">32K</span> | - | Function calling, Image recognition | Text, Image | - |
 | ERNIE 4.5 VL A3B<br><code>ernie-4-5-vl-a3b</code> | baidu | <span title="32,768">32K</span> | - | Reasoning, Image recognition | Text, Image | - |
@@ -223,6 +225,7 @@ Context length and max output are abbreviated with K / M and rounded (1K is roug
 | Kimi K3.1 Pro Highspeed<br><code>kimi-k3-1-pro-highspeed</code> | moonshot | <span title="1,048,576">1.05M</span> | <span title="1,048,576">1.05M</span> | Reasoning, Function calling, Image recognition, Video understanding, Structured output | Text, Image, Video | Text |
 | Kimi K3.1 Pro Highspeed (US)<br><code>kimi-k3-1</code> | moonshot | <span title="1,048,576">1.05M</span> | <span title="1,048,576">1.05M</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | Kimi K3.1 Pro Prime<br><code>kimi-k3-1-pro-prime</code> | moonshot | <span title="1,048,576">1.05M</span> | <span title="1,048,576">1.05M</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
+| Kimi K3.2 Flash<br><code>k3-2-flash</code> | moonshot | <span title="1,048,576">1.05M</span> | - | Reasoning, Function calling, Image recognition, Video understanding | Text, Image, Video | Text |
 | MoonshotAI: Kimi Latest<br><code>kimi-latest</code> | moonshot | <span title="1,048,576">1.05M</span> | - | Function calling, Reasoning, Image recognition, Video understanding, Structured output | Text, Image, Video | Text |
 | MoonshotAI: Kimi Pro Latest<br><code>kimi-pro-latest</code> | moonshot | <span title="1,048,576">1.05M</span> | - | Function calling, Reasoning, Image recognition, Video understanding, Structured output | Text, Image, Video | Text |
 | Active Speaker Detection<br><code>active-speaker-detection</code> | nvidia | - | <span title="4,096">4K</span> | Video understanding, File input | Video | Text |
