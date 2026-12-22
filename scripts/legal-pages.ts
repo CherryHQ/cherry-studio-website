@@ -39,7 +39,7 @@ const documents: Array<
     key: 'terms',
     sources: {
       zh: { file: 'zh/terms.html', versionDate: '2026-12-01' },
-      en: { file: 'en/terms.html', versionDate: '2026-08-25', pendingUpdate: true }
+      en: { file: 'en/terms.html', versionDate: '2026-12-22' }
     }
   },
   {
@@ -50,7 +50,7 @@ const documents: Array<
     key: 'client_privacy',
     sources: {
       zh: { file: 'zh/privacy.md', versionDate: '2026-12-21' },
-      en: { file: 'en/privacy.md', versionDate: '2026-12-21' }
+      en: { file: 'en/privacy.md', versionDate: '2026-12-22' }
     }
   },
   {
@@ -61,7 +61,7 @@ const documents: Array<
     key: 'account_privacy',
     sources: {
       zh: { file: 'zh/account-privacy.html', versionDate: '2026-12-12' },
-      en: { file: 'en/account-privacy.html', versionDate: '2026-08-25', pendingUpdate: true }
+      en: { file: 'en/account-privacy.html', versionDate: '2026-12-22' }
     }
   },
   {
@@ -109,7 +109,7 @@ const documents: Array<
     key: 'saas_express',
     sources: {
       zh: { file: 'zh/enterprise/saas-express.html', versionDate: '2026-12-14', aliasSlug: 'saas-enterprise' },
-      en: { file: 'en/enterprise/saas-express.html', versionDate: '2026-09-20' }
+      en: { file: 'en/enterprise/saas-express.html', versionDate: '2026-12-22', aliasSlug: 'saas-enterprise' }
     }
   },
   {
