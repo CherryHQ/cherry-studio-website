@@ -2,12 +2,12 @@
 
 This page mirrors the model catalog bundled with Cherry Studio ([provider-registry](https://github.com/CherryHQ/cherry-studio/tree/main/packages/provider-registry)), synced automatically with the application repository. Information is for reference only: always confirm context length, capabilities and pricing with the model provider. A `-` means the source data does not provide that field.
 
-> **Data updated**: 2026-12-22 15:41:59 UTC / 2026-12-22 23:41:59 CST (Beijing time) (catalog version `1a2baee722f3cfad`)
+> **Data updated**: 2026-12-23 15:39:01 UTC / 2026-12-23 23:39:01 CST (Beijing time) (catalog version `52c2bbda836c5054`)
 
 ## Categories
 
 * [Text Chat](chat-text.md): 281 text-only chat models.
-* [Multimodal Chat](chat-multimodal.md): 374 chat models that accept image, video or audio input.
+* [Multimodal Chat](chat-multimodal.md): 375 chat models that accept image, video or audio input.
 * [Image Generation](image-generation.md): 159 image generation models.
 * [Video Generation](video-generation.md): 62 video generation models.
 * [Audio](audio.md): 67 speech recognition and speech generation models.
