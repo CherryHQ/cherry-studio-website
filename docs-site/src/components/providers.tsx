@@ -21,7 +21,7 @@ export function Providers({ locale, children }: { locale: string; children: Reac
   return (
     <RootProvider
       components={{ Link: DocumentationLink }}
-      theme={{ defaultTheme: 'light', enableSystem: false, storageKey: 'cherry-docs-theme', hotKey: false }}
+      theme={{ defaultTheme: 'system', enableSystem: true, storageKey: 'cherry-docs-theme', hotKey: false }}
       i18n={{
         locale,
         locales: locales.map((item) => ({ name: item.label, locale: item.code })),

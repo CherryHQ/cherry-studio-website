@@ -1105,6 +1105,49 @@
     "episode": "Episode {{count}}",
     "collection": "View series on Bilibili",
     "play": "Watch on Bilibili in a new tab",
+    "request": {
+      "title": "Request a tutorial",
+      "minimize": "Minimize form",
+      "product": "Product",
+      "products": {
+        "desktop": "Desktop",
+        "enterprise": "Enterprise",
+        "mobile": "Mobile",
+        "other": "Other"
+      },
+      "topic": "What would you like to learn?",
+      "examples": {
+        "desktop": "Connect MCP to Feishu",
+        "enterprise": "Set model permissions by department",
+        "mobile": "Sync chats across devices",
+        "other": "Choose a model for a specific task"
+      },
+      "description": "Details",
+      "descriptionHint": "What are you trying to do? Where did you get stuck?",
+      "optional": "Optional",
+      "email": "Notification email",
+      "emailHint": "Only used to send the link after publication.",
+      "privacy": "Keep API keys private.",
+      "submit": "Submit request",
+      "verifying": "Verifying…",
+      "sending": "Submitting…",
+      "success": {
+        "title": "We got your request",
+        "thanks": "Thanks for sharing what you’d like to learn!",
+        "withEmail": "If we publish the tutorial, we’ll email you a link.",
+        "dismiss": "Dismiss confirmation",
+        "continue": "Back to videos"
+      },
+      "errors": {
+        "product": "Choose a product.",
+        "topic": "Enter a one-line topic of 1 to {{count}} characters.",
+        "description": "Check the format and keep details within {{count}} characters.",
+        "email": "Enter a valid email address or leave it blank.",
+        "captcha": "Verification failed. Please try again.",
+        "rateLimited": "Too many requests. Please try again later.",
+        "failed": "We could not confirm your submission. Your draft is still here. Please try again later."
+      }
+    },
     "titles": {
       "BV1QmhP6yESY": "Install Cherry Studio V2 and configure models",
       "BV1guhP6rEdj": "Get started with Agents",
@@ -1124,6 +1167,11 @@
     }
   },
   "articles": {
+    "find": "Search articles and videos",
+    "noMatches": "No matching articles or videos",
+    "matches": "{{count}} results",
+    "allVideos": "All videos",
+    "jump": "Jump to videos",
     "title": "Explore",
     "description": "Compare AI tools, connect models, and put Cherry Studio to work.",
     "all": "All",
@@ -1137,7 +1185,10 @@
     "desktop": "Desktop",
     "mobile": "Mobile",
     "dark": "Dark mode",
+    "guides": "Guides",
     "summaries": {
+      "workbuddy": "Compare model choices, office workflows and mobile access in Cherry Studio and WorkBuddy.",
+      "remote-control-from-phone": "Send tasks to your desktop agent, track progress and approve actions from your phone.",
       "claude-code": "Compare Claude with other models in one window and run agents on your local files.",
       "deepseek-api": "Create an API key, connect DeepSeek and import your chat history.",
       "kimi-api": "Connect Kimi to read long documents, ask about images and run Kimi Code.",
@@ -1319,7 +1370,7 @@
     },
     "enterprise_editions": {
       "team": "Cherry Studio SaaS Team",
-      "enterprise": "Cherry Studio SaaS Express",
+      "enterprise": "Cherry Studio Enterprise",
       "flagship": "Cherry Studio SaaS Flagship"
     },
     "version_date": "Version date",
@@ -1331,11 +1382,11 @@
         "description": "Terms for registering for and using a Cherry Studio account and related services."
       },
       "client_privacy": {
-        "title": "Cherry Studio Privacy Policy",
+        "title": "Cherry Studio Privacy Policy (Client Edition)",
         "description": "How the Cherry Studio app handles your personal information."
       },
       "account_privacy": {
-        "title": "Cherry Studio Privacy Policy",
+        "title": "Cherry Studio Privacy Policy (Account System Edition)",
         "description": "How we handle personal information when you register for an account or use related services."
       },
       "subscription": {
@@ -1355,16 +1406,16 @@
         "description": "Agreement template for Cherry Studio SaaS Flagship."
       },
       "saas_express": {
-        "title": "Cherry Studio SaaS Express Technical Service Agreement",
-        "description": "Agreement template for Cherry Studio SaaS Express."
+        "title": "Cherry Studio Enterprise Technical Service Agreement",
+        "description": "Agreement template for Cherry Studio Enterprise."
       },
       "saas_flagship_compliance": {
         "title": "Cherry Studio SaaS Flagship Compliance Commitment",
         "description": "Compliance commitment for Cherry Studio SaaS Flagship."
       },
       "saas_express_compliance": {
-        "title": "Cherry Studio SaaS Express Compliance Commitment",
-        "description": "Compliance commitment for Cherry Studio SaaS Express."
+        "title": "Cherry Studio Enterprise Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio Enterprise."
       }
     }
   }

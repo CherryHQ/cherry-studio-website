@@ -9,6 +9,9 @@
     if (siteTheme !== 'dark' && siteTheme !== 'light') {
       try { siteTheme = localStorage.getItem('cherry-docs-theme') } catch {}
     }
+    if (siteTheme !== 'dark' && siteTheme !== 'light') {
+      siteTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
     if (siteTheme === 'dark') {
       document.documentElement.classList.replace('light', 'dark')
     }

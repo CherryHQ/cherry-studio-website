@@ -14,13 +14,17 @@ const chinaModels = summarizeChinaModels(modelIndex)
 if (!chinaModels) throw new Error('Missing domestic models in the local model index')
 
 const publicAPIProxy = {
+  '^/api/captcha/challenge(?:[?]|$)': {
+    target: process.env.OPS_API_TARGET || 'http://localhost:3388',
+    changeOrigin: false
+  },
   '/api/configs': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
   '/api/website/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false },
   '/api/events/': { target: process.env.OPS_API_TARGET || 'http://localhost:3388', changeOrigin: false }
 }
 
 // Standalone event pages: their own HTML entries, emitted as dist/events/<event>/<page>/index.html.
-const eventPages = ['events/2026-12-27-shanghai/join', 'events/2026-12-27-shanghai/me']
+const eventPages = ['events/2026-12-27-shanghai/join', 'events/2026-12-27-shanghai/me', 'events/2026-12-27-shanghai/go']
 
 function serveEventPage(request: IncomingMessage, _response: ServerResponse, next: () => void) {
   const [pathname, query] = (request.url || '/').split('?')

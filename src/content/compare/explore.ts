@@ -4,7 +4,9 @@ export type CompareLocale = 'en' | 'zh'
 export type CompareSlug = keyof typeof catalog.articles
 
 export const exploreCoverSizes =
-  '(min-width: 1506px) 411px, (min-width: 1024px) calc(28.33vw - 16px), (min-width: 768px) calc(42.5vw - 12px), (min-width: 640px) calc(45vw - 12px), 90vw'
+  '(min-width: 1920px) 349px, (min-width: 1200px) calc(18.8vw - 13px), (min-width: 1024px) 27vw, (min-width: 640px) 44vw, 90vw'
+export const fullWidthCoverSizes =
+  '(min-width: 1920px) 528px, (min-width: 1024px) calc(28.33vw - 16px), (min-width: 768px) calc(42.5vw - 12px), (min-width: 640px) calc(45vw - 12px), 90vw'
 
 export const COMPARE_SLUGS = Object.keys(catalog.articles) as CompareSlug[]
 

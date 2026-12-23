@@ -1,4 +1,4 @@
-import { ArrowUpRight, Play } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import style from '@/content/compare/article-style.json'
@@ -8,10 +8,8 @@ import { cn } from '@/lib/utils'
 import { useProductSettings } from '@/pages/home-agents/ProductLayout'
 import { cardTitle, productTheme, small } from '@/pages/home-agents/productStyles'
 import catalog from './catalog.json'
-
-function timestamp(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-}
+import { TutorialRequestWidget } from './TutorialRequestWidget'
+import { VideoCover, videoTitle } from './VideoCover'
 
 export default function VideosPage() {
   const { language, dark, zh } = useProductSettings()
@@ -46,7 +44,6 @@ export default function VideosPage() {
             </div>
             <ol className={cn(style.indexList, 'xl:grid-cols-4')}>
               {videos.map(({ bvid, title, date, duration }, index) => {
-                const name = title.replace(/^第[0-9一二三四五六七八九十百]+集[-\s]*/, '')
                 return (
                   <li key={bvid}>
                     <a
@@ -54,20 +51,7 @@ export default function VideosPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={style.indexCard}>
-                      <div className={cn(style.indexCover, 'relative border border-[var(--edge)]')}>
-                        <img
-                          className={style.indexImage}
-                          width="800"
-                          height="450"
-                          loading={seriesIndex === 0 && index < 4 ? 'eager' : 'lazy'}
-                          src={`/images/videos/${bvid}.webp`}
-                          alt=""
-                        />
-                        <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-black/75 px-2 py-1 text-xs text-white tabular-nums transition-colors group-hover:bg-[#c83040] group-focus-visible:bg-[#c83040]">
-                          <Play size={12} fill="currentColor" aria-hidden="true" />
-                          {timestamp(duration)}
-                        </span>
-                      </div>
+                      <VideoCover bvid={bvid} duration={duration} eager={seriesIndex === 0 && index < 4} />
                       <div className={style.indexMeta}>
                         <span className="font-medium text-[var(--accent-ink)]">
                           {t('videos.episode', { count: index + 1 })}
@@ -77,7 +61,7 @@ export default function VideosPage() {
                         </time>
                       </div>
                       <h3 className={cn(cardTitle, style.indexCardTitle, '[text-autospace:normal]')}>
-                        {t(`videos.titles.${bvid}`, { defaultValue: name })}
+                        {videoTitle(t, { bvid, title })}
                       </h3>
                       <span className="sr-only">{t('videos.play')}</span>
                     </a>
@@ -88,6 +72,7 @@ export default function VideosPage() {
           </section>
         ))}
       </main>
+      <TutorialRequestWidget />
     </div>
   )
 }
