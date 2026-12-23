@@ -1,12 +1,24 @@
 import type { CSSProperties, ReactNode } from 'react'
 
+import { PRESSABLE } from '../components/ui'
 import { CORAL, FONT_HAN, FONT_MONO, INK, YELLOW } from '../lib/tokens'
 
 /** Light inset bay (the agenda / info module surface). */
-export function Bay({ children, style, id }: { children: ReactNode; style?: CSSProperties; id?: string }) {
+export function Bay({
+  children,
+  style,
+  id,
+  className
+}: {
+  children: ReactNode
+  style?: CSSProperties
+  id?: string
+  className?: string
+}) {
   return (
     <section
       id={id}
+      className={className}
       style={{
         borderRadius: 18,
         padding: '18px 16px',
@@ -83,18 +95,38 @@ export const FIELD = {
   outline: 'none'
 } as const
 
-/** The voucher's scan sweep and redeem stamp (EventKeyframes covers rise, blink and shake). */
-export function NfcKeyframes() {
+/** Option button: aluminium, black with a yellow legend when picked. `big` fills its grid cell. */
+export function Chip({
+  on,
+  onClick,
+  children,
+  big
+}: {
+  on: boolean
+  onClick: () => void
+  children: ReactNode
+  big?: boolean
+}) {
   return (
-    <style>{`
-      @keyframes nfc-sweep { from { transform: translateX(-60%); } to { transform: translateX(160%); } }
-      @keyframes nfc-stamp {
-        0% { opacity: 0; transform: translate(-50%, -50%) scale(2.6) rotate(-4deg); }
-        55% { opacity: 1; transform: translate(-50%, -50%) scale(0.92) rotate(-14deg); }
-        75% { transform: translate(-50%, -50%) scale(1.04) rotate(-12deg); }
-        100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-12deg); }
-      }
-      @keyframes nfc-thud { 0%,100% { transform: none; } 30% { transform: translateY(3px) scale(0.995); } }
-    `}</style>
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={PRESSABLE}
+      style={{
+        minHeight: big ? 50 : 40,
+        padding: big ? '0 6px' : '0 14px',
+        borderRadius: big ? 12 : 10,
+        border: 0,
+        fontFamily: FONT_HAN,
+        fontSize: big ? 16 : 14,
+        fontWeight: on ? 700 : 500,
+        color: on ? YELLOW : INK,
+        background: on ? 'linear-gradient(180deg, #2c2c2a, #141413)' : 'linear-gradient(180deg, #fbfbf8, #e2e2dc)',
+        boxShadow: on ? '0 0 0 1px #000, 0 2px 0 #000' : '0 0 0 1px rgb(0 0 0 / 0.2), 0 2px 0 #b5b5ae',
+        cursor: 'pointer'
+      }}>
+      {children}
+    </button>
   )
 }

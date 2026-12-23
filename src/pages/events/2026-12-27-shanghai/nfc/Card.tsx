@@ -3,7 +3,7 @@ import { type ReactNode, useRef, useState } from 'react'
 import { DotTitle } from '../components/DotTitle'
 import { Etch, Led, lightTheme, Plate, Screen, ScreenHeader } from '../components/hardware'
 import { Lockup } from '../components/logos'
-import { KeyButton, PRESSABLE } from '../components/ui'
+import { KeyButton } from '../components/ui'
 import { capturePoster, download, toDataUrl } from '../lib/capture'
 import {
   CORAL,
@@ -17,7 +17,10 @@ import {
   SUB,
   YELLOW
 } from '../lib/tokens'
-import { Bay, FIELD, H2, Label } from './ui'
+import { SECTION_NO } from './data'
+import { duration, modelFor, type PatchPlay, type Play } from './play'
+import { F_WISH } from './questions'
+import { Bay, Chip, FIELD, H2, Label } from './ui'
 
 const W = 1080
 const H = 1440
@@ -40,10 +43,12 @@ interface CardData {
   role: string
   wish: string
   serial: string
+  /** Lab results, e.g. 「32 GB · Qwen3.5 9B」. */
+  badges: string[]
 }
 
 /** The 1080 × 1440 card that gets rasterised. Pure layout, drawn still. */
-function CardFace({ name, role, wish, serial }: CardData) {
+function CardFace({ name, role, wish, serial, badges }: CardData) {
   const inner = W - PAD * 2
   const nameSize = Math.min(168, Math.floor((inner * 168) / Math.max(1, textWidth(name, 168))))
   const wishLine = `${wish}。`
@@ -104,8 +109,13 @@ function CardFace({ name, role, wish, serial }: CardData) {
                 }}>
                 {name}
               </div>
-              <div className="flex items-center" style={{ gap: 16 }}>
+              <div className="flex flex-wrap items-center" style={{ gap: 16 }}>
                 <Pill>{role}</Pill>
+                {badges.map((b) => (
+                  <Pill key={b} light>
+                    {b}
+                  </Pill>
+                ))}
               </div>
             </div>
 
@@ -130,7 +140,7 @@ function CardFace({ name, role, wish, serial }: CardData) {
             className="flex items-end justify-between"
             style={{ paddingTop: 30, borderTop: '2px solid rgb(0 0 0 / 0.12)' }}>
             <div className="flex flex-col" style={{ gap: 10 }}>
-              <Etch size={22}>12.27 · 上海 · Cherry Studio × AMD</Etch>
+              <Etch size={18}>12.27 · 上海 · Cherry Studio × AMD</Etch>
               <Etch size={16} style={{ color: FAINT }}>
                 端侧 AI 开发者开放日
               </Etch>
@@ -143,7 +153,7 @@ function CardFace({ name, role, wish, serial }: CardData) {
   )
 }
 
-function Pill({ children }: { children: ReactNode }) {
+function Pill({ children, light }: { children: ReactNode; light?: boolean }) {
   return (
     <span
       className="inline-flex items-center"
@@ -154,9 +164,10 @@ function Pill({ children }: { children: ReactNode }) {
         fontFamily: FONT_HAN,
         fontSize: 30,
         fontWeight: 800,
-        color: YELLOW,
-        background: 'linear-gradient(180deg, #2c2c2a, #121211)',
-        boxShadow: '0 0 0 2px #000'
+        whiteSpace: 'nowrap',
+        color: light ? INK : YELLOW,
+        background: light ? 'rgb(255 255 255 / 0.6)' : 'linear-gradient(180deg, #2c2c2a, #121211)',
+        boxShadow: light ? '0 0 0 2px rgb(0 0 0 / 0.35)' : '0 0 0 2px #000'
       }}>
       {children}
     </span>
@@ -166,44 +177,23 @@ function Pill({ children }: { children: ReactNode }) {
 function Chips({ options, value, onPick }: { options: string[]; value: string; onPick: (v: string) => void }) {
   return (
     <div className="flex flex-wrap" style={{ gap: 8 }}>
-      {options.map((o) => {
-        const on = o === value
-        return (
-          <button
-            key={o}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onPick(o)}
-            className={PRESSABLE}
-            style={{
-              minHeight: 38,
-              padding: '0 14px',
-              borderRadius: 10,
-              border: 0,
-              fontSize: 14,
-              fontWeight: on ? 700 : 500,
-              color: on ? YELLOW : INK,
-              background: on
-                ? 'linear-gradient(180deg, #2c2c2a, #141413)'
-                : 'linear-gradient(180deg, #fbfbf8, #e2e2dc)',
-              boxShadow: on ? '0 0 0 1px #000, 0 2px 0 #000' : '0 0 0 1px rgb(0 0 0 / 0.2), 0 2px 0 #b5b5ae',
-              cursor: 'pointer'
-            }}>
-            {o}
-          </button>
-        )
-      })}
+      {options.map((o) => (
+        <Chip key={o} on={o === value} onClick={() => onPick(o)}>
+          {o}
+        </Chip>
+      ))}
     </div>
   )
 }
 
 /** 「我的本地 AI 名片」: fill three things, get a PNG to long-press-save (WeChat) or download. */
-export default function Card() {
+export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) {
   const [name, setName] = useState('')
   const [role, setRole] = useState('开发者')
   const [otherRole, setOtherRole] = useState('')
   const [wishChip, setWishChip] = useState(WISHES[0])
   const [wishText, setWishText] = useState('')
+  const [wishChosen, setWishChosen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState<{ src: string; blob: Blob } | null>(null)
@@ -212,23 +202,31 @@ export default function Card() {
   const node = useRef<HTMLDivElement>(null)
 
   const wish = wishText.trim() || wishChip
+  const model = modelFor(play.memory)
+  const badges = [model && `${play.memory} · ${model}`, play.offline && `断网 ${duration(play.offline)}`].filter(
+    (b): b is string => Boolean(b)
+  )
   const roleLabel = role === '其他' ? otherRole.trim() || '其他' : role
 
   const generate = async () => {
     if (!name.trim()) return setError('先写上名字')
     setError('')
     setBusy(true)
-    setFace({ name: name.trim(), role: roleLabel, wish, serial })
+    setFace({ name: name.trim(), role: roleLabel, wish, serial, badges })
     try {
       await nextPaint()
       if (!node.current) throw new Error('名片未渲染')
       const blob = await capturePoster(node.current, W, H)
       setResult({ src: await toDataUrl(blob), blob })
+      // The untouched default is not an answer to the survey's question.
+      if ((wishChosen || wishText.trim()) && !play.answers[F_WISH])
+        patch({ answers: { ...play.answers, [F_WISH]: wish } })
       requestAnimationFrame(() =>
         document.getElementById('card')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : '生成失败，请重试')
+      if (!navigator.onLine) setError('手机还断着网，名片字体没加载完。连上网再点一次。')
+      else setError(err instanceof Error ? err.message : '生成失败，请重试')
     } finally {
       setFace(null)
       setBusy(false)
@@ -236,8 +234,8 @@ export default function Card() {
   }
 
   return (
-    <Bay id="card">
-      <Label index="04" right={<span style={{ color: FAINT }}>1080 × 1440</span>}>
+    <Bay id="card" className="ph-no-capture">
+      <Label index={SECTION_NO.card} right={<span style={{ color: FAINT }}>1080 × 1440</span>}>
         Card · 本地 AI 名片
       </Label>
       {result ? (
@@ -266,7 +264,9 @@ export default function Card() {
       ) : (
         <>
           <H2>生成我的本地 AI 名片</H2>
-          <p style={{ fontSize: 13, color: SUB, lineHeight: 1.6, margin: '0 0 16px' }}>三步搞定，存图发朋友圈。</p>
+          <p style={{ fontSize: 13, color: SUB, lineHeight: 1.6, margin: '0 0 16px' }}>
+            填好名字，存图发朋友圈。{badges.length > 0 && `会印上你的实验结果：${badges.join('，')}。`}
+          </p>
           <div className="flex flex-col" style={{ gap: 16 }}>
             <label className="flex flex-col" style={{ gap: 8, fontSize: 14, fontWeight: 700 }}>
               名字
@@ -300,6 +300,7 @@ export default function Card() {
                 value={wishText.trim() ? '' : wishChip}
                 onPick={(v) => {
                   setWishChip(v)
+                  setWishChosen(true)
                   setWishText('')
                 }}
               />

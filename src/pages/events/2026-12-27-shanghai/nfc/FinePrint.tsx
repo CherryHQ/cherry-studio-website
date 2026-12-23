@@ -207,7 +207,7 @@ export function PrivacySection() {
       index={SECTION_NO.privacy}
       label="Privacy · 个人信息说明"
       title="个人信息说明"
-      lead="问卷收集什么、存在哪、保存多久、怎么删除。">
+      lead="什么留在手机里，什么会提交，怎么删除。">
       <Blocks blocks={PRIVACY} />
       <p style={{ margin: '16px 0 0', fontSize: 12, lineHeight: 1.6, color: FAINT }}>
         <Rich text={PRIVACY_FOOT} />

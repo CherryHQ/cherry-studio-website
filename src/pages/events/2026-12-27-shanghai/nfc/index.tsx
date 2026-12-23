@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { DotTitle } from '../components/DotTitle'
 import { ALU_PLATE, Etch, Led, Seg7 } from '../components/hardware'
@@ -6,13 +6,13 @@ import { Lockup } from '../components/logos'
 import { PixelHan } from '../components/PixelHan'
 import { EventKeyframes, Glass, KeyButton, PRESSABLE, useWidth } from '../components/ui'
 import { FAINT, FONT_DISPLAY, FONT_HAN, FONT_MONO, GREEN, INK, SUB, YELLOW } from '../lib/tokens'
-import { savedVoucher, type Voucher as VoucherData } from './api'
 import Card from './Card'
 import { AGENDA, EVENT, phaseAt, SECTION_NO, SURVEY_OPENS, surveyOpen, toMinutes, useNow } from './data'
 import { goTo, PrivacySection, RulesSection } from './FinePrint'
+import Lab from './Lab'
+import { usePlay } from './play'
 import Survey from './Survey'
-import { Bay, H2, Label, NfcKeyframes } from './ui'
-import Voucher from './Voucher'
+import { Bay, H2, Label } from './ui'
 
 const params = new URLSearchParams(location.search)
 const REHEARSAL = params.has('now')
@@ -160,7 +160,7 @@ function Agenda({ now }: { now: number }) {
   const current = phase.kind === 'day' ? phase.current : phase.kind === 'after' ? AGENDA.length : -1
   return (
     <Bay>
-      <Label index="02">Agenda · 议程</Label>
+      <Label index={SECTION_NO.agenda}>Agenda · 议程</Label>
       <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {AGENDA.map((item, i) => {
           const live = i === current
@@ -265,7 +265,7 @@ function Venue() {
   const q = encodeURIComponent(EVENT.mapQuery)
   return (
     <Bay>
-      <Label index="03">Venue · 场地</Label>
+      <Label index={SECTION_NO.venue}>Venue · 场地</Label>
       {/* The branch in brackets never splits (「（龙 / 华店）」 at 375 px). */}
       <H2>
         {EVENT.venue.split(/(（[^）]*）)/).map((p, i) =>
@@ -336,7 +336,8 @@ function Perks() {
       </Label>
       <H2 dark>惊喜周边</H2>
       <p style={{ fontSize: 13, color: '#b9b9b4', lineHeight: 1.65, margin: 0 }}>
-        现场准备了 Cherry Studio 周边：帆布袋、毛绒公仔、马克杯……散场前填问卷，凭领取凭证到签到台领一份。16:40
+        现场准备了 Cherry Studio
+        周边：帆布袋、毛绒公仔、马克杯……散场前填问卷，把飞书的「提交成功」页给签到台看，领一份。16:40
         圆桌好问题也送周边。
       </p>
       <button
@@ -380,7 +381,7 @@ function SurveyGate({ now, onOpen }: { now: number; onOpen: () => void }) {
           <H2>散场前开放问卷</H2>
           <p style={{ fontSize: 13, color: SUB, margin: 0, lineHeight: 1.55 }}>
             {phase.kind === 'before' ? `活动当天 ${SURVEY_OPENS} 开放` : `还有 ${Math.ceil(left)} 分钟开放`}
-            ，填完生成周边领取凭证。
+            ，一分钟填完，领一份周边。
           </p>
         </div>
       </div>
@@ -416,10 +417,9 @@ function Footer() {
 export default function NfcPage() {
   const now = useNow(1000)
   const [hostRef, width] = useWidth<HTMLDivElement>()
-  const [voucher, setVoucher] = useState<VoucherData | undefined>(() => savedVoucher())
+  const [play, patch] = usePlay()
   const [early, setEarly] = useState(() => params.has('survey'))
-  const phase = useMemo(() => phaseAt(now, REHEARSAL), [now])
-  const open = early || surveyOpen(phase)
+  const open = early || play.sent || surveyOpen(phaseAt(now, REHEARSAL))
 
   useEffect(() => {
     document.title = '12.27 现场 · Cherry Studio × AMD'
@@ -431,7 +431,6 @@ export default function NfcPage() {
   return (
     <div style={{ minHeight: '100dvh', background: ALU_PLATE, color: INK, fontFamily: FONT_HAN }}>
       <EventKeyframes />
-      <NfcKeyframes />
       <div ref={hostRef} className="mx-auto flex flex-col" style={{ maxWidth: 430, padding: '14px 16px 0', gap: 18 }}>
         <Header />
         <div className="ev-rise">
@@ -441,22 +440,14 @@ export default function NfcPage() {
           <NowStrip now={now} />
         </div>
         <div className="ev-rise" style={{ animationDelay: '140ms' }}>
-          <Agenda now={now} />
+          <Lab play={play} patch={patch} />
         </div>
+        <Agenda now={now} />
         <Venue />
-        <Card />
+        <Card play={play} patch={patch} />
         <Perks />
-        {voucher ? (
-          <Voucher key={voucher.voucherId} voucher={voucher} />
-        ) : open ? (
-          <Survey
-            onDone={(v) => {
-              setVoucher(v)
-              requestAnimationFrame(() =>
-                document.getElementById('voucher')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              )
-            }}
-          />
+        {open ? (
+          <Survey play={play} patch={patch} />
         ) : (
           <SurveyGate
             now={now}

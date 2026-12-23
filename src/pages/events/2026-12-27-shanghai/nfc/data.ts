@@ -3,7 +3,16 @@ import { useEffect, useState } from 'react'
 /** Event facts for the NFC on-site page. Times are local (Shanghai). */
 
 /** Section numbers on the page. */
-export const SECTION_NO = { perks: '05', survey: '06', rules: '07', privacy: '08' }
+export const SECTION_NO = {
+  lab: '01',
+  agenda: '02',
+  venue: '03',
+  card: '04',
+  perks: '05',
+  survey: '06',
+  rules: '07',
+  privacy: '08'
+}
 
 export const EVENT = {
   name: 'Cherry Studio × AMD 端侧 AI 开发者开放日',
@@ -48,9 +57,7 @@ export const AGENDA: AgendaItem[] = [
 /** The survey opens at this time on the event day (and stays open afterwards). */
 export const SURVEY_OPENS = '17:25'
 
-/** Option values must match the survey table's select options exactly (Ops re-validates them). */
 export const FAVORITES = ['主题分享', '企业版分享', '特邀嘉宾分享', '圆桌对话', '锐龙 AI PC 体验'] as const
-export const TRY_LOCAL = ['会', '可能', '暂时不会'] as const
 
 export const toMinutes = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number)
