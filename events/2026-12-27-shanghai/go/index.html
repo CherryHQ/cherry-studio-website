@@ -108,7 +108,7 @@
 
     <section>
       <div class="head mono"><i>01</i><span>Group · 加入活动群</span></div>
-      <img id="qr" class="qr" src="/src/pages/events/2026-12-27-shanghai/assets/qr-both.png" alt="活动群和工作人员微信二维码" width="1080" height="600" />
+      <img id="qr" class="qr" src="/src/pages/events/2026-12-27-shanghai/assets/qr-both.webp" alt="活动群和工作人员微信二维码" width="1080" height="600" />
       <button id="save" type="button">保存二维码图片</button>
       <p class="hint">保存后打开微信「扫一扫」→ 右上角相册选这张图</p>
     </section>
@@ -197,11 +197,11 @@
         button.textContent = '长按上方图片保存或识别'
         return
       }
-      var name = 'cherry-amd-1227-二维码.png'
+      var name = 'cherry-amd-1227-二维码.webp'
       // iOS: the share sheet's 「存储图像」 puts it in Photos; elsewhere a download link saves it.
       async function save() {
         var blob = await (await fetch(document.getElementById('qr').currentSrc)).blob()
-        var file = new File([blob], name, { type: 'image/png' })
+        var file = new File([blob], name, { type: 'image/webp' })
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({ files: [file] })
