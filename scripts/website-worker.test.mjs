@@ -57,6 +57,7 @@ test('printed 12.27 event links redirect while the event pages fall through to s
   assert.equal(await location('/events/2026-12-27-shanghai/'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')
   assert.equal(await location('/events/2026-12-27-shanghai/recap/'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join')
   assert.equal(await location('/events/1227?from=poster'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/join?from=poster')
+  assert.equal(await location('/events/1227/go'), 'https://cherryai.com.cn/events/2026-12-27-shanghai/go')
   const assets = { fetch: async (request) => new Response(new URL(request.url).pathname) }
   const page = await worker.fetch(new Request('https://cherryai.com.cn/events/2026-12-27-shanghai/join'), { ASSETS: assets })
   assert.equal(await page.text(), '/events/2026-12-27-shanghai/join')
