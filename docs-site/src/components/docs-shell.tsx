@@ -87,7 +87,7 @@ export function DocsShell({
           'border-border/50 bg-transparent data-[collapsed=false]:box-content data-[collapsed=true]:bg-fd-background',
         banner: <SectionSwitch locale={locale} labels={labels} mobile={mobile} />
       }}
-      themeSwitch={{ mode: 'light-dark' }}
+      themeSwitch={{ mode: 'light-dark-system' }}
       githubUrl="https://github.com/CherryHQ/cherry-studio-website">
       {children}
     </DocsLayout>
