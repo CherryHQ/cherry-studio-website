@@ -20,6 +20,10 @@ const EN_ONLY = new Set([
 ])
 const ZH_ONLY_SUBTREES = [
   'agents',
+  'articles.summaries.cherry-plus-gateway',
+  'compare.links.cherry-plus-gateway',
+  'page_description.compare_cherry_plus_gateway',
+  'page_title.compare_cherry_plus_gateway',
   'compare.links.claude-code',
   'contribution',
   'page_description.compare_claude_code',

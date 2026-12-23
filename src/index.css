@@ -386,3 +386,32 @@ html {
 .animate-orb-breathe {
   animation: orb-breathe 8s ease-in-out infinite;
 }
+
+article:has(.article-body img[src*="/images/cherry-plus-gateway/"]) .article-body blockquote > p:last-child {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  article:has(.article-body img[src*="/images/cherry-plus-gateway/"]) .article-body table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  article:has(.article-body img[src*="/images/cherry-plus-gateway/"]) .article-body :is(td, th) {
+    min-width: 0;
+    padding: 12px 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  article:has(.article-body img[src*="/images/cherry-plus-gateway/"]) .article-body th:first-child {
+    width: 35%;
+  }
+}
+
+@media (min-width: 1024px) {
+  article:has(.article-body img[src*="/images/cherry-plus-gateway/"]) header h1 {
+    font-size: min(2.64vw, 39px);
+  }
+}
