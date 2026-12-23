@@ -1,5 +1,10 @@
 /// <reference types="vite/client" />
 
+declare module '*.webp?small&url' {
+  const url: string
+  export default url
+}
+
 interface ImportMetaEnv {
   readonly VITE_SITE_LOCALE?: string
   readonly VITE_PUBLIC_POSTHOG_KEY?: string

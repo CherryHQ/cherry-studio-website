@@ -118,6 +118,9 @@ export default function MobileDownloads() {
           )
         })}
       </div>
+      <p className="text-muted-foreground mx-auto mt-8 max-w-xl text-xs leading-relaxed">
+        {t('mobile_download.store_sync_note')}
+      </p>
     </div>
   )
 }

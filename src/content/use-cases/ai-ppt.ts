@@ -62,7 +62,7 @@ export type AiPptCopy = {
 export const AI_PPT_COPY: Record<UseCaseLocale, AiPptCopy> = {
   zh: {
     title: 'AI 生成 PPT：一句话让智能体做好整套幻灯片 | Cherry Studio',
-    breadcrumb: { root: '资源', current: '应用场景', label: '面包屑' },
+    breadcrumb: { root: '探索', current: '应用场景', label: '面包屑' },
     h1Lead: 'AI 生成',
     intro:
       '把资料放进一个文件夹，用一句话说清要什么。Cherry Studio 的智能体会读完你的文件，做出一份可以直接编辑的 PPT。',
@@ -117,7 +117,7 @@ export const AI_PPT_COPY: Record<UseCaseLocale, AiPptCopy> = {
     features: [
       { title: '基于你自己的资料', body: '不是凭空编内容：智能体会先读工作目录里的文档和数据，再整理成幻灯片。' },
       { title: '真正能编辑的 .pptx', body: '交付的是标准 PPT 文件，不是一张图片。标题、文字和图表都能继续改。' },
-      { title: '模型随你选', body: 'Claude、GPT、DeepSeek、通义千问等模型都能用，复杂的排版交给能力更强的模型。' },
+      { title: '模型随你选', body: 'DeepSeek、通义千问、Kimi、智谱 GLM 等模型都能用，复杂的排版交给能力更强的模型。' },
       { title: '改到满意为止', body: '「第 3 页换成柱状图」「整体再简洁一点」，用对话的方式一页一页调整。' }
     ],
     faqTitle: '常见问题',
@@ -203,7 +203,7 @@ export const AI_PPT_COPY: Record<UseCaseLocale, AiPptCopy> = {
   },
   en: {
     title: 'AI PPT Generator: Let an Agent Build Your Slide Deck | Cherry Studio',
-    breadcrumb: { root: 'Resources', current: 'Use cases', label: 'Breadcrumb' },
+    breadcrumb: { root: 'Explore', current: 'Use cases', label: 'Breadcrumb' },
     h1Lead: 'AI',
     intro:
       'Put your materials in a folder and say what you need in one sentence. A Cherry Studio agent reads your files and builds a PowerPoint deck you can edit.',

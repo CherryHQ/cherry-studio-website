@@ -3,7 +3,7 @@ import { Bot, Check, FileText, HardDrive, Library, Quote, Search, ShieldCheck } 
 import { type FC, Fragment, useState } from 'react'
 
 import { fill, getLanding, type LandingCommon, type LandingLocale } from '@/content/use-cases/landing'
-import { usePageMeta } from '@/hooks/usePageMeta'
+import { useArticleMeta } from '@/hooks/useArticleMeta'
 import { CherryDot } from '@/pages/resources/use-cases/cherry-steps'
 import {
   DemoWindow,
@@ -139,7 +139,7 @@ const AnswerDemo: FC<{ copy: Copy; question: Question }> = ({ copy, question }) 
 // ---------- 页面 ----------
 
 export default function AiKnowledgeBaseLanding({ locale }: { locale: LandingLocale }) {
-  usePageMeta('article:ai-knowledge-base')
+  useArticleMeta('ai-knowledge-base')
   const copy: Copy = DATA[locale]
   const [active, setActive] = useState(copy.hero.questions[0].id)
   const question = copy.hero.questions.find(({ id }) => id === active) ?? copy.hero.questions[0]

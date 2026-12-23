@@ -3,7 +3,9 @@ import { type FC, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
+import { mobileReleaseSource } from '@/config/mobileDownloads'
+import { useMobileRelease } from '@/hooks/useMobileDownloads'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { useVersionData } from '@/hooks/useVersionData'
 import { type DetectedArch, detectPlatform, detectSystem, isMobileDevice } from '@/utils/systemDetection'
@@ -39,6 +41,10 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
     exactMajorVersion: isV1 ? 1 : undefined,
     minimumMajorVersion: isV2 ? 2 : undefined
   })
+  const { loading: mobileLoading, release: mobileRelease } = useMobileRelease({ enabled: mobileAvailable })
+  const mobileReleaseLabel = mobileRelease?.prerelease
+    ? t('download_page.prerelease')
+    : t('download_page.stable_release')
   const [activePlatform, setActivePlatform] = useState<DownloadPlatform>(() => {
     if (platformParam === 'windows' || platformParam === 'macos' || platformParam === 'linux') {
       return platformParam
@@ -136,7 +142,8 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
   }, [platformParam, archParam, mobileAvailable])
 
   return (
-    <div className="bg-background min-h-screen overflow-hidden">
+    <div className="relative isolate bg-background min-h-screen overflow-hidden">
+      <PageParticles />
       <section className="pt-36 pb-40 sm:pt-40 sm:pb-44">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl">
@@ -146,10 +153,17 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
                 : isMobile
                   ? t('mobile_download.desktop_title')
                   : 'Cherry Studio'}
+              {showMobile && mobileRelease && ` ${mobileRelease.version}`}
               {!showMobile && versionData && ` ${versionData.version}`}
             </h1>
             {showMobile ? (
-              <p className="text-muted-foreground mt-4 text-sm">{t('mobile_page.availability')}</p>
+              <VersionInfo
+                versionData={mobileRelease}
+                loading={mobileLoading}
+                releaseLabel={mobileReleaseLabel}
+                unavailableMessage={t('mobile_page.availability')}
+                changelog={<Changelog versionData={mobileRelease} appName={t('mobile_download.title')} />}
+              />
             ) : (
               <VersionInfo
                 versionData={versionData}
@@ -172,6 +186,7 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
               activePlatform={displayPlatform}
               detectedPlatform={detectedPlatform}
               detectedArch={detectedArch}
+              mobileVersion={mobileRelease?.version}
               mobileAvailable={mobileAvailable}
               excludeDesktopAutocapture={!isV1}
               onPlatformChange={(platform) => {
@@ -204,26 +219,26 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
             )}
           </div>
 
-          {!showMobile && (
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <a
+              href={showMobile ? mobileReleaseSource.releasesUrl : releaseHistoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm underline-offset-4 transition-colors hover:underline">
+              {t('download_page.release_history')}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            {isEnglishSite(i18n.resolvedLanguage || i18n.language) && (
               <a
-                href={releaseHistoryUrl}
+                href="https://discord.gg/wez8HtpxqQ"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm underline-offset-4 transition-colors hover:underline">
-                {t('download_page.release_history')}
+                {t('download_page.join_discord')}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
-              {isEnglishSite(i18n.resolvedLanguage || i18n.language) && (
-                <a
-                  href="https://discord.gg/wez8HtpxqQ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm underline-offset-4 transition-colors hover:underline">
-                  {t('download_page.join_discord')}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
+            )}
+            {!showMobile && (
               <a
                 href={CLOUD_DRIVE_DOWNLOAD_URL}
                 target="_blank"
@@ -233,11 +248,10 @@ const DownloadPage: FC<DownloadPageProps> = ({ edition = 'stable' }) => {
                 {t('download_page.cloud_drive_download')}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
-      <Footer />
     </div>
   )
 }

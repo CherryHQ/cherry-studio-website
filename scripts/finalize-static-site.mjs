@@ -1,9 +1,12 @@
-import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-import { marked } from 'marked'
-
+import ARTICLE_CATALOG from '../src/content/compare/catalog.json' with { type: 'json' }
+import { COMPARE_SLUGS, exploreCoverSizes, formatArticleDate, getArticle, getExploreItems, getRelatedArticles } from '../src/content/compare/explore.ts'
+import { getReadingMinutes, renderArticle } from '../src/content/compare/markdown.ts'
+import { cn } from '../src/lib/utils.ts'
+import { cardTitle, productTheme, productWidth, small } from '../src/pages/home-agents/productStyles.ts'
+import videoSeries from '../src/pages/resources/videos/catalog.json' with { type: 'json' }
 import { landingMarkdown, pageMarkdown, readLanding } from './landing-markdown.mjs'
 
 const distDir = join(process.cwd(), 'dist')
@@ -13,11 +16,11 @@ const configs = {
   zh: {
     lang: 'zh-CN',
     domain: 'https://cherryai.com.cn',
-    title: 'Cherry Studio 官方网站 - 全能 AI 工作站',
-    ogTitle: 'Cherry Studio 官方网站 - 全能 AI 工作站 | 免费开源',
-    shareTitle: 'Cherry Studio - 全能的多模型 AI 助手',
+    title: 'Cherry Studio 官方网站 - 开源桌面 AI 工作台',
+    ogTitle: 'Cherry Studio 官方网站 - 开源桌面 AI 工作台 | 免费开源',
+    shareTitle: 'Cherry Studio - 开源多模型 AI 客户端',
     description:
-      'Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选',
+      'Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。',
     keywords:
       'Cherry Studio, AI 助手, AI 客户端, LLM, ChatGPT, Claude, Gemini, DeepSeek, 人工智能, AI 对话, AI 知识库, AI 绘图, AI 翻译, AI agent, AI智能体, macOS, Windows, Linux, 开源 AI, 多模型 AI, Ollama, LM Studio, 本地大模型',
     ogLocale: 'zh_CN',
@@ -36,11 +39,11 @@ const configs = {
   en: {
     lang: 'en',
     domain: 'https://cherryai.com',
-    title: 'Cherry Studio - The All-in-One AI Workstation',
-    ogTitle: 'Cherry Studio - The All-in-One AI Workstation | Free and Open Source',
-    shareTitle: 'Cherry Studio - All-in-One Multi-Model AI Assistant',
+    title: 'Cherry Studio - Open Source AI Desktop Workspace',
+    ogTitle: 'Cherry Studio - Open Source AI Desktop Workspace | Free',
+    shareTitle: 'Cherry Studio - Open Source Multi-Model AI Client',
     description:
-      'Open-source AI desktop client for Mac, Windows and Linux. Run frontier models from DeepSeek, Qwen, GLM and more, with your data stored locally.',
+      'Open-source AI desktop client for Mac, Windows and Linux. Use models from DeepSeek, Qwen, GLM and more, with your data stored locally.',
     keywords:
       'Cherry Studio, AI assistant, AI client, LLM, ChatGPT, Claude, Gemini, DeepSeek, artificial intelligence, AI chat, AI knowledge base, AI image generation, AI translation, AI agent, macOS, Windows, Linux, open-source AI, multi-model AI, Ollama, LM Studio, local LLM',
     ogLocale: 'en_US',
@@ -63,7 +66,19 @@ if (!config) {
   throw new Error(`Unsupported SITE_LOCALE "${target}". Expected "zh" or "en".`)
 }
 
-const translations = JSON.parse(readFileSync(join(process.cwd(), `src/i18n/lang/${target}.json`), 'utf8'))
+const PRODUCT_STATS = JSON.parse(readFileSync(join(process.cwd(), 'src/content/product-stats.json'), 'utf8')).labels
+// Mirrors i18next defaultVariables so static HTML shows the same product numbers as the hydrated page.
+const interpolateStats = (value) => {
+  if (typeof value === 'string') return value.replace(/\{\{(\w+)\}\}/g, (match, key) => PRODUCT_STATS[key] ?? match)
+  if (Array.isArray(value)) return value.map(interpolateStats)
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, interpolateStats(item)]))
+  }
+  return value
+}
+const translations = interpolateStats(
+  JSON.parse(readFileSync(join(process.cwd(), `src/i18n/lang/${target}.json`), 'utf8'))
+)
 
 const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 const NOINDEX_ROBOTS = 'noindex, follow'
@@ -76,69 +91,48 @@ const ROUTES = {
     { path: '/download/v1', key: 'download_v1', canonicalPath: '/download', noindex: true },
     { path: '/download/v2', key: 'download_v2', canonicalPath: '/download' },
     { path: '/subscription', key: 'flash', flashPlan: true },
-    { path: '/subscription/usage', key: 'flash_usage', chineseCounterpart: false, dropSoftwareApplication: true },
+    { path: '/subscription/usage', key: 'flash_usage', dropSoftwareApplication: true },
     { path: '/subscription/faq', key: 'faq', subscriptionFaq: true, dropSoftwareApplication: true },
     { path: '/theme', key: 'theme', dropSoftwareApplication: true }
   ],
   zh: [
     { path: '/subscription', key: 'plus', dropSoftwareApplication: true },
+    { path: '/subscription/usage', key: 'plus_usage', dropSoftwareApplication: true },
     { path: '/subscription/faq', key: 'faq', subscriptionFaq: true, dropSoftwareApplication: true }
   ]
 }
 
-// 文章页：src/content/compare/<locale>/<slug>.md 存在就生成 /resources/articles/<slug>。
+// 只为目录中已登记的文章生成页面，避免把本地副本或草稿发布到网站。
 // 某种语言审核通过前不放文件，该语言站点就不会生成也不会进 sitemap，另一种语言的页面也不输出指向它的 hreflang。
 const COMPARE_DIR = join(process.cwd(), 'src/content/compare')
-const ARTICLE_CATALOG = JSON.parse(readFileSync(join(COMPARE_DIR, 'catalog.json'), 'utf8'))
 // 只有最早三篇用过 /compare/<slug> 地址，需要保留旧地址跳转
 const LEGACY_COMPARE_SLUGS = new Set(['manus', 'chatgpt-desktop-app', 'lm-studio'])
 const style = JSON.parse(readFileSync(join(COMPARE_DIR, 'article-style.json'), 'utf8'))
 
-// 应用场景落地页（src/content/use-cases/<slug>.json）也是文章，正文由 landing-markdown.mjs 从 JSON 生成
 function hasArticle(locale, slug) {
   return existsSync(join(COMPARE_DIR, locale, `${slug}.md`)) || Boolean(readLanding(slug)?.[locale])
 }
 
-function readArticleMarkdown(locale, slug) {
-  return landingMarkdown(slug, locale) ?? readFileSync(join(COMPARE_DIR, locale, `${slug}.md`), 'utf8')
-}
+const published = COMPARE_SLUGS.filter((slug) => hasArticle(target, slug))
+const compareRoutes = [...published]
+  .sort()
+  .map((slug) => ({
+    ...getArticle(slug),
+    chineseCounterpart: hasArticle('zh', slug),
+    englishCounterpart: hasArticle('en', slug),
+    dropSoftwareApplication: true
+  }))
 
-function listCompareSlugs(locale) {
-  return Object.keys(ARTICLE_CATALOG.articles)
-    .filter((slug) => hasArticle(locale, slug))
-    .sort()
-}
-
-function articleMeta(slug) {
-  const meta = ARTICLE_CATALOG.articles[slug]
-  if (!meta) throw new Error(`src/content/compare/catalog.json is missing article "${slug}"`)
-  return meta
-}
-
-const compareRoutes = listCompareSlugs(target).map((slug) => ({
-  path: `/resources/articles/${slug}`,
-  category: articleMeta(slug).category,
-  lastmod: articleMeta(slug).lastmod,
-  key: `compare_${slug.replace(/-/g, '_')}`,
-  compare: slug,
-  chineseCounterpart: hasArticle('zh', slug),
-  englishCounterpart: hasArticle('en', slug),
-  dropSoftwareApplication: true
-}))
-
+const videosIndex = { path: '/resources/videos/', key: 'videos', dropSoftwareApplication: true }
 const articlesIndex = { path: '/resources/articles/', key: 'articles', articlesIndex: true, dropSoftwareApplication: true }
-// 独立页面（如应用场景页）：中英文都有，一起上线；列表页里排在所属分类的文章前面
-const pageRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, { category, path, key, lastmod }]) => ({
-  path,
-  key,
-  category,
-  lastmod,
-  pageTitle: translations.articles.pages[id.replace(/-/g, '_')],
-  pageMarkdown: pageMarkdown(id, target),
-  dropSoftwareApplication: true
-}))
+// 应用场景页：中英文都有，一起上线
+const useCaseRoutes = Object.entries(ARTICLE_CATALOG.pages).map(([id, page]) => {
+  const markdown = pageMarkdown(id, target)
+  if (!markdown) throw new Error(`Missing static content for ${page.path} (${target})`)
+  return { ...page, markdown, dropSoftwareApplication: true }
+})
 
-ROUTES[target].push(articlesIndex, ...compareRoutes, ...pageRoutes)
+ROUTES[target].push(videosIndex, articlesIndex, ...compareRoutes, ...useCaseRoutes)
 
 const NOT_FOUND = { path: '/404', key: 'not_found', noindex: true }
 
@@ -160,20 +154,20 @@ const SITEMAP = {
     { path: '/download', priority: '0.9' },
     { path: '/mobile', priority: '0.9' },
     { path: '/subscription', priority: '0.9', lastmod: '2026-11-03' },
+    { path: '/subscription/usage', priority: '0.6' },
     { path: '/subscription/faq', priority: '0.6', lastmod: '2026-11-03' }
   ]
 }
 
 SITEMAP[target].push(
+  { path: videosIndex.path, priority: '0.7' },
   {
     path: articlesIndex.path,
     priority: '0.7',
-    lastmod: ['2026-11-01', ...compareRoutes.map(({ lastmod }) => lastmod), ...pageRoutes.map(({ lastmod }) => lastmod)]
-      .sort()
-      .at(-1)
+    lastmod: ['2026-11-01', ...[...compareRoutes, ...useCaseRoutes].map(({ lastmod }) => lastmod)].sort().at(-1)
   },
   ...compareRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod })),
-  ...pageRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod }))
+  ...useCaseRoutes.map(({ path, lastmod }) => ({ path, priority: '0.7', lastmod }))
 )
 
 function replaceTagAttribute(html, tagPattern, attribute, value) {
@@ -298,65 +292,104 @@ function buildRouteHtml(route) {
   }
 
   if (route.articlesIndex) {
-    // 与 src/pages/resources/articles/index.tsx 保持同样的结构和样式
-    const groups = articleGroups()
-    const sections = groups
-      .map(({ category, routes }) => {
-        const items = routes
-          .map(
-            ({ path, name, key, lastmod }) =>
-              `<li><a href="${path}" class="${style.indexCard}"><h3 class="${style.indexCardTitle}">${escapeHtml(name)}</h3><p class="${style.indexCardDescription}">${escapeHtml(translations.page_description[key])}</p><span class="${style.indexCardFooter}"><time datetime="${lastmod}">${formatArticleDate(lastmod)}</time><span class="${style.indexCardMore}" aria-hidden="true">${escapeHtml(translations.articles.read_more)} →</span></span></a></li>`
-          )
-          .join('')
-        const { title: categoryTitle, description: categoryDescription } = translations.articles.categories[category]
-        return `<section id="${category}" class="${style.indexSection}"><h2 class="${style.indexSectionTitle}">${escapeHtml(categoryTitle)}</h2><p class="${style.indexSectionDescription}">${escapeHtml(categoryDescription)}</p><ul class="${style.indexList}">${items}</ul></section>`
-      })
+    const manifest = join(distDir, 'image-srcsets.json')
+    const srcSets = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : {}
+    const items = getExploreItems(published, translations)
+    const pageClass = (dark) => cn(productTheme(dark), 'pt-[65px] md:pt-[73px] xl:pt-[81px]')
+    const { articles, videos, nav } = translations
+    const categoryTitle = (category) => category === 'tutorials' ? articles.guides : articles.categories[category].title
+    const filters = ARTICLE_CATALOG.categories
+      .filter((category) => items.some((item) => item.category === category))
+      .map(
+        (category) =>
+          `<a href="#${category}" class="${style.indexFilter} ${style.indexInactive}">${escapeHtml(categoryTitle(category))}</a>`
+      )
       .join('')
+    const cards = items.map(({ cover, title, description, category, lastmod, path }, i) => {
+      if (!existsSync(join(distDir, cover))) throw new Error(`Missing article cover: ${cover}`)
+      const responsive = srcSets[cover] ? ` sizes="${exploreCoverSizes}" srcset="${escapeHtml(srcSets[cover])}"` : ''
+      const anchor = items.findIndex((item) => item.category === category) === i ? ` id="${category}"` : ''
+      return `<li${anchor}><a href="${path}" class="${style.indexCard}">
+        <div class="${style.indexCover}"><img class="${style.indexImage}"${responsive} src="${cover}" width="960" height="540" loading="${i < 3 ? 'eager' : 'lazy'}" alt=""></div>
+        <div class="${style.indexMeta}"><span>${escapeHtml(categoryTitle(category))}</span><time class="${style.indexDate}" datetime="${lastmod}">${formatArticleDate(target, lastmod)}</time></div>
+        <h2 class="${cn(cardTitle, style.indexCardTitle, style.indexSplitTitle)}">${escapeHtml(title)}</h2>
+        <p class="${small} line-clamp-2">${escapeHtml(description)}</p>
+      </a></li>`
+    }).join('')
+    const playlists = videoSeries.map(({ key, videos: episodes }) => {
+      const rows = episodes.map(({ bvid, title, duration }, index) => {
+        const name = videos.titles[bvid] ?? title.replace(/^第[0-9一二三四五六七八九十百]+集[-\s]*/, '')
+        const time = `${Math.floor(duration / 60)}:${String(duration % 60).padStart(2, '0')}`
+        return `<li><a class="${style.indexVideoLink}" href="https://www.bilibili.com/video/${bvid}/" target="_blank" rel="noopener noreferrer">
+          <div class="${style.indexThumb}"><div class="${style.indexCover} relative">
+            <img class="${style.indexImage}" src="/images/videos/${bvid}.webp" width="800" height="450" alt="" loading="${index < 3 ? 'eager' : 'lazy'}">
+            <span class="absolute right-1 bottom-1 rounded bg-black/75 px-1.5 py-0.5 text-[11px] text-white">${time}</span>
+          </div></div>
+          <div><p class="mb-1 text-[13px] text-[var(--sub)]">${escapeHtml(videos.episode.replace('{{count}}', index + 1))}</p>
+          <h4 class="${style.indexVideoTitle}">${escapeHtml(name)}</h4></div>
+        </a></li>`
+      }).join('')
+      return `<div><h3 class="mb-4 flex items-center gap-2 text-[17px] font-medium">${escapeHtml(videos[key])}
+        <span class="text-sm font-normal text-[var(--sub)]">${escapeHtml(videos.count.replace('{{count}}', episodes.length))}</span>
+        </h3><ol class="grid gap-4 xl:gap-5">${rows}</ol></div>`
+    }).join('')
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><main class="${style.index}"><h1 class="${style.indexTitle}">${escapeHtml(translations.articles.title)}</h1><p class="${style.indexDescription}">${escapeHtml(translations.articles.description)}</p>${sections}</main></div></div>`
+      `<div id="root"><div class="${pageClass(false)}" data-dark="false" data-zh="${target === 'zh'}">
+      <script>
+        if (document.documentElement.classList.contains('dark')) {
+          const page = document.currentScript.parentElement
+          page.className = ${JSON.stringify(pageClass(true))}
+          page.dataset.dark = 'true'
+        }
+      </script>
+      <main id="explore-content" class="${style.index}">
+        <div class="${style.indexToolbar}">
+          <h1 class="${style.indexTitle}">${escapeHtml(articles.title)}</h1>
+          <a class="flex min-h-11 items-center text-sm lg:hidden" href="#explore-videos">${escapeHtml(articles.jump)}</a>
+          <div class="${style.indexSearch} text-[var(--sub)]">${escapeHtml(articles.find)}</div>
+        </div>
+        <div class="grid items-start gap-y-10 ${style.indexSplit}">
+          <div class="min-w-0">
+            <nav class="${style.indexFilters} mb-6"><a href="${route.path}" class="${style.indexFilter} ${style.indexActive}">${escapeHtml(articles.back)}</a>${filters}</nav>
+            <ul class="${cn(style.indexList, style.indexSplitList)}">${cards}</ul>
+          </div>
+          <section id="explore-videos" class="min-w-0 scroll-mt-24 ${style.indexSidebar}">
+            <div class="mb-6 flex min-h-11 items-center justify-between gap-3">
+              <h2 class="text-xl font-semibold xl:text-2xl">${escapeHtml(nav.videos)}</h2>
+              <a class="${small}" href="${videosIndex.path}">${escapeHtml(articles.allVideos)}</a>
+            </div>
+            <div class="grid gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-1">${playlists}</div>
+          </section>
+        </div>
+      </main></div></div>`
     )
     html = appendJsonLd(html, {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: translations.articles.title,
+      name: articles.title,
       description,
       url: canonicalUrl,
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: groups
-          .flatMap(({ routes }) => routes)
-          .map(({ path, name }, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name,
-            url: `${config.domain}${path}`
-          }))
+        itemListElement: items.map(({ path, title }, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: title,
+          url: `${config.domain}${path}`
+        }))
       }
     })
   }
 
-  if (route.compare) {
-    const markdown = readArticleMarkdown(target, route.compare)
-    const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
+  if (route.id || route.markdown) {
+    const markdown =
+      route.markdown ?? landingMarkdown(route.id, target) ?? readFileSync(join(COMPARE_DIR, target, `${route.id}.md`), 'utf8')
+    const { header, body } = renderArticle(markdown)
     // 正文直接写进 #root：不跑 JS 的爬虫也能读到全文，createRoot 挂载后会整块替换掉
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
-    )
-    html = appendJsonLd(html, buildCompareArticleJsonLd(markdown, canonicalUrl, description, route.lastmod))
-    html = appendJsonLd(html, buildArticleBreadcrumbJsonLd(route, markdown, canonicalUrl))
-    const faq = extractFaq(markdown)
-    if (faq.length > 0) html = appendJsonLd(html, buildFaqJsonLd(faq))
-  }
-
-  if (route.pageMarkdown) {
-    // 独立页面（如 AI PPT）：和文章一样把全文写进 #root，createRoot 挂载后会被页面组件整块替换
-    const markdown = route.pageMarkdown
-    const { header, body } = splitArticleHtml(renderCompareMarkdown(markdown))
-    html = html.replace(
-      '<div id="root"></div>',
-      `<div id="root"><div class="bg-background min-h-screen"><article class="${style.article}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
+      `<div id="root"><div class="bg-background min-h-screen"><article class="${cn(productWidth, style.article)}">${buildArticleHeaderHtml(route, markdown, header)}<div class="${style.body}">${body}</div>${buildRelatedHtml(route)}</article></div></div>`
     )
     html = appendJsonLd(html, buildCompareArticleJsonLd(markdown, canonicalUrl, description, route.lastmod))
     html = appendJsonLd(html, buildArticleBreadcrumbJsonLd(route, markdown, canonicalUrl))
@@ -367,7 +400,7 @@ function buildRouteHtml(route) {
   if (route.flashPlan) {
     html = dropJsonLd(html, 'SoftwareApplication')
     html = appendJsonLd(html, buildFlashProductJsonLd(canonicalUrl))
-    html = appendJsonLd(html, buildFlashFaqJsonLd())
+    html = appendJsonLd(html, buildFaqJsonLd(translations.pricing.faq))
   }
 
   if (route.subscriptionFaq) {
@@ -394,7 +427,7 @@ function buildFlashProductJsonLd(url) {
     '@type': 'Product',
     name: 'Cherry Studio Flash',
     description:
-      'Monthly subscription bundling DeepSeek V4.1 Flash 1017, Qwen 3.8 Flash and GLM 5.3 Flash inside Cherry Studio, with no separate provider accounts.',
+      'Monthly subscription bundling DeepSeek V4.1 Flash 1214, Qwen 3.8 Flash and GLM 5.3 Flash inside Cherry Studio, with no separate provider accounts.',
     brand: {
       '@type': 'Brand',
       name: 'Cherry Studio'
@@ -415,29 +448,6 @@ function buildFlashProductJsonLd(url) {
       }
     }
   }
-}
-
-function buildFlashFaqJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: translations.pricing.faq.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer
-      }
-    }))
-  }
-}
-
-// 与 src/content/compare/index.ts 的 renderCompareMarkdown 保持一致
-function renderCompareMarkdown(markdown) {
-  return marked
-    .parse(markdown, { async: false })
-    .replace(/<table>/g, '<div class="overflow-x-auto"><table>')
-    .replace(/<\/table>/g, '</table></div>')
 }
 
 function markdownToPlainText(text) {
@@ -479,69 +489,23 @@ function buildFaqJsonLd(items) {
   }
 }
 
-// 按 catalog.json 的分类顺序分组，组内按 catalog.json 里的书写顺序（和 COMPARE_SLUGS 保持一致）
-function articleGroups() {
-  const order = Object.keys(ARTICLE_CATALOG.articles)
-  return ARTICLE_CATALOG.categories
-    .map((category) => ({
-      category,
-      routes: [
-        ...pageRoutes.filter((route) => route.category === category).map((route) => ({ ...route, name: route.pageTitle })),
-        ...compareRoutes
-          .filter((route) => route.category === category)
-          .sort((a, b) => order.indexOf(a.compare) - order.indexOf(b.compare))
-          .map((route) => ({ ...route, name: translations.compare.links[route.compare] }))
-      ]
-    }))
-    .filter(({ routes }) => routes.length > 0)
-}
-
-// 与 src/content/compare/index.ts 的 getRelatedArticles 保持一致：同分类在前，其他分类补足
-function relatedRoutes(route, limit = 6) {
-  const others = articleGroups()
-    .flatMap(({ routes }) => routes)
-    .filter((other) => other.compare && other.compare !== route.compare)
-  return [
-    ...others.filter((other) => other.category === route.category),
-    ...others.filter((other) => other.category !== route.category)
-  ].slice(0, limit)
-}
-
-// 与 src/content/compare/index.ts 的同名函数保持一致
-function formatArticleDate(date) {
-  return new Intl.DateTimeFormat(target === 'zh' ? 'zh-CN' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(`${date}T00:00:00Z`)
-  )
-}
-
-function getReadingMinutes(markdown) {
-  const text = markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\]\([^)]*\)/g, ']')
-  const units = target === 'zh' ? (text.match(/[\u4e00-\u9fff]/g) ?? []).length : text.split(/\s+/).length
-  return Math.max(1, Math.round(units / (target === 'zh' ? 400 : 220)))
-}
-
-function splitArticleHtml(html) {
-  const index = html.indexOf('<h2')
-  return index === -1 ? { header: '', body: html } : { header: html.slice(0, index), body: html.slice(index) }
-}
-
 // 与 src/pages/compare/index.tsx 的文章头部、面包屑和相关文章保持同样的结构和样式
 function buildArticleHeaderHtml(route, markdown, headerHtml) {
   const { articles } = translations
   const breadcrumb = `<nav aria-label="${escapeHtml(articles.breadcrumb)}"><ol class="${style.breadcrumb}"><li><a href="/resources/articles/" class="${style.breadcrumbLink}">${escapeHtml(articles.title)}</a></li><li aria-hidden="true">/</li><li><a href="/resources/articles/#${route.category}" class="${style.breadcrumbCategory}">${escapeHtml(articles.categories[route.category].title)}</a></li></ol></nav>`
-  const updated = articles.updated.replace('{{date}}', formatArticleDate(route.lastmod))
-  const readingTime = articles.reading_time.replace('{{count}}', String(getReadingMinutes(markdown)))
+  const updated = articles.updated.replace('{{date}}', formatArticleDate(target, route.lastmod))
+  const readingTime = articles.reading_time.replace('{{count}}', String(getReadingMinutes(target, markdown)))
   const meta = `<p class="${style.meta}"><time datetime="${route.lastmod}">${escapeHtml(updated)}</time><span aria-hidden="true">·</span><span>${escapeHtml(readingTime)}</span></p>`
   return `<header class="${style.header}">${breadcrumb}<div>${headerHtml}</div>${meta}</header>`
 }
 
 function buildRelatedHtml(route) {
-  const related = relatedRoutes(route)
+  const related = getRelatedArticles(published, route.category, route.id)
   if (related.length === 0) return ''
   const items = related
     .map(
-      ({ path, compare, category }) =>
-        `<li><a href="${path}" class="${style.relatedCard}"><span class="${style.relatedCategory}">${escapeHtml(translations.articles.categories[category].title)}</span><span class="${style.relatedLinkTitle}">${escapeHtml(translations.compare.links[compare])}</span></a></li>`
+      ({ id, path, category }) =>
+        `<li><a href="${path}" class="${style.relatedCard}"><span class="${style.relatedCategory}">${escapeHtml(translations.articles.categories[category].title)}</span><span class="${style.relatedLinkTitle}">${escapeHtml(translations.compare.links[id])}</span></a></li>`
     )
     .join('')
   return `<nav class="${style.related}" aria-label="${escapeHtml(translations.compare.related)}"><p class="${style.relatedTitle}">${escapeHtml(translations.compare.related)}</p><ul class="${style.relatedList}">${items}</ul></nav>`
@@ -567,7 +531,7 @@ function buildArticleBreadcrumbJsonLd(route, markdown, url) {
       {
         '@type': 'ListItem',
         position: 3,
-        name: markdown.match(/^# (.+)$/m)?.[1].trim() ?? translations.compare.links[route.compare],
+        name: markdown.match(/^# (.+)$/m)?.[1].trim() ?? translations.compare.links[route.id],
         item: url
       }
     ]
@@ -599,7 +563,7 @@ function buildCompareArticleJsonLd(markdown, url, description, lastmod) {
       name: config.publisherName,
       logo: {
         '@type': 'ImageObject',
-        url: `${config.domain}/assets/images/favicon.png`
+        url: `${config.domain}/images/favicon.png`
       }
     }
   }
@@ -628,17 +592,10 @@ function writeRouteHtml(route) {
 function applyIndexTarget() {
   const indexPath = join(distDir, 'index.html')
   let html = readFileSync(indexPath, 'utf8')
-  // Keep the blocking theme initializer, but give each version a new URL.
-  // This also bypasses browsers that cached the old fixed URL as immutable.
-  const themeScript = join(distDir, 'theme-init.js')
-  const themeHash = createHash('sha256').update(readFileSync(themeScript)).digest('hex').slice(0, 8)
-  const themeName = `theme-init-${themeHash}.js`
-  renameSync(themeScript, join(distDir, 'assets', themeName))
-  html = html.replace('src="/theme-init.js"', `src="/assets/${themeName}"`)
   const currentUrl = `${config.domain}/`
-  const socialImage = `${config.domain}/assets/images/social-card.jpg`
+  const socialImage = `${config.domain}/images/social-card.png`
 
-  html = html.replace(/<html lang="[^"]*">/, `<html lang="${config.lang}">`)
+  html = html.replace(/<html lang="[^"]*"/, `<html lang="${config.lang}"`)
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${config.title}</title>`)
   html = replaceLinkHref(html, 'canonical', '', currentUrl)
   html = replaceLinkHref(html, 'alternate', '\\s+hreflang="zh-CN"', 'https://cherryai.com.cn/')
@@ -672,7 +629,7 @@ function applyIndexTarget() {
   html = replaceJsonLd(html, 'Organization', (data) => ({
     ...data,
     url: config.domain,
-    logo: `${config.domain}/assets/images/favicon.png`,
+    logo: `${config.domain}/images/favicon.png`,
     description: config.description
   }))
 
@@ -684,11 +641,11 @@ function applyIndexTarget() {
       target === 'zh'
         ? data.featureList
         : [
-            '50+ AI providers',
-            '300+ AI models',
+            `${PRODUCT_STATS.providers} AI providers`,
+            `${PRODUCT_STATS.models} AI models`,
             'Local LLM support with Ollama and LM Studio',
             'AI chat, knowledge base, image generation, and translation',
-            '300+ built-in assistants',
+            `${PRODUCT_STATS.assistants} built-in assistants`,
             'Cross-platform support for Windows, macOS, and Linux',
             'Free and open source'
           ]
@@ -781,7 +738,7 @@ ${entries}${extras ? `\n${extras}` : ''}
 }
 
 const LLMS_INTRO =
-  'Open-source AI desktop client for macOS, Windows and Linux. Run 300+ models from 50+ providers in one app, with conversations stored locally.'
+  `Open-source AI desktop client for macOS, Windows and Linux. Run ${PRODUCT_STATS.models} models from ${PRODUCT_STATS.providers} providers in one app, with conversations stored locally.`
 
 const LLMS_PAGES = ['home', 'download', 'flash', 'flash_usage', 'theme', 'articles', ...compareRoutes.map(({ key }) => key)]
 const LLMS_PATH_BY_KEY = {
@@ -806,11 +763,11 @@ released under the AGPL-3.0 licence.
 - Inline and full-page translation
 - Knowledge base built from local files and web pages
 - Works with text, images, Office documents and PDFs
-- 300+ built-in assistants, no prompt engineering required
+- ${PRODUCT_STATS.assistants} built-in assistants, no prompt engineering required
 
 ## Models and providers
 
-- 300+ models from 50+ providers, including OpenAI, Anthropic, Google, DeepSeek, Qwen and GLM
+- ${PRODUCT_STATS.models} models from ${PRODUCT_STATS.providers} providers, including OpenAI, Anthropic, Google, DeepSeek, Qwen and GLM
 - Local models via Ollama and LM Studio
 - Bring your own API keys, or subscribe to the Flash plan
 
@@ -828,7 +785,7 @@ Cherry Studio itself is free and open source.
 Flash is an optional subscription at $8 per month (regular price $10) that bundles
 frontier models with no separate provider accounts:
 
-- DeepSeek V4.1 Flash 1017: input Off-peak $0.15 / Peak $0.30, output Off-peak $0.60 / Peak $1.20, monthly allowance $20
+- DeepSeek V4.1 Flash 1214: input Off-peak $0.15 / Peak $0.30, output Off-peak $0.60 / Peak $1.20, monthly allowance $20
 - Qwen 3.8 Flash: input $0.15, output $0.47, monthly allowance $15
 - GLM 5.3 Flash: input $0.15, output $0.50, monthly allowance $15
 
@@ -884,7 +841,7 @@ for (const route of ROUTES[target]) {
 // Keep previously shared pricing links working on static hosts as well as in the SPA.
 for (const [path, key] of [
   ['/flash', target === 'zh' ? 'plus' : 'flash'],
-  ['/flash/usage', 'flash_usage']
+  ['/flash/usage', target === 'zh' ? 'plus_usage' : 'flash_usage']
 ]) {
   const destination = path.replace('/flash', '/subscription')
   writeRouteHtml({
@@ -893,14 +850,13 @@ for (const [path, key] of [
     canonicalPath: destination,
     redirectTo: destination,
     noindex: true,
-    chineseCounterpart: path === '/flash',
     dropSoftwareApplication: true
   })
 }
 
-for (const route of compareRoutes.filter(({ compare }) => LEGACY_COMPARE_SLUGS.has(compare))) {
+for (const route of compareRoutes.filter(({ id }) => LEGACY_COMPARE_SLUGS.has(id))) {
   writeRouteHtml({
-    path: `/compare/${route.compare}`,
+    path: `/compare/${route.id}`,
     key: route.key,
     canonicalPath: route.path,
     redirectTo: route.path,

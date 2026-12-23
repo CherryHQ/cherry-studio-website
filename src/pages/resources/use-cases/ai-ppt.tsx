@@ -4,12 +4,12 @@ import { type FC, type KeyboardEvent, type MouseEvent, useEffect, useState } fro
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import { AI_PPT_COPY, type AiPptCopy, type PptTemplate, type UseCaseLocale } from '@/content/use-cases/ai-ppt'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cn } from '@/lib/utils'
+import { productWidth } from '@/pages/home-agents/productStyles'
 import { CherryDot, CherrySteps } from '@/pages/resources/use-cases/cherry-steps'
-import { isEnglishSite } from '@/utils/urls'
 
 // 应用场景落地页原型（中英文，本地评审用；文案在 src/content/use-cases/ai-ppt.ts），结构参考 Kimi /use-cases：
 // 首屏（提示词打字 + 生成过程动画）→ 樱桃三步 → 卡牌式示例 PPT（点开翻面看提示词）→ 真实界面 → 能力 → 常见问题 → 更多场景
@@ -372,7 +372,7 @@ const SlideDeck: FC<{ copy: AiPptCopy; locale: UseCaseLocale; onUse: (id: string
 
 export default function AiPptUseCasePage() {
   const { i18n } = useTranslation()
-  const locale: UseCaseLocale = isEnglishSite(i18n.resolvedLanguage || i18n.language) ? 'en' : 'zh'
+  const locale: UseCaseLocale = (i18n.resolvedLanguage || i18n.language).startsWith('en') ? 'en' : 'zh'
   const copy = AI_PPT_COPY[locale]
   const reduce = useReducedMotion() ?? false
   const [active, setActive] = useState<string>(copy.templates[0].id)
@@ -398,88 +398,83 @@ export default function AiPptUseCasePage() {
   }
 
   return (
-    <div className="bg-background min-h-screen overflow-x-hidden">
-      <main>
+    <div className="relative isolate bg-background min-h-screen overflow-x-hidden">
+      <PageParticles reading />
+      <main className={productWidth}>
         {/* 1. 首屏：左边提示词，右边生成过程 */}
-        <section className="relative">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(55%_60%_at_70%_10%,rgba(220,38,38,0.16),transparent_70%)]"
-          />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 lg:grid-cols-[1fr_1.05fr] lg:px-8">
-            <div>
-              <nav aria-label={copy.breadcrumb.label} className="text-muted-foreground text-sm">
-                <Link to="/resources/articles/" className="hover:text-foreground transition-colors">
-                  {copy.breadcrumb.root}
-                </Link>
-                <span className="mx-2">/</span>
-                <span>{copy.breadcrumb.current}</span>
-              </nav>
-              <h1 className="text-foreground mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-                {copy.h1Lead} <span className="text-primary">PPT</span>
-              </h1>
-              <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-8 text-pretty">{copy.intro}</p>
+        <section className="relative grid items-center gap-12 pt-28 pb-16 sm:pt-36 lg:grid-cols-[1fr_1.05fr]">
+          <div>
+            <nav aria-label={copy.breadcrumb.label} className="text-muted-foreground text-sm">
+              <Link to="/resources/articles/" className="hover:text-foreground transition-colors">
+                {copy.breadcrumb.root}
+              </Link>
+              <span className="mx-2">/</span>
+              <span>{copy.breadcrumb.current}</span>
+            </nav>
+            <h1 className="text-foreground mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+              {copy.h1Lead} <span className="text-primary">PPT</span>
+            </h1>
+            <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-8 text-pretty">{copy.intro}</p>
 
-              <div className="border-border bg-card mt-8 rounded-2xl border p-2 shadow-[0_24px_60px_-30px_rgb(220_38_38/0.35)]">
-                <div className="flex flex-wrap gap-1 p-1" role="tablist" aria-label={copy.templatesLabel}>
-                  {copy.templates.map(({ id, label }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      role="tab"
-                      aria-selected={id === active}
-                      onClick={() => setActive(id)}
-                      className={cn(
-                        'rounded-lg px-3 py-1.5 text-sm transition-colors',
-                        id === active
-                          ? 'bg-primary/10 text-primary font-medium'
-                          : 'text-muted-foreground hover:text-foreground'
-                      )}>
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                {/* 隐形全文撑住高度，打字效果叠在上面，切换模板时不跳动 */}
-                <p className="text-foreground/85 relative px-4 pt-3 pb-4 leading-7">
-                  <span className="invisible">{template.prompt}</span>
-                  <span className="absolute inset-x-4 top-3" aria-live="off">
-                    {typed}
-                    {!done && <span className="bg-primary ml-0.5 inline-block h-4 w-0.5 animate-pulse align-middle" />}
-                  </span>
-                </p>
-                <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t px-3 pt-3 pb-1">
-                  <span className="text-muted-foreground text-xs">{copy.pasteHint}</span>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={copyPrompt}
-                      className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition-colors">
-                      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-                      {copied ? copy.copied : copy.copyPrompt}
-                    </button>
-                    <Link
-                      to="/download"
-                      className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-90">
-                      <Download className="size-4" />
-                      {copy.download}
-                    </Link>
-                  </div>
+            <div className="border-border bg-card mt-8 rounded-2xl border p-2 shadow-[0_24px_60px_-30px_rgb(220_38_38/0.35)]">
+              <div className="flex flex-wrap gap-1 p-1" role="tablist" aria-label={copy.templatesLabel}>
+                {copy.templates.map(({ id, label }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={id === active}
+                    onClick={() => setActive(id)}
+                    className={cn(
+                      'rounded-lg px-3 py-1.5 text-sm transition-colors',
+                      id === active
+                        ? 'bg-primary/10 text-primary font-medium'
+                        : 'text-muted-foreground hover:text-foreground'
+                    )}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {/* 隐形全文撑住高度，打字效果叠在上面，切换模板时不跳动 */}
+              <p className="text-foreground/85 relative px-4 pt-3 pb-4 leading-7">
+                <span className="invisible">{template.prompt}</span>
+                <span className="absolute inset-x-4 top-3" aria-live="off">
+                  {typed}
+                  {!done && <span className="bg-primary ml-0.5 inline-block h-4 w-0.5 animate-pulse align-middle" />}
+                </span>
+              </p>
+              <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t px-3 pt-3 pb-1">
+                <span className="text-muted-foreground text-xs">{copy.pasteHint}</span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={copyPrompt}
+                    className="border-border text-foreground hover:bg-muted inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition-colors">
+                    {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+                    {copied ? copy.copied : copy.copyPrompt}
+                  </button>
+                  <Link
+                    to="/download"
+                    className="bg-primary text-primary-foreground inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-90">
+                    <Download className="size-4" />
+                    {copy.download}
+                  </Link>
                 </div>
               </div>
             </div>
-
-            <GenerationDemo template={template} copy={copy} locale={locale} />
           </div>
+
+          <GenerationDemo template={template} copy={copy} locale={locale} />
         </section>
 
         {/* 3. 樱桃三步 */}
-        <section className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
+        <section className="pt-20">
           <h2 className="text-foreground text-center text-3xl font-semibold tracking-tight">{copy.stepsTitle}</h2>
           <CherrySteps steps={copy.steps} />
         </section>
 
         {/* 2. 卡牌式成品示意 */}
-        <section className="mx-auto max-w-5xl px-4 pt-24 sm:px-6">
+        <section className="pt-24">
           <div className="text-center">
             <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.deckTitle}</h2>
             <p className="text-muted-foreground mt-2 text-sm">{copy.deckHint}</p>
@@ -488,7 +483,7 @@ export default function AiPptUseCasePage() {
         </section>
 
         {/* 真实界面 */}
-        <section className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
+        <section className="pt-20">
           <figure className="border-primary/15 from-primary/10 rounded-3xl border bg-linear-to-b to-transparent p-3 sm:p-5">
             <img
               src={copy.screenshot.src}
@@ -503,7 +498,7 @@ export default function AiPptUseCasePage() {
         </section>
 
         {/* 能力 */}
-        <section className="mx-auto max-w-5xl px-4 pt-24 sm:px-6">
+        <section className="pt-24">
           <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.featuresTitle}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {copy.features.map(({ title, body }, index) => {
@@ -522,7 +517,7 @@ export default function AiPptUseCasePage() {
         </section>
 
         {/* 常见问题 */}
-        <section className="mx-auto max-w-3xl px-4 pt-24 sm:px-6">
+        <section className="pt-24">
           <h2 className="text-foreground text-3xl font-semibold tracking-tight">{copy.faqTitle}</h2>
           <div className="divide-border border-border mt-6 divide-y border-y">
             {copy.faq.map(({ q, a }) => (
@@ -538,7 +533,7 @@ export default function AiPptUseCasePage() {
         </section>
 
         {/* 更多场景 + 收尾 */}
-        <section className="mx-auto max-w-5xl px-4 pt-24 pb-24 sm:px-6">
+        <section className="pt-24 pb-24">
           <h2 className="text-foreground text-xl font-semibold">{copy.moreTitle}</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-3">
             {copy.more.map(({ to, title, body }) => (
@@ -565,7 +560,6 @@ export default function AiPptUseCasePage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   )
 }

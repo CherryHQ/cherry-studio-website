@@ -1,65 +1,533 @@
 {
+  "load_error": {
+    "page": "This page could not load. Please reload the page.",
+    "demo": "The demo could not load.",
+    "reload": "Reload page"
+  },
+  "paper_home": {
+    "workspaceDemo": {
+      "description": "Slide Designer creates a PowerPoint presentation from a chat message and previews the slides.",
+      "play": "Play workspace demo",
+      "pause": "Pause workspace demo",
+      "tabs": ["Create product intro", "Code Assistant", "Painting", "Apps", "Notes"],
+      "add": "Add Agent",
+      "agents": [
+        "Cherry Agent",
+        "Slide Designer",
+        "Business Analyst",
+        "SEO Expert",
+        "Frontend Engineer",
+        "Test Engineer",
+        "Recruiter",
+        "Marketing Strategist",
+        "Reddit Copywriter",
+        "Poster Designer",
+        "Performance Marketer",
+        "Product Manager",
+        "Community Manager",
+        "Email Marketer",
+        "Contract Reviewer",
+        "Executive Assistant",
+        "Pi Agent"
+      ],
+      "workspace": "Product Launch Kit",
+      "prompt": "Create a slide deck introducing Cherry Studio",
+      "steps": ["Outline the presentation", "Design the slides", "Export to PowerPoint"],
+      "outputs": "Outputs",
+      "file": "Cherry Studio Introduction.pptx",
+      "format": "PowerPoint presentation",
+      "openWith": "Open with",
+      "preview": "Open preview",
+      "slides": ["An open-source AI workspace", "One workspace, many models", "A team of agents"],
+      "domain": "cherryai.com",
+      "placeholder": "Type a message. Type / to search paths or commands, @ for files and sessions.",
+      "placeholderBusy": "Agent is working — Return queues a follow-up, ⌘Return steers it now."
+    },
+    "demo": {
+      "briefing": ["AI industry briefing", "Weekdays · 08:30", "Active"],
+      "runs": [["Today", "8 stories collected"], ["Yesterday", "6 stories collected"], ["Wed", "7 stories collected"]],
+      "request": "Turn last quarter’s battery market data into six slides.",
+      "steps": [
+        ["Find industry reports", "12 sources"],
+        ["Compare shipments and market shares", "3 charts"],
+        ["Build the presentation", "6 slides"]
+      ],
+      "report": "EV battery market analysis.pptx",
+      "answer": "Use a touch target of at least 44 × 44 pt. A smaller icon works with enough tappable space around it.",
+      "filesystem": "Read and write files in selected folders"
+    },
+    "footer": {
+      "description": "Cherry Studio is a cross-platform AI client that makes AI accessible to more people.",
+      "friends": "Partner links"
+    },
+    "overview": [
+      "Choose your tools.\nGet to work.",
+      "Pick a cloud or local model, an assistant, and the tools you need for each task. Bring your existing API keys."
+    ],
+    "stats": [
+      ["Available models", "Switch between models from 68 providers without losing context."],
+      ["Preset assistants", "Pick an assistant for writing, coding, or another task and start a chat."],
+      ["Translation languages", "Select text to view the translation alongside the original in Quick Assistant."],
+      ["Built-in MCP services", "Give agents access to files, web pages, and everyday tools."]
+    ],
+    "workspace": [
+      "Start your day\nwith a conversation.",
+      "Find chats, translation, knowledge bases, and scheduled tasks in the sidebar. Open a working directory to let agents work on project files."
+    ],
+    "agent": [
+      "From today’s research\nto a daily briefing.",
+      "Ask an agent to find sources, compare data, and draft a report. Schedule recurring work to run automatically."
+    ],
+    "examples": [
+      ["Turn research into slides", "Follow the sources, progress, and results at every step."],
+      ["Get a daily industry briefing", "Catch up on the latest news every weekday at 8:30 am."]
+    ],
+    "models": [
+      "Switch models.\nKeep the context.",
+      "Ask DeepSeek to analyze your data, then switch models to refine the conclusion in the same chat."
+    ],
+    "options": [
+      ["Connect cloud models", "Use your API keys to connect OpenAI, Gemini, Qwen, and other providers."],
+      ["Run models locally", "Connect models on your computer through Ollama and use them alongside cloud models."],
+      [
+        "Save your assistants",
+        "Set up prompts and models for writing, coding, and translation. Pick a saved assistant next time."
+      ]
+    ],
+    "knowledge": [
+      "Trace every answer.",
+      "Add PDFs, web pages, and folders to a knowledge base. Cherry Studio finds relevant passages and links you back to the source.",
+      "Explore knowledge bases"
+    ],
+    "mcp": [
+      "Give agents access\nto your tools.",
+      "Connect folders, websites, and GitHub repositories. Choose the tools an agent needs to read project files or organize issues.",
+      "Read the MCP setup guide"
+    ],
+    "privacy": [
+      "Choose where\nyour data lives.",
+      "Chats and settings stay on your device. You choose model providers, what to import, and where to store backups."
+    ],
+    "data": [
+      ["Local history", "Save chats and settings on your device. Export a backup to restore them on a new computer."],
+      ["Model providers", "Cloud models send prompts to your chosen provider. Connect Ollama to run models locally."],
+      ["Knowledge base search", "Use a local embedding model to index and search documents on your computer."],
+      ["Backup and restore", "Export your data to a local file or back it up to your own WebDAV server."]
+    ],
+    "faq": ["FAQ", "Installation, models, pricing, and backups.", "Read the docs"],
+    "cta": ["Open Cherry Studio and get to work.", "Available for macOS, Windows, and Linux.", "View on GitHub"]
+  },
+  "agents_home": {
+    "download": "Download",
+    "mobile": "Explore mobile",
+    "headline": "One open workspace\nfor all your AI agents",
+    "desktop": "Download for desktop",
+    "guidelines": "Product design guidelines",
+    "question": "How big should a mobile button be?",
+    "source": "Interaction guidelines.pdf    ·    Page 12",
+    "search": "Search MCP tools",
+    "tools": [
+      ["Filesystem", "Read and write files in selected folders", "Active"],
+      ["Fetch", "Retrieve content from webpages", "Active"],
+      ["GitHub", "Explore repositories and issues", "Add"]
+    ],
+    "about": "An open-source AI workspace for your models, agents, and knowledge.",
+    "groups": [
+      ["Product", "Desktop", "Mobile", "Pricing", "Enterprise"],
+      ["Resources", "Documentation", "Themes", "Articles", "FAQ"],
+      ["Community", "GitHub", "Discord", "Report an issue", "Contribute"],
+      ["Contact", "Careers", "support@cherry-ai.com"]
+    ],
+    "theme": "Toggle color theme",
+    "lang": "Change language",
+    "menu": "Menu"
+  },
+  "subscription_page": {
+    "title": "Choose your plan",
+    "sub": "Use your own API keys or local models, or subscribe to {{plan}} for access to three models.",
+    "free": "Free",
+    "company": "Enterprise",
+    "quote": "Custom",
+    "desc": [
+      "For people who bring their own models",
+      "For everyday work and creative projects",
+      "For teams managing AI together"
+    ],
+    "meta": ["Model providers may charge for usage", "Based on team size and deployment"],
+    "download": "Download free",
+    "business": "Explore Enterprise",
+    "included": ["Included with Free", "Everything in Free, plus", "Built for organizations"],
+    "features": [
+      [
+        ["Free usage allowance", "Enough for light office work."],
+        ["Bring your own API keys", "Choose from multiple built-in model providers."],
+        ["Self-hosted remote control", "Run your own Relay server."]
+      ],
+      [
+        ["Models selected for value", "Handle over 90% of everyday office tasks."],
+        ["Larger usage allowance", "At list prices, your usage can be worth several times the monthly fee."]
+      ],
+      [
+        ["Team workspace", "Share knowledge, assistants, and workflows."],
+        ["Models and API keys", "Manage your team’s models and keys in one place."],
+        ["Member permissions", "Assign access according to team needs."]
+      ]
+    ],
+    "remoteControl": [
+      "Cherry Remote Control",
+      "Use your phone to control the desktop app across networks at no extra cost."
+    ],
+    "compare": "Compare plans",
+    "hide": "Hide comparison",
+    "compareLabel": "Compare plans",
+    "compareTitle": "How do the three\nplans compare?",
+    "compareDesc": "For personal use, connect your own models or choose a monthly subscription. Enterprise lets teams manage models, members, and usage in one place.",
+    "item": "Feature",
+    "faqDesc": "About model usage, renewals, and refunds.",
+    "comparison": ["Best for", "Model access", "Model costs", "Workspace", "Usage tracking"],
+    "values": [
+      ["Individuals", "Your providers", "Provider rates", "Personal", "Provider portal"],
+      ["Daily work", "Three included", "Shared allowance", "Personal", "In the app"],
+      ["Organizations", "Managed centrally", "Custom terms", "Shared", "Team analytics"]
+    ],
+    "usage": "One monthly allowance,\nshared by three models.",
+    "single": "Single-model equivalent",
+    "usageDesc": "Each amount shows how much you could use if you spent the entire month’s allowance on that model. All three models share the same allowance, so the limits don’t add up.",
+    "price": "Model rates",
+    "plus": {
+      "plan": "Cherry Plus",
+      "unit": "CNY per million tokens"
+    },
+    "flash": {
+      "plan": "Cherry Flash",
+      "unit": "USD per million tokens"
+    },
+    "off": "Off-peak",
+    "peak": "Peak",
+    "faq": "Frequently asked questions",
+    "help": "View subscription FAQs",
+    "footer": {
+      "community": "Community",
+      "report": "Report an issue",
+      "contact": "Contact",
+      "support": "Support",
+      "business": "Business inquiries"
+    },
+    "monthly": "/ month",
+    "chip": "Personal"
+  },
+  "mobile_showcase": {
+    "get": "Get mobile",
+    "docs": "Read the docs",
+    "hero": "Your AI workspace,\nin your pocket",
+    "desktop": "Explore desktop",
+    "models": "Choose a model.\nSet up your agent.",
+    "modelsDesc": "Pick the right chat or image model for each task. Give your agent the tools you use and decide which actions need your approval.",
+    "tools": "Bring your apps\ninto the chat.",
+    "toolsDesc": "Ask your agent for directions, read documents or catch up on a GitHub project. Connect the services you need and approve each request as it comes in.",
+    "canvas": "One scene,\ndifferent light.",
+    "canvasDesc": "Start with a prompt and edit on the canvas. Keep the original as you try a warm lamp or a snowy view outside the window.",
+    "templates": "Start with a style\nyou love.",
+    "templatesDesc": "Try your own prompt with film portraits, sports posters and light trail photography.",
+    "sharing": "Turn a chat into\na checklist.",
+    "sharingDesc": "Select messages, preview an image or document and share it with your travel companions. Find attachments and generated images in your file library.",
+    "faq": "Common questions",
+    "faqDesc": "Installation, pairing, models and file sharing.",
+    "end": "Take Cherry Studio with you.",
+    "platforms": "Available on iOS and Android.",
+    "github": "View GitHub",
+    "zoom": "Enlarge",
+    "close": "Close",
+    "deny": "Deny",
+    "allowOnce": "Allow once",
+    "reset": "Replay demo",
+    "demoLabel": "Tool approval demo",
+    "switchVersion": "Switch image",
+    "assistant": "Cherry Assistant",
+    "plugins": "Plugins",
+    "connect": "App connections",
+    "nav": {
+      "overview": "Overview",
+      "models": "Models & agents",
+      "tools": "Tools",
+      "canvas": "Canvas",
+      "templates": "Templates",
+      "sharing": "Sharing",
+      "faq": "FAQ"
+    },
+    "faqs": [
+      {
+        "question": "Can I import models from the desktop app?",
+        "answer": "Yes. Pair your device with the desktop app to import supported provider settings and models. Pairing leaves chat history on the original device."
+      },
+      {
+        "question": "Which devices are supported?",
+        "answer": "The app supports iPhone, iPad and Android devices. Choose your device on the download page for installation options."
+      },
+      {
+        "question": "Do I need my own API key?",
+        "answer": "It depends on the provider. Sign in with a supported account or enter your provider’s API key in model settings."
+      },
+      {
+        "question": "How do I enable plugins and tools for an agent?",
+        "answer": "Connect the service in Plugins and choose an approval mode in the agent editor. Built-in tools depend on the model, configured services and system permissions."
+      },
+      {
+        "question": "How do I edit an existing image?",
+        "answer": "Select the image on the canvas, choose a model that can edit images and describe the changes. The new version branches off the original."
+      },
+      {
+        "question": "Where can I find attachments and generated images?",
+        "answer": "Open the file library and filter by file type, or return to the original chat."
+      },
+      {
+        "question": "How can I share a chat as an image or a document?",
+        "answer": "Tap Share, select messages and preview the result before saving or sharing. Use images for short excerpts and HTML or Markdown for full text or code."
+      }
+    ],
+    "play": "Play demo",
+    "pause": "Pause demo",
+    "step": "Next step",
+    "chat": {
+      "prompt": "I have a free afternoon. Give me three creative projects I could finish today.",
+      "time": "Took 7 seconds",
+      "placeholder": "Message Cherry Studio",
+      "disclaimer": "AI-generated content. Verify important details.",
+      "ideas": [
+        {
+          "title": "Make a mini zine",
+          "body": "Fold paper into eight pages. Add sketches or a short story."
+        },
+        {
+          "title": "Record an audio diary",
+          "body": "Record street sounds and add a note to your future self."
+        },
+        {
+          "title": "Design a board game",
+          "body": "Draw a board, use coins as pieces and test the rules with a friend."
+        }
+      ]
+    },
+    "drawing": {
+      "title": "Drawings",
+      "templates": "Templates",
+      "all": "All",
+      "boards": "My boards",
+      "placeholder": "Describe an image to start a board",
+      "journalMeta": "3 generations · Dec 16",
+      "poster": "3D poster",
+      "posterMeta": "1 generation · Dec 14"
+    },
+    "templateNames": {
+      "train-window": "Travel on film",
+      "tennis-collage": "Sports collage",
+      "light-trails": "Light trails",
+      "dream-stuff-coral": "3D poster"
+    },
+    "services": {
+      "github": {
+        "name": "GitHub",
+        "hint": "Browse code, issues and pull requests.",
+        "detail": "Follow code, issues and PRs",
+        "request": "Read issues from this GitHub repository?",
+        "sample": "CherryHQ / cherry-studio-app"
+      },
+      "amap": {
+        "name": "Amap",
+        "hint": "Find places, routes and forecasts.",
+        "detail": "Find places, routes and forecasts",
+        "request": "Look up this route?",
+        "sample": "Hangzhou East → West Lake"
+      },
+      "lark": {
+        "name": "Lark",
+        "hint": "Access docs, tables, tasks and events.",
+        "detail": "Access docs, tables and tasks",
+        "request": "Read this Lark document?",
+        "sample": "Weekly project report"
+      },
+      "dingtalk": {
+        "name": "DingTalk",
+        "hint": "Read shared team documents."
+      },
+      "notion": {
+        "name": "Notion",
+        "hint": "Find notes and update pages."
+      }
+    },
+    "extensions": {
+      "custom": "Custom",
+      "add": "Add your own MCP server",
+      "builtIn": "Built-in tools",
+      "ssh": "SSH connections",
+      "addSsh": "Add SSH connection",
+      "search": "Web search",
+      "searchHint": "Search the web for up-to-date information"
+    },
+    "toolCards": {
+      "apps": {
+        "title": "Connect apps",
+        "hint": "Find your services in Plugins and follow the prompts to authorize them."
+      },
+      "approval": {
+        "title": "Review each action",
+        "hint": "Review the request before granting access."
+      }
+    },
+    "outcomes": {
+      "denied": "Request declined",
+      "allowed": "Request approved"
+    },
+    "modelList": {
+      "sync": "Sync models",
+      "find": "Find models",
+      "mine": "My models",
+      "filters": {
+        "all": "All",
+        "chat": "Chat",
+        "image": "Image"
+      },
+      "groups": {
+        "chat": "Agent chat models",
+        "image": "Image models"
+      }
+    },
+    "painting": {
+      "title": "Book journal cover",
+      "nodes": "3 nodes",
+      "versions": {
+        "original": "Afternoon sun",
+        "evening": "Evening glow",
+        "snow": "Snow outside"
+      },
+      "placeholder": "Describe a new image"
+    },
+    "share": {
+      "query": "Make a weekend trip checklist with a to-do list and things to pack.",
+      "heading": "Weekend trip checklist",
+      "before": "Before leaving",
+      "checklist": [
+        "Check the forecast for rain.",
+        "Check routes and opening hours.",
+        "Charge your phone and power bank."
+      ],
+      "pack": "Packing list",
+      "rows": [
+        {
+          "category": "Category",
+          "items": "Items"
+        },
+        {
+          "category": "Documents",
+          "items": "ID, tickets"
+        },
+        {
+          "category": "Essentials",
+          "items": "Water, tissues, umbrella"
+        },
+        {
+          "category": "Electronics",
+          "items": "Phone, charger, cable"
+        }
+      ],
+      "picture": "Image",
+      "action": "Share",
+      "save": "Save to Photos"
+    },
+    "tabs": {
+      "chat": "Chat",
+      "agents": "Agents",
+      "more": "More"
+    },
+    "editor": {
+      "title": "Edit agent",
+      "instructions": "Instructions",
+      "edit": "Edit",
+      "mode": "Mode",
+      "standard": "Standard",
+      "model": "Model",
+      "approval": "Tool approval",
+      "ask": "Ask when needed",
+      "description": "Ask only when a tool's policy requires confirmation. Low-risk tools can still run directly.",
+      "ssh": "Default SSH connection",
+      "none": "None",
+      "workspace": "Default workspace folder",
+      "noFolder": "No folder selected",
+      "mcp": "MCP",
+      "addMcp": "Add MCP",
+      "addSkill": "Add Skill",
+      "prompt": "Give concise, practical advice."
+    }
+  },
   "page_title": {
     "faq": "Subscription FAQ | Cherry Studio",
-    "articles": "Articles | Cherry Studio",
+    "videos": "Video tutorials | Cherry Studio",
+    "articles": "Explore | Cherry Studio",
     "use_case_ai_ppt": "AI PPT Generator: Let an Agent Build Your Slide Deck | Cherry Studio",
-    "home": "Cherry Studio - The All-in-One AI Workstation",
+    "home": "Cherry Studio - Open Source AI Desktop Workspace",
     "download": "Download Cherry Studio for Mac, Windows & Linux",
-    "mobile": "Cherry Studio Mobile - Your AI Workstation, Anywhere",
+    "mobile": "Cherry Studio Mobile - Your AI Workspace, Anywhere",
     "mobile_download": "Download Cherry Studio Mobile - Android and iOS",
     "theme": "Cherry Studio Theme Library - Customize Your AI Client",
     "careers": "Join Cherry Studio - Careers",
     "download_v1": "Cherry Studio V1 Downloads (Archive)",
     "download_v2": "Download Cherry Studio V2 for Mac, Windows & Linux",
     "flash": "Cherry Studio Pricing - Flash Plan from $8/month",
+    "plus_usage": "Cherry Plus usage rules",
     "flash_usage": "Cherry Flash Usage Terms",
     "not_found": "Page Not Found - Cherry Studio",
     "compare_manus": "Cherry Studio vs Manus: Local or Cloud AI Agent?",
-    "compare_chatgpt_desktop_app": "ChatGPT Desktop App Alternative for Every Model | Cherry Studio",
+    "compare_chatgpt_desktop_app": "ChatGPT Desktop App Alternative for Many Models | Cherry Studio",
     "compare_lm_studio": "LM Studio Alternative: Local and Cloud Models in One App",
     "compare_chatbox": "Cherry Studio vs Chatbox: Which AI Desktop Client Fits You?",
     "compare_deepseek_local": "How to Run DeepSeek Locally with Ollama and Cherry Studio",
-    "compare_deepseek_api": "How to Use the DeepSeek API: Get an API Key and Use It in Cherry Studio",
-    "compare_kimi_api": "How to Use the Kimi API: Get an API Key and Read Long Documents with Kimi K3.1 Pro",
     "compare_claude_desktop_app": "Claude Desktop App vs Cherry Studio: Claude and Every Other Model",
-    "plus": "Cherry Plus for China — Everyday work from CNY 19.9/month",
-    "compare_ai_translation": "AI Translation App: Selected Text and Layout-Preserving PDFs | Cherry Studio",
+    "plus": "Cherry Plus for China | CNY 9.9 for your first month",
+    "compare_ai_translation": "AI Translation App for Selected Text, Documents and PDFs | Cherry Studio",
     "compare_mcp": "What Is MCP? How to Use MCP Tools in a Desktop AI App | Cherry Studio",
     "compare_ai_knowledge_base": "Build a Local AI Knowledge Base on Your Computer | Cherry Studio",
-    "compare_ai_office_assistant": "AI Office Assistant for Documents, Spreadsheets and Reports | Cherry Studio"
+    "compare_ai_office_assistant": "AI Office Assistant for Documents, Spreadsheets and Reports | Cherry Studio",
+    "compare_deepseek_api": "How to Use the DeepSeek API: Get an API Key and Use It in Cherry Studio",
+    "compare_kimi_api": "How to Use the Kimi API: Get an API Key and Read Long Documents with Kimi K3.1 Pro",
+    "compare_workbuddy": "Cherry Studio vs WorkBuddy for Individuals and Teams",
+    "compare_remote_control_from_phone": "Control Your Desktop AI Agents from Your Phone, from Any Network | Cherry Studio"
   },
   "page_description": {
-    "articles": "Articles from Cherry Studio: practical reading on choosing and using AI tools, so AI actually helps with your everyday work.",
+    "videos": "Learn to set up Cherry Studio, configure models and deploy the Enterprise edition. Videos are in Mandarin.",
+    "articles": "Explore Cherry Studio with product comparisons, step-by-step tutorials and practical ways to use AI in your daily work.",
     "use_case_ai_ppt": "Generate PowerPoint slides with a Cherry Studio agent: drop your files in a folder, describe the deck in one sentence, and get an editable .pptx. Includes prompt templates in four styles.",
-    "home": "Cherry Studio is an open-source, free, and powerful AI desktop client. It includes AI agents, AI chat, AI image generation, knowledge base, and more, supports all major LLMs, runs on Windows/macOS/Linux, stores data locally, and is built for heavy AI users.",
-    "download": "Download Cherry Studio AI client supporting Windows, macOS, and Linux platforms. Integrates 100+ AI models, completely free and open source.",
+    "home": "Cherry Studio is a free, open source AI desktop client for Windows, macOS and Linux. Agents, chat, image generation and a knowledge base in one app, with models from {{providers}} providers and your data stored locally.",
+    "download": "Download Cherry Studio AI client supporting Windows, macOS, and Linux platforms. Integrates {{models}} AI models from {{providers}} providers, completely free and open source.",
     "mobile": "Cherry Studio Mobile for Android, iPhone, and iPad brings models, agents, skills, connected tools, files, and image creation together. Connect desktop agents, remote servers, and organization spaces on the go.",
     "mobile_download": "Download Cherry Studio Mobile from Google Play or the App Store for Android, iPhone, and iPad. APK and TestFlight beta downloads are also available.",
     "theme": "Discover and share beautiful Cherry Studio themes to personalize your AI assistant interface. Supports both light and dark mode themes.",
     "careers": "Join Cherry Studio. Explore engineering, design, enterprise AI delivery, operations, and internship opportunities to build the next generation of AI products.",
     "download_v1": "Archived Cherry Studio V1 builds for macOS, Windows and Linux. V2 is the recommended release.",
     "download_v2": "Download the latest Cherry Studio V2 release for macOS, Windows and Linux. Free and open source under AGPL.",
-    "flash": "Flash gives you DeepSeek V4.1 Flash 1017, Qwen 3.8 and GLM 5.3 in one $8/month subscription. No separate provider accounts, cancel anytime.",
+    "flash": "Flash gives you DeepSeek V4.1 Flash 1214, Qwen 3.8 and GLM 5.3 in one $8/month subscription. No separate provider accounts, cancel anytime.",
+    "plus_usage": "Learn how Cherry Plus monthly allowances, model rates, and peak hours work.",
     "flash_usage": "What the Cherry Flash subscription includes: the models in the plan, per-token rates, monthly allowances, peak hours and privacy.",
     "not_found": "The page you are looking for does not exist.",
-    "compare_manus": "Manus runs agents in the cloud and bills in credits. Cherry Studio runs them on your own computer with any model. Compare price, privacy and tools.",
+    "compare_manus": "Manus runs agents in the cloud and bills in credits. Cherry Studio runs them on your own computer with the models you choose. Compare price, privacy and tools.",
     "compare_chatgpt_desktop_app": "Use GPT, Claude, Gemini, DeepSeek and local models in one free desktop app. Sign in with your ChatGPT plan or pay per token.",
     "compare_lm_studio": "Keep LM Studio for running local models and add Cherry Studio for agents, knowledge bases, MCP tools and cloud models.",
     "compare_chatbox": "Chatbox and Cherry Studio both run many models on your own API keys. Compare agents, MCP, knowledge bases and open source to pick the right one.",
     "compare_deepseek_local": "Run DeepSeek-R1 distilled models on your own computer: pick a size for your hardware, pull it with Ollama and chat in Cherry Studio, offline and with your files kept local.",
-    "compare_deepseek_api": "Create a DeepSeek API key, add it to Cherry Studio, and chat, build a local knowledge base, run agents on your files and bring over your DeepSeek app chats.",
-    "compare_kimi_api": "Create a Kimi API key on the Kimi Platform, add it to Cherry Studio and read long documents with Kimi K3.1 Pro's 1M-token context, ask about images and run Kimi Code.",
     "compare_claude_desktop_app": "Compare the Claude desktop app with Cherry Studio: use Claude through your API key or Claude Code subscription, next to GPT, Gemini, DeepSeek and local models.",
     "faq": "Answers about your subscription allowance, cancellations, refunds, and model provider accounts.",
-    "plus": "Cherry Plus for China: one subscription for DeepSeek, Qwen, and GLM at CNY 19.9 per month. Transparent pricing. Cancel anytime.",
-    "compare_ai_translation": "Translate selected text in any app, or drop in a PDF and keep its tables, formulas and layout, side by side with the original. Screenshots and Word files too, with the model you choose.",
+    "plus": "Cherry Plus for China includes DeepSeek, Qwen, and GLM for CNY 9.9 in the first month, then CNY 19.9 per month. Cancel anytime.",
+    "compare_ai_translation": "Translate selected text in any app, or drop in images, Word files and PDFs. Pick the translation model yourself: GPT, Claude, Gemini, DeepSeek and more.",
     "compare_mcp": "MCP lets AI call external tools and data. Learn what MCP is and how to add MCP servers in Cherry Studio and hand them to agents.",
     "compare_ai_knowledge_base": "Turn PDFs, Word files, notes and web pages into a knowledge base that answers with sources. Use a local embedding model to keep files on your computer.",
-    "compare_ai_office_assistant": "Let AI read meeting notes, draft weekly reports, review long documents and produce spreadsheets and slides, working on files on your computer."
+    "compare_ai_office_assistant": "Let AI read meeting notes, draft weekly reports, review long documents and produce spreadsheets and slides, working on files on your computer.",
+    "compare_deepseek_api": "Create a DeepSeek API key, add it to Cherry Studio, and chat, build a local knowledge base, run agents on your files and bring over your DeepSeek app chats.",
+    "compare_kimi_api": "Create a Kimi API key on the Kimi Platform, add it to Cherry Studio and read long documents with Kimi K3.1 Pro's 1M-token context, ask about images and run Kimi Code.",
+    "compare_workbuddy": "Compare how Cherry Studio and WorkBuddy handle model choice and mobile tasks, then see how pricing, deployment and shared workflows differ for teams in China.",
+    "compare_remote_control_from_phone": "Check progress, send tasks and approve steps for the AI agents on your computer from your phone. Cherry Studio v2.2.7 connects over LAN / VPN, Cherry Relay (included with Cherry Flash) or a self-hosted Relay."
   },
   "nav": {
-    "resources": "Resources",
-    "articles": "Articles",
+    "videos": "Video tutorials",
+    "articles": "Explore",
     "download": "Download",
     "desktop": "Desktop",
     "mobile": "Mobile",
@@ -67,17 +535,13 @@
     "careers": "Careers",
     "enterprise": "Enterprise",
     "docs": "Docs",
-    "contact": "Contact Us",
+    "contact": "Contact us",
     "pricing": "Pricing",
     "pricing_badge": "20% off",
     "menu": "Site navigation",
     "close_menu": "Close navigation",
-    "plus": "Plus"
-  },
-  "theme_switcher": {
-    "dark": "Dark",
-    "light": "Light",
-    "system": "System"
+    "plus": "Plus",
+    "more": "More"
   },
   "test": "Test",
   "home": "Home",
@@ -97,7 +561,8 @@
     "testflight": "Scan to join TestFlight",
     "store": "Scan to open {{store}}",
     "qr_alt": "{{platform}} installation QR code",
-    "unavailable": "Coming soon"
+    "unavailable": "Coming soon",
+    "store_sync_note": "App Store and Google Play review schedules vary independently, so store versions may lag slightly. Update through your original install channel."
   },
   "mobile_page": {
     "availability": "Now available on Google Play and the App Store",
@@ -108,94 +573,6 @@
       "store": "Install from {{store}}"
     },
     "download_banner": "Take your models, skills, and tools with you."
-  },
-  "mobile_site": {
-    "hero": {
-      "eyebrow": "Cherry Studio Mobile",
-      "title": "Your AI workspace, now in your pocket",
-      "description": "Keep your models, agents, skills, and tools together. Research, work with files, and create images on your phone or tablet, or connect your computer to keep tasks moving.",
-      "download": "Download mobile",
-      "docs": "Read mobile docs",
-      "platforms": "For Android, iPhone, and iPad. Install through official stores or our download page."
-    },
-    "screenshots": {
-      "group_alt": "Cherry Studio Mobile chat, drawing, and navigation interfaces",
-      "conversation": "AI conversation in Cherry Studio Mobile",
-      "drawing": "Drawing templates in Cherry Studio Mobile",
-      "sidebar": "Navigation and conversation list in Cherry Studio Mobile",
-      "tablet_conversation": "Conversation interface on Cherry Studio Mobile for iPad",
-      "tablet_drawing": "Image preview on Cherry Studio Mobile for iPad",
-      "files": "File library and project folders in Cherry Studio Mobile",
-      "preview": "An example HTML file preview in Cherry Studio Mobile"
-    },
-    "mobile_first": {
-      "eyebrow": "Your AI workspace, anywhere",
-      "title": "Start with a message. Take it through to a result.",
-      "description": "From research to finished files, bring models, reusable workflows, and connected tools together so agents can work within the permissions you grant.",
-      "docs": "Learn how to use these features",
-      "items": {
-        "skills": {
-          "title": "Turn routines into reusable skills",
-          "description": "Discover and install skills for research, writing, and organizing information, then let your agents use those workflows again."
-        },
-        "tools": {
-          "title": "Connect services and device tools",
-          "description": "Connect Feishu, Notion, or remote tools via MCP. Use calendars and reminders when needed, with account access, system permissions, and tool approvals under your control."
-        },
-        "files": {
-          "title": "Take your work beyond the chat",
-          "description": "Organize attachments and generated files with folders and conversation workspaces. Preview, edit, share, or export the results."
-        },
-        "images": {
-          "title": "Explore ideas on a painting board",
-          "description": "With a supported image model, start from text, reference images, or templates, then generate, edit, and organize different versions on a board."
-        },
-        "desktop": {
-          "title": "Keep desktop tasks within reach",
-          "description": "Pair a compatible desktop app to send tasks, read conversations, answer questions, and handle approvals from your phone. Tasks run on your computer."
-        },
-        "ssh": {
-          "title": "Reach your remote servers",
-          "description": "Save SSH connections to browse, preview, and transfer remote files, or let an agent run remote commands after confirmation."
-        }
-      }
-    },
-    "workflows": {
-      "eyebrow": "Built around your work",
-      "title": "An easier start. More ways to keep going.",
-      "description": "First-use setup walks you through privacy, permissions, accounts, and models. Edit agents and refine tasks as you work, keeping conversations, source material, and results together.",
-      "items": {
-        "accounts": {
-          "title": "Move between personal and organization spaces",
-          "description": "Sign in to enterprise or private deployments and switch organizations. Personal and organization spaces retain separate local data, and organization resources follow organization settings."
-        },
-        "steer": {
-          "title": "Guide a task while it is running",
-          "description": "Queue a follow-up message, then choose Steer to send it into the active task and adjust its direction as work continues."
-        },
-        "import": {
-          "title": "Bring your DeepSeek conversations along",
-          "description": "Paste a DeepSeek export download link to import readable conversations into a new DeepSeek agent while keeping your existing chats."
-        }
-      },
-      "docs": "Explore the guides",
-      "captions": {
-        "files": "Organize material and files by project",
-        "preview": "Example HTML file preview"
-      }
-    },
-    "tablet": {
-      "eyebrow": "iPhone and iPad",
-      "title": "Quick on a phone. Expansive on a tablet.",
-      "description": "The same core experience adapts to the space at hand, keeping quick tasks close on a phone and giving reading and creation more room on a tablet."
-    },
-    "cta": {
-      "eyebrow": "Get started",
-      "title": "Your next idea does not have to wait for your desk",
-      "description": "Download Cherry Studio Mobile, or read the installation and model setup guide first.",
-      "download": "Get the mobile app",
-      "docs": "Read mobile docs"
-    }
   },
   "stable_badge": "Stable",
   "theme": "Theme",
@@ -225,96 +602,27 @@
     "knowledge_base_description": "Cherry Studio has now launched the knowledge base function, which supports importing files in various formats and importing web pages to build your personalized knowledge base.",
     "download_client": "Download Client"
   },
-  "features": {
-    "title": "Unlock the Power of AI",
-    "description": "From creative conversations to knowledge management, enjoy a complete AI experience. Learn more in the <1>Official Documentation</1>.",
-    "learn_more": "Learn More",
-    "conversation": {
-      "title": "AI Chat",
-      "description": "In addition to basic AI conversations, it can also help you with document or image conversations, and even formula and HTML previews."
-    },
-    "drawing": {
-      "title": "AI Drawing",
-      "description": "Supports a variety of drawing models, so you can give full play to your imagination and let Cherry Studio help you complete it."
-    },
-    "translation": {
-      "title": "AI Translation",
-      "description": "Whether it's the translation page or the conversation bar, Cherry Studio can quickly translate the content you enter."
-    },
-    "assistants": {
-      "title": "1000+ Built-in Assistants",
-      "description": "Cherry Studio has built-in thousands of assistants in various categories, making you more efficient when using AI."
-    },
-    "knowledge_base": {
-      "title": "Multi-source Knowledge Base",
-      "description": "Whether it's a local file or a web page, it can be used as a knowledge source to quickly build your exclusive knowledge base."
-    },
-    "backup": {
-      "title": "Multiple Backup Methods",
-      "description": "Including local backup and cloud backup, worry-free switching between multiple devices, more convenient and safer."
-    }
-  },
-  "team_collaboration": {
-    "eyebrow": "Team collaboration",
-    "title": "Turn AI into team productivity",
-    "description": "Bring models, knowledge, and permissions into one shared workspace so individual workflows can scale into team-wide productivity.",
-    "cta": "Explore Enterprise",
-    "activity": "",
-    "mockup": {
-      "title": "Team AI workspace",
-      "subtitle": "Centralized · Collaborative",
-      "status": "Collaborating live",
-      "members": "Your team works from the same shared workspace"
-    },
-    "capabilities": {
-      "workspace": {
-        "title": "Shared workspace",
-        "description": "Keep team knowledge, assistants, and workflows in one place."
-      },
-      "models": {
-        "title": "Models and permissions",
-        "description": "Manage model access, keys, and roles for your organization."
-      },
-      "insights": {
-        "title": "Usage insights",
-        "description": "See adoption trends and make AI investment measurable."
-      }
-    }
-  },
-  "project": {
-    "title": "Project Related",
-    "intro": {
-      "title": "Project Introduction",
-      "description": "Cherry Studio is a multi-platform AI client that supports Windows, macOS, Linux, Android, iPhone, and iPad. Since July 2024, the project has released hundreds of updates. We are committed to creating a more efficient, secure, and user-friendly client that allows more people to enjoy the convenience of AI."
-    },
-    "goal": {
-      "title": "Cherry Studio's Goals",
-      "description": "Cherry Studio is dedicated to allowing users to focus on creation or enjoying the convenience of AI, rather than being shut out by various complicated configurations. Therefore, you only need to fill in the API key to start using it immediately. We also provide detailed usage documentation for your reference and learning. Our community is also very active and can quickly help you solve various usage problems."
-    },
-    "contribution": {
-      "title": "I want to contribute to the project, what can I do?",
-      "description": "If you like our project, welcome to give us a star on <1>GitHub</1> to simply support us. If you are a technical expert, you are welcome to become one of our contributors. Of course, you can also participate in our documentation editing to share your usage experience with everyone or help answer questions for other users in the community. If you have any ideas or suggestions, feel free to contact us through GitHub Issues or in the official community."
-    }
-  },
   "community": {
     "title": "Become Part of the Cherry Family",
     "subtitle": "Share experiences and grow together with AI enthusiasts worldwide",
+    "discord_prompt": "Ask questions, share setups and get help from the team and other users.",
     "follow_us": "Follow Us",
     "wechat_group": "Discord Group",
     "wechat_qr_alt": "Discord Group QR Code",
     "wechat_scan_prompt": "Scan to join Discord group",
+    "close_qr": "Close QR code",
     "qr_click_to_enlarge": "Click to enlarge QR code",
     "contact_us": "Contact Us",
     "qq_group": "QQ Group",
-    "join_discord": "Join our Discord",
-    "discord_prompt": "Ask questions, share setups and get help from the team and other users."
+    "join_discord": "Join our Discord"
   },
   "careers": {
     "badge": "We're Hiring",
     "title": "Join Cherry Studio",
     "subtitle": "Join us in engineering, design, enterprise AI delivery, and operations to build the next generation of AI products",
     "apply_button": "Send Your Resume",
-    "view_full_jd": "View Full JD",
+    "view_positions": "View Jobs",
+    "view_full_jd": "All Job Descriptions",
     "why_join": "Why Join Us",
     "benefits": {
       "ai_native": {
@@ -380,45 +688,22 @@
     "view_position": "View Role Details"
   },
   "footer": {
-    "rss_copied": "RSS copied",
-    "description": "Cherry Studio is a multi-platform AI client, and we are committed to allowing more people to enjoy the convenience brought by AI.",
     "cherry_studio": {
-      "title": "Cherry Studio",
       "enterprise": "Enterprise",
-      "mobile": "Mobile",
-      "github": "GitHub",
-      "gitcode": "GitCode",
-      "docs": "Documentation",
-      "feedback": "Feedback"
-    },
-    "friendly_links": {
-      "title": "Friendly Links"
+      "docs": "Documentation"
     },
     "contact_us": {
       "wechat_qr_alt": "WeChat Official Account QR Code",
       "wechat_official_account": "Official Instagram",
-      "support_email": "Support",
-      "business_email": "Business",
+      "support_email": "Support: ",
+      "business_email": "Business: ",
       "feedback": "Feedback"
-    },
-    "copyright": "Copyright © 2026 Cherry Intelligence",
-    "community": {
-      "title": "Community"
     }
-  },
-  "statistics": {
-    "days_online": "Days Online",
-    "contributors": "Contributors",
-    "stars": "Stars",
-    "forks": "Forks"
-  },
-  "providers": {
-    "title": "One Hub, All AI Models",
-    "subtitle": "Seamlessly integrate 300+ leading AI models. Switch freely, use effortlessly."
   },
   "download_page": {
     "click_download": "Click to Download",
     "stable_release": "Stable Release",
+    "prerelease": "Pre-release",
     "loading_version": "Getting version info...",
     "version_error": "Failed to get version info, please download from the cloud drive temporarily",
     "published_at": "Published At",
@@ -475,54 +760,51 @@
     "join_discord": "Join Discord for help"
   },
   "contributors": {
-    "project_contributors": "Built by Amazing People",
-    "project_contributors_subtitle": "Thank you to every contributor for your passion and dedication",
-    "view_all_on_github": "View all on GitHub",
-    "doc_contributors": "Documentation Contributors",
-    "contribution_stats": "Contributions: {{contributions}} commits ({{rate}}%)",
-    "partial": "(Partial)"
-  },
-  "highlights": {
-    "title": "Why Choose Cherry Studio",
-    "subtitle": "Agents, chat, images and your own knowledge base — in one desktop app you own.",
-    "agents": {
-      "title": "Autonomous Agents",
-      "description": "Hand an agent a multi-step job and it plans, uses tools and reports back. Plug in your own tools through <highlight>MCP servers and mini-programs</highlight>."
-    },
-    "multi_model": {
-      "title": "Multi-Model Freedom",
-      "description": "Switch between <highlight>300+ models from 50+ providers</highlight> — OpenAI, Anthropic, Google, DeepSeek and more — or run locally with Ollama and LM Studio, on your own API keys."
-    },
-    "knowledge": {
-      "title": "Your Own Knowledge Base",
-      "description": "Build a searchable base from <highlight>local files and web pages</highlight>, then ask questions against it. The documents stay on your machine."
-    },
-    "images": {
-      "title": "AI Image Generation",
-      "description": "Create and edit images across <highlight>multiple drawing models</highlight>, without leaving the app or paying for another subscription."
-    },
-    "assistants": {
-      "title": "1000+ Smart Assistants",
-      "description": "Ready-made assistants for writing, coding, learning, translation and marketing. <highlight>No prompt engineering needed</highlight> — pick one and start."
-    },
-    "documents": {
-      "title": "Documents and Translation",
-      "description": "Work with text, images, Office files and PDFs. <highlight>Inline and full-page translation</highlight>, Mermaid diagrams and syntax highlighting are built in."
-    }
+    "project_contributors": "Building Cherry Studio together",
+    "project_contributors_subtitle": "Thank you to everyone who writes code, improves the docs, or reports issues.",
+    "view_all_on_github": "View contributors on GitHub",
+    "commits": "{{count, number}} commits"
   },
   "testimonials": {
-    "title": "Loved by the community",
-    "view_on": "Read on {{platform}}"
+    "title": "How people use Cherry Studio",
+    "view_on": "Read on {{platform}}",
+    "eyebrow": "Community",
+    "subtitle": "See how people switch models, organize research, and handle everyday tasks.",
+    "pause": "Pause scrolling reviews",
+    "resume": "Resume scrolling reviews",
+    "source_hint": "Read more reviews on"
+  },
+  "home_page": {
+    "skip": "Skip to content"
   },
   "home_faq": {
-    "title": "Frequently Asked Questions",
     "items": [
       {
         "question": "What is Cherry Studio?",
-        "answer": "Cherry Studio is a desktop AI client for macOS, Windows and Linux. It brings 300+ models from 50+ providers into one app, alongside agents, a knowledge base, image generation and translation."
+        "answer": "Cherry Studio is a desktop AI client for macOS, Windows and Linux. It brings {{models}} models from {{providers}} providers into one app, alongside agents, a knowledge base, image generation and translation."
       },
       {
-        "question": "Does Cherry Studio support MCP (Model Context Protocol)?",
+        "question": "Can I use local models?",
+        "answer": "Yes. You can connect Cherry Studio to locally hosted models through providers such as Ollama."
+      },
+      {
+        "question": "What is a knowledge base?",
+        "answer": "Import documents and webpages into a knowledge base so Cherry Studio can retrieve relevant information when answering questions."
+      },
+      {
+        "question": "Can I contribute to Cherry Studio?",
+        "answer": "Yes. You can report issues, contribute code or documentation, or help other users in the community."
+      },
+      {
+        "question": "Is it free using Cherry Studio?",
+        "answer": "The community edition is free and open source under AGPL-3.0. Model providers may charge for API usage."
+      },
+      {
+        "question": "Which platforms are supported?",
+        "answer": "Cherry Studio is available on Windows, macOS, Linux, iOS and Android. See the Download and Mobile pages for supported versions."
+      },
+      {
+        "question": "Does Cherry Studio support MCP?",
         "answer": "Yes. Connect MCP servers to give models access to external tools and data sources, and extend the app further with mini-programs."
       },
       {
@@ -535,30 +817,21 @@
     "channel_members": "Channel Members: ",
     "current_online": "Currently Online: "
   },
-  "flagship_models": {
-    "title": "Day-One Flagship Support",
-    "subtitle": "Latest flagship models through partners like CherryIN, OpenRouter, and SiliconFlow",
-    "deepseek": {
-      "name": "DeepSeek V4 Pro",
-      "description": "DeepSeek's latest flagship release brings major Agent and production-workload gains, with a 1M-token context window, up to 384K output, flexible reasoning effort, and native OpenAI Responses API support.",
-      "feature1": "1M Context",
-      "feature2": "384K Max Output",
-      "feature3": "Agent + Reasoning"
-    },
-    "featured": {
-      "name": "GLM-5.3",
-      "description": "Zhipu AI's latest flagship model is built for complex software engineering and Agent tasks, with a 1M-token context window, up to 128K output, and stronger coding and long-horizon performance than GLM-5.2.",
-      "feature1": "1M Context",
-      "feature2": "128K Max Output",
-      "feature3": "Coding + Agent"
-    },
-    "cta": "Continuously integrating future flagships…"
-  },
   "theme_page": {
     "title": "Theme Market",
-    "subtitle": "Discover and share Cherry Studio themes",
+    "subtitle": "Explore Cherry Studio themes shared by the community. Search by tag, author or keyword.",
+    "filters": {
+      "all": "All",
+      "light": "Light",
+      "dark": "Dark",
+      "effects": "Animated",
+      "background": "Custom background"
+    },
+    "copy_error": "Couldn’t copy. Try again.",
+    "retry": "Retry",
     "preview_button": "Preview",
-    "search_placeholder": "Search themes... (supports #tag @author keywords)",
+    "search_placeholder": "Theme, #tag or @author",
+    "search_short": "Search themes",
     "search_button": "Search",
     "search_help": "Search Help:",
     "search_help_tips": {
@@ -695,13 +968,13 @@
     },
     "models": [
       {
-        "id": "deepseek-v41",
-        "name": "DeepSeek V4.1 Flash 1017",
+        "id": "deepseek-v41-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
         "input": "Off-peak $0.15 / Peak $0.30",
         "output": "Off-peak $0.60 / Peak $1.20",
         "cache_read": "Off-peak $0.003 / Peak $0.006",
         "cache_write": "—",
-        "allowance": "$20",
+        "allowance": 20,
         "tokens": "of usage",
         "free": ["cache_write"]
       },
@@ -712,7 +985,7 @@
         "output": "$0.47",
         "cache_read": "$0.016",
         "cache_write": "$0.20",
-        "allowance": "$15",
+        "allowance": 15,
         "tokens": "of usage",
         "free": []
       },
@@ -723,13 +996,13 @@
         "output": "$0.50",
         "cache_read": "$0.03",
         "cache_write": "—",
-        "allowance": "$15",
+        "allowance": 15,
         "tokens": "of usage",
         "free": ["cache_write"]
       }
     ],
     "peak_title": "DeepSeek peak and off-peak hours",
-    "peak_body": "DeepSeek V4.1 Flash 1017 is billed by time of day. Peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC; all other times, including weekends, are billed at the off-peak rate. Qwen and GLM use a single rate around the clock.",
+    "peak_body": "DeepSeek V4.1 Flash 1214 is billed by time of day. Peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC; all other times, including weekends, are billed at the off-peak rate. Qwen and GLM use a single rate around the clock.",
     "faq_title": "Questions about billing",
     "faq": [
       {
@@ -792,7 +1065,7 @@
     "limits": {
       "title": "Usage limits",
       "intro": "Rates are in USD per million tokens. All included models share one monthly allowance. The amount in each row shows how much usage is included if you use only that model for the entire billing month.",
-      "peak_note": "DeepSeek V4.1 Flash 1017 peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC. Off-peak rates apply at all other times, including weekends. Qwen and GLM rates are the same at all hours.",
+      "peak_note": "DeepSeek V4.1 Flash 1214 peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC. Off-peak rates apply at all other times, including weekends. Qwen and GLM rates are the same at all hours.",
       "console": "You can track your current usage in the console.",
       "change": "Limits may change as we learn from early usage and feedback."
     },
@@ -825,9 +1098,111 @@
     "back_home": "Back to home",
     "download": "Download Cherry Studio"
   },
+  "videos": {
+    "count": "{{count}} episodes",
+    "desktop": "Desktop",
+    "enterprise": "Enterprise",
+    "episode": "Episode {{count}}",
+    "collection": "View series on Bilibili",
+    "play": "Watch on Bilibili in a new tab",
+    "request": {
+      "title": "Request a tutorial",
+      "minimize": "Minimize form",
+      "product": "Product",
+      "products": {
+        "desktop": "Desktop",
+        "enterprise": "Enterprise",
+        "mobile": "Mobile",
+        "other": "Other"
+      },
+      "topic": "What would you like to learn?",
+      "examples": {
+        "desktop": "Connect MCP to Feishu",
+        "enterprise": "Set model permissions by department",
+        "mobile": "Sync chats across devices",
+        "other": "Choose a model for a specific task"
+      },
+      "description": "Details",
+      "descriptionHint": "What are you trying to do? Where did you get stuck?",
+      "optional": "Optional",
+      "email": "Notification email",
+      "emailHint": "Only used to send the link after publication.",
+      "privacy": "Keep API keys private.",
+      "submit": "Submit request",
+      "verifying": "Verifying…",
+      "sending": "Submitting…",
+      "success": {
+        "title": "We got your request",
+        "thanks": "Thanks for sharing what you’d like to learn!",
+        "withEmail": "If we publish the tutorial, we’ll email you a link.",
+        "dismiss": "Dismiss confirmation",
+        "continue": "Back to videos"
+      },
+      "errors": {
+        "product": "Choose a product.",
+        "topic": "Enter a one-line topic of 1 to {{count}} characters.",
+        "description": "Check the format and keep details within {{count}} characters.",
+        "email": "Enter a valid email address or leave it blank.",
+        "captcha": "Verification failed. Please try again.",
+        "rateLimited": "Too many requests. Please try again later.",
+        "failed": "We could not confirm your submission. Your draft is still here. Please try again later."
+      }
+    },
+    "titles": {
+      "BV1QmhP6yESY": "Install Cherry Studio V2 and configure models",
+      "BV1guhP6rEdj": "Get started with Agents",
+      "BV15FhP6mES4": "Set Agent permissions",
+      "BV19AhP61ECX": "Connect an Agent to a local knowledge base",
+      "BV1KEhP6vEVG": "Add illustrations with an Agent",
+      "BV1PWhP6wENh": "Combine OCR, Skills and MCP",
+      "BV1qGhG6rEbC": "Channels and scheduled tasks",
+      "BV162zsBvEtg": "Install and deploy Enterprise",
+      "BV1c2zsBiEto": "Import a license",
+      "BV1jWzhB1EdZ": "Configure models",
+      "BV1QCFhzWEEW": "Set up users",
+      "BV1oWzhByEtN": "Configure assistants",
+      "BV1truq6GE8h": "Set up a knowledge base",
+      "BV1jWzhB1EoT": "Configure MCP, mini apps, web search and OCR",
+      "BV1truq6GEh2": "Configure Agents"
+    }
+  },
   "articles": {
-    "title": "Articles",
-    "description": "Practical articles on choosing and using AI tools, so AI actually helps with your everyday work.",
+    "find": "Search articles and videos",
+    "noMatches": "No matching articles or videos",
+    "matches": "{{count}} results",
+    "allVideos": "All videos",
+    "jump": "Jump to videos",
+    "title": "Explore",
+    "description": "Compare AI tools, connect models, and put Cherry Studio to work.",
+    "all": "All",
+    "search": "Search",
+    "placeholder": "Search articles",
+    "empty": "No matching articles",
+    "clear": "Clear search",
+    "results": "Results: {{count}}",
+    "more": "More",
+    "language": "English",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "dark": "Dark mode",
+    "guides": "Guides",
+    "summaries": {
+      "workbuddy": "Compare model choices, office workflows and mobile access in Cherry Studio and WorkBuddy.",
+      "remote-control-from-phone": "Send tasks to your desktop agent, track progress and approve actions from your phone.",
+      "claude-code": "Compare Claude with other models in one window and run agents on your local files.",
+      "deepseek-api": "Create an API key, connect DeepSeek and import your chat history.",
+      "kimi-api": "Connect Kimi to read long documents, ask about images and run Kimi Code.",
+      "ai-translation": "Translate selected text, images, Word files and PDFs with the model you choose.",
+      "mcp": "Add an MCP server and give agents access to external tools and data.",
+      "ai-knowledge-base": "Search notes, PDFs and web pages locally and trace answers back to their sources.",
+      "ai-office-assistant": "Turn meeting notes into reports and use an agent to edit spreadsheets and slides.",
+      "ai-ppt": "Start with an outline, choose a visual style and export your slides to PowerPoint.",
+      "deepseek-local": "Pick a model for your hardware, install it with Ollama and chat offline.",
+      "chatbox": "Compare model access, agents, knowledge bases and MCP support.",
+      "manus": "Compare costs, privacy and tools for agents running in the cloud or on your computer.",
+      "chatgpt-desktop-app": "Sign in with ChatGPT and switch between GPT, Claude and local models.",
+      "lm-studio": "Run local models in LM Studio and connect them to agents and knowledge bases."
+    },
     "back": "All articles",
     "breadcrumb": "Breadcrumb",
     "categories": {
@@ -859,13 +1234,15 @@
       "lm-studio": "LM Studio alternative",
       "chatbox": "Cherry Studio vs Chatbox",
       "deepseek-local": "How to run DeepSeek locally",
-      "deepseek-api": "How to use the DeepSeek API",
-      "kimi-api": "How to use the Kimi API",
       "claude-desktop-app": "Claude desktop app vs Cherry Studio",
-      "ai-translation": "AI translation: selected text and layout-preserving PDFs",
+      "ai-translation": "AI translation app: selected text, documents and PDFs",
       "mcp": "What is MCP? Using MCP tools in Cherry Studio",
       "ai-knowledge-base": "AI knowledge base on your own computer",
-      "ai-office-assistant": "AI office assistant for documents, spreadsheets and reports"
+      "ai-office-assistant": "AI office assistant for documents, spreadsheets and reports",
+      "deepseek-api": "How to use the DeepSeek API",
+      "kimi-api": "How to use the Kimi API",
+      "workbuddy": "Cherry Studio vs WorkBuddy",
+      "remote-control-from-phone": "Control desktop AI agents from your phone"
     }
   },
   "faq_page": {
@@ -895,7 +1272,7 @@
       }
     },
     "pricing_label": "Plus monthly subscription for China",
-    "per_month": "month",
+    "per_month": "CNY/month",
     "subscribe": "Subscribe to Plus",
     "fine_print": "Cancel anytime · No hidden fees",
     "card_benefits": {
@@ -930,7 +1307,7 @@
     },
     "peak": {
       "title": "DeepSeek peak and off-peak hours",
-      "description": "DeepSeek V4.1 Flash 1017 rates depend on the time of use. Peak hours are Monday through Friday, 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese public holidays. Off-peak rates apply at all other times, on weekends, and throughout Chinese public holidays. Qwen and GLM do not have peak and off-peak rates."
+      "description": "DeepSeek V4.1 Flash 1214 rates depend on the time of use. Peak hours are Monday through Friday, 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese public holidays. Off-peak rates apply at all other times, on weekends, and throughout Chinese public holidays. Qwen and GLM do not have peak and off-peak rates."
     },
     "faq": {
       "title": "Questions about your subscription",
@@ -938,26 +1315,34 @@
         "question": "What happens when my monthly allowance runs out?",
         "answer": "All models share one monthly allowance. Switching models does not provide additional plan usage after it runs out. You can continue using Cherry Studio with your own model provider API keys."
       },
-      "invoice": {
-        "question": "Can I get an invoice?",
-        "answer": "To request an invoice, email your subscription account and billing information to <email>support@cherry-ai.com</email>."
+      "accounts": {
+        "question": "Do I need an account with each model provider?",
+        "answer": "No. One subscription gives you access to the included models without signing up or adding funds with each provider separately."
+      },
+      "remaining": {
+        "question": "How can I check my remaining allowance?",
+        "answer": "Check subscription usage in Cherry Studio to see how much of your monthly allowance you’ve used and how much is left."
+      },
+      "peak": {
+        "question": "When are DeepSeek’s peak and off-peak hours?",
+        "answer": "DeepSeek V4.1 Flash 1214 rates depend on the time of use. Peak hours are Monday through Friday, 09:00–12:00 and 14:00–18:00 Beijing time, excluding Chinese public holidays. Off-peak rates apply at all other times, on weekends, and throughout Chinese public holidays. Qwen and GLM do not have peak and off-peak rates."
       },
       "cancel": {
         "question": "Can I cancel anytime?",
         "answer": "Yes. Canceling stops automatic renewal. You can continue using your remaining allowance until the end of the current billing cycle."
       },
+      "invoice": {
+        "question": "Can I get an invoice?",
+        "answer": "To request an invoice, email your subscription account and billing information to <email>support@cherry-ai.com</email>."
+      },
       "refund": {
         "question": "Can I request a refund?",
         "answer": "You may qualify for a refund if the charge was made within the past 14 days and you have not used any subscription allowance during that billing cycle. Contact <email>support@cherry-ai.com</email> to request a refund."
-      },
-      "accounts": {
-        "question": "Do I need an account with each model provider?",
-        "answer": "No. One subscription gives you access to the included models without signing up or adding funds with each provider separately."
       }
     },
     "cta": {
       "title": "Start with Plus today",
-      "description": "CNY 19.9 per month, with no separate accounts for each model."
+      "description": "{{price}} for your first month, then {{list}}/month. Includes DeepSeek, Qwen and GLM."
     },
     "support": {
       "open": "Contact support",
@@ -966,6 +1351,72 @@
       "description": "For questions about subscriptions, usage, or billing, contact the Cherry Studio support team.",
       "email": "Email the support team",
       "faq": "Read the subscription FAQ"
+    },
+    "offer": {
+      "title": "Limited-time offer",
+      "first_month": "First month",
+      "original_price": "Original price",
+      "renewal": "Then {{list}}/month · Cancel anytime",
+      "includes": "Included models"
+    }
+  },
+  "legal": {
+    "index_title": "Terms and policies",
+    "index_description": "Browse Cherry Studio terms and privacy policies by product.",
+    "categories": {
+      "studio": "Cherry Studio Client",
+      "account": "Cherry Studio Accounts",
+      "subscription": "Cherry Studio Subscriptions"
+    },
+    "enterprise_editions": {
+      "team": "Cherry Studio SaaS Team",
+      "enterprise": "Cherry Studio Enterprise",
+      "flagship": "Cherry Studio SaaS Flagship"
+    },
+    "version_date": "Version date",
+    "pending_update": "Update pending",
+    "table": "Terms table",
+    "documents": {
+      "terms": {
+        "title": "Cherry Studio Terms of Service",
+        "description": "Terms for registering for and using a Cherry Studio account and related services."
+      },
+      "client_privacy": {
+        "title": "Cherry Studio Privacy Policy (Client Edition)",
+        "description": "How the Cherry Studio app handles your personal information."
+      },
+      "account_privacy": {
+        "title": "Cherry Studio Privacy Policy (Account System Edition)",
+        "description": "How we handle personal information when you register for an account or use related services."
+      },
+      "subscription": {
+        "title": "Cherry Flash Usage Terms",
+        "description": "Terms for the Cherry Flash subscription, including usage limits and data handling."
+      },
+      "saas_team": {
+        "title": "Cherry Studio SaaS Team Technical Services Agreement",
+        "description": "Agreement template for Cherry Studio SaaS Team."
+      },
+      "saas_team_compliance": {
+        "title": "Cherry Studio Team Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio Team."
+      },
+      "saas_flagship": {
+        "title": "Cherry Studio SaaS Flagship Technical Services Agreement",
+        "description": "Agreement template for Cherry Studio SaaS Flagship."
+      },
+      "saas_express": {
+        "title": "Cherry Studio Enterprise Technical Service Agreement",
+        "description": "Agreement template for Cherry Studio Enterprise."
+      },
+      "saas_flagship_compliance": {
+        "title": "Cherry Studio SaaS Flagship Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio SaaS Flagship."
+      },
+      "saas_express_compliance": {
+        "title": "Cherry Studio Enterprise Compliance Commitment",
+        "description": "Compliance commitment for Cherry Studio Enterprise."
+      }
     }
   }
 }

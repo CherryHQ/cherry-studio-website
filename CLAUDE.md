@@ -37,7 +37,7 @@ pnpm release
 
 The application uses React Router v7 with these routes:
 
-- `/` - Home page ([src/pages/home/index.tsx](src/pages/home/index.tsx))
+- `/` - Home page ([src/pages/home-agents/index.tsx](src/pages/home-agents/index.tsx))
 - `/download` - Download page with auto-detection and version info ([src/pages/download/index.tsx](src/pages/download/index.tsx))
 - `/theme` - Theme showcase ([src/pages/theme/index.tsx](src/pages/theme/index.tsx))
 - `/enterprise` - Enterprise edition information ([src/pages/enterprise/index.tsx](src/pages/enterprise/index.tsx))
@@ -115,12 +115,12 @@ Example:
 
 ```typescript
 import { fetchChannelData } from '@/assets/js/data'
-import SimpleHeader from '@/components/website/SimpleHeader'
+import { PaperNavigation } from '@/pages/home-agents/PaperNavigation'
 ```
 
 ## Development Proxy
 
-Public website API requests are proxied to `OPS_API_TARGET` (default `http://localhost:3388`) in development and preview. Production Nginx (and the Cloudflare worker) forward only the public config, theme, theme-submission and event (`/api/events/<slug>/register`, `/survey`, `/redeem`) routes to Ops.
+Public website API requests are proxied to `OPS_API_TARGET` (default `http://localhost:3388`) in development and preview. Production Nginx (and the Cloudflare worker) forward only the CAPTCHA challenge (`GET /api/captcha/challenge`), public config, theme, theme-submission, tutorial-request (`POST /api/website/tutorial-requests`) and event-signup (`/api/events/<slug>/register`) routes to Ops.
 
 ## Styling Approach
 

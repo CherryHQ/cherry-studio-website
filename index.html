@@ -1,13 +1,31 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="light bg-background">
 
 <head>
   <meta charset="utf-8" />
-  <title>Cherry Studio 官方网站 - 全能 AI 工作站</title>
-  <link rel="shortcut icon" href="/src/assets/images/favicon.png" type="image/x-icon" />
-  <link rel="icon" href="/src/assets/images/favicon.png" type="image/x-icon" />
+  <!-- Match the route theme before styles load, including full navigations from /docs. -->
+  <script id="initial-theme">
+    let siteTheme = new URLSearchParams(location.search).get('theme')
+    if (siteTheme !== 'dark' && siteTheme !== 'light') {
+      try { siteTheme = localStorage.getItem('cherry-docs-theme') } catch {}
+    }
+    if (siteTheme !== 'dark' && siteTheme !== 'light') {
+      siteTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+    if (siteTheme === 'dark') {
+      document.documentElement.classList.replace('light', 'dark')
+    }
+  </script>
+  <title>Cherry Studio 官方网站 - 开源桌面 AI 工作台</title>
+  <link rel="icon" href="/images/favicon.png" type="image/png" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+  <!-- Register navigation transitions before Vite injects the app stylesheet. -->
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
   <!-- Stylesheets -->
   <link href="/src/assets/css/icomoon.css" rel="stylesheet" />
   <!-- 基础设置 -->
@@ -24,45 +42,45 @@
   <meta name="googlebot" content="index, follow" />
   <!-- SEO 基础信息 -->
   <meta name="description"
-    content="Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选" />
+    content="Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。" />
   <meta name="keywords"
     content="Cherry Studio, AI 助手, AI 客户端, LLM, ChatGPT, Claude, Gemini, DeepSeek, 人工智能, AI 对话, AI 知识库, AI 绘图, AI 翻译, AI agent, AI智能体, macOS, Windows, Linux, 开源 AI, 多模型 AI, Ollama, LM Studio, 本地大模型" />
   <meta name="author" content="Cherry Studio Team" />
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cherry-ai.com/" />
-  <meta property="og:title" content="Cherry Studio 官方网站 - 全能 AI 工作站 | 免费开源" />
+  <meta property="og:title" content="Cherry Studio 官方网站 - 开源桌面 AI 工作台 | 免费开源" />
   <meta property="og:description"
-    content="Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选" />
-  <meta property="og:image" content="https://cherry-ai.com/assets/images/social-card.jpg" />
+    content="Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。" />
+  <meta property="og:image" content="https://cherry-ai.com/images/social-card.png" />
   <meta property="og:site_name" content="Cherry Studio" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:height" content="675" />
   <meta property="og:image:alt" content="Cherry Studio - 多模型 AI 助手桌面客户端" />
-  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:type" content="image/png" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@CherryStudioAI" />
   <meta name="twitter:creator" content="@CherryStudioAI" />
-  <meta name="twitter:title" content="Cherry Studio - 全能的多模型 AI 助手" />
+  <meta name="twitter:title" content="Cherry Studio - 开源多模型 AI 客户端" />
   <meta name="twitter:description"
-    content="Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选" />
-  <meta name="twitter:image" content="https://cherry-ai.com/assets/images/social-card.jpg" />
+    content="Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。" />
+  <meta name="twitter:image" content="https://cherry-ai.com/images/social-card.png" />
   <meta name="twitter:image:alt" content="Cherry Studio - 多模型 AI 助手桌面客户端" />
   <meta name="twitter:domain" content="cherry-ai.com" />
   <!-- 微信分享 -->
-  <meta itemprop="name" content="Cherry Studio - 全能的多模型 AI 助手" />
+  <meta itemprop="name" content="Cherry Studio - 开源多模型 AI 客户端" />
   <meta itemprop="description"
-    content="Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选" />
-  <meta itemprop="image" content="https://cherry-ai.com/assets/images/social-card.jpg" />
+    content="Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。" />
+  <meta itemprop="image" content="https://cherry-ai.com/images/social-card.png" />
   <!-- QQ 分享 -->
   <meta name="qq:card" content="article" />
-  <meta name="qq:title" content="Cherry Studio - 全能的多模型 AI 助手" />
+  <meta name="qq:title" content="Cherry Studio - 开源多模型 AI 客户端" />
   <meta name="qq:description"
-    content="Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选" />
-  <meta name="qq:image" content="https://cherry-ai.com/assets/images/social-card.jpg" />
+    content="Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。" />
+  <meta name="qq:image" content="https://cherry-ai.com/images/social-card.png" />
   <!-- RSS Feed -->
   <link rel="alternate" type="application/rss+xml" title="Cherry Studio 更新日志" href="https://cherry-rss.ocool.online/" />
   <!-- 结构化数据 - Organization -->
@@ -73,8 +91,8 @@
     "name": "Cherry Studio",
     "alternateName": "CherryHQ",
     "url": "https://cherry-ai.com",
-    "logo": "https://cherry-ai.com/assets/images/favicon.png",
-    "description": "Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选",
+    "logo": "https://cherry-ai.com/images/favicon.png",
+    "description": "Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。",
     "sameAs": [
       "https://github.com/CherryHQ/cherry-studio",
       "https://gitcode.com/CherryHQ/cherry-studio",
@@ -100,24 +118,19 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选",
+    "description": "Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。",
     "downloadUrl": "https://cherry-ai.com/download",
     "softwareVersion": "latest",
     "author": {
       "@type": "Organization",
       "name": "Cherry Studio Team"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "1000"
-    },
     "featureList": [
-      "支持 50+ AI 服务商",
-      "集成 300+ AI 模型",
+      "支持 68 家 AI 服务商",
+      "集成 900+ AI 模型",
       "支持本地大模型 (Ollama, LM Studio)",
       "AI 对话、知识库、绘图、翻译",
-      "300+ 内置智能助手",
+      "780 个内置智能助手",
       "多平台支持 (Windows, macOS, Linux)",
       "完全免费开源"
     ]
@@ -131,7 +144,7 @@
     "name": "Cherry Studio",
     "alternateName": "Cherry Studio 官方网站",
     "url": "https://cherry-ai.com",
-    "description": "Cherry Studio AI桌面客户端，开源、免费、且功能强大。AI agent、AI 对话、AI绘图、知识库等功能齐全，支持所有主流大模型，支持Windows/macOS/Linux，支持数据本地存储，是AI深度使用者的首选",
+    "description": "Cherry Studio 是开源免费的桌面 AI 客户端，支持 Windows、macOS 和 Linux。在一个应用里使用 Agent、AI 对话、AI 绘图和知识库，接入 DeepSeek、通义千问、Kimi、智谱 GLM 等主流模型，数据保存在本地。",
     "inLanguage": ["zh-CN", "en"],
     "publisher": {
       "@type": "Organization",
@@ -141,9 +154,7 @@
   </script>
 </head>
 
-<body>
-  <script src="/env.js"></script>
-  <script src="/theme-init.js"></script>
+<body class="[&:lang(en)]:[--font-sans:Poppins,var(--site-font-zh),system-ui,sans-serif]">
   <script src="/env.js"></script>
   <div id="root"></div>
   <!-- Google tag (gtag.js) -->

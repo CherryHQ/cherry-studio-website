@@ -1,16 +1,15 @@
 import type { FC, ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { VersionData } from '@/hooks/useVersionData'
-
 interface VersionInfoProps {
-  versionData: VersionData | null
+  versionData: { publishedAt: string } | null
   loading: boolean
+  releaseLabel?: string
   unavailableMessage?: string
   changelog?: ReactNode
 }
 
-const VersionInfo: FC<VersionInfoProps> = ({ versionData, loading, unavailableMessage, changelog }) => {
+const VersionInfo: FC<VersionInfoProps> = ({ versionData, loading, releaseLabel, unavailableMessage, changelog }) => {
   const { t } = useTranslation()
 
   if (loading) {
@@ -24,7 +23,7 @@ const VersionInfo: FC<VersionInfoProps> = ({ versionData, loading, unavailableMe
   if (versionData) {
     return (
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-black/55 dark:text-white/55">
-        <span>{t('download_page.stable_release')}</span>
+        <span>{releaseLabel ?? t('download_page.stable_release')}</span>
         {versionData.publishedAt && (
           <>
             <span aria-hidden="true">·</span>

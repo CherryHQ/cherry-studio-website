@@ -71,8 +71,7 @@ jobs:
           SOURCE_TOKEN: ${{ github.token }}
         run: node .github/scripts/container-deploy.cjs check-source
 
-  # Build both deployable locales in parallel: build:cn is what `pnpm release` and the Docker
-  # image ship, build:en is the default. Each build also re-runs the docs generation internally.
+  # Build both locales in parallel. Only the verified China export is packaged in the image.
   build:
     needs: checks
     if: needs.checks.outputs.build == 'true'
@@ -99,6 +98,18 @@ jobs:
 
       - name: Verify the exported site
         run: pnpm docs:verify
+
+      - name: Save the verified China site
+        if: matrix.locale == 'cn'
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-cn
+          path: dist/
+          if-no-files-found: error
+          include-hidden-files: true # .well-known/
+          compression-level: 1
+          retention-days: 3
+          overwrite: true # Allow a full rerun to replace this run's export.
 
   container:
     needs: [checks, build]
@@ -131,19 +142,20 @@ jobs:
           SOURCE_TOKEN: ${{ github.token }}
         run: node .github/scripts/container-deploy.cjs check-source
 
-      - uses: docker/setup-buildx-action@v4
+      # Match /app/dist in the Dockerfile's builder stage. A container-only retry
+      # downloads the verified export from this workflow run, even on a later attempt.
+      - uses: actions/download-artifact@v8
         if: steps.source.outputs.current != 'false'
-
-      - name: Build the production Dockerfile without credentials
-        if: steps.source.outputs.current != 'false'
-        uses: docker/build-push-action@v7
         with:
-          context: .
-          platforms: linux/amd64
-          load: true
-          tags: website-test:${{ github.sha }}
-          cache-from: type=gha,scope=website-container
-          cache-to: type=gha,scope=website-container,mode=max
+          name: website-cn
+          path: ${{ runner.temp }}/website-cn/app/dist
+
+      - name: Package the verified China site without credentials
+        if: steps.source.outputs.current != 'false'
+        run: |
+          docker buildx build --platform linux/amd64 --load \
+            --build-context builder="$RUNNER_TEMP/website-cn" \
+            --tag "website-test:$GITHUB_SHA" .
 
       - name: Smoke test the container
         if: steps.source.outputs.current != 'false'

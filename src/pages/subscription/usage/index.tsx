@@ -1,10 +1,11 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { isEnglishSite } from '@/utils/urls'
+import { PlusUsagePage } from '../china'
 
 interface UsageModel {
   id: string
@@ -13,7 +14,7 @@ interface UsageModel {
   output: string
   cache_read: string
   cache_write: string
-  allowance: string
+  allowance: number
   free?: string[]
 }
 
@@ -61,10 +62,13 @@ function UsageContent() {
   const goals = t('usage.goals', { returnObjects: true }) as { title: string; items: string[] }
 
   const table = t('pricing.table', { returnObjects: true }) as Record<string, string>
-  const models = t('pricing.models', { returnObjects: true }) as UsageModel[]
+  const models = (t('pricing.models', { returnObjects: true }) as UsageModel[])
+    .slice()
+    .sort((a, b) => b.allowance - a.allowance)
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="relative isolate bg-background min-h-screen">
+      <PageParticles reading />
       <article className="mx-auto max-w-3xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32 lg:px-8">
         <header>
           <h1 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">{t('usage.title')}</h1>
@@ -152,7 +156,7 @@ function UsageContent() {
                         <RateCell value={model[key]} free={Boolean(model.free?.includes(key))} freeLabel={table.free} />
                       </td>
                     ))}
-                    <td className="text-foreground py-3 font-semibold tabular-nums">{model.allowance}</td>
+                    <td className="text-foreground py-3 font-semibold tabular-nums">${model.allowance}</td>
                   </tr>
                 ))}
               </tbody>
@@ -195,8 +199,6 @@ function UsageContent() {
           </Link>
         </p>
       </article>
-
-      <Footer />
     </div>
   )
 }
@@ -204,7 +206,7 @@ function UsageContent() {
 const SubscriptionUsagePage: FC = () => {
   const { i18n } = useTranslation()
 
-  if (!isEnglishSite(i18n.resolvedLanguage || i18n.language)) return <Navigate to="/" replace />
+  if (!isEnglishSite(i18n.resolvedLanguage || i18n.language)) return <PlusUsagePage />
 
   return <UsageContent />
 }
