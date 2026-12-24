@@ -3,6 +3,7 @@ import type { MouseEventHandler } from 'react'
 import en from '../src/i18n/lang/en.json'
 import zh from '../src/i18n/lang/zh.json'
 import { FooterWordmark } from './FooterWordmark'
+import { withLanguageParam } from './language-navigation'
 import { discordLink, PaperFooterLinks } from './PaperFooterLinks'
 import { SiteFooterBar } from './SiteFooterBar'
 import { Brand, repo } from './SiteHeader'
@@ -12,11 +13,13 @@ import { productTheme } from './site-theme'
 function EnglishFooterLinks({
   docs,
   enterprise,
-  onEnterpriseClick
+  onEnterpriseClick,
+  hrefFor
 }: {
   docs: string
   enterprise: string
   onEnterpriseClick?: MouseEventHandler<HTMLAnchorElement>
+  hrefFor: (href: string) => string
 }) {
   const c = en.agents_home
   const destinations = [
@@ -39,13 +42,13 @@ function EnglishFooterLinks({
             <a
               className="max-w-full wrap-anywhere hover:text-[var(--ink)]"
               key={item}
-              href={destinations[i][j]}
+              href={hrefFor(destinations[i][j])}
               onClick={destinations[i][j] === enterprise ? onEnterpriseClick : undefined}>
               {item}
             </a>
           ))}
           {i === 1 && (
-            <a className="hover:text-[var(--ink)]" href="/resources/videos/">
+            <a className="hover:text-[var(--ink)]" href={hrefFor('/resources/videos/')}>
               {en.nav.videos}
             </a>
           )}
@@ -60,6 +63,7 @@ interface Props {
   dark: boolean
   mobile?: boolean
   enterpriseHref?: string
+  languageParam?: 'lang' | 'locale'
   onEnterpriseClick?: MouseEventHandler<HTMLAnchorElement>
   onLanguageChange: (code: 'zh-cn' | 'en') => void
 }
@@ -69,6 +73,7 @@ export function SiteFooter({
   dark,
   mobile = false,
   enterpriseHref,
+  languageParam,
   onEnterpriseClick,
   onLanguageChange
 }: Props) {
@@ -77,18 +82,31 @@ export function SiteFooter({
   const docs = chinese ? '/docs/zh-cn/' : '/docs/en/'
   const enterprise =
     enterpriseHref ?? (chinese ? 'https://enterprise.cherryai.com.cn' : 'https://enterprise.cherryai.com')
+  const hrefFor = (href: string) => withLanguageParam(href, language, languageParam)
   return (
     <footer lang={language} data-dark={dark} className={productTheme(dark)}>
       <div className="mx-auto flex w-(--site-frame-width) flex-col gap-[24.5px] pt-[clamp(40px,2.92vw,56px)] pb-[clamp(40px,5.52vw,106px)] text-[var(--sub)]">
         {chinese ? (
-          <PaperFooterLinks mobile={mobile} docs={docs} enterprise={enterprise} onEnterpriseClick={onEnterpriseClick} />
+          <PaperFooterLinks
+            mobile={mobile}
+            docs={docs}
+            enterprise={enterprise}
+            onEnterpriseClick={onEnterpriseClick}
+            hrefFor={hrefFor}
+          />
         ) : (
-          <EnglishFooterLinks docs={docs} enterprise={enterprise} onEnterpriseClick={onEnterpriseClick} />
+          <EnglishFooterLinks
+            docs={docs}
+            enterprise={enterprise}
+            onEnterpriseClick={onEnterpriseClick}
+            hrefFor={hrefFor}
+          />
         )}
         <FooterWordmark />
         <SiteFooterBar
           language={language}
-          labels={{ terms: legal.documents.terms.title, privacy: legal.documents.client_privacy.title }}>
+          labels={{ terms: legal.documents.terms.title, privacy: legal.documents.client_privacy.title }}
+          hrefFor={hrefFor}>
           <SiteLanguageSelector footer aria={agents_home.lang} language={language} onChange={onLanguageChange} />
         </SiteFooterBar>
       </div>
