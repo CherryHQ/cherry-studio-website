@@ -87,8 +87,22 @@ for (const locale of ['zh', 'en']) {
     assert.deepEqual(faq.mainEntity.map(question => question.name), copy.faq.map(item => item.q))
 
     const subscription = page('/subscription')
-    assert.doesNotMatch(subscription + page('/subscription/faq'), /Flash 1017/)
-    if (locale === 'en') {
+    const subscriptionFaq = page('/subscription/faq')
+    assert.doesNotMatch(subscription + subscriptionFaq, /Flash 1017/)
+    if (locale === 'zh') {
+      const question = 'Cherry Plus 是否可以给其他 Agent 使用？'
+      assert.ok(subscriptionFaq.includes(`>${question}</h2>`))
+      assert.match(
+        subscriptionFaq,
+        /<a href="https:\/\/cherryai\.com\.cn\/resources\/articles\/cherry-plus-gateway" target="_blank" rel="noopener noreferrer"[^>]*>查看教程<\/a>/
+      )
+      assert.match(subscriptionFaq, /<a href="mailto:support@cherry-ai\.com"[^>]*>support@cherry-ai\.com<\/a>/)
+      const schema = schemas(subscriptionFaq).find(item => item['@type'] === 'FAQPage')
+      const gateway = schema.mainEntity.find(item => item.name === question)
+      assert.match(gateway.acceptedAnswer.text, /保持开启。查看教程$/)
+      assert.doesNotMatch(JSON.stringify(schema), /<\/?(?:tutorial|email)>/)
+    } else {
+      assert.doesNotMatch(subscriptionFaq, /cherry-plus-gateway/)
       const product = schemas(subscription).find(item => item['@type'] === 'Product')
       assert.match(product.description, /DeepSeek V4\.1 Flash 1214/)
       const llms = readFileSync(join(dist, 'llms-full.txt'), 'utf8')

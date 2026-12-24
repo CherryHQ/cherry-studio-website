@@ -1317,6 +1317,10 @@
       "refund": {
         "question": "什么情况下可以申请退款？",
         "answer": "如果扣款发生在过去 14 天内，且你在该计费周期中尚未使用任何订阅套餐额度，则可能符合退款条件。请联系 <email>support@cherry-ai.com</email> 申请退款。"
+      },
+      "gateway": {
+        "question": "Cherry Plus 是否可以给其他 Agent 使用？",
+        "answer": "可以，通过「统一网关」功能可将 Cherry Plus 给第三方软件使用，入口为：启动台-统一网关。使用时 Cherry Studio 客户端需保持开启。<tutorial>查看教程</tutorial>"
       }
     },
     "cta": {
