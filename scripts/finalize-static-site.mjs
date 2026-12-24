@@ -153,9 +153,9 @@ const SITEMAP = {
     { path: '/', priority: '1.0' },
     { path: '/download', priority: '0.9' },
     { path: '/mobile', priority: '0.9' },
-    { path: '/subscription', priority: '0.9', lastmod: '2026-11-03' },
+    { path: '/subscription', priority: '0.9', lastmod: '2026-12-24' },
     { path: '/subscription/usage', priority: '0.6' },
-    { path: '/subscription/faq', priority: '0.6', lastmod: '2026-11-03' }
+    { path: '/subscription/faq', priority: '0.6', lastmod: '2026-12-24' }
   ]
 }
 
@@ -407,10 +407,16 @@ function buildRouteHtml(route) {
     const items = target === 'zh'
       ? Object.values(translations.plus_page.faq).filter((item) => typeof item === 'object')
       : translations.pricing.faq
-    const plainItems = items.map((item) => ({ ...item, answer: item.answer.replace(/<\/?email>/g, '') }))
-    const questions = plainItems.map((item) =>
-      `<section class="mt-8"><h2 class="text-lg font-semibold">${escapeHtml(item.question)}</h2><p class="mt-3 leading-7">${escapeHtml(item.answer)}</p></section>`
-    ).join('')
+    const plainItems = items.map((item) => ({ ...item, answer: item.answer.replace(/<\/?(?:email|tutorial)>/g, '') }))
+    const questions = items.map((item) => {
+      const answer = escapeHtml(item.answer)
+        .replace(/&lt;email&gt;(.*?)&lt;\/email&gt;/g, '<a href="mailto:support@cherry-ai.com" class="text-primary hover:underline">$1</a>')
+        .replace(
+          /&lt;tutorial&gt;(.*?)&lt;\/tutorial&gt;/g,
+          '<a href="https://cherryai.com.cn/resources/articles/cherry-plus-gateway" target="_blank" rel="noopener noreferrer" class="text-primary underline underline-offset-4 hover:opacity-80">$1</a>'
+        )
+      return `<section class="mt-8"><h2 class="text-lg font-semibold">${escapeHtml(item.question)}</h2><p class="mt-3 leading-7">${answer}</p></section>`
+    }).join('')
     html = html.replace(
       '<div id="root"></div>',
       `<div id="root"><main class="mx-auto max-w-3xl px-4 pt-32 pb-20"><a href="/subscription">${escapeHtml(translations.faq_page.back)}</a><h1 class="mt-8 text-3xl font-bold">${escapeHtml(translations.faq_page.title)}</h1><p class="mt-4">${escapeHtml(translations.faq_page.description)}</p>${questions}</main></div>`

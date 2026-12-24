@@ -7,7 +7,8 @@ import { ProductFAQ } from '@/pages/home-agents/ProductSections'
 import { previewLink } from '@/utils/urls'
 
 const SUPPORT_EMAIL = 'support@cherry-ai.com'
-const PLUS_FAQ_KEYS = ['quota', 'accounts', 'remaining', 'peak', 'cancel', 'invoice', 'refund'] as const
+const GATEWAY_TUTORIAL_URL = 'https://cherryai.com.cn/resources/articles/cherry-plus-gateway'
+const PLUS_FAQ_KEYS = ['quota', 'accounts', 'remaining', 'peak', 'cancel', 'invoice', 'refund', 'gateway'] as const
 
 interface FaqItem {
   id: string
@@ -49,8 +50,22 @@ export default function SubscriptionFaq({
       </a>
     )
 
+    const tutorialLink = (
+      <a
+        href={GATEWAY_TUTORIAL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-primary underline underline-offset-4 hover:opacity-80">
+        {GATEWAY_TUTORIAL_URL}
+      </a>
+    )
+
     return variant === 'plus' ? (
-      <Trans t={t} i18nKey={`plus_page.faq.${item.id}.answer`} components={{ email: emailLink }} />
+      <Trans
+        t={t}
+        i18nKey={`plus_page.faq.${item.id}.answer`}
+        components={{ email: emailLink, tutorial: tutorialLink }}
+      />
     ) : emailIndex < 0 ? (
       item.answer
     ) : (
