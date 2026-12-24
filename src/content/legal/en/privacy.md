@@ -25,7 +25,7 @@ To continuously improve the product experience, we collect the following informa
 
 1. Model usage: model service type, model name, and token usage;
 2. Errors and crashes: error logs, crash stack traces, and similar information generated while the Software is running, used to troubleshoot issues and improve stability. For native crashes, the diagnostic report may also include a crash dump.
-3. Feature usage: To evaluate and improve your experience with the Software, we collect information such as which features are shown to you, which ones you click, and how often you use them.
+3. Feature usage: feature displays, clicks, usage frequency, and similar information, used to evaluate and improve the product experience.
 
 **How to Disable:** You may turn off this collection at any time through the switch under [Settings] - [Data] - [Privacy Settings]. Disabling it will not affect the core functionality of the Software, but you may not receive version compatibility notices or security update notifications in a timely manner. On mobile, the same controls are under [Settings] - [Privacy Settings], with separate switches for usage data and error reports.
 
