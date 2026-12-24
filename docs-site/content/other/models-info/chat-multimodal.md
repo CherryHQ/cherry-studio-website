@@ -4,7 +4,7 @@
 
 上下文长度与最大输出以 K / M 缩写并四舍五入（1K 约为 1,000～1,024 tokens，1M 约为 100 万 tokens），例如 131,072 与 128,000 均写作 128K。悬停可查看完整数值，精确限制请以模型服务商为准。
 
-> **数据更新时间**: 2026-12-23 15:39:01 UTC / 2026-12-23 23:39:01 CST (北京时间)
+> **数据更新时间**: 2026-12-24 15:34:04 UTC / 2026-12-24 23:34:04 CST (北京时间)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:函数调用,推理,识图,语音识别,视频理解,结构化输出,文件输入,电脑操作,文件检索;in:5:文本输入=文本,图片输入=图片,音频输入=音频,视频输入=视频">
 
@@ -328,6 +328,7 @@
 | StepAudio 2.5 Chat<br><code>stepaudio-2-5-chat</code> | stepfun | - | - | 语音识别、文件输入 | 文本、音频 | 文本 |
 | Hunyuan 4<br><code>hy4</code> | tencent | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> | 推理、函数调用、结构化输出、识图 | 文本、图片 | 文本 |
 | Hunyuan 4 Flash<br><code>hy4-flash</code> | tencent | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> | 推理、函数调用、结构化输出、识图 | 文本、图片 | 文本 |
+| Hunyuan 4.1 Flash<br><code>hy4-1-flash</code> | tencent | <span title="1,048,576">1.05M</span> | - | 推理、函数调用、结构化输出、识图 | 文本、图片 | 文本 |
 | Inkling<br><code>inkling</code> | thinkingmachines | <span title="1,048,576">1.05M</span> | <span title="256,000">256K</span> | 函数调用、推理、识图、结构化输出、文件输入、语音识别 | 文本、图片、音频 | 文本 |
 | Inkling 2 Mini<br><code>inkling-2-mini</code> | thinkingmachines | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> | 函数调用、推理、识图、结构化输出、文件输入 | 文本、图片 | 文本 |
 | Inkling 2 Small<br><code>inkling-2-small</code> | thinkingmachines | <span title="1,048,576">1.05M</span> | <span title="262,144">256K</span> | 函数调用、推理、识图、结构化输出、文件输入 | 文本、图片 | 文本 |

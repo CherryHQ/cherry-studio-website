@@ -598,6 +598,7 @@
 {"name":"StepAudio 2.5 Chat","id":"stepaudio-2-5-chat","provider":"stepfun","category":"chat-multimodal"},
 {"name":"Hunyuan 4","id":"hy4","provider":"tencent","category":"chat-multimodal"},
 {"name":"Hunyuan 4 Flash","id":"hy4-flash","provider":"tencent","category":"chat-multimodal"},
+{"name":"Hunyuan 4.1 Flash","id":"hy4-1-flash","provider":"tencent","category":"chat-multimodal"},
 {"name":"Inkling","id":"inkling","provider":"thinkingmachines","category":"chat-multimodal"},
 {"name":"Inkling 2 Mini","id":"inkling-2-mini","provider":"thinkingmachines","category":"chat-multimodal"},
 {"name":"Inkling 2 Small","id":"inkling-2-small","provider":"thinkingmachines","category":"chat-multimodal"},

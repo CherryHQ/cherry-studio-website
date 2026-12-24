@@ -4,7 +4,7 @@ Data comes from the model catalog bundled with Cherry Studio ([provider-registry
 
 Context length and max output are abbreviated with K / M and rounded (1K is roughly 1,000–1,024 tokens, 1M roughly one million), e.g. 131,072 and 128,000 both read 128K. Hover a value to see the exact number; confirm limits with the model provider.
 
-> **Data updated**: 2026-12-23 15:39:01 UTC / 2026-12-23 23:39:01 CST (Beijing time)
+> **Data updated**: 2026-12-24 15:34:04 UTC / 2026-12-24 23:34:04 CST (Beijing time)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:Function calling,Reasoning,Image recognition,Speech recognition,Video understanding,Structured output,File input,Computer use,File search;in:5:Text input=Text,Image input=Image,Audio input=Audio,Video input=Video">
 
@@ -328,6 +328,7 @@ Context length and max output are abbreviated with K / M and rounded (1K is roug
 | StepAudio 2.5 Chat<br><code>stepaudio-2-5-chat</code> | stepfun | - | - | Speech recognition, File input | Text, Audio | Text |
 | Hunyuan 4<br><code>hy4</code> | tencent | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> | Reasoning, Function calling, Structured output, Image recognition | Text, Image | Text |
 | Hunyuan 4 Flash<br><code>hy4-flash</code> | tencent | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> | Reasoning, Function calling, Structured output, Image recognition | Text, Image | Text |
+| Hunyuan 4.1 Flash<br><code>hy4-1-flash</code> | tencent | <span title="1,048,576">1.05M</span> | - | Reasoning, Function calling, Structured output, Image recognition | Text, Image | Text |
 | Inkling<br><code>inkling</code> | thinkingmachines | <span title="1,048,576">1.05M</span> | <span title="256,000">256K</span> | Function calling, Reasoning, Image recognition, Structured output, File input, Speech recognition | Text, Image, Audio | Text |
 | Inkling 2 Mini<br><code>inkling-2-mini</code> | thinkingmachines | <span title="1,048,576">1.05M</span> | <span title="65,536">64K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
 | Inkling 2 Small<br><code>inkling-2-small</code> | thinkingmachines | <span title="1,048,576">1.05M</span> | <span title="262,144">256K</span> | Function calling, Reasoning, Image recognition, Structured output, File input | Text, Image | Text |
