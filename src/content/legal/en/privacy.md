@@ -1,6 +1,6 @@
-**Last Updated:** December 22, 2026
+**Last Updated:** December 24, 2026
 
-**Effective Date:** December 22, 2026
+**Effective Date:** December 24, 2026
 
 Welcome to Cherry Studio (hereinafter referred to as "this Software" or "we"). We place a high priority on protecting your privacy. This Privacy Policy explains how we handle and protect your personal information and data. Please read and understand this Policy carefully before using this Software.
 

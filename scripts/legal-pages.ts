@@ -49,8 +49,8 @@ const documents: Array<
     category: 'studio',
     key: 'client_privacy',
     sources: {
-      zh: { file: 'zh/privacy.md', versionDate: '2026-12-21' },
-      en: { file: 'en/privacy.md', versionDate: '2026-12-22' }
+      zh: { file: 'zh/privacy.md', versionDate: '2026-12-24' },
+      en: { file: 'en/privacy.md', versionDate: '2026-12-24' }
     }
   },
   {
