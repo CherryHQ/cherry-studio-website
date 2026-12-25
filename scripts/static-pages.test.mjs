@@ -106,7 +106,7 @@ for (const locale of ['zh', 'en']) {
       const product = schemas(subscription).find(item => item['@type'] === 'Product')
       assert.match(product.description, /DeepSeek V4\.1 Flash 1214/)
       const llms = readFileSync(join(dist, 'llms-full.txt'), 'utf8')
-      assert.match(llms, /Flash 1214:.*monthly allowance \$20/)
+      assert.match(llms, /Flash 1214:.*monthly allowance \$30/)
       assert.doesNotMatch(llms, /Flash 1017/)
     }
   })

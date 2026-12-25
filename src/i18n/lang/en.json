@@ -974,7 +974,7 @@
         "output": "Off-peak $0.60 / Peak $1.20",
         "cache_read": "Off-peak $0.003 / Peak $0.006",
         "cache_write": "—",
-        "allowance": 20,
+        "allowance": 30,
         "tokens": "of usage",
         "free": ["cache_write"]
       },
