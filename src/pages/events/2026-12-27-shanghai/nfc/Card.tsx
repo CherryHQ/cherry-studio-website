@@ -3,24 +3,10 @@ import { type ReactNode, useRef, useState } from 'react'
 import { DotTitle } from '../components/DotTitle'
 import { Etch, Led, lightTheme, Plate, Screen, ScreenHeader } from '../components/hardware'
 import { Lockup } from '../components/logos'
-import { KeyButton } from '../components/ui'
 import { capturePoster, download, toDataUrl } from '../lib/capture'
-import {
-  CORAL,
-  FAINT,
-  FONT_DISPLAY,
-  FONT_HAN,
-  FONT_MONO,
-  GREEN,
-  INK,
-  POSTER_FONT_VARS,
-  SUB,
-  YELLOW
-} from '../lib/tokens'
-import { SECTION_NO } from './data'
-import { duration, modelFor, type PatchPlay, type Play } from './play'
-import { F_WISH } from './questions'
-import { Bay, Chip, FIELD, H2, Label } from './ui'
+import { CORAL, FAINT, FONT_DISPLAY, FONT_HAN, FONT_MONO, GREEN, INK, POSTER_FONT_VARS, YELLOW } from '../lib/tokens'
+import { modelFor, type Play } from './play'
+import { FIELD, Option, PRIMARY, SECONDARY, Sub, Title } from './ui'
 
 const W = 1080
 const H = 1440
@@ -176,24 +162,23 @@ function Pill({ children, light }: { children: ReactNode; light?: boolean }) {
 
 function Chips({ options, value, onPick }: { options: string[]; value: string; onPick: (v: string) => void }) {
   return (
-    <div className="flex flex-wrap" style={{ gap: 8 }}>
+    <div className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <Chip key={o} on={o === value} onClick={() => onPick(o)}>
+        <Option key={o} on={o === value} onClick={() => onPick(o)}>
           {o}
-        </Chip>
+        </Option>
       ))}
     </div>
   )
 }
 
 /** 「我的本地 AI 名片」: fill three things, get a PNG to long-press-save (WeChat) or download. */
-export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) {
+export default function Card({ play }: { play: Play }) {
   const [name, setName] = useState('')
   const [role, setRole] = useState('开发者')
   const [otherRole, setOtherRole] = useState('')
   const [wishChip, setWishChip] = useState(WISHES[0])
   const [wishText, setWishText] = useState('')
-  const [wishChosen, setWishChosen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState<{ src: string; blob: Blob } | null>(null)
@@ -203,9 +188,7 @@ export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) 
 
   const wish = wishText.trim() || wishChip
   const model = modelFor(play.memory)
-  const badges = [model && `${play.memory} · ${model}`, play.offline && `断网 ${duration(play.offline)}`].filter(
-    (b): b is string => Boolean(b)
-  )
+  const badges = model ? [`${play.memory} · ${model}`] : []
   const roleLabel = role === '其他' ? otherRole.trim() || '其他' : role
 
   const generate = async () => {
@@ -218,12 +201,7 @@ export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) 
       if (!node.current) throw new Error('名片未渲染')
       const blob = await capturePoster(node.current, W, H)
       setResult({ src: await toDataUrl(blob), blob })
-      // The untouched default is not an answer to the survey's question.
-      if ((wishChosen || wishText.trim()) && !play.answers[F_WISH])
-        patch({ answers: { ...play.answers, [F_WISH]: wish } })
-      requestAnimationFrame(() =>
-        document.getElementById('card')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      )
+      window.scrollTo(0, 0)
     } catch (err) {
       if (!navigator.onLine) setError('手机还断着网，名片字体没加载完。连上网再点一次。')
       else setError(err instanceof Error ? err.message : '生成失败，请重试')
@@ -234,58 +212,50 @@ export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) 
   }
 
   return (
-    <Bay id="card" className="ph-no-capture">
-      <Label index={SECTION_NO.card} right={<span style={{ color: FAINT }}>1080 × 1440</span>}>
-        Card · 本地 AI 名片
-      </Label>
+    <>
       {result ? (
         <>
-          <H2>你的名片好了</H2>
-          <p style={{ fontSize: 13, color: SUB, margin: '0 0 12px' }}>长按图片保存，或点下载。</p>
-          <img
-            src={result.src}
-            alt={`${name} 的本地 AI 名片`}
-            style={{
-              display: 'block',
-              width: '100%',
-              borderRadius: 14,
-              boxShadow: '0 0 0 1px rgb(0 0 0 / 0.15), 0 12px 28px -12px rgb(0 0 0 / 0.5)'
-            }}
-          />
-          <div className="flex" style={{ gap: 10, marginTop: 14 }}>
-            <KeyButton onClick={() => download(result.blob, `本地AI名片-${name.trim() || 'CS01'}.png`)}>
-              下载 ⏎
-            </KeyButton>
-            <KeyButton tone="alu" onClick={() => setResult(null)} style={{ width: 120 }}>
+          <Title className="mt-3">你的名片好了</Title>
+          <Sub className="mt-1.5 mb-4">长按图片保存，或点下载。</Sub>
+          <img src={result.src} alt={`${name} 的本地 AI 名片`} className="block w-full rounded-[14px]" />
+          <div className="mt-4 flex gap-2.5">
+            <button
+              type="button"
+              className={PRIMARY}
+              onClick={() => download(result.blob, `本地AI名片-${name.trim() || 'CS01'}.png`)}>
+              下载图片
+            </button>
+            <button type="button" className={SECONDARY} onClick={() => setResult(null)}>
               重新编辑
-            </KeyButton>
+            </button>
           </div>
         </>
       ) : (
         <>
-          <H2>生成我的本地 AI 名片</H2>
-          <p style={{ fontSize: 13, color: SUB, lineHeight: 1.6, margin: '0 0 16px' }}>
-            填好名字，存图发朋友圈。{badges.length > 0 && `会印上你的实验结果：${badges.join('，')}。`}
-          </p>
-          <div className="flex flex-col" style={{ gap: 16 }}>
-            <label className="flex flex-col" style={{ gap: 8, fontSize: 14, fontWeight: 700 }}>
+          <Title className="mt-3">做一张本地 AI 名片</Title>
+          <Sub className="mt-1.5">
+            填好名字，存图发朋友圈。
+            {badges.length > 0 && `会印上你的结果：${badges.join('，').replace(/ /g, '\u00a0')}。`}
+          </Sub>
+          <div className="mt-6 flex flex-col gap-6">
+            <label className="flex flex-col gap-2.5 text-[15px] font-semibold">
               名字
               <input
                 aria-label="名字"
-                style={FIELD}
+                className={FIELD}
                 maxLength={NAME_MAX}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="印在名片上的名字"
               />
             </label>
-            <div className="flex flex-col" style={{ gap: 8 }}>
-              <span style={{ fontSize: 14, fontWeight: 700 }}>身份</span>
+            <div className="flex flex-col gap-2.5">
+              <span className="text-[15px] font-semibold">身份</span>
               <Chips options={ROLES} value={role} onPick={setRole} />
               {role === '其他' && (
                 <input
                   aria-label="其他身份"
-                  style={FIELD}
+                  className={FIELD}
                   maxLength={8}
                   value={otherRole}
                   onChange={(e) => setOtherRole(e.target.value)}
@@ -293,20 +263,19 @@ export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) 
                 />
               )}
             </div>
-            <div className="flex flex-col" style={{ gap: 8 }}>
-              <span style={{ fontSize: 14, fontWeight: 700 }}>我最想让本地 AI 帮我…</span>
+            <div className="flex flex-col gap-2.5">
+              <span className="text-[15px] font-semibold">我最想让本地 AI 帮我…</span>
               <Chips
                 options={WISHES}
                 value={wishText.trim() ? '' : wishChip}
                 onPick={(v) => {
                   setWishChip(v)
-                  setWishChosen(true)
                   setWishText('')
                 }}
               />
               <input
                 aria-label="自定义心愿"
-                style={FIELD}
+                className={FIELD}
                 maxLength={WISH_MAX}
                 value={wishText}
                 onChange={(e) => setWishText(e.target.value)}
@@ -315,16 +284,13 @@ export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) 
             </div>
           </div>
           {error && (
-            <p
-              role="alert"
-              className="ev-shake"
-              style={{ fontSize: 13, color: CORAL, fontWeight: 700, margin: '12px 0 0' }}>
+            <p role="alert" className="ev-shake m-0 mt-4 text-[14px] font-bold text-[#ffd400]">
               {error}
             </p>
           )}
-          <KeyButton onClick={() => void generate()} disabled={busy} style={{ marginTop: 16 }}>
-            {busy ? '生成中…' : '生成名片 ⏎'}
-          </KeyButton>
+          <button type="button" className={`${PRIMARY} mt-6`} disabled={busy} onClick={() => void generate()}>
+            {busy ? '生成中…' : '生成名片'}
+          </button>
         </>
       )}
       {face && (
@@ -334,6 +300,6 @@ export default function Card({ play, patch }: { play: Play; patch: PatchPlay }) 
           </div>
         </div>
       )}
-    </Bay>
+    </>
   )
 }

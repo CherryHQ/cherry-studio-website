@@ -1,132 +1,89 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-import { PRESSABLE } from '../components/ui'
-import { CORAL, FONT_HAN, FONT_MONO, INK, YELLOW } from '../lib/tokens'
+/** The heavy face of the event key visual, cut down to this page's own copy (see assets/cs01-han.txt). */
+export const HEAVY = "font-['CS01_Han','PingFang_SC','Hiragino_Sans_GB','Microsoft_YaHei',sans-serif] font-black"
+const MONO = "font-['JetBrains_Mono_Variable',ui-monospace,monospace]"
 
-/** Light inset bay (the agenda / info module surface). */
-export function Bay({
-  children,
-  style,
-  id,
-  className
+const BASE =
+  'box-border flex cursor-pointer items-center justify-center border-0 no-underline transition-transform duration-100 [-webkit-tap-highlight-color:transparent] active:scale-[0.97] disabled:cursor-default disabled:active:scale-100'
+export const PRIMARY = `${BASE} ${HEAVY} min-h-[56px] w-full rounded-[16px] bg-[#ffd400] px-4 text-[18px] text-[#151514] disabled:bg-[#1c1c1b] disabled:text-[#6f6f69]`
+export const SECONDARY = `${BASE} min-h-[56px] w-full rounded-[16px] bg-[#1c1c1b] px-4 text-[16px] font-semibold text-white`
+
+/** Mono caption row on top of the glass, as on the event cover. */
+export function Head({
+  left,
+  right,
+  onBack,
+  lit
 }: {
-  children: ReactNode
-  style?: CSSProperties
-  id?: string
-  className?: string
-}) {
-  return (
-    <section
-      id={id}
-      className={className}
-      style={{
-        borderRadius: 18,
-        padding: '18px 16px',
-        background: 'linear-gradient(180deg, rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.025))',
-        boxShadow: 'inset 0 2px 6px rgb(0 0 0 / 0.16), 0 1px 0 rgb(255 255 255 / 0.9)',
-        ...style
-      }}>
-      {children}
-    </section>
-  )
-}
-
-/** Engraved mono label with an optional index, e.g. 「02 · AGENDA · 议程」. */
-export function Label({
-  index,
-  children,
-  dark,
-  right
-}: {
-  index?: string
-  children: ReactNode
-  dark?: boolean
+  left: ReactNode
   right?: ReactNode
+  onBack?: () => void
+  /** On a coloured screen: everything in its text colour. */
+  lit?: boolean
 }) {
+  const row = `flex h-7 items-center justify-between text-[11px] font-medium tracking-[0.12em] whitespace-nowrap ${lit ? '' : 'text-[#b4b4ac]'} ${MONO}`
   return (
-    <div
-      className="flex items-center justify-between"
-      style={{
-        fontFamily: FONT_MONO,
-        fontSize: 11,
-        fontWeight: 600,
-        letterSpacing: '0.16em',
-        textTransform: 'uppercase',
-        color: dark ? '#8d8d88' : '#4a4a46',
-        textShadow: dark ? undefined : '0 1px 0 rgb(255 255 255 / 0.85)',
-        marginBottom: 12
-      }}>
-      <span className="flex items-center" style={{ gap: 8 }}>
-        {index && <span style={{ color: dark ? YELLOW : CORAL }}>{index}</span>}
-        {children}
-      </span>
-      {right}
+    <div className={row}>
+      {onBack ? (
+        <button
+          type="button"
+          onClick={onBack}
+          className={`-m-2 flex cursor-pointer items-center gap-2 border-0 bg-transparent p-2 text-[15px] font-semibold tracking-normal ${lit ? 'text-inherit' : 'text-[#ffd400]'}`}>
+          <svg width="9" height="15" viewBox="0 0 9 15" fill="none" aria-hidden="true">
+            <path d="M7.5 1.5 1.5 7.5l6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+          {left}
+        </button>
+      ) : (
+        <span className="flex items-center gap-2.5">
+          <span className="block size-[7px] rounded-full bg-[#ffd400]" />
+          {left}
+        </span>
+      )}
+      <span>{right}</span>
     </div>
   )
 }
 
-export function H2({ children, dark }: { children: ReactNode; dark?: boolean }) {
+/** Headline on the glass. */
+export function Title({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <h2
-      style={{
-        fontFamily: FONT_HAN,
-        fontSize: 21,
-        fontWeight: 800,
-        lineHeight: 1.3,
-        color: dark ? '#f2f2f0' : INK,
-        margin: '0 0 10px'
-      }}>
+    <h2 className={`m-0 text-[length:min(33px,8.4vw)] leading-[1.25] [text-wrap:balance] ${HEAVY} ${className ?? ''}`}>
       {children}
     </h2>
   )
 }
 
-/** Text input / textarea surface. */
-export const FIELD = {
-  width: '100%',
-  borderRadius: 12,
-  border: '1px solid rgb(0 0 0 / 0.16)',
-  background: 'rgb(255 255 255 / 0.78)',
-  boxShadow: 'inset 0 1px 3px rgb(0 0 0 / 0.1)',
-  padding: '11px 12px',
-  fontFamily: FONT_HAN,
-  fontSize: 15,
-  color: INK,
-  outline: 'none'
-} as const
+export function Sub({ children, className }: { children: ReactNode; className?: string }) {
+  return <p className={`m-0 text-[15px] leading-[1.6] text-[#b4b4ac] ${className ?? ''}`}>{children}</p>
+}
 
-/** Option button: aluminium, black with a yellow legend when picked. `big` fills its grid cell. */
-export function Chip({
+/** Option on the glass: yellow when picked. */
+export function Option({
   on,
   onClick,
   children,
-  big
+  className
 }: {
   on: boolean
   onClick: () => void
   children: ReactNode
-  big?: boolean
+  className?: string
 }) {
   return (
     <button
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={PRESSABLE}
-      style={{
-        minHeight: big ? 50 : 40,
-        padding: big ? '0 6px' : '0 14px',
-        borderRadius: big ? 12 : 10,
-        border: 0,
-        fontFamily: FONT_HAN,
-        fontSize: big ? 16 : 14,
-        fontWeight: on ? 700 : 500,
-        color: on ? YELLOW : INK,
-        background: on ? 'linear-gradient(180deg, #2c2c2a, #141413)' : 'linear-gradient(180deg, #fbfbf8, #e2e2dc)',
-        boxShadow: on ? '0 0 0 1px #000, 0 2px 0 #000' : '0 0 0 1px rgb(0 0 0 / 0.2), 0 2px 0 #b5b5ae',
-        cursor: 'pointer'
-      }}>
+      className={`${BASE} rounded-[14px] px-4 ${
+        on ? `${HEAVY} bg-[#ffd400] text-[#151514]` : 'bg-[#1c1c1b] font-semibold text-white'
+      } ${className ?? 'min-h-[46px] text-[15px]'}`}>
       {children}
     </button>
   )
 }
+
+/** Text input on the glass. */
+export const FIELD =
+  'box-border w-full rounded-[14px] border border-solid border-white/15 bg-transparent px-3.5 py-3 text-[16px] text-white outline-none placeholder:text-[#7c7c76] focus:border-[#ffd400]'

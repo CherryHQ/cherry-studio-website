@@ -1,63 +1,63 @@
 import { FAVORITES } from './data'
 import { MEMORY, MEMORY_UNKNOWN } from './play'
 
-/** Share link of the Feishu form that stores the answers. Empty = the page says the form is not open yet. */
-export const SURVEY_FORM = ''
+/** Same-origin Ops route (nginx.conf / scripts/website-worker.mjs / vite.config.ts proxy it to Ops). */
+const SURVEY_API = '/api/events/2026-12-27-shanghai/survey'
 
 export interface Question {
-  /** Column name in the Feishu form; must match exactly, or that answer is not carried over. */
+  /** Key in the request body. */
   field: string
   title: string
-  hint?: string
-  /** Options must match the 单选 options in Feishu. No options = a text answer. */
+  /** Must match the lists in Ops internal/event/survey.go. */
   options?: readonly string[]
-  layout?: 'list' | 'score'
-  placeholder?: string
-  optional?: boolean
-  when?: (answers: Record<string, string>) => boolean
 }
 
-export const F_MEMORY = '电脑内存'
-export const F_WISH = '最想交给本地AI的事'
-const F_TRY = '会装本地模型吗'
+export const F_MEMORY = 'memory'
+/** The 纪念编号 on the name sticker: Ops takes one answer per number, whatever the browser. */
+export const F_NO = 'no'
+export const isNo = (value?: string) => /^\d{4}$/.test(value ?? '')
 
+/** No options = 1 to 5 stars, except the 纪念编号. */
 export const QUESTIONS: Question[] = [
-  { field: '整体感受', title: '今天来得值吗？', options: ['很值', '还不错', '一般', '不太值'] },
-  { field: '最值的环节', title: '只能留一段，你留哪段？', options: FAVORITES },
-  {
-    field: F_MEMORY,
-    title: '你平时用的电脑，内存多大？',
-    options: [...MEMORY.map((m) => m.label), MEMORY_UNKNOWN]
-  },
-  { field: F_TRY, title: '回去会装一个本地模型试试吗？', options: ['会', '可能', '暂时不会'] },
-  {
-    field: '卡在哪',
-    title: '主要卡在哪？',
-    options: ['电脑不够', '不知道怎么装', '担心效果不好', '暂时用不上'],
-    when: (a) => a[F_TRY] === '可能' || a[F_TRY] === '暂时不会'
-  },
-  {
-    field: F_WISH,
-    title: '最想把哪件事交给本地 AI？',
-    placeholder: '比如：整理会议纪要，内容不出电脑',
-    optional: true
-  },
-  {
-    field: '推荐意愿',
-    title: '有多大可能把 Cherry Studio 推荐给朋友？',
-    hint: '0 完全不会，10 一定会',
-    options: Array.from({ length: 11 }, (_, n) => String(n)),
-    layout: 'score'
-  },
-  { field: '想说的话', title: '最后一句，想对我们说什么？', placeholder: '建议、吐槽、下次想听什么', optional: true }
+  { field: 'rating', title: '今天整体打几星？' },
+  { field: 'favorite', title: '最喜欢哪个环节？', options: FAVORITES },
+  { field: F_MEMORY, title: '你的电脑内存多大？', options: [...MEMORY.map((m) => m.label), MEMORY_UNKNOWN] },
+  { field: 'tryLocal', title: '回去会装本地模型试试吗？', options: ['会', '可能', '暂时不会'] },
+  { field: 'recommend', title: '愿意把 Cherry Studio 推荐给朋友吗？' },
+  { field: F_NO, title: '你的纪念编号？' }
 ]
 
-export const askedOf = (answers: Record<string, string>) => QUESTIONS.filter((q) => !q.when || q.when(answers))
+const RETRY_MS = [1000, 2500]
 
-/** The Feishu form with the answers already filled in (`prefill_<column>`). */
-export function formUrl(answers: Record<string, string>) {
-  const url = new URL(SURVEY_FORM)
-  for (const q of askedOf(answers)) if (answers[q.field]) url.searchParams.set(`prefill_${q.field}`, answers[q.field])
-  // Feishu reads %20, not the + that URLSearchParams writes for a space.
-  return url.href.replace(/\+/g, '%20')
+/**
+ * Sends the answers. `message` is '' once they are stored. `unsure`: a send got no clear reply, so it may have been
+ * stored; the number then counting as used means it was.
+ */
+export async function submitSurvey(answers: Record<string, string>, unsure: boolean) {
+  const body = JSON.stringify(
+    Object.fromEntries(
+      QUESTIONS.map((q) => [q.field, q.options || q.field === F_NO ? answers[q.field] : Number(answers[q.field])])
+    )
+  )
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(SURVEY_API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body
+    }).catch(() => null)
+    const data = (await res?.json().catch(() => null)) as
+      | { ok?: boolean; error?: string; message?: string }
+      | null
+      | undefined
+    if ((res?.ok && data?.ok) || (unsure && data?.error === 'used_no')) return { message: '', unsure: false }
+    // The whole room submits at once: a busy moment is retried here instead of shown.
+    const busy = !res || res.status >= 502
+    unsure ||= busy
+    if (!busy || attempt >= RETRY_MS.length)
+      return {
+        message: res ? (data?.message ?? '网络开小差了，请再点一次') : '网络不太好，请检查网络后再点一次',
+        unsure
+      }
+    await new Promise((resolve) => setTimeout(resolve, RETRY_MS[attempt]))
+  }
 }

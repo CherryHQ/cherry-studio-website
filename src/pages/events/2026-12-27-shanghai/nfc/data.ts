@@ -2,30 +2,17 @@ import { useEffect, useState } from 'react'
 
 /** Event facts for the NFC on-site page. Times are local (Shanghai). */
 
-/** Section numbers on the page. */
-export const SECTION_NO = {
-  lab: '01',
-  agenda: '02',
-  venue: '03',
-  card: '04',
-  perks: '05',
-  survey: '06',
-  rules: '07',
-  privacy: '08'
-}
-
 export const EVENT = {
-  name: 'Cherry Studio × AMD 端侧 AI 开发者开放日',
+  name: ['Cherry Studio × AMD', '端侧 AI 开发者开放日'],
   sub: '本地模型分享 · 锐龙 AI PC 上手',
   date: '2026-12-27',
-  dateLabel: '2026.12.27 周日',
   hours: '14:00–17:40',
   venue: '上海荟立方 SPACE 艺术中心（龙华店）1 号厅',
   address: '上海市徐汇区天钥桥路 1188 号 A 座 1 楼',
   mapQuery: '上海荟立方SPACE艺术中心 龙华店',
   wifiSsid: 'TopSpeed5GCPE-5G-7337',
   wifiPassword: '1234567890',
-  staffHint: '有问题，找佩戴工作牌的同学'
+  staffHint: '有问题，找佩戴工作牌的工作人员'
 }
 
 export interface AgendaItem {
@@ -35,7 +22,7 @@ export interface AgendaItem {
 }
 
 export const AGENDA: AgendaItem[] = [
-  { time: '13:30', title: '签到入场', who: '扫码签到 · 领取开场礼包' },
+  { time: '13:30', title: '签到入场', who: '报姓名签到 · 领取开场礼包' },
   { time: '14:00', title: '开场', who: '' },
   { time: '14:05', title: 'AMD 主题分享', who: '昝仲阳 · 携手创新，共赢智能体 AI 新时代' },
   { time: '14:25', title: 'Cherry Studio 主题分享', who: 'Siin · Local Agent：Cherry Studio 的新玩法' },
@@ -47,15 +34,15 @@ export const AGENDA: AgendaItem[] = [
   { time: '16:20', title: '茶歇', who: '补给交流 · 锐龙 AI PC 体验' },
   {
     time: '16:40',
-    title: '圆桌对话：本地模型的机遇与挑战',
-    who: '高策 / 延君晨 / 胡学文 / 俞昊晟 / 昝仲阳 · 主持 王瑞馨（Cherry Studio Co-founder）'
+    title: '圆桌对话',
+    who: '本地模型的机遇与挑战\n高策 / 延君晨 / 胡学文 / Michael / 昝仲阳\n主持 王瑞馨（Cherry Studio Co-founder）'
   },
-  { time: '17:35', title: '闭场', who: '填问卷，领礼品' },
+  { time: '17:35', title: '闭场' },
   { time: '17:40', title: '散场' }
 ]
 
-/** The survey opens at this time on the event day (and stays open afterwards). */
-export const SURVEY_OPENS = '17:25'
+/** The survey opens at this time on the event day, after the raffle. Nothing mentions the merch before: stock is limited. */
+export const SURVEY_OPENS = '17:40'
 
 export const FAVORITES = ['主题分享', '企业版分享', '特邀嘉宾分享', '圆桌对话', '锐龙 AI PC 体验'] as const
 

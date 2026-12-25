@@ -48,6 +48,8 @@ test('event signups go to Ops like the other public routes', async () => {
   assert.equal(response.status, 403)
   assert.deepEqual(await response.json(), { error: 'closed', message: '报名已截止' })
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register'), {})).status, 405)
+  assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/survey', { method: 'POST', body }), {})).status, 403)
+  assert.equal(target, 'https://ops.cherry-ai.com/api/events/2026-12-27-shanghai/survey')
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/x/admin', { method: 'POST', body }), {})).status, 404)
   assert.equal((await worker.fetch(new Request('https://cherryai.com/api/events/2026-12-27-shanghai/register', { method: 'POST', body: new Uint8Array(64 * 1024 + 1) }), {})).status, 413)
 })

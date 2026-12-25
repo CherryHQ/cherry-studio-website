@@ -1,32 +1,44 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-/** Everything a visitor does on this page. It lives in this browser only; nothing here is sent anywhere. */
+/** Everything a visitor does on this page. It lives in this browser; only the survey answers are sent. */
 export interface Play {
-  /** Longest time the page kept running with no network, in seconds. */
-  offline?: number
   /** One of `MEMORY`'s labels, or 不清楚. */
   memory?: string
   /** Taps in the 5-second race. */
   taps?: number
   answers: Record<string, string>
-  /** The visitor left for the Feishu form with these answers. */
-  sent?: boolean
+  /** The 纪念编号 of a send that got no clear reply yet: its answers may already be stored. */
+  unsure?: string
+  /** When the survey was stored, in ms. */
+  sentAt?: number
+  /** When staff handed over the merch and tapped 核销 on this phone, in ms. */
+  redeemedAt?: number
 }
 
 const KEY = 'cs-nfc:v1'
 
-function load(): Play {
+function load(): Play | null {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Play | null
     if (saved?.answers) return saved
   } catch {
     // Private mode or a broken entry: start fresh.
   }
-  return { answers: {} }
+  return null
 }
 
 export function usePlay() {
-  const [play, setPlay] = useState(load)
+  const [play, setPlay] = useState<Play>(() => load() ?? { answers: {} })
+  // Every NFC tap opens another tab: an older one must learn that the survey was sent or the merch handed over.
+  useEffect(() => {
+    const sync = () => setPlay((prev) => load() ?? prev)
+    window.addEventListener('storage', sync)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      window.removeEventListener('storage', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
   const patch = (next: Partial<Play>) =>
     setPlay((prev) => {
       const merged = { ...prev, ...next }
@@ -52,6 +64,3 @@ export const MEMORY = [
 export const MEMORY_UNKNOWN = '不清楚'
 
 export const modelFor = (memory?: string) => MEMORY.find((m) => m.label === memory)?.model ?? ''
-
-export const duration = (seconds: number) =>
-  seconds < 60 ? `${seconds} 秒` : `${Math.floor(seconds / 60)} 分 ${seconds % 60} 秒`
