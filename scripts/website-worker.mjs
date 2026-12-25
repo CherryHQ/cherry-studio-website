@@ -20,7 +20,8 @@ const eventRedirects = new Map([
   ['/events/1227', eventJoin],
   ['/events/2026-12-27-shanghai', eventJoin],
   ['/events/2026-12-27-shanghai/recap', eventJoin],
-  // Short link for the approval SMS.
+  // Short links for the approval SMS.
+  ['/1227', '/events/2026-12-27-shanghai/go'],
   ['/events/1227/go', '/events/2026-12-27-shanghai/go']
 ])
 // Event signups go to Ops like the other public routes: /api/events/<slug>/register.

@@ -2,12 +2,12 @@
 
 本页数据来自 Cherry Studio 内置模型目录（[provider-registry](https://github.com/CherryHQ/cherry-studio/tree/main/packages/provider-registry)），随应用仓库自动同步；信息仅供参考，实际上下文长度、能力与价格请以模型服务商为准。表中 `-` 表示数据源未提供该字段。
 
-> **数据更新时间**: 2026-12-23 15:39:01 UTC / 2026-12-23 23:39:01 CST (北京时间)（数据版本 `52c2bbda836c5054`）
+> **数据更新时间**: 2026-12-24 15:34:04 UTC / 2026-12-24 23:34:04 CST (北京时间)（数据版本 `46c86ea26ec57129`）
 
 ## 分类目录
 
 * [文本对话](chat-text.md)：281 个仅接受文本输入的对话模型。
-* [多模态对话](chat-multimodal.md)：375 个支持图片、视频或音频输入的对话模型。
+* [多模态对话](chat-multimodal.md)：376 个支持图片、视频或音频输入的对话模型。
 * [图像生成](image-generation.md)：159 个图像生成模型。
 * [视频生成](video-generation.md)：62 个视频生成模型。
 * [语音](audio.md)：67 个语音识别或语音生成模型。

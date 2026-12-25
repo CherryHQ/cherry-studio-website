@@ -28,6 +28,7 @@ const eventPages = [
   'events/2026-12-27-shanghai/join',
   'events/2026-12-27-shanghai/me',
   'events/2026-12-27-shanghai/go',
+  'events/2026-12-27-shanghai/status',
   'events/2026-12-27-shanghai/nfc'
 ]
 

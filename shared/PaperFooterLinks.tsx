@@ -77,12 +77,14 @@ export function PaperFooterLinks({
   mobile,
   docs,
   enterprise,
-  onEnterpriseClick
+  onEnterpriseClick,
+  hrefFor
 }: {
   mobile: boolean
   docs: string
   enterprise: string
   onEnterpriseClick?: MouseEventHandler<HTMLAnchorElement>
+  hrefFor: (href: string) => string
 }) {
   const sections = [
     {
@@ -113,7 +115,7 @@ export function PaperFooterLinks({
             {links.map(({ href, label }) => (
               <li key={href}>
                 <a
-                  href={href}
+                  href={hrefFor(href)}
                   target={href.startsWith('/') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   onClick={href === enterprise ? onEnterpriseClick : undefined}>
@@ -138,7 +140,7 @@ export function PaperFooterLinks({
               </a>
             </p>
           ))}
-          <a className="w-fit" href={`${docs}question-contact/suggestions/`}>
+          <a className="w-fit" href={hrefFor(`${docs}question-contact/suggestions/`)}>
             {zh.footer.contact_us.feedback}
           </a>
           <div className="flex items-center gap-[.89em]">

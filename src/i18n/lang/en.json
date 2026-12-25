@@ -1338,6 +1338,10 @@
       "refund": {
         "question": "Can I request a refund?",
         "answer": "You may qualify for a refund if the charge was made within the past 14 days and you have not used any subscription allowance during that billing cycle. Contact <email>support@cherry-ai.com</email> to request a refund."
+      },
+      "gateway": {
+        "question": "Can I use Cherry Plus with other agents?",
+        "answer": "Yes. You can use Cherry Plus with third-party software through the Unified Gateway feature (Launchpad → Unified Gateway). Keep the Cherry Studio desktop app running while using it. <tutorial>View tutorial</tutorial>"
       }
     },
     "cta": {
