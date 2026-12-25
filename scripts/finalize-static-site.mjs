@@ -144,8 +144,8 @@ const SITEMAP = {
     { path: '/', priority: '1.0', lastmod: '2026-10-19' },
     { path: '/download', priority: '0.9', lastmod: '2026-10-20' },
     { path: '/mobile', priority: '0.9', lastmod: '2026-09-22' },
-    { path: '/subscription', priority: '0.9', lastmod: '2026-10-19' },
-    { path: '/subscription/usage', priority: '0.6', lastmod: '2026-10-19' },
+    { path: '/subscription', priority: '0.9', lastmod: '2026-12-25' },
+    { path: '/subscription/usage', priority: '0.6', lastmod: '2026-12-25' },
     { path: '/subscription/faq', priority: '0.6', lastmod: '2026-11-03' },
     { path: '/theme', priority: '0.7', lastmod: '2026-02-13' }
   ],
@@ -791,7 +791,7 @@ Cherry Studio itself is free and open source.
 Flash is an optional subscription at $8 per month (regular price $10) that bundles
 frontier models with no separate provider accounts:
 
-- DeepSeek V4.1 Flash 1214: input Off-peak $0.15 / Peak $0.30, output Off-peak $0.60 / Peak $1.20, monthly allowance $20
+- DeepSeek V4.1 Flash 1214: input Off-peak $0.15 / Peak $0.30, output Off-peak $0.60 / Peak $1.20, monthly allowance $30
 - Qwen 3.8 Flash: input $0.15, output $0.47, monthly allowance $15
 - GLM 5.3 Flash: input $0.15, output $0.50, monthly allowance $15
 

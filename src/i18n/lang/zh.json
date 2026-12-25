@@ -951,7 +951,7 @@
         "output": "谷时 $0.60 / 峰时 $1.20",
         "cache_read": "谷时 $0.003 / 峰时 $0.006",
         "cache_write": "—",
-        "allowance": 20,
+        "allowance": 30,
         "tokens": "的用量",
         "free": ["cache_write"]
       },
