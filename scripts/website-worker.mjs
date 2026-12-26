@@ -24,8 +24,8 @@ const eventRedirects = new Map([
   ['/1227', '/events/2026-12-27-shanghai/go'],
   ['/events/1227/go', '/events/2026-12-27-shanghai/go']
 ])
-// Event signups go to Ops like the other public routes: /api/events/<slug>/register.
-const eventSignup = /^\/api\/events\/[a-z0-9-]+\/register$/
+// Event signups and on-site surveys go to Ops like the other public routes: /api/events/<slug>/register|survey.
+const eventSignup = /^\/api\/events\/[a-z0-9-]+\/(register|survey)$/
 
 export default {
   async fetch(request, env) {
