@@ -64,6 +64,10 @@ Turning off the global switch does not uninstall the skill; after re-enabling it
 
 ### Exporting Skills to External Agents
 
+{% hint style="info" %}
+This switch is available from desktop **v2.2.2**. If it is missing from **Settings → Skills**, check your version and update to v2.2.2 or later.
+{% endhint %}
+
 - Settings → Skills has an "Export skills to external agents" switch, off by default for fresh installs; upgrades with existing preferences stay enabled unless a choice is already saved; while it is on, Cherry Studio links skills into `~/.agents/skills` for other agent tools to read.
 - Turning it off stops creating or restoring those links and removes links that carry a skill's name and point at that skill's mirror directory, so a link you created yourself with the same name and target is removed too, while regular files, directories, and links under other names are left alone. If this sync fails, the switch state is still saved and the UI offers a retry.
 - Preboot user-data relocation does not read this preference and can still redirect this app’s residual old links.
@@ -88,7 +92,7 @@ Uninstalling a skill removes it from the global capability library and cleans up
 
 <details>
 
-<summary>Why isn't the Agent using the skill after installation? </summary>
+<summary>Why isn't the Agent using the skill after installation?</summary>
 
 First, confirm the skill is not globally disabled. Then, enable it in the [Skills] section of the Agent edit window, or ask the Agent to help you complete the binding. Finally, send a new message to test.
 
@@ -96,15 +100,7 @@ First, confirm the skill is not globally disabled. Then, enable it in the [Skill
 
 <details>
 
-<summary>Can skills contain programs? </summary>
-
-Skill packages can contain instructions, resources, and scripts. Whether scripts can be executed depends on the Agent's tools, working directory, environment dependencies, and permission mode.
-
-</details>
-
-<details>
-
-<summary>Can skills contain programs? </summary>
+<summary>Can skills contain programs?</summary>
 
 Skill packages can contain instructions, resources, and scripts. Whether scripts can be executed depends on the Agent's tools, working directory, environment dependencies, and permission mode.
 
