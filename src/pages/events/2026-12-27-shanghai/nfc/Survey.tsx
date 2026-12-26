@@ -66,7 +66,7 @@ function Receipt({ sentAt, redeemedAt, onCollect }: { sentAt: number; redeemedAt
   )
 }
 
-/** Before the raffle is over: no word about the merch, or more people come than there is stock. */
+/** Before the survey opens: no word about the merch, or more people come than there is stock. */
 function Locked({ phase }: { phase: Phase }) {
   const left = phase.kind === 'day' ? Math.max(0, Math.ceil(toMinutes(SURVEY_OPENS) - phase.minutes)) : 0
   return (

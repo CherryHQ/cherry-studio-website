@@ -41,8 +41,8 @@ export const AGENDA: AgendaItem[] = [
   { time: '17:40', title: '散场' }
 ]
 
-/** The survey opens at this time on the event day, after the raffle. Nothing mentions the merch before: stock is limited. */
-export const SURVEY_OPENS = '17:40'
+/** The survey opens at this time on the event day, when the desk starts handing out the merch. Nothing mentions it before: stock is limited. */
+export const SURVEY_OPENS = '17:35'
 
 export const FAVORITES = ['主题分享', '企业版分享', '特邀嘉宾分享', '圆桌对话', '锐龙 AI PC 体验'] as const
 
