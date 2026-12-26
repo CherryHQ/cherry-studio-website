@@ -32,6 +32,7 @@ const CHANNELS: { id: ChannelId; label: string }[] = [
 const COLS = 82
 const ROWS = 40
 const LOOP = 11_000
+const MAP_BTN = `${SECONDARY} !min-h-[44px] !rounded-[13px] !px-2 !text-[15px]`
 
 /** 从云端，到指尖: the cloud rains, lets go of everything, and becomes the phone that was just tapped. */
 function Story() {
@@ -102,12 +103,33 @@ function Now({ now, onAgenda }: { now: number; onAgenda: () => void }) {
   )
 }
 
+function Venue() {
+  return (
+    <section aria-label="场地" className="mt-2 border-b border-white/10 pb-3">
+      <div className={`text-[15px] leading-[1.4] ${HEAVY}`}>{EVENT.venue}</div>
+      <p className="m-0 mt-0.5 text-[13px] leading-[1.5] text-[#b4b4ac]">{EVENT.address}</p>
+      <div className="mt-2.5 grid grid-cols-2 gap-2">
+        <a href={EVENT.amapUrl} target="_blank" rel="noreferrer" className={MAP_BTN}>
+          高德地图
+        </a>
+        <a href={EVENT.baiduUrl} target="_blank" rel="noreferrer" className={MAP_BTN}>
+          百度地图
+        </a>
+      </div>
+      <p className="m-0 mt-1.5 text-[12px] leading-[1.5] text-[#8a8a83]">
+        地图定位为朵云轩艺术中心；高德可能显示 1180 号，同一园区。
+      </p>
+    </section>
+  )
+}
+
 function Agenda({ now }: { now: number }) {
   const phase = phaseAt(now, REHEARSAL)
   const current = phase.kind === 'day' ? phase.current : phase.kind === 'after' ? AGENDA.length : -1
   return (
     <>
       <Head left="今日议程" right="13:30 – 17:40" />
+      <Venue />
       <ol className="m-0 mt-2 list-none p-0">
         {AGENDA.map((item, i) => {
           const live = i === current
@@ -172,10 +194,9 @@ function Signal() {
 }
 
 function Wifi() {
-  const q = encodeURIComponent(EVENT.mapQuery)
   return (
     <>
-      <Head left="现场网络" right="1 号厅" />
+      <Head left="现场网络" />
       <div className="mt-3">
         <Signal />
       </div>
@@ -185,27 +206,6 @@ function Wifi() {
       <div className="mt-4 flex flex-col gap-4">
         <CopyLine label="网络" value={EVENT.wifiSsid} />
         <CopyLine label="密码" value={EVENT.wifiPassword} />
-      </div>
-      <div className={`mt-9 text-[19px] leading-[1.45] ${HEAVY}`}>
-        上海荟立方 SPACE 艺术中心
-        <span className="block">龙华店 1 号厅</span>
-      </div>
-      <Sub className="mt-1.5">{EVENT.address}</Sub>
-      <div className="mt-4 flex gap-2.5">
-        <a
-          href={`https://uri.amap.com/search?keyword=${q}&city=310000&src=cherry-nfc`}
-          target="_blank"
-          rel="noreferrer"
-          className={SECONDARY}>
-          高德地图
-        </a>
-        <a
-          href={`https://map.baidu.com/search/${q}?querytype=s`}
-          target="_blank"
-          rel="noreferrer"
-          className={SECONDARY}>
-          百度地图
-        </a>
       </div>
       <Sub className="mt-5">{EVENT.staffHint}</Sub>
     </>
