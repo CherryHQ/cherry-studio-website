@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { Seg7 } from '../components/hardware'
 import { YELLOW } from '../lib/tokens'
-import { type Phase, SURVEY_OPENS, toMinutes } from './data'
+import { hhmm, type Phase, SURVEY_OPENS, toMinutes } from './data'
 import { Gift } from './Gift'
 import { Matrix, move, useClock } from './matrix'
 import { face } from './pictures'
@@ -37,8 +37,6 @@ function Face({ stars }: { stars: number }) {
   const blink = useClock(0) % 3200 > 3050
   return <Matrix cols={82} rows={38} dots={move(face(stars, blink), 24, 2)} />
 }
-
-const hhmm = (ms: number) => new Date(ms).toTimeString().slice(0, 5)
 
 /** After the survey: the way to the redeem page. */
 function Receipt({ sentAt, redeemedAt, onCollect }: { sentAt: number; redeemedAt?: number; onCollect: () => void }) {
