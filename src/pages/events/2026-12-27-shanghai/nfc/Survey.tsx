@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { Seg7 } from '../components/hardware'
 import { YELLOW } from '../lib/tokens'
-import { type Phase, SURVEY_OPENS, toMinutes } from './data'
+import { hhmm, type Phase, SURVEY_OPENS, toMinutes } from './data'
 import { Gift } from './Gift'
 import { Matrix, move, useClock } from './matrix'
 import { face } from './pictures'
@@ -38,8 +38,6 @@ function Face({ stars }: { stars: number }) {
   return <Matrix cols={82} rows={38} dots={move(face(stars, blink), 24, 2)} />
 }
 
-const hhmm = (ms: number) => new Date(ms).toTimeString().slice(0, 5)
-
 /** After the survey: the way to the redeem page. */
 function Receipt({ sentAt, redeemedAt, onCollect }: { sentAt: number; redeemedAt?: number; onCollect: () => void }) {
   return (
@@ -66,7 +64,7 @@ function Receipt({ sentAt, redeemedAt, onCollect }: { sentAt: number; redeemedAt
   )
 }
 
-/** Before the raffle is over: no word about the merch, or more people come than there is stock. */
+/** Before the survey opens: no word about the merch, or more people come than there is stock. */
 function Locked({ phase }: { phase: Phase }) {
   const left = phase.kind === 'day' ? Math.max(0, Math.ceil(toMinutes(SURVEY_OPENS) - phase.minutes)) : 0
   return (

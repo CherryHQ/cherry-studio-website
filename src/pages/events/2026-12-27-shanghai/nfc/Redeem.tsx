@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react'
 
 import { Screw, Seg7 } from '../components/hardware'
 import { GREEN, YELLOW } from '../lib/tokens'
+import { hhmm } from './data'
 import { type Inks, Matrix, move } from './matrix'
 import { gift } from './pictures'
 import { METAL, SEAT } from './Unit'
 import { HEAVY, Head } from './ui'
-
-const hhmm = (ms: number) => new Date(ms).toTimeString().slice(0, 5)
 
 /** The screen's colour is the status, readable across the desk: green to hand over, yellow to confirm, dark once used. */
 const LOOK = {

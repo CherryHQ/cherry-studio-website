@@ -4,7 +4,7 @@ import { DotText } from '../components/DotTitle'
 import { Seg7 } from '../components/hardware'
 import { EventKeyframes, useWidth } from '../components/ui'
 import { INK, YELLOW } from '../lib/tokens'
-import { AGENDA, EVENT, phaseAt, surveyOpen, toMinutes, useNow } from './data'
+import { AGENDA, EVENT, hhmm, phaseAt, surveyOpen, toMinutes, useNow } from './data'
 import Games from './Games'
 import { Matrix, morph, move, ripple, rnd, useClock } from './matrix'
 import { cloud, phone, wifi } from './pictures'
@@ -19,7 +19,6 @@ const params = new URLSearchParams(location.search)
 const REHEARSAL = params.has('now')
 /** `?survey` opens the survey ahead of time, to try it out. */
 const EARLY = params.has('survey')
-const hhmm = (ms: number) => new Date(ms).toTimeString().slice(0, 5)
 
 type ChannelId = 'now' | 'agenda' | 'wifi' | 'play' | 'survey'
 const CHANNELS: { id: ChannelId; label: string }[] = [

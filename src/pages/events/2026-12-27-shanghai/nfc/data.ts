@@ -41,8 +41,8 @@ export const AGENDA: AgendaItem[] = [
   { time: '17:40', title: '散场' }
 ]
 
-/** The survey opens at this time on the event day, after the raffle. Nothing mentions the merch before: stock is limited. */
-export const SURVEY_OPENS = '17:40'
+/** The survey opens at this time on the event day, when the desk starts handing out the merch. Nothing mentions it before: stock is limited. */
+export const SURVEY_OPENS = '17:35'
 
 export const FAVORITES = ['主题分享', '企业版分享', '特邀嘉宾分享', '圆桌对话', '锐龙 AI PC 体验'] as const
 
@@ -53,19 +53,22 @@ export const toMinutes = (hhmm: string) => {
 
 const PRESHOW = '13:40'
 
+/** The page runs on Beijing time (UTC+8) whatever zone the phone is set to: read the result with `getUTC*`. */
+const beijing = (ms: number) => new Date(ms + 8 * 3600000)
+
+/** `YYYY-MM-DD` in Beijing. */
+const dateOf = (ms: number) => beijing(ms).toISOString().slice(0, 10)
+
+/** `HH:MM` in Beijing. */
+export const hhmm = (ms: number) => beijing(ms).toISOString().slice(11, 16)
+
 // `?now=HH:MM` shifts the wall clock (still ticking) so the page can be rehearsed at any time.
 // Off the event day the clock sits just before doors open.
 const NOW_OFFSET = (() => {
-  const today = new Date()
-  const isEventDay =
-    `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}` ===
-    EVENT.date
-  const raw = new URLSearchParams(location.search).get('now') ?? (isEventDay ? null : PRESHOW)
-  const match = raw?.match(/^(\d{1,2}):(\d{2})$/)
-  if (!match) return 0
-  const target = new Date()
-  target.setHours(Number(match[1]), Number(match[2]), 0, 0)
-  return target.getTime() - Date.now()
+  const today = dateOf(Date.now())
+  const raw = new URLSearchParams(location.search).get('now') ?? (today === EVENT.date ? null : PRESHOW)
+  if (!raw || !/^\d{1,2}:\d{2}$/.test(raw)) return 0
+  return Date.parse(`${today}T00:00:00+08:00`) + toMinutes(raw) * 60000 - Date.now()
 })()
 
 /** Current wall-clock time in ms (honours `?now=HH:MM`), ticking every `every` ms. */
@@ -85,14 +88,11 @@ export type Phase =
 
 /** Where we are relative to the event. `rehearsal` (a `?now=` URL) treats today as the event day. */
 export function phaseAt(now: number, rehearsal: boolean): Phase {
-  const d = new Date(now)
-  const today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())
-  const [y, mo, da] = EVENT.date.split('-').map(Number)
-  const eventDay = Date.UTC(y, mo - 1, da)
-  const diff = Math.round((eventDay - today) / 86400000)
+  const diff = Math.round((Date.parse(EVENT.date) - Date.parse(dateOf(now))) / 86400000)
   if (!rehearsal && diff > 0) return { kind: 'before', days: diff }
   if (!rehearsal && diff < 0) return { kind: 'after' }
-  const minutes = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60
+  const d = beijing(now)
+  const minutes = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60
   let current = -1
   AGENDA.forEach((item, i) => {
     if (minutes >= toMinutes(item.time)) current = i
