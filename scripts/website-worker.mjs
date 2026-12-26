@@ -22,7 +22,9 @@ const eventRedirects = new Map([
   ['/events/2026-12-27-shanghai/recap', eventJoin],
   // Short links for the approval SMS.
   ['/1227', '/events/2026-12-27-shanghai/go'],
-  ['/events/1227/go', '/events/2026-12-27-shanghai/go']
+  ['/events/1227/go', '/events/2026-12-27-shanghai/go'],
+  // Short link for the signup lookup, shared in the event groups.
+  ['/events/1227/status', '/events/2026-12-27-shanghai/status']
 ])
 // Event signups and on-site surveys go to Ops like the other public routes: /api/events/<slug>/register|survey.
 const eventSignup = /^\/api\/events\/[a-z0-9-]+\/(register|survey)$/

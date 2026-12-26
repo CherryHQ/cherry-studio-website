@@ -43,6 +43,8 @@ for event_page in 'join:报名 · Cherry Studio' 'me:我报名了 · Cherry Stud
 done
 curl --silent --show-error --head "$base/events/1227" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'
+curl --silent --show-error --head "$base/events/1227/status" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/status$'
 curl --silent --show-error --head "$base/events/2026-12-27-shanghai/recap/?from=poster" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join?from=poster$'
 curl --fail --silent --show-error --head "$base/" -o /tmp/website-headers
