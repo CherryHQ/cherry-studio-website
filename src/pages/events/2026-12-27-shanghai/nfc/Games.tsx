@@ -49,6 +49,7 @@ function Fit({ memory, onPick }: { memory?: string; onPick: (memory: string) => 
 }
 
 const RACE_SECONDS = 5
+const REPLAY_COOLDOWN_MS = 2000
 const TITLE = (
   <>
     5 秒，你点得过
@@ -66,9 +67,23 @@ function Race({ best, onDone }: { best?: number; onDone: (taps: number) => void 
   const [start, setStart] = useState<number | null>(null)
   const [taps, setTaps] = useState(0)
   const [elapsed, setElapsed] = useState(0)
+  const [ready, setReady] = useState(false)
   const count = useRef(0)
+  const onDoneRef = useRef(onDone)
+  const bestRef = useRef(best)
   const running = start !== null
   const finished = !running && elapsed >= RACE_SECONDS
+
+  useEffect(() => {
+    onDoneRef.current = onDone
+    bestRef.current = best
+  }, [onDone, best])
+
+  useEffect(() => {
+    if (!finished) return
+    const timer = setTimeout(() => setReady(true), REPLAY_COOLDOWN_MS)
+    return () => clearTimeout(timer)
+  }, [finished])
 
   useEffect(() => {
     if (start === null) return
@@ -80,18 +95,22 @@ function Race({ best, onDone }: { best?: number; onDone: (taps: number) => void 
         frame = requestAnimationFrame(tick)
       } else {
         setStart(null)
-        onDone(Math.max(best ?? 0, count.current))
+        setReady(false)
+        onDoneRef.current(Math.max(bestRef.current ?? 0, count.current))
       }
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [start, best, onDone])
+  }, [start])
 
   const tap = () => {
+    const now = performance.now()
     if (!running) {
       count.current = 0
       setElapsed(0)
-      setStart(performance.now())
+      setStart(now)
+    } else if (start !== null && now - start >= RACE_SECONDS * 1000) {
+      return
     }
     count.current += 1
     setTaps(count.current)
@@ -124,13 +143,18 @@ function Race({ best, onDone }: { best?: number; onDone: (taps: number) => void 
       <div className="mt-4">
         {finished ? (
           <button
+            key={ready ? 'again' : 'cooldown'}
             type="button"
-            className={`${PRIMARY} !min-h-[96px] !rounded-[20px] !text-[24px]`}
+            disabled={!ready}
+            className={`${PRIMARY} !min-h-[96px] touch-manipulation select-none !rounded-[20px] !text-[24px]`}
             onClick={() => {
+              if (!ready) return
+              setReady(false)
+              count.current = 0
               setElapsed(0)
               setTaps(0)
             }}>
-            再来一次
+            {ready ? '再来一次' : '先看看成绩…'}
           </button>
         ) : (
           <button
