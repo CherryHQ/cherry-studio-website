@@ -42,11 +42,11 @@ The knowledge bases selected in [Knowledge Bases] define the retrieval boundary 
 
 ### Skills
 
-Enable installed skills in [Skills]. Skill content enters the Agent's working environment to constrain processes and outputs. If you need a new skill, you can ask the Agent in [Work] to find and install it for you; the manual management path is [Settings] → [Skills].
+Enable installed skills in [Skills]. Skill content enters the Agent's working environment to constrain processes and outputs. If you need a new skill, you can ask the Agent in [Work] to find and install it for you; the manual management path is [Extensions] → [Skills].
 
 ### MCP
 
-First, connect and start servers in [Settings] → [MCP], then return to the Agent edit window to bind them in [MCP]. Servers that are not running cannot be enabled; once connected, the tools they provide enter the Agent's tool directory and remain subject to permission mode controls. If a server also provides resources or prompts, you can select and use them directly from the [+] panel in the input area.
+First, connect and start servers in [Extensions] → [MCP], then return to the Agent edit window to bind them in [MCP]. Servers that are not running cannot be enabled; once connected, the tools they provide enter the Agent's tool directory and remain subject to permission mode controls. If a server also provides resources or prompts, you can select and use them directly from the [+] panel in the input area.
 
 {% hint style="danger" %}
 Enabling a tool does not mean you should skip approval. For file writes, terminal commands, external data modifications, and potentially billable image generation, prioritize [Ask Before Acting]; use looser permissions only for tools with trusted sources and clear risks.

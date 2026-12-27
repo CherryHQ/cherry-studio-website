@@ -6,23 +6,26 @@ icon: graduation-cap
 A skill is a set of reusable work instructions and supporting resources. It does not connect to external systems; instead, it tells the Agent which process, standards, and format to follow to complete a task.
 
 {% hint style="success" %}
-When you need a specific working method, first state your goal to the Agent in [Work] and ask it to find or install an appropriate skill. Open [Settings] → [Skills] only when you need to verify sources, manage skills in bulk, or import from local files.
+When you need a specific working method, first state your goal to the Agent in [Work] and ask it to find or install an appropriate skill. Open [Extensions] → [Skills] only when you need to verify sources, manage skills in bulk, or import from local files.
 {% endhint %}
 
 <figure><img src="../../../../assets/9a40f1cd26f6618a31c73d42.webp" alt="Relationship diagram for selecting knowledge base, skills, built-in tools, or MCP based on task requirements"><figcaption><p>Methods used repeatedly are suitable for defining as skills; use the corresponding entry points for resources, built-in operations, and external systems. </p></figcaption></figure>
 
 ### Install Skills
 
-Manual path: [Settings] → [Skills].
+Manual path: [Extensions] → [Skills].
 
-Click [Add Skill] at the top right. It offers four options:
+Click [Add] at the top right. The menu offers three options:
 
-* [Create with Agent]: describe the method and let an Agent write the skill;
-* [Online search]: search the online skill registry, or select [GitHub] and paste the link to a skill's `SKILL.md` file;
-* [System search]: look for skills that are already on this computer;
-* [Local import]: install from a ZIP file or a folder containing `SKILL.md`.
+* [Create skill]: create it with an Agent or from a local template;
+* [Install from link or file]: supports a Git URL, `owner/repo`, archive link, or skill link (such as `SKILL.md` or clawhub.ai); switch to [Local Folder] or [ZIP Archive] for local files;
+* [Scan local AI tools]: open [Local Import] and scan Claude Code, Cursor, Codex, or `~/.agents` for skills, MCP servers, and plugins to import.
 
-<figure><img src="../../../../assets/4d9a160afa688d01fb3cf6f3.webp" alt="The Add Skill menu on the Skills settings page with Create with Agent, Online search, System search and Local import"><figcaption><p>Add Skill offers four ways to install a skill.</p></figcaption></figure>
+To browse online skill registries, open [Extensions] → [Discover] → [Skill], or click [Browse skill registries] in the install dialog and choose a source such as Picks, skills.sh, claude-plugins.dev, or clawhub.ai.
+
+<figure><img src="../../../../assets/extensions/skills-add-menu-en.webp" alt="The Skills page Add menu with Create skill, Install from link or file, and Scan local AI tools"><figcaption><p>Use [Add] at the top right to choose how to create or install a skill.</p></figcaption></figure>
+
+<figure><img src="../../../../assets/extensions/skills-install-dialog-en.webp" alt="Install skill dialog with URL, Local Folder, and ZIP Archive tabs and a Browse skill registries link"><figcaption><p>[Install from link or file] supports URLs, local folders, and ZIP archives; [Browse skill registries] opens the registry browser.</p></figcaption></figure>
 
 {% stepper %}
 {% step %}
@@ -40,7 +43,7 @@ Open the skill details to confirm what it instructs the Agent to do, whether it 
 {% step %}
 #### 3. Bind to Agent
 
-First, ensure the skill's global switch is enabled in [Settings] → [Skills]. Then, go to [Work] → Agent menu → [Edit] → [Skills] to enable it for this specific Agent. Skill toggles are automatically saved with the Agent configuration and take effect from the next message.
+First, ensure the skill's global switch is enabled in [Extensions] → [Skills]. Then, go to [Work] → Agent menu → [Edit] → [Skills] to enable it for this specific Agent. Skill toggles are automatically saved with the Agent configuration and take effect from the next message.
 {% endstep %}
 
 {% step %}
@@ -52,7 +55,7 @@ Provide the Agent with a small sample to check if the steps, output format, and 
 
 ### Global Enablement vs. Agent Enablement
 
-<figure><img src="../../../../assets/d9cce4e7eebdf50c09101bd0.webp" alt="The Skills settings page listing installed skills, each with Try now and an enable switch"><figcaption><p>① The switch on the right side of the card controls whether the skill is available to all Agents; if turned off, the skill will no longer appear in the Agent edit window. </p></figcaption></figure>
+<figure><img src="../../../../assets/extensions/skills-list-en.webp" alt="The Skills page under Extensions showing installed skills and their global enable switches"><figcaption><p>The switch on the right side of each row controls whether the skill is available to all Agents; if turned off, the skill will no longer appear in the Agent edit window.</p></figcaption></figure>
 
 | Status | Effect | When to Use |
 | -------- | ------------------------ | ------------------------- |
@@ -65,13 +68,15 @@ Turning off the global switch does not uninstall the skill; after re-enabling it
 ### Exporting Skills to External Agents
 
 {% hint style="info" %}
-This switch is available from desktop **v2.2.2**. If it is missing from **Settings → Skills**, check your version and update to v2.2.2 or later.
+The **Export skills to external agents** switch is available from desktop **v2.2.2** and lives in [Extensions] → Extensions settings (the settings button next to [Get Extensions]).
 {% endhint %}
 
-- Settings → Skills has an "Export skills to external agents" switch, off by default for fresh installs; upgrades with existing preferences stay enabled unless a choice is already saved; while it is on, Cherry Studio links skills into `~/.agents/skills` for other agent tools to read.
+<figure><img src="../../../../assets/extensions/extensions-settings-en.webp" alt="The Extensions settings popover with the Export skills to external agents switch and the Export as JSON button for MCP"><figcaption><p>The Export skills to external agents switch in [Extensions] → Extensions settings; the same panel also has MCP's [Export as JSON].</p></figcaption></figure>
+
+- [Extensions] → Extensions settings has an "Export skills to external agents" switch, off by default for fresh installs and for upgrades with no saved choice; an existing saved choice is kept. While it is on, Cherry Studio links skills into `~/.agents/skills` for other agent tools to read.
 - Turning it off stops creating or restoring those links and removes links that carry a skill's name and point at that skill's mirror directory, so a link you created yourself with the same name and target is removed too, while regular files, directories, and links under other names are left alone. If this sync fails, the switch state is still saved and the UI offers a retry.
 - Preboot user-data relocation does not read this preference and can still redirect this app’s residual old links.
-- Turning it back on restores links according to each skill's own "Available to external agents" setting; while the switch is off, that item on the skill detail page cannot be changed and states why.
+- Turning it back on restores links according to each skill's own "Available to external agents" setting; while the switch is off, that [Available to external agents] item in the skill detail's More menu cannot be checked and states why.
 
 ### Choosing Between Skills, Prompts, and MCP
 

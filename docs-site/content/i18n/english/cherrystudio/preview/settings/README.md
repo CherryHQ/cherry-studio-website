@@ -4,7 +4,7 @@ icon: gear
 
 # Settings
 
-Cherry Studio's settings panel covers everything from **model configuration and tools to interface preferences, efficiency tools and system behavior**. The sidebar starts with frequently used entries such as model settings, followed by **Extensions / Tools / Preferences / Efficiency / Other**.
+Cherry Studio's settings panel covers everything from **model configuration and tools to interface preferences, efficiency tools and system behavior**. The sidebar starts with frequently used entries such as model settings, followed by **Tools / Preferences / Efficiency / Other**; MCP, Skills, and Plugins now live in [Extensions].
 
 ### Models
 
@@ -16,12 +16,9 @@ Cherry Studio's settings panel covers everything from **model configuration and 
 
 Open **Launchpad → [Unified Gateway](../../../advanced-basic/developer-tools/api-gateway.md)** to configure the local OpenAI-compatible API.
 
-### Extensions
-
-| Setting | Doc | What it covers |
-| --- | --- | --- |
-| MCP | [MCP and External Tools](../../../advanced-basic/extensions/mcp/README.md) | Connecting Model Context Protocol tools |
-| Skills | [Skills](../../../advanced-basic/extensions/skills.md) | Adding specialized abilities to assistants or Agents |
+{% hint style="info" %}
+MCP, Skills, and Plugins are no longer in Settings: open [Extensions] from the sidebar or Launchpad and choose the entry under [My Extensions]. See [Extending Agent Capabilities](../../../advanced-basic/extensions/README.md).
+{% endhint %}
 
 ### Tools
 
