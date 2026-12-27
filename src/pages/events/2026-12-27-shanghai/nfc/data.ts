@@ -8,8 +8,10 @@ export const EVENT = {
   date: '2026-12-27',
   hours: '14:00–17:40',
   venue: '上海荟立方 SPACE 艺术中心（龙华店）1 号厅',
-  address: '上海市徐汇区天钥桥路 1188 号 A 座 1 楼',
-  mapQuery: '上海荟立方SPACE艺术中心 龙华店',
+  address: '上海市徐汇区天钥桥路 1188 号 朵云轩艺术中心 A 座 1 楼',
+  amapUrl: 'https://uri.amap.com/marker?poiid=B0FFGK1HNI&src=cherry-nfc',
+  baiduUrl:
+    'https://api.map.baidu.com/place/detail?uid=1d5220d537f1d6d74f5547da&output=html&src=webapp.cherrystudio.nfc',
   wifiSsid: 'TopSpeed5GCPE-5G-7337',
   wifiPassword: '1234567890',
   staffHint: '有问题，找佩戴工作牌的工作人员'
