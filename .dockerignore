@@ -1,4 +1,6 @@
 node_modules
+.pnpm-store
+*.local
 dist
 .git
 .github
@@ -20,3 +22,5 @@ docs-site/public/content-assets
 docs-site/public/search
 
 !docs-site/content/**/*.md
+!src/content/compare/**/*.md
+!src/content/legal/**/*.md

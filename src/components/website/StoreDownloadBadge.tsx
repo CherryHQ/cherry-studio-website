@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import googlePlayLogo from '@/assets/images/resource/store-badges/google-play-logo.png'
+import googlePlayLogo from '@/assets/images/resource/store-badges/google-play-logo.webp'
 
 interface StoreDownloadBadgeProps {
   platform: 'android' | 'ios'

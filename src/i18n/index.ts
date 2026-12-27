@@ -1,9 +1,18 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
-import { getDomainDefaultLanguage, isLanguageRedirectDomain, redirectToLanguageDomain } from '@/utils/urls'
+import productStats from '@/content/product-stats.json'
+import { resolveLanguageSwitchPath } from '@/utils/article-path'
+import {
+  getDomainDefaultLanguage,
+  getInitialSiteLanguage,
+  getPreviewLanguageParam,
+  isLanguageRedirectDomain,
+  redirectToLanguageDomain
+} from '@/utils/urls'
 import en from './lang/en.json'
 import zh from './lang/zh.json'
+import { restorePreviewLanguage } from './previewLanguage'
 
 const resources = {
   'en-US': {
@@ -15,38 +24,6 @@ const resources = {
 }
 
 const SUPPORTED_LANGUAGES = ['en-US', 'zh-CN'] as const
-
-type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]
-
-const normalizeToSupportedLanguage = (input: string | null | undefined): SupportedLanguage | null => {
-  if (!input) return null
-
-  const lower = input.toLowerCase()
-
-  // 简体 / 繁体 / 任何中文变体：都映射到 zh-CN
-  if (lower.startsWith('zh')) return 'zh-CN'
-
-  // 任何英文变体：映射到 en-US
-  if (lower.startsWith('en')) return 'en-US'
-
-  // 其他语言不在 supportedLngs 内；返回 null 让上层决定（通常映射到英文）
-  return null
-}
-
-const getEnvironmentLanguage = (): SupportedLanguage | null => {
-  return normalizeToSupportedLanguage(import.meta.env.VITE_SITE_LOCALE)
-}
-
-const getInitialLanguage = (domainDefaultLanguage: SupportedLanguage | null): SupportedLanguage => {
-  // 固定语言域名优先：cherryai.com 只显示英文，cherryai.com.cn 只显示中文
-  if (domainDefaultLanguage) return domainDefaultLanguage
-
-  // 本地和非固定域名通过 VITE_SITE_LOCALE 区分语言
-  const environmentLanguage = getEnvironmentLanguage()
-  if (environmentLanguage) return environmentLanguage
-
-  return 'zh-CN'
-}
 
 // 更新HTML lang属性的函数
 const updateHtmlLang = (language: string) => {
@@ -68,10 +45,26 @@ const updateHtmlLang = (language: string) => {
 
 const domainDefaultLanguage = getDomainDefaultLanguage()
 const shouldRedirectLanguageDomain = !domainDefaultLanguage && isLanguageRedirectDomain()
-const initialLanguage = getInitialLanguage(domainDefaultLanguage)
+const initialLanguage = getInitialSiteLanguage()
 
 if (shouldRedirectLanguageDomain) {
-  redirectToLanguageDomain(initialLanguage, { replace: true })
+  const pathname =
+    typeof window === 'undefined'
+      ? undefined
+      : resolveLanguageSwitchPath(window.location.pathname, resources[initialLanguage].translation)
+  redirectToLanguageDomain(initialLanguage, { replace: true, pathname })
+}
+
+const previewLanguageParam = getPreviewLanguageParam()
+if (previewLanguageParam) {
+  // Run before BrowserRouter reads a restored history entry.
+  window.addEventListener('popstate', () => restorePreviewLanguage(previewLanguageParam))
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return
+    const saved = restorePreviewLanguage(previewLanguageParam)
+    // A cached document also contains the old router state and regional configuration.
+    if (saved && saved !== i18n.language) window.location.reload()
+  })
 }
 
 i18n.use(initReactI18next).init({
@@ -80,7 +73,8 @@ i18n.use(initReactI18next).init({
   fallbackLng: domainDefaultLanguage ?? 'zh-CN',
   lng: initialLanguage,
   interpolation: {
-    escapeValue: false
+    escapeValue: false,
+    defaultVariables: productStats.labels
   }
 })
 

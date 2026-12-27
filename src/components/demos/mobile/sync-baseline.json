@@ -1,0 +1,110 @@
+{
+  "appRepo": "CherryHQ/cherry-studio-app",
+  "appVersion": "0.7.1",
+  "appCommit": "19d09b16ff9de81bcdbc45f7a229e05ab802ffcf",
+  "syncedAt": "2026-12-16",
+  "sharedSources": [
+    "packages/design-tokens/src/styles/native.css",
+    "src/frontend/appShell/header/MainHeader/MainHeaderView/MainHeaderView.ios.tsx",
+    "src/app/(drawer)/(content)/(main)/(tabs)/_layout.tsx",
+    "src/frontend/appShell/navigationShell/dockTabs.ts",
+    "src/frontend/appShell/navigationShell/navRouteManifest.ts",
+    "src/frontend/appShell/navigationShell/MainTabsNavigator/MainTabsNavigator.ios.tsx",
+    "src/frontend/appShell/navigationShell/FloatingNavDock.tsx",
+    "src/frontend/appShell/navigationShell/NavRouteHeaderScope.tsx",
+    "src/frontend/appShell/navigationShell/NavIcon.tsx",
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar.ios.tsx",
+    "src/frontend/appShell/header/MainHeader/useMainHeaderActions.tsx",
+    "src/frontend/appShell/header/MainHeader/MainHeaderAgentLabel.tsx",
+    "src/frontend/appShell/header/RouteHeader/useRouteHeaderLeadingAction.ts",
+    "src/frontend/appShell/navigationShell/NavigationShellProvider.tsx",
+    "src/frontend/appShell/navigationShell/__tests__/dockTabs.test.ts",
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar-loupe.tsx",
+    "packages/ui/src/components/bottom-tab-bar/bottom-tab-bar.types.ts",
+    "packages/ui/src/components/navigation-dock/bottom.tsx",
+    "packages/ui/src/components/navigation-dock/dock-fade.tsx",
+    "packages/ui/src/layout/dock-metrics.ts",
+    "packages/ui/src/layout/toolbar-metrics.ts",
+    "packages/app-icons/src/icons/nav-chat.tsx",
+    "packages/app-icons/src/icons/nav-agents.tsx",
+    "packages/app-icons/src/icons/nav-drawings-filled.tsx",
+    "packages/app-icons/src/icons/nav-plugins-filled.tsx",
+    "packages/app-icons/src/icons/nav-more.tsx",
+    "packages/app-icons/src/icons/sidebar-expand.tsx",
+    "packages/app-icons/src/icons/new-conversation.tsx",
+    "packages/ui/src/components/composer/components/composer-editor.tsx"
+  ],
+  "screens": {
+    "chat": {
+      "appSources": [
+        "src/frontend/features/chat/ChatScreen.tsx",
+        "src/frontend/features/chat/components/ChatHeader.tsx",
+        "src/frontend/features/chat/components/ChatInput/ChatInputSurface.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "drawing": {
+      "appSources": [
+        "src/frontend/features/drawings/DrawingsScreen.tsx",
+        "src/frontend/features/drawings/components/PaintingTemplateStrip.tsx",
+        "src/frontend/features/drawings/components/PaintingBoardList.tsx",
+        "src/frontend/components/PaintingInput/PaintingInput.tsx",
+        "src/frontend/components/PaintingInput/PaintingWorkspaceEditor.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "plugins": {
+      "appSources": [
+        "src/frontend/features/plugin/PluginListScreen.tsx",
+        "src/frontend/features/plugin/components/PluginCatalogGroup.tsx",
+        "src/frontend/features/plugin/components/McpServerGroup.tsx",
+        "src/frontend/features/plugin/components/SshConnectionGroup.tsx",
+        "src/frontend/features/plugin/components/BuiltinToolGroup.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "models": {
+      "appSources": [
+        "src/frontend/features/settings/provider/detail/ProviderDetailScreen.tsx",
+        "src/frontend/features/settings/provider/detail/components/ProviderDetailHeaderTitle.tsx",
+        "packages/ui/icons/providers/light/cherryin.svg",
+        "src/frontend/features/settings/provider/detail/components/ProviderModelList.tsx",
+        "src/frontend/features/settings/provider/models/components/ProviderModelRow.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "agent": {
+      "appSources": [
+        "src/frontend/features/agents/edit/AgentEditScreen.tsx",
+        "src/frontend/components/AgentEditor/components/AgentToolsSection.tsx",
+        "src/frontend/components/AgentEditor/AgentEditor.tsx",
+        "src/frontend/components/AgentEditor/components/AgentInstructionsSection.tsx",
+        "src/frontend/components/AgentEditor/components/AgentSkillsSection.tsx",
+        "packages/ui/src/components/profile/profile.tsx",
+        "packages/ui/src/components/profile/profile-editor.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "board": {
+      "appSources": [
+        "src/frontend/features/paintings/components/PaintingBoardOverview.tsx",
+        "src/frontend/features/paintings/components/PaintingBoardWorkspace.tsx",
+        "src/frontend/features/paintings/components/PaintingOverviewChrome.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    },
+    "share": {
+      "appSources": [
+        "src/frontend/features/sharing/ShareScreen.tsx",
+        "src/frontend/features/sharing/components/ShareFormatTabs.tsx",
+        "src/frontend/features/sharing/components/DocumentShareSheet.tsx",
+        "packages/ui/src/components/export-preview/sheet.tsx",
+        "packages/ui/src/components/bottom-sheet/bottom-sheet.tsx",
+        "packages/ui/src/components/button/button-root.tsx",
+        "packages/ui/src/layout/sheet-geometry.ts",
+        "packages/ui/src/components/tabs/tabs.tsx"
+      ],
+      "syncedAt": "2026-12-16"
+    }
+  }
+}

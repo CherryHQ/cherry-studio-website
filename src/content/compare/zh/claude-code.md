@@ -21,9 +21,9 @@ Claude Code 写代码确实很强，前提是你只用 Claude，而且 Pro 套�
 
 ![Cherry Studio 模型服务设置：Claude Code 服务商已开启并显示已登录，Agent 使用 Claude Code 订阅凭据](/images/compare/claude-code-provider-zh.webp)
 
-平时在终端里写代码的话，也可以在 Cherry Studio 的「编码搭档」里直接安装和启动 Claude Code。
+平时在终端里写代码的话，也可以在 Cherry Studio 的 **设置 → 智能体服务** 里直接安装和启动 Claude Code。模型可以沿用 Claude 订阅，也可以换成其他服务商的模型。
 
-![Cherry Studio 编码搭档：左侧列出 Claude Code、OpenAI Codex 等编码工具，右侧选择模型服务商后一键启动 Claude Code](/images/compare/claude-code-partner-zh.webp)
+![Cherry Studio 设置 → 智能体服务：左侧列出 Claude Code、Codex、Kimi 等编码工具，Claude Code 已安装并登录，模型可选官方订阅或其他服务商的模型](/images/compare/claude-code-agent-services-zh.webp)
 
 ## 订阅额度用完了怎么办
 
@@ -73,7 +73,7 @@ Claude Code 读的是项目目录里的代码，翻一堆 PDF 和笔记就不太
 
 ### Cherry Studio 能替代 Claude Code 吗？
 
-写代码的话不能完全替代，Claude Code 在终端和代码库里的体验更深入。Cherry Studio 更适合把 Claude 和其他模型放在一起用，处理聊天、知识库和各种文件任务；在「编码搭档」里也能直接启动 Claude Code。
+写代码的话不能完全替代，Claude Code 在终端和代码库里的体验更深入。Cherry Studio 更适合把 Claude 和其他模型放在一起用，处理聊天、知识库和各种文件任务；在「设置 → 智能体服务」里也能直接安装和启动 Claude Code。
 
 ### 支持 Linux 吗？
 

@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1920" height="1520" viewBox="0 0 1920 1520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#153;&#168;&#229;&#133;&#137; / &#229;&#177;&#149;&#231;&#164;&#186;&#232;&#131;&#140;&#230;&#153;&#175;" clip-path="url(#clip0_0_24)">
+<ellipse id="&#230;&#159;&#148;&#229;&#133;&#137;" opacity="0.46" cx="495" cy="992.708" rx="775" ry="742.708" fill="url(#paint0_radial_0_24)"/>
+<ellipse id="&#230;&#159;&#148;&#229;&#133;&#137;_2" opacity="0.46" cx="1465" cy="1067.38" rx="805" ry="817.385" fill="url(#paint1_radial_0_24)"/>
+<ellipse id="&#230;&#159;&#148;&#229;&#133;&#137;_3" opacity="0.46" cx="1200" cy="1080.43" rx="600" ry="530.435" fill="url(#paint2_radial_0_24)"/>
+<ellipse id="&#230;&#159;&#148;&#229;&#133;&#137;_4" opacity="0.46" cx="570" cy="1186.51" rx="550" ry="536.507" fill="url(#paint3_radial_0_24)"/>
+<g id="&#229;&#186;&#149;&#233;&#131;&#168;&#230;&#184;&#144;&#233;&#154;&#144;">
+<rect width="1920" height="450" transform="translate(0 1070)" fill="url(#paint4_linear_0_24)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(495 992.708) scale(775 742.708)">
+<stop stop-color="#AFCBFF" stop-opacity="0.77"/>
+<stop offset="1" stop-color="#AFCBFF" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1465 1067.38) scale(805 817.385)">
+<stop stop-color="#D2A5F9" stop-opacity="0.77"/>
+<stop offset="1" stop-color="#D2A5F9" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1200 1080.43) scale(600 530.435)">
+<stop stop-color="#FFE89F" stop-opacity="0.77"/>
+<stop offset="1" stop-color="#FFE89F" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint3_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(570 1186.51) scale(550 536.507)">
+<stop stop-color="#BFF1CF" stop-opacity="0.77"/>
+<stop offset="1" stop-color="#BFF1CF" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint4_linear_0_24" x1="960" y1="0" x2="960" y2="450" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_0_24">
+<rect width="1920" height="1520" fill="white"/>
+</clipPath>
+</defs>
+</svg>

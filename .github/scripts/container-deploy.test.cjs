@@ -1,7 +1,14 @@
 const assert = require('node:assert/strict')
 const { test } = require('node:test')
 
-const { target, resolveConfig, updateImage, apiClient, updateGitops } = require('./container-deploy.cjs')
+const {
+  target,
+  resolveConfig,
+  updateImage,
+  apiClient,
+  isSourceCurrent,
+  updateGitops
+} = require('./container-deploy.cjs')
 
 const sha = 'a'.repeat(40)
 const digest = `sha256:${'b'.repeat(64)}`
@@ -151,6 +158,26 @@ function fixture({
   }
   return { args: { source, gitops, sha, image, digest, runUrl, log() {} }, writes, reads }
 }
+
+test('build preflight skips superseded snapshots and accepts internal-only commits', async () => {
+  for (const [filename, expected] of [
+    ['src/App.tsx', false],
+    ['README.md', true]
+  ]) {
+    const { args, reads, writes } = fixture({
+      heads: ['e'.repeat(40)],
+      comparisons: [{ status: 'ahead', files: [{ filename }] }]
+    })
+    assert.equal(await isSourceCurrent(args), expected)
+    assert.equal(reads.length, 0)
+    assert.equal(writes.length, 0)
+  }
+})
+
+test('build preflight rejects an invalid main head', async () => {
+  const { args } = fixture({ heads: ['invalid'] })
+  await assert.rejects(isSourceCurrent(args), /Invalid source main head/)
+})
 
 test('conditional write pins one GitOps file/ref and records bot identity, source, digest and workflow', async () => {
   const { args, writes } = fixture()

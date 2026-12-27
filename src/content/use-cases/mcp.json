@@ -1,0 +1,379 @@
+{
+  "_comment": "/resources/articles/mcp 落地页。hero.examples 是首屏对话动画；showcase 是「AI 世界的 USB 接口」连接图。",
+  "zh": {
+    "h1": { "lead": "", "highlight": "MCP", "tail": " 是什么？\n给 AI 接上你的工具" },
+    "intro": "MCP（Model Context Protocol，模型上下文协议）是一套让 AI 调用外部工具和数据的通用接口。有了它，AI 不只是回答问题，还能查数据库、操作浏览器、读写 GitHub、调用公司内部系统。Cherry Studio 是一个 MCP 客户端：在设置里添加 MCP 服务器，再交给对话或智能体使用就行。",
+    "hero": {
+      "examplesTitle": "几个实用的例子",
+      "examplesLabel": "MCP 示例",
+      "window": "Cherry Studio · 智能体",
+      "calling": "调用 MCP 工具",
+      "answering": "正在整理结果",
+      "replay": "重播",
+      "replayLabel": "重新播放调用过程",
+      "examples": [
+        {
+          "id": "github",
+          "label": "管理代码仓库",
+          "server": "GitHub",
+          "body": "接 GitHub MCP，让智能体读 issue、汇总 PR、起草回复。",
+          "prompt": "汇总这周新开的 issue，按严重程度排一下，起草第一条的回复",
+          "calls": [
+            { "tool": "list_issues", "detail": "since: 本周一 · state: open" },
+            { "tool": "get_issue", "detail": "#482 导出 PDF 时崩溃" },
+            { "tool": "create_comment_draft", "detail": "#482 · 草稿，等你确认" }
+          ],
+          "answer": [
+            "本周新开 7 个 issue：2 个高优先级、3 个中、2 个低。",
+            "最严重的是 #482「导出 PDF 时崩溃」，回复草稿已写好，确认后发送。"
+          ]
+        },
+        {
+          "id": "database",
+          "label": "查项目数据库",
+          "server": "数据库（只读）",
+          "body": "管理员给一个只读的数据库 MCP，只绑定给「数据分析」智能体，不会改到业务库。",
+          "prompt": "查一下上个月各渠道的新增用户，写成一份简短的分析报告",
+          "calls": [
+            { "tool": "list_tables", "detail": "analytics 库" },
+            { "tool": "query", "detail": "SELECT channel, COUNT(*) … GROUP BY channel" },
+            { "tool": "write_file", "detail": "工作目录 / 渠道分析-10月.md" }
+          ],
+          "answer": [
+            "上个月新增用户 12,480 人，应用商店占 46%，比前一个月多 8 个百分点。",
+            "报告已保存为「渠道分析-10月.md」，数据库没有任何写入。"
+          ]
+        },
+        {
+          "id": "browser",
+          "label": "操作浏览器",
+          "server": "浏览器",
+          "body": "接一个浏览器 MCP，让智能体打开网页、截图、整理竞品信息。",
+          "prompt": "打开这三家竞品的功能介绍页，截图，整理成一张对比表",
+          "calls": [
+            { "tool": "navigate", "detail": "3 个网页" },
+            { "tool": "screenshot", "detail": "保存 3 张截图" },
+            { "tool": "extract_text", "detail": "功能列表" }
+          ],
+          "answer": [
+            "三家的核心功能已经整理成表格，截图放在工作目录里。",
+            "有一家页面需要登录才能看到完整信息，已在表格里标出。"
+          ]
+        }
+      ]
+    },
+    "steps": {
+      "title": "在 Cherry Studio 里添加 MCP 服务器",
+      "items": [
+        {
+          "title": "添加服务器",
+          "body": "打开设置 → MCP → MCP 服务器，点「添加」：本地服务器填命令和参数（常见的是 npx 或 uvx），远程服务器填 SSE 或 HTTP 地址。也可以直接从内置 MCP 和服务市场里挑。"
+        },
+        {
+          "title": "启用并检查工具",
+          "body": "启用服务器，等状态正常后打开详情，看看它提供了哪些工具、资源和提示词。"
+        },
+        {
+          "title": "交给智能体",
+          "body": "在智能体的编辑窗口里打开 MCP，只启用这个智能体需要的服务器。"
+        }
+      ]
+    },
+    "showcase": {
+      "title": "可以把 MCP 理解成 AI 世界的 USB 接口",
+      "hint": "工具方做一个 MCP 服务器，任何支持 MCP 的客户端都能直接接上。点一个服务器看看它能做什么",
+      "client": "Cherry Studio",
+      "clientRole": "MCP 客户端",
+      "modelsLabel": "模型",
+      "serversLabel": "MCP 服务器",
+      "models": ["Claude", "GPT", "DeepSeek", "Qwen"],
+      "servers": [
+        { "id": "github", "name": "GitHub", "body": "读 issue、汇总 PR、起草回复" },
+        { "id": "notion", "name": "Notion", "body": "查页面、整理笔记、更新数据库" },
+        { "id": "database", "name": "数据库", "body": "只读查询，把数据写成报告" },
+        { "id": "browser", "name": "浏览器", "body": "打开网页、截图、提取信息" },
+        { "id": "files", "name": "文件系统", "body": "在指定目录里读写文件" }
+      ],
+      "items": [
+        {
+          "title": "MCP 服务器",
+          "body": "提供工具、资源和提示词的一方，比如 GitHub、Notion、数据库、浏览器、文件系统。"
+        },
+        { "title": "MCP 客户端", "body": "连接服务器、把工具交给模型用的应用，比如 Cherry Studio。" },
+        { "title": "模型", "body": "决定什么时候调用哪个工具，需要支持工具调用，比如 Claude、GPT、DeepSeek、Qwen。" }
+      ]
+    },
+    "screenshots": {
+      "title": "真实界面",
+      "items": [
+        {
+          "label": "添加 MCP 服务器",
+          "src": "/images/compare/mcp-zh-1.webp",
+          "alt": "Cherry Studio 设置 → MCP：快速创建窗口里填写名称、类型、命令和参数，添加一个 MCP 服务器",
+          "caption": "在快速创建窗口里填名称、类型、命令和参数，就能添加一个 MCP 服务器"
+        }
+      ]
+    },
+    "features": {
+      "title": "什么时候该用 MCP",
+      "items": [
+        {
+          "title": "要接外部系统：用 MCP",
+          "body": "数据库、GitHub、浏览器、公司内部系统，这些 AI 本来碰不到的地方，用 MCP 接进来。"
+        },
+        {
+          "title": "按固定步骤做事：用技能",
+          "body": "只是想让 AI 按一套固定流程干活，写成技能就够了，不用专门搭 MCP。"
+        },
+        { "title": "查自己的资料：用知识库", "body": "只想让 AI 基于你的文档回答问题，直接绑定知识库更简单。" },
+        {
+          "title": "反过来提供模型：用 API 网关",
+          "body": "MCP 是把外部工具接进 Cherry Studio；API 网关是把 Cherry Studio 里的模型提供给其他程序，方向相反。"
+        }
+      ]
+    },
+    "tips": {
+      "title": "用 MCP 要注意什么",
+      "items": [
+        "控制权限：会写入数据或产生费用的工具，保持需要确认后再执行。",
+        "只绑定需要的服务器：工具越多，越占上下文，模型也越容易选错。",
+        "保护密钥：API key 放在服务器的环境变量里，不要写进提示词或截图。",
+        "服务器连不上时，先看服务器日志，再对照文档里的 MCP 故障排查。"
+      ]
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "q": "MCP 和 API 有什么区别？",
+          "a": "API 是某个服务自己定义的接口，每接一个都要单独开发。MCP 是一套统一的协议，工具方按 MCP 做一次，所有支持 MCP 的客户端都能用。"
+        },
+        {
+          "q": "哪些模型能用 MCP？",
+          "a": "需要支持工具调用（Function Calling）的模型，比如 Claude、GPT、Gemini、DeepSeek、Qwen 的主流版本。小模型调用工具的稳定性会差一些。"
+        },
+        {
+          "q": "MCP 服务器显示已连接，智能体却找不到工具怎么办？",
+          "a": "先检查智能体有没有绑定这个服务器、对应工具有没有被关掉、是否有待批准的权限请求。改完智能体配置后，新发一条消息让它重新加载工具。"
+        },
+        {
+          "q": "MCP 和 Cherry Studio 的 API 网关有什么不同？",
+          "a": "方向相反。MCP 是把外部工具接进 Cherry Studio；API 网关是把 Cherry Studio 里的模型以兼容 API 的形式提供给其他程序。"
+        }
+      ]
+    },
+    "more": {
+      "title": "更多应用场景",
+      "items": [
+        {
+          "to": "/resources/articles/ai-office-assistant",
+          "title": "AI 办公助手",
+          "body": "会议纪要、周报、长文档审阅"
+        },
+        { "to": "/resources/articles/ai-knowledge-base", "title": "AI 知识库", "body": "用自己的资料回答问题" },
+        { "to": "/resources/use-cases/ai-ppt", "title": "AI 生成 PPT", "body": "一句话做好整套幻灯片" }
+      ]
+    },
+    "cta": {
+      "title": "给 AI 接上你的工具",
+      "body": "支持 Windows、macOS 和 Linux，免费开源。添加 MCP 服务器，再交给智能体使用，GitHub、数据库、浏览器都能接。",
+      "links": [
+        { "to": "/docs/zh-cn/advanced-basic/extensions/mcp/", "label": "MCP 设置教程" },
+        { "to": "/docs/zh-cn/advanced-basic/extensions/mcp/troubleshooting/", "label": "MCP 故障排查" }
+      ]
+    }
+  },
+  "en": {
+    "h1": { "lead": "What Is ", "highlight": "MCP", "tail": "? Connect AI to Your Tools" },
+    "intro": "MCP (Model Context Protocol) is a common way for AI models to use external tools and data. With it, AI can do more than answer questions: it can query a database, drive a browser, work with GitHub or call your company's internal systems. Cherry Studio is an MCP client. Add MCP servers in settings, then let chats or agents use them.",
+    "hero": {
+      "examplesTitle": "A few practical examples",
+      "examplesLabel": "MCP examples",
+      "window": "Cherry Studio · Agent",
+      "calling": "Calling MCP tools",
+      "answering": "Putting the results together",
+      "replay": "Replay",
+      "replayLabel": "Replay the tool calls",
+      "examples": [
+        {
+          "id": "github",
+          "label": "Code repository",
+          "server": "GitHub",
+          "body": "Connect a GitHub MCP server and have an agent read issues, summarize pull requests and draft replies.",
+          "prompt": "Summarize this week's new issues by severity and draft a reply to the top one",
+          "calls": [
+            { "tool": "list_issues", "detail": "since: Monday · state: open" },
+            { "tool": "get_issue", "detail": "#482 Crash when exporting PDF" },
+            { "tool": "create_comment_draft", "detail": "#482 · draft, waiting for you" }
+          ],
+          "answer": [
+            "7 new issues this week: 2 high, 3 medium, 2 low priority.",
+            "The most serious is #482 \"Crash when exporting PDF\". A reply draft is ready to send once you approve it."
+          ]
+        },
+        {
+          "id": "database",
+          "label": "Project database",
+          "server": "Database (read-only)",
+          "body": "An admin provides a read-only database server, bound only to a \"Data analysis\" agent, so production data stays untouched.",
+          "prompt": "Pull last month's new users by channel and write a short analysis",
+          "calls": [
+            { "tool": "list_tables", "detail": "analytics" },
+            { "tool": "query", "detail": "SELECT channel, COUNT(*) … GROUP BY channel" },
+            { "tool": "write_file", "detail": "working folder / channels-october.md" }
+          ],
+          "answer": [
+            "12,480 new users last month; app stores brought 46%, up 8 points on the month before.",
+            "The report is saved as channels-october.md. Nothing was written to the database."
+          ]
+        },
+        {
+          "id": "browser",
+          "label": "Browser",
+          "server": "Browser",
+          "body": "Connect a browser MCP server and let an agent open pages, take screenshots and collect competitor information.",
+          "prompt": "Open these three competitors' feature pages, screenshot them and build a comparison table",
+          "calls": [
+            { "tool": "navigate", "detail": "3 pages" },
+            { "tool": "screenshot", "detail": "3 screenshots saved" },
+            { "tool": "extract_text", "detail": "feature lists" }
+          ],
+          "answer": [
+            "Core features from all three are in one table, with screenshots in the working folder.",
+            "One page needs a login to show everything; that's marked in the table."
+          ]
+        }
+      ]
+    },
+    "steps": {
+      "title": "Add an MCP server in Cherry Studio",
+      "items": [
+        {
+          "title": "Add a server",
+          "body": "Open Settings → MCP → MCP Servers and click Add. Local servers need a command and arguments (often npx or uvx); remote ones need an SSE or HTTP URL. Or pick one from Built-in MCP and the Marketplace."
+        },
+        {
+          "title": "Enable it and check its tools",
+          "body": "Enable the server, wait until it's running, then open its details to see the tools, resources and prompts it offers."
+        },
+        {
+          "title": "Hand it to an agent",
+          "body": "In the agent's edit window, open MCP and enable only the servers that agent needs."
+        }
+      ]
+    },
+    "showcase": {
+      "title": "Think of MCP as a USB port for AI",
+      "hint": "A tool provider builds one MCP server and any MCP client can connect to it. Click a server to see what it does",
+      "client": "Cherry Studio",
+      "clientRole": "MCP client",
+      "modelsLabel": "Models",
+      "serversLabel": "MCP servers",
+      "models": ["Claude", "GPT", "DeepSeek", "Qwen"],
+      "servers": [
+        { "id": "github", "name": "GitHub", "body": "Read issues, summarize PRs, draft replies" },
+        { "id": "notion", "name": "Notion", "body": "Search pages, tidy notes, update databases" },
+        { "id": "database", "name": "Database", "body": "Read-only queries turned into reports" },
+        { "id": "browser", "name": "Browser", "body": "Open pages, take screenshots, extract info" },
+        { "id": "files", "name": "File system", "body": "Read and write files in a chosen folder" }
+      ],
+      "items": [
+        {
+          "title": "MCP server",
+          "body": "Provides tools, resources and prompts: GitHub, Notion, databases, browsers, file systems."
+        },
+        { "title": "MCP client", "body": "Connects to servers and hands their tools to the model: Cherry Studio." },
+        {
+          "title": "Model",
+          "body": "Decides when to call which tool. It needs tool calling, like Claude, GPT, DeepSeek or Qwen."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "The real app",
+      "items": [
+        {
+          "label": "Add an MCP server",
+          "src": "/images/compare/mcp-en-1.webp",
+          "alt": "Cherry Studio MCP settings with the Quick Create dialog for adding a server by name, type, command and arguments",
+          "caption": "Add a server in the Quick Create dialog with a name, type, command and arguments"
+        }
+      ]
+    },
+    "features": {
+      "title": "When to use MCP",
+      "items": [
+        {
+          "title": "External systems: use MCP",
+          "body": "Databases, GitHub, browsers and internal systems that AI can't otherwise reach."
+        },
+        {
+          "title": "Fixed steps: use a skill",
+          "body": "If you only want AI to follow a set routine, a skill is enough. No need to set up MCP."
+        },
+        {
+          "title": "Your own documents: use a knowledge base",
+          "body": "If you only want answers from your files, binding a knowledge base is simpler."
+        },
+        {
+          "title": "Serving models out: use the API Gateway",
+          "body": "MCP brings tools into Cherry Studio; the API Gateway exposes Cherry Studio's models to other programs."
+        }
+      ]
+    },
+    "tips": {
+      "title": "Things to watch",
+      "items": [
+        "Keep approvals on for tools that write data or cost money.",
+        "Bind only the servers you need. More tools take up more context and make it easier to pick the wrong one.",
+        "Protect keys. Put API keys in the server's environment variables, never in prompts or screenshots.",
+        "If a server won't connect, check its logs first, then see MCP troubleshooting in the docs."
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "How is MCP different from an API?",
+          "a": "An API is defined by one service, so each one needs its own integration. MCP is a shared protocol: a tool provider implements it once and every MCP client can use it."
+        },
+        {
+          "q": "Which models can use MCP?",
+          "a": "Models that support tool calling (function calling), such as current versions of Claude, GPT, Gemini, DeepSeek and Qwen. Small models are less reliable at calling tools."
+        },
+        {
+          "q": "The server shows as connected, but the agent can't find its tools. What now?",
+          "a": "Check that the agent has the server enabled, that the tool isn't switched off, and that no permission request is waiting. After changing the agent's settings, send a new message so it reloads its tools."
+        },
+        {
+          "q": "How is MCP different from Cherry Studio's API Gateway?",
+          "a": "They work in opposite directions. MCP brings external tools into Cherry Studio; the API Gateway exposes Cherry Studio's models to other programs through a compatible API."
+        }
+      ]
+    },
+    "more": {
+      "title": "More use cases",
+      "items": [
+        {
+          "to": "/resources/articles/ai-office-assistant",
+          "title": "AI office assistant",
+          "body": "Meeting notes, reports, document review"
+        },
+        {
+          "to": "/resources/articles/ai-knowledge-base",
+          "title": "AI knowledge base",
+          "body": "Answers from your own documents"
+        },
+        { "to": "/resources/use-cases/ai-ppt", "title": "AI PPT generator", "body": "A full deck from one sentence" }
+      ]
+    },
+    "cta": {
+      "title": "Connect AI to your tools",
+      "body": "Free and open source for Windows, macOS and Linux. Add MCP servers and hand them to agents: GitHub, databases, browsers and more.",
+      "links": [
+        { "to": "/docs/en/advanced-basic/extensions/mcp/", "label": "MCP setup guide" },
+        { "to": "/docs/en/advanced-basic/extensions/mcp/troubleshooting/", "label": "MCP troubleshooting" }
+      ]
+    }
+  }
+}

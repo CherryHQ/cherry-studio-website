@@ -87,6 +87,8 @@ export function initPosthog(): void {
       capture_pageview: 'history_change',
       capture_pageleave: true,
       autocapture: true,
+      // Disable community-site performance metrics even when enabled remotely.
+      capture_performance: false,
       disable_session_recording: true,
       person_profiles: 'identified_only',
       before_send: (event) => {
@@ -132,20 +134,6 @@ export function trackEnterpriseNavigation(
 ): string {
   capturePosthog(EV_CTA_TO_ENTERPRISE, { location, source: 'community_website' })
   return getEnterprisePortalUrl(language)
-}
-
-/** Backward-compatible helpers for the community landing section and footer. */
-export function capture(event: string, properties?: Record<string, unknown>): void {
-  capturePosthog(event, properties)
-}
-
-export function getEnterpriseUrl(): string {
-  return getEnterprisePortalUrl(getSiteRegion() === 'global' ? 'en-US' : 'zh-CN')
-}
-
-export function goToEnterprise(location: string, properties?: Record<string, unknown>): void {
-  capturePosthog(EV_CTA_TO_ENTERPRISE, { location, source: 'community_website', ...properties })
-  window.open(getEnterpriseUrl(), '_blank', 'noopener')
 }
 
 /**

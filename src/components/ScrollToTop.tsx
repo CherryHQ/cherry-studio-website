@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 export default function ScrollToTop() {
@@ -13,7 +13,7 @@ export default function ScrollToTop() {
     }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (hash) {
       let id = hash.slice(1)
       try {

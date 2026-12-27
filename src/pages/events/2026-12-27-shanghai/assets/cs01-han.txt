@@ -1,0 +1,6 @@
+cs01-han-900.woff2 is Noto Sans SC Black (Copyright 2014-2021 Adobe, https://github.com/notofonts/noto-cjk), used under
+the SIL Open Font License 1.1 (full text: unifont-OFL.txt), cut down with the Google Fonts `text=` option to the
+characters below: ASCII and every Chinese character in nfc/. A heading that gains a new character falls back to the
+phone's own font for it until the file is cut again.
+
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~·×–…≤、。「」一上下不与业东个中主么义也了于云些交产享亮人今从他代以们仲件任份企会传估位住体何作你佩侧便保倍做儿先入全公共关其内再写几出分切创别到制前力功加务动包区华印卷厅历去友发取句只可台号吃合同名后吗君告员周和品哪喜嘉器四回团图圆圈在地场型填复多够大天太失好如始姓字存学它完定实宾密对小尖就工左差己已市带帮常干平应店度座延开张当徐得德心忘快念怎急性想意愿慢成我或战戴手打找把报持指按挑换接推提携摘撤改放散数整文料断新方日时昝星是晨智暂最有朋服未本术机来果染查标样核案桌档桥检楚楼模次欢歇正段每比汇没法活流测海消清渲点照片版牌特独王玩环现理瑞生用由电病百的看真着知码确礼私秒程立端等答策签算管约纪纸结给络编网翻者胡能脑自般艺节花苹茶荐荟落行补装西要见角计认让议论设诉译试话请读谁谢败贴资赢起跑路身载较辑边过返还这进连选速遇道邀都里重钟钥铁销锐长闭问间队阳面领题飞馨马验高龙！（），：；？

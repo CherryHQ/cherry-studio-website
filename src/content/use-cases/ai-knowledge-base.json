@@ -1,0 +1,308 @@
+{
+  "_comment": "/resources/articles/ai-knowledge-base 落地页。hero.questions 是首屏「提问 → 检索 → 带出处回答」动画。",
+  "zh": {
+    "h1": { "lead": "", "highlight": "AI 知识库", "tail": "，\n建在你自己的电脑上" },
+    "intro": "公司制度、产品手册、项目资料，每次都要翻半天才能找到那一句。把这些文件建成 AI 知识库，以后直接提问，AI 会从你的资料里找到相关段落来回答，并标出出处。Cherry Studio 的知识库建在你自己的电脑上，搭配本地模型，资料可以全程不出电脑。",
+    "hero": {
+      "questionsTitle": "直接问你的资料",
+      "questionsLabel": "示例问题",
+      "window": "Cherry Studio · 对话",
+      "searching": "正在检索知识库",
+      "found": "找到 {count} 个相关片段",
+      "replay": "重播",
+      "replayLabel": "重新播放提问过程",
+      "questions": [
+        {
+          "id": "travel",
+          "label": "差旅制度",
+          "kb": "员工差旅制度",
+          "question": "去上海出差，住酒店每晚最多能报多少？",
+          "sources": [
+            { "file": "差旅管理办法-2026.pdf", "loc": "第 3 页" },
+            { "file": "报销常见问题.docx", "loc": "第 2 节" }
+          ],
+          "answer": "上海属于一类城市，普通员工住宿标准是每晚 600 元以内[1]；超出部分需要部门负责人提前审批，并在报销单里附上说明[2]。"
+        },
+        {
+          "id": "manual",
+          "label": "产品手册",
+          "kb": "X200 产品手册",
+          "question": "客户说 X200 连不上网，第一步让他做什么？",
+          "sources": [{ "file": "X200-用户手册.pdf", "loc": "第 18 页" }, { "file": "售后话术.md", "loc": "网络问题" }],
+          "answer": "先让客户长按电源键 3 秒重启设备，指示灯变成蓝色后再重新配网[1]。如果还是不行，按售后话术里的步骤收集设备序列号[2]。"
+        },
+        {
+          "id": "project",
+          "label": "项目资料",
+          "kb": "Q3 项目资料",
+          "question": "上季度官网改版为什么延期了两周？",
+          "sources": [{ "file": "周报-W36.md", "loc": "风险" }, { "file": "项目复盘.docx", "loc": "第 1 节" }],
+          "answer": "主要是设计稿在第 36 周返工了一次[1]，加上多语言文案晚到了一周，测试顺延[2]。复盘建议下次提前锁定文案。"
+        }
+      ]
+    },
+    "steps": {
+      "title": "5 分钟搭好第一个知识库",
+      "items": [
+        {
+          "title": "新建知识库，添加资料",
+          "body": "左侧导航点「知识库」新建一个，一个库只放一个主题。PDF、Word、PPT、Excel、Markdown、网页链接、整个本地目录都能加。"
+        },
+        {
+          "title": "做一次召回测试",
+          "body": "输一个你已经知道答案的问题，看正确的段落有没有排在前面。没问题再开始用，不行就调整资料或检索方式。"
+        },
+        {
+          "title": "提问，或者交给智能体",
+          "body": "在对话输入区选上这个知识库提问，回答会标出出处；也可以绑定给智能体，让它按资料干活。"
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "真实界面",
+      "items": [
+        {
+          "label": "带出处的回答",
+          "src": "/images/compare/ai-knowledge-base-zh-1.webp",
+          "alt": "Cherry Studio 基于本地知识库里的 PDF 回答问题，回答中标出引用的文件",
+          "caption": "基于知识库里的 PDF 回答问题，回答里标出引用的文件"
+        },
+        {
+          "label": "召回测试",
+          "src": "/images/compare/ai-knowledge-base-zh-2.webp",
+          "alt": "Cherry Studio 知识库召回测试：输入关键词，列出会被检索到的文档片段和排序",
+          "caption": "召回测试：输入问题，直接看会检索到哪些片段、排第几"
+        }
+      ]
+    },
+    "features": {
+      "title": "为什么用 Cherry Studio 建知识库",
+      "items": [
+        { "title": "回答带出处", "body": "AI 从你的资料里找到相关段落再回答，标出引用的文件，可以点回原文核对。" },
+        {
+          "title": "资料不出电脑",
+          "body": "知识库存在本地。嵌入模型用 Ollama 跑 bge-m3，对话也换成本地模型，扫描件用本地 OCR，整个流程都不联网。"
+        },
+        {
+          "title": "常见格式都能导入",
+          "body": "PDF、Word、PPT、Excel、Markdown、TXT、CSV、HTML、EPUB，Cherry Studio 笔记、整个本地目录和网页链接也行。"
+        },
+        {
+          "title": "交给智能体按资料干活",
+          "body": "绑定给智能体后，可以按制度审核报销单、按手册回答客户问题。找不到依据时它会说找不到，而不是自己编。"
+        }
+      ]
+    },
+    "tips": {
+      "title": "什么时候值得建知识库",
+      "items": [
+        "制度、手册、项目资料会反复查：建知识库。",
+        "临时分析一个附件：直接在对话里上传，不用建库。",
+        "资料还在整理中：先放在笔记里，定稿后再导入。",
+        "要让 AI 长期按资料干活：建库后绑定给智能体。"
+      ]
+    },
+    "faq": {
+      "title": "常见问题",
+      "items": [
+        {
+          "q": "不配置嵌入模型也能用知识库吗？",
+          "a": "能。不配置嵌入模型时，Cherry Studio 用关键词检索（BM25）。提问方式和原文差别较大时，再加一个嵌入模型做语义检索。"
+        },
+        {
+          "q": "资料很多怎么导入？",
+          "a": "单次添加最多选 20 个文件，资料多可以分批添加，或者直接导入整个本地目录。建议一个库只放一个主题，检索会更准。"
+        },
+        {
+          "q": "资料更新了怎么办？",
+          "a": "重新添加同名文件时选择「替换」，旧内容会被新版本覆盖。如果选「全部保留」，新旧两版会同时参与检索，只有确实需要对比不同版本时才这样做。"
+        },
+        {
+          "q": "扫描版 PDF 能导入吗？",
+          "a": "能，但要先经过 OCR 识别文字。导入后记得抽查识别出来的正文，特别是表格和数字。"
+        }
+      ]
+    },
+    "more": {
+      "title": "更多应用场景",
+      "items": [
+        {
+          "to": "/resources/articles/ai-office-assistant",
+          "title": "AI 办公助手",
+          "body": "会议纪要、周报、长文档审阅"
+        },
+        { "to": "/resources/articles/mcp", "title": "MCP 外部工具", "body": "给 AI 接上 GitHub、数据库和浏览器" },
+        { "to": "/resources/articles/ai-translation", "title": "AI 翻译", "body": "划词翻译、PDF 保留版式翻译" }
+      ]
+    },
+    "cta": {
+      "title": "把你的资料变成知识库",
+      "body": "支持 Windows、macOS 和 Linux，免费开源。PDF、Word、笔记、网页都能导入，回答带出处，搭配本地模型可以全程离线。",
+      "links": [
+        { "to": "/docs/zh-cn/knowledge-base/create/", "label": "创建知识库教程" },
+        { "to": "/docs/zh-cn/knowledge-base/recall-test/", "label": "召回测试" }
+      ]
+    }
+  },
+  "en": {
+    "h1": { "lead": "An ", "highlight": "AI Knowledge Base", "tail": " on Your Own Computer" },
+    "intro": "Company policies, product manuals, project files: finding the one sentence you need can take ages. Turn those files into an AI knowledge base and just ask. The AI finds the relevant passages in your documents and answers with sources. Cherry Studio keeps the knowledge base on your computer, and with local models your files never have to leave it.",
+    "hero": {
+      "questionsTitle": "Ask your documents",
+      "questionsLabel": "Sample questions",
+      "window": "Cherry Studio · Chat",
+      "searching": "Searching the knowledge base",
+      "found": "Found {count} relevant passages",
+      "replay": "Replay",
+      "replayLabel": "Replay the question",
+      "questions": [
+        {
+          "id": "travel",
+          "label": "Travel policy",
+          "kb": "Travel expense policy",
+          "question": "What's the nightly hotel limit for a trip to New York?",
+          "sources": [
+            { "file": "travel-policy-2026.pdf", "loc": "page 3" },
+            { "file": "expenses-faq.docx", "loc": "section 2" }
+          ],
+          "answer": "New York is a tier 1 city, so the limit is $300 a night for most employees[1]. Anything above that needs your manager's approval in advance and a note on the claim[2]."
+        },
+        {
+          "id": "manual",
+          "label": "Product manual",
+          "kb": "X200 product manual",
+          "question": "A customer's X200 won't connect to Wi-Fi. What's the first step?",
+          "sources": [
+            { "file": "X200-user-manual.pdf", "loc": "page 18" },
+            { "file": "support-playbook.md", "loc": "Network issues" }
+          ],
+          "answer": "Ask them to hold the power button for 3 seconds to restart, then set up the network again once the light turns blue[1]. If that fails, collect the serial number as the support playbook describes[2]."
+        },
+        {
+          "id": "project",
+          "label": "Project files",
+          "kb": "Q3 project files",
+          "question": "Why did the website redesign slip by two weeks last quarter?",
+          "sources": [
+            { "file": "weekly-report-W36.md", "loc": "Risks" },
+            { "file": "project-retro.docx", "loc": "section 1" }
+          ],
+          "answer": "The designs were reworked once in week 36[1], and translated copy arrived a week late, which pushed testing back[2]. The retro suggests locking copy earlier next time."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Your first knowledge base in five minutes",
+      "items": [
+        {
+          "title": "Create it and add sources",
+          "body": "Click Knowledge in the sidebar and add one, keeping one subject per knowledge base. Add PDFs, Word, PowerPoint, Excel, Markdown, web links or a whole local folder."
+        },
+        {
+          "title": "Run a recall test",
+          "body": "Ask a question you already know the answer to and check the right passage comes up near the top. If not, adjust your sources or retrieval."
+        },
+        {
+          "title": "Ask, or hand it to an agent",
+          "body": "Select the knowledge base in the chat input and answers come with sources. Or bind it to an agent so it works from your documents."
+        }
+      ]
+    },
+    "screenshots": {
+      "title": "The real app",
+      "items": [
+        {
+          "label": "Answers with sources",
+          "src": "/images/compare/ai-knowledge-base-en-1.webp",
+          "alt": "Cherry Studio answering a question from PDFs in a local knowledge base, with the cited file shown",
+          "caption": "Answering from PDFs in the knowledge base, with the cited files shown"
+        },
+        {
+          "label": "Recall test",
+          "src": "/images/compare/ai-knowledge-base-en-2.webp",
+          "alt": "Cherry Studio knowledge base Recall Test listing the passages a search would retrieve, with their rank",
+          "caption": "Recall test: see which passages a question retrieves and in what order"
+        }
+      ]
+    },
+    "features": {
+      "title": "Why build it in Cherry Studio",
+      "items": [
+        {
+          "title": "Answers with sources",
+          "body": "The AI finds the relevant passages first, then answers and cites the files so you can check the original."
+        },
+        {
+          "title": "Files stay on your computer",
+          "body": "The knowledge base is stored locally. Use bge-m3 through Ollama for embeddings, a local chat model and local OCR, and nothing goes online."
+        },
+        {
+          "title": "Common formats welcome",
+          "body": "PDF, Word, PowerPoint, Excel, Markdown, TXT, CSV, HTML and EPUB, plus Cherry Studio notes, whole local folders and web pages."
+        },
+        {
+          "title": "Agents that work from your docs",
+          "body": "Bound to an agent, it can check expense claims against policy or answer customers from the manual, and says so when it can't find support."
+        }
+      ]
+    },
+    "tips": {
+      "title": "When a knowledge base is worth it",
+      "items": [
+        "Policies, manuals or project files you check again and again: build one.",
+        "A one-off look at a single attachment: upload it to the chat instead.",
+        "Material that's still being written: keep it in notes and import it when it's final.",
+        "An AI that works from your documents long term: build one and bind it to an agent."
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "Can I use a knowledge base without an embedding model?",
+          "a": "Yes. Without one, Cherry Studio uses keyword search (BM25). Add an embedding model for semantic search when questions are worded very differently from the source text."
+        },
+        {
+          "q": "How do I import a lot of files?",
+          "a": "You can select up to 20 items at a time, so add large sets in batches or import a whole local folder. Keep one subject per knowledge base for more accurate retrieval."
+        },
+        {
+          "q": "What happens when a document is updated?",
+          "a": "Add the new file with the same name and choose Replace to overwrite the old version. Keep All leaves both versions in retrieval, which only makes sense when you really need to compare versions."
+        },
+        {
+          "q": "Can I import scanned PDFs?",
+          "a": "Yes, but they need OCR first. Spot-check the recognized text afterwards, especially tables and numbers."
+        }
+      ]
+    },
+    "more": {
+      "title": "More use cases",
+      "items": [
+        {
+          "to": "/resources/articles/ai-office-assistant",
+          "title": "AI office assistant",
+          "body": "Meeting notes, reports, document review"
+        },
+        {
+          "to": "/resources/articles/mcp",
+          "title": "MCP tools",
+          "body": "Connect AI to GitHub, databases and browsers"
+        },
+        {
+          "to": "/resources/articles/ai-translation",
+          "title": "AI translation",
+          "body": "Selected text and layout-preserving PDFs"
+        }
+      ]
+    },
+    "cta": {
+      "title": "Turn your documents into a knowledge base",
+      "body": "Free and open source for Windows, macOS and Linux. Import PDFs, Word files, notes and web pages, get answers with sources, and go fully offline with local models.",
+      "links": [
+        { "to": "/docs/en/knowledge-base/create/", "label": "Create a knowledge base" },
+        { "to": "/docs/en/knowledge-base/recall-test/", "label": "Recall test" }
+      ]
+    }
+  }
+}

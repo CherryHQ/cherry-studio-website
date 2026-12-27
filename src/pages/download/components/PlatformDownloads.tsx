@@ -5,7 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import type { VersionData } from '@/hooks/useVersionData'
 import { trackDownload } from '@/utils/analytics'
+import { getDesktopReleaseUrl } from '@/utils/desktopReleaseUrl'
 import type { DetectedArch } from '@/utils/systemDetection'
+import { getSiteRegion } from '@/utils/urls'
 import type { Platform } from './PlatformTabs'
 
 interface DownloadItemConfig {
@@ -27,6 +29,7 @@ interface PlatformDownloadsProps {
   loading: boolean
   autoDownload?: boolean
   autoDownloadReady?: boolean
+  excludeAutocapture?: boolean
 }
 
 const getDownloadItems = (
@@ -113,11 +116,12 @@ const getDownloadItems = (
     ]
   }
 
-  const assetURLs = new Map(
-    versionData.assets
-      .filter((asset) => asset.browser_download_url)
-      .map((asset) => [asset.name, asset.browser_download_url])
-  )
+  const assetURLs = new Map<string, string>()
+  const region = getSiteRegion()
+  for (const asset of versionData.assets) {
+    const url = getDesktopReleaseUrl(asset.browser_download_url, versionData.version, asset.name, region)
+    if (url) assetURLs.set(asset.name, url)
+  }
   return configs[platform].flatMap((item) => {
     const name = item.assetNames.find((assetName) => assetURLs.has(assetName))
     const url = name ? assetURLs.get(name) : undefined
@@ -177,6 +181,7 @@ const pickRecommendedItem = (
 type PlatformDownloadPrimaryProps = PlatformDownloadsProps
 
 export const PlatformDownloadPrimary: FC<PlatformDownloadPrimaryProps> = ({
+  excludeAutocapture = false,
   platform,
   detectedArch = null,
   versionData,
@@ -207,7 +212,9 @@ export const PlatformDownloadPrimary: FC<PlatformDownloadPrimaryProps> = ({
   if (!versionData || !recommendedItem) return null
 
   return (
-    <div className="border-border border-b p-4 sm:px-8 sm:py-8">
+    <div
+      data-ph-no-autocapture={excludeAutocapture ? '' : undefined}
+      className="border-border border-b p-4 sm:px-8 sm:py-8">
       <Button
         size="lg"
         onClick={() => {
@@ -224,10 +231,11 @@ export const PlatformDownloadPrimary: FC<PlatformDownloadPrimaryProps> = ({
 
 type PlatformDownloadOptionsProps = Pick<
   PlatformDownloadsProps,
-  'platform' | 'detectedArch' | 'versionData' | 'loading'
+  'platform' | 'detectedArch' | 'versionData' | 'loading' | 'excludeAutocapture'
 >
 
 export const PlatformDownloadOptions: FC<PlatformDownloadOptionsProps> = ({
+  excludeAutocapture = false,
   platform,
   detectedArch = null,
   versionData,
@@ -242,7 +250,7 @@ export const PlatformDownloadOptions: FC<PlatformDownloadOptionsProps> = ({
   if (loading || !versionData) return null
 
   return (
-    <div>
+    <div data-ph-no-autocapture={excludeAutocapture ? '' : undefined}>
       {otherItems.length > 0 && (
         <div id="other-download-packages" className="bg-secondary/20 divide-border divide-y">
           {otherItems.map((item) => (

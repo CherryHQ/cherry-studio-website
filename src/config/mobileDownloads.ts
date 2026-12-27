@@ -1,29 +1,40 @@
 import { getSiteRegion } from '@/utils/urls'
 
-interface MobileDownload {
+export interface MobileDownload {
   platform: 'android' | 'ios'
   channel: 'apk' | 'testflight' | 'store'
   url: string
   primary: boolean
 }
 
+export interface MobileReleaseSource {
+  name: 'GitCode' | 'GitHub'
+  apiUrl: string
+  downloadOrigin: string
+  releasesUrl: string
+}
+
 const isChinaSite = getSiteRegion() === 'cn'
 
-export const mobileReleaseSource = isChinaSite
+const mobileApkFallbackVersion = '0.7.0'
+
+export const mobileReleaseSource: MobileReleaseSource = isChinaSite
   ? {
       name: 'GitCode',
       apiUrl:
         'https://api.gitcode.com/api/v5/repos/CherryHQ/cherry-studio-app/releases?direction=desc&page=1&per_page=100',
-      downloadOrigin: 'https://gitcode.com'
+      downloadOrigin: 'https://gitcode.com',
+      releasesUrl: 'https://gitcode.com/CherryHQ/cherry-studio-app/releases'
     }
   : {
       name: 'GitHub',
       apiUrl: 'https://api.github.com/repos/CherryHQ/cherry-studio-app/releases?per_page=100',
-      downloadOrigin: 'https://github.com'
+      downloadOrigin: 'https://github.com',
+      releasesUrl: 'https://github.com/CherryHQ/cherry-studio-app/releases'
     }
 
 // Keep a published APK fallback; useMobileDownloads resolves newer releases from the same regional source.
-// Each platform has one primary channel, shared by the download page and hover-card QR codes.
+// Each platform has one primary channel, shared by the download buttons and QR codes.
 export const mobileDownloads: MobileDownload[] = [
   {
     platform: 'ios',
@@ -42,7 +53,7 @@ export const mobileDownloads: MobileDownload[] = [
   {
     platform: 'android',
     channel: 'apk',
-    url: `${mobileReleaseSource.downloadOrigin}/CherryHQ/cherry-studio-app/releases/download/v0.3.0/cherry-studio-0.3.0-android.apk`,
+    url: `${mobileReleaseSource.downloadOrigin}/CherryHQ/cherry-studio-app/releases/download/v${mobileApkFallbackVersion}/cherry-studio-${mobileApkFallbackVersion}-android.apk`,
     primary: isChinaSite
   },
   { platform: 'ios', channel: 'testflight', url: 'https://testflight.apple.com/join/2ryzjB66', primary: false }

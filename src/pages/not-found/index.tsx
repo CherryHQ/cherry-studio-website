@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
-import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 
 const NotFoundPage: FC = () => {
@@ -12,7 +12,8 @@ const NotFoundPage: FC = () => {
   usePageMeta('notFound')
 
   return (
-    <div className="bg-background flex min-h-screen flex-col">
+    <div className="relative isolate bg-background flex min-h-screen flex-col">
+      <PageParticles />
       <main className="flex flex-1 flex-col items-center justify-center px-6 py-32 text-center">
         <p className="text-muted-foreground font-mono text-sm tracking-widest">{t('not_found.code')}</p>
         <h1 className="text-foreground mt-4 text-3xl font-bold sm:text-4xl">{t('not_found.title')}</h1>
@@ -32,7 +33,6 @@ const NotFoundPage: FC = () => {
           </Button>
         </div>
       </main>
-      <Footer />
     </div>
   )
 }

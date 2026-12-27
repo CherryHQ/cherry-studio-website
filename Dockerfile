@@ -1,7 +1,8 @@
 # Use --build-arg MIRROR=docker.1ms.run to specify a mirror registry
 ARG MIRROR
 
-# Stage 1: Build
+# CI overrides this stage with --build-context builder=... containing the verified /app/dist.
+# Plain docker builds still compile the China site from source.
 FROM ${MIRROR:+${MIRROR}/}node:24-alpine AS builder
 
 WORKDIR /app
@@ -32,6 +33,11 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy built files from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
+
+# Precompress immutable bundles once. Keep the originals for clients without gzip.
+RUN cd /usr/share/nginx/html && \
+    find assets docs/_next/static -type f \( -name '*.js' -o -name '*.css' -o -name '*.svg' \) \
+      -size +1024c -exec gzip -9k {} +
 
 EXPOSE 80
 

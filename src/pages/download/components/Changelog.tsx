@@ -1,25 +1,31 @@
 import * as Dialog from '@radix-ui/react-dialog'
+import DOMPurify from 'dompurify'
 import { BookOpen, X } from 'lucide-react'
 import { marked } from 'marked'
 import { type FC, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { VersionData } from '@/hooks/useVersionData'
 import { parseChangelog } from '@/utils/parseChangelog'
 
 interface ChangelogProps {
-  versionData: VersionData | null
+  versionData: { version: string; changelog: string } | null
+  appName?: string
 }
 
-const Changelog: FC<ChangelogProps> = ({ versionData }) => {
+const Changelog: FC<ChangelogProps> = ({ versionData, appName = 'Cherry Studio' }) => {
   const { t, i18n } = useTranslation()
 
-  const parsedChangelog = useMemo(() => {
+  const changelogHtml = useMemo(() => {
     if (!versionData) return ''
-    return parseChangelog(versionData.changelog, i18n.language)
+    const markdown = parseChangelog(versionData.changelog, i18n.language)
+    return DOMPurify.sanitize(marked.parse(markdown, { async: false }), {
+      USE_PROFILES: { html: true },
+      FORBID_TAGS: ['style', 'form'],
+      FORBID_ATTR: ['style']
+    })
   }, [versionData, i18n.language])
 
-  if (!versionData || !parsedChangelog.trim()) return null
+  if (!versionData || !changelogHtml.trim()) return null
 
   return (
     <>
@@ -42,7 +48,7 @@ const Changelog: FC<ChangelogProps> = ({ versionData }) => {
                   {t('download_page.changelog')}
                 </Dialog.Title>
                 <Dialog.Description className="text-muted-foreground mt-0.5 text-xs">
-                  Cherry Studio {versionData.version}
+                  {appName} {versionData.version}
                 </Dialog.Description>
               </div>
               <Dialog.Close
@@ -52,8 +58,8 @@ const Changelog: FC<ChangelogProps> = ({ versionData }) => {
               </Dialog.Close>
             </div>
             <div
-              className="prose prose-neutral dark:prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-headings:font-semibold prose-a:text-primary max-w-none overflow-y-auto px-5 py-5 text-left sm:px-6"
-              dangerouslySetInnerHTML={{ __html: marked.parse(parsedChangelog) as string }}
+              className="text-muted-foreground max-w-none space-y-3 overflow-y-auto px-5 py-5 text-left text-sm leading-6 sm:px-6 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_code]:bg-secondary [&_code]:rounded [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs [&_h1]:text-foreground [&_h1]:text-base [&_h1]:font-semibold [&_h2]:text-foreground [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-sm [&_h2]:font-semibold [&_h2:first-child]:mt-0 [&_h3]:text-foreground [&_h3]:mt-4 [&_h3]:mb-1.5 [&_h3]:text-sm [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_strong]:text-foreground [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5"
+              dangerouslySetInnerHTML={{ __html: changelogHtml }}
             />
           </Dialog.Content>
         </Dialog.Portal>

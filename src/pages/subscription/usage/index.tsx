@@ -1,10 +1,11 @@
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
-import Footer from '@/components/website/Footer'
+import PageParticles from '@/components/website/PageParticles'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { isEnglishSite } from '@/utils/urls'
+import { PlusUsagePage } from '../china'
 
 interface UsageModel {
   id: string
@@ -13,7 +14,7 @@ interface UsageModel {
   output: string
   cache_read: string
   cache_write: string
-  allowance: string
+  allowance: number
   free?: string[]
 }
 
@@ -57,20 +58,17 @@ function UsageContent() {
     change: string
   }
   const overage = t('usage.overage', { returnObjects: true }) as { title: string; body: string }
-  const privacy = t('usage.privacy', { returnObjects: true }) as {
-    title: string
-    intro: string
-    col_model: string
-    col_training: string
-    value_no: string
-  }
+  const privacy = t('usage.privacy', { returnObjects: true }) as Section
   const goals = t('usage.goals', { returnObjects: true }) as { title: string; items: string[] }
 
   const table = t('pricing.table', { returnObjects: true }) as Record<string, string>
-  const models = t('pricing.models', { returnObjects: true }) as UsageModel[]
+  const models = (t('pricing.models', { returnObjects: true }) as UsageModel[])
+    .slice()
+    .sort((a, b) => b.allowance - a.allowance)
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="relative isolate bg-background min-h-screen">
+      <PageParticles reading />
       <article className="mx-auto max-w-3xl px-4 pt-28 pb-20 sm:px-6 sm:pt-32 lg:px-8">
         <header>
           <h1 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">{t('usage.title')}</h1>
@@ -144,7 +142,9 @@ function UsageContent() {
                       {table[key]}
                     </th>
                   ))}
-                  <th className="text-muted-foreground py-3 pr-4 text-left text-xs font-medium">{table.allowance}</th>
+                  <th className="text-muted-foreground py-3 pr-4 text-left text-xs font-medium">
+                    {t('pricing.usage.single_model')}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -156,7 +156,7 @@ function UsageContent() {
                         <RateCell value={model[key]} free={Boolean(model.free?.includes(key))} freeLabel={table.free} />
                       </td>
                     ))}
-                    <td className="text-foreground py-3 font-semibold tabular-nums">{model.allowance}</td>
+                    <td className="text-foreground py-3 font-semibold tabular-nums">${model.allowance}</td>
                   </tr>
                 ))}
               </tbody>
@@ -174,25 +174,11 @@ function UsageContent() {
 
         <section className="mt-12">
           <h2 className="text-foreground text-xl font-semibold">{privacy.title}</h2>
-          <p className="text-muted-foreground mt-4 leading-7">{privacy.intro}</p>
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-border border-b">
-                  <th className="text-muted-foreground py-3 pr-4 text-left text-xs font-medium">{privacy.col_model}</th>
-                  <th className="text-muted-foreground py-3 text-left text-xs font-medium">{privacy.col_training}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {models.map((model) => (
-                  <tr key={model.id} className="border-border/60 border-b last:border-0">
-                    <td className="text-foreground py-3 pr-4 font-medium">{model.name}</td>
-                    <td className="text-foreground py-3">{privacy.value_no}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {privacy.body.map((paragraph) => (
+            <p key={paragraph} className="text-muted-foreground mt-4 leading-7">
+              {paragraph}
+            </p>
+          ))}
         </section>
 
         <section className="mt-12">
@@ -213,8 +199,6 @@ function UsageContent() {
           </Link>
         </p>
       </article>
-
-      <Footer />
     </div>
   )
 }
@@ -222,7 +206,7 @@ function UsageContent() {
 const SubscriptionUsagePage: FC = () => {
   const { i18n } = useTranslation()
 
-  if (!isEnglishSite(i18n.resolvedLanguage || i18n.language)) return <Navigate to="/" replace />
+  if (!isEnglishSite(i18n.resolvedLanguage || i18n.language)) return <PlusUsagePage />
 
   return <UsageContent />
 }

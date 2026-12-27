@@ -14,6 +14,7 @@ const keys = [
   'Open Sidebar(sidebar)(aria-label)',
   'Close Sidebar(sidebar)(aria-label)',
   'Collapse Sidebar(sidebar)(aria-label)',
+  'Toggle Theme(theme switcher)(aria-label)',
   'Light(theme switcher)(aria-label)',
   'Dark(theme switcher)(aria-label)',
   'System(theme switcher)(aria-label)'
@@ -35,6 +36,7 @@ const values: Record<string, string[]> = {
     '打开目录',
     '关闭目录',
     '收起目录',
+    '切换亮色与暗色',
     '浅色',
     '深色',
     '跟随系统'

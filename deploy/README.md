@@ -1,10 +1,14 @@
 # 中国站容器与 GitOps 发布
 
-`.github/workflows/website.yml` 复用既有内容检查、Biome 和中英文构建，再构建并实际启动
-`linux/amd64` Docker 镜像。PR、fork 和非 main 手动运行只验证构建。
+`.github/workflows/website.yml` 通过内容检查和 Biome 后并行构建、验证中英文站点。
+中文任务将完整 `dist/`（含 `/docs` 和 `.well-known/`）上传为当前工作流的 `website-cn` 产物。
+两种语言都通过后，容器任务将该产物挂到 BuildKit 的 `builder` 上下文中的 `/app/dist`，
+直接打包 Nginx 镜像并运行 `linux/amd64` 冒烟测试。普通 `docker build .` 仍从源码构建中文站。
+产物保留 3 天，期间可单独重试容器任务。产物过期后需重新运行完整工作流。
+
+PR、fork 和非 main 手动运行只验证构建。
 `CherryHQ/cherry-studio-website` 的 main push 或 main 手动运行通过检查后，推送
-`sha-<完整提交 SHA>`，将本次构建返回的 digest 回写 GitOps。Dockerfile 始终构建
-`build:cn`，包含完整 `/docs`；海外站现有发布方式不受此流程影响。
+`sha-<完整提交 SHA>`，将本次构建返回的 digest 回写 GitOps。海外站现有发布方式不受此流程影响。
 
 自动构建采用简单的路径忽略规则：仅修改根目录 `*.md`、`docs-site/README.md`、
 `deploy/**`、`.github/**`、`.vscode/**`、`.claude/**`、`.conductor/**` 或 `.context/**`
@@ -99,9 +103,10 @@ Actions 的临时 Token。推送和拉取域名相同时可以省略 `CONTAINER_
 正文包含源提交链接、镜像地址与 digest、工作流链接和 bot 的 `Signed-off-by`。
 提交署名与认证分开，跨仓库访问仍使用 `GITOPS_TOKEN`。
 
-main 镜像发布串行执行；检查和构建不会被后续的内部改动工作流替换。
-回写时若 main 已前进，只有确认源 SHA 是其祖先且所有后续差异均不影响构建时才允许继续，
-避免内部说明提交使在途代码发布失效；后续存在产物改动或历史分叉则跳过旧构建。
+main 工作流各自运行检查，容器任务按并发组串行排队。
+中英文构建前、容器任务拿到执行名额后，以及 GitOps 回写前，都会核对源 SHA。
+如果 main 已前进，只有确认源 SHA 是其祖先且所有后续差异均不影响构建时才继续。
+后续存在产物改动或历史分叉时，跳过尚未开始的构建或 GitOps 回写。
 比较文件列表缺失或达到 API 的 [300 文件上限](https://docs.github.com/en/rest/commits/commits#compare-two-commits)
 时立即失败，应手动构建当前 main。
 源 head 检查与跨仓库写入之间仍存在短暂窗口，
@@ -116,7 +121,11 @@ pnpm docs:generate
 pnpm docs:lint
 pnpm build:cn && pnpm docs:verify
 actionlint .github/workflows/*.yml
-docker build --platform linux/amd64 -t website-test:local .
+mkdir -p .context/tmp
+site=$(mktemp -d .context/tmp/website-cn.XXXXXX)
+mkdir "$site/app"
+cp -R dist "$site/app/"
+docker buildx build --platform linux/amd64 --load --build-context builder="$site" -t website-test:local .
 TEST_IMAGE=website-test:local bash .github/scripts/smoke-container.sh
 ```
 

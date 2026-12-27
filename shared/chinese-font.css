@@ -1,0 +1,126 @@
+/* Limit the web font to Chinese glyphs so mixed text keeps its Latin typography. */
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 35 Thin"),
+    local("AlibabaPuHuiTi_2_35_Thin"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_35_Thin/AlibabaPuHuiTi_2_35_Thin.woff2")
+    format("woff2");
+  font-weight: 100 250;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 45 Light"),
+    local("AlibabaPuHuiTi_2_45_Light"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_45_Light/AlibabaPuHuiTi_2_45_Light.woff2")
+    format("woff2");
+  font-weight: 300;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 55 Regular"),
+    local("AlibabaPuHuiTi_2_55_Regular"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_55_Regular/AlibabaPuHuiTi_2_55_Regular.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 65 Medium"),
+    local("AlibabaPuHuiTi_2_65_Medium"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_65_Medium/AlibabaPuHuiTi_2_65_Medium.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 75 SemiBold"),
+    local("AlibabaPuHuiTi_2_75_SemiBold"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_75_SemiBold/AlibabaPuHuiTi_2_75_SemiBold.woff2")
+    format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 85 Bold"),
+    local("AlibabaPuHuiTi_2_85_Bold"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_85_Bold/AlibabaPuHuiTi_2_85_Bold.woff2")
+    format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 95 ExtraBold"),
+    local("AlibabaPuHuiTi_2_95_ExtraBold"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_95_ExtraBold/AlibabaPuHuiTi_2_95_ExtraBold.woff2")
+    format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 105 Heavy"),
+    local("AlibabaPuHuiTi_2_105_Heavy"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_105_Heavy/AlibabaPuHuiTi_2_105_Heavy.woff2")
+    format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "Alibaba PuHuiTi 2.0 Web";
+  src:
+    local("Alibaba PuHuiTi 2.0 115 Black"),
+    local("AlibabaPuHuiTi_2_115_Black"),
+    url("https://cdn.jsdelivr.net/npm/common_word_font@1.0.20/alibaba-puhuiti/AlibabaPuHuiTi_2_115_Black/AlibabaPuHuiTi_2_115_Black.woff2")
+    format("woff2");
+  font-weight: 1000;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2FFF, U+3000-303F, U+3100-312F, U+31A0-31BF, U+31C0-31EF,
+    U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE10-FE1F, U+FE30-FE4F, U+FF01-FF60, U+FFE0-FFE6, U+20000-323AF;
+}

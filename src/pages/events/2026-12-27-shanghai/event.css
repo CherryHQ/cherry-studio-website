@@ -1,0 +1,3 @@
+/* Tailwind entry for this event's standalone pages; scans only this directory. */
+@import "tailwindcss" source(none);
+@source "./";
