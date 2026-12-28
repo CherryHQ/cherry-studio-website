@@ -1,0 +1,2933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一场开发者开放日，是怎么办出来的 · Cherry Studio × AMD 12.27</title>
+  <meta name="description" content="Cherry Studio × AMD 端侧 AI 开发者开放日的幕后分享：流程、字幕、设计和周边是怎么准备的，还有六套可以直接拿去用的 skill。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://cherryai.com.cn/events/2026-12-27-shanghai/behind" />
+  <link rel="icon" href="/images/favicon.png" type="image/png" />
+  <meta name="theme-color" content="#ffffff" />
+  <style>
+*{box-sizing:border-box}
+:root{--ink:#1a1a18;--mut:#66665f;--soft:#4a4a44;--line:#d8d8d2;--silver:#f1f1ec;--hot:#d93a06;--warm:#fff1ea}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.85 "Noto Sans SC","PingFang SC",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{width:min(820px,100% - 40px);margin:0 auto;padding:44px 0 110px}
+p{margin:0 0 16px;text-wrap:pretty}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+code{font:500 .9em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+
+/* top */
+.logos{display:flex;align-items:center;gap:16px;height:34px}.logos img{height:34px;width:auto}.logos .amd{height:20px}.logos i{width:1px;height:26px;background:#bbb}
+.title{margin:34px 0 0;font-size:46px;line-height:1.22;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+.sub{margin:14px 0 30px;max-width:40em;font-size:18px;color:var(--mut)}
+.hero{width:100%;height:auto;border-radius:12px;cursor:pointer}
+.intro{margin:34px 0 44px}
+.intro p:first-child{font-size:20px;font-weight:700}
+
+/* contents */
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px;padding:28px 0 0;border-top:1.5px solid var(--ink)}
+.toc>div>a{display:block;margin-bottom:8px;font-size:18px;font-weight:800;line-height:1.4;text-decoration:none}.toc em{margin-right:8px;font-style:normal;color:var(--hot)}
+.toc li{margin:0;font-size:15.5px;line-height:1.5}.toc ul,.rail ul{list-style:none;margin:0;padding:0}.toc li a{display:block;padding:4px 0;color:var(--soft);text-decoration:none}.toc a:hover,.rail a:hover{color:var(--hot)}
+.rail{display:none}
+@media(min-width:1240px){
+main{width:820px;transform:translateX(130px)}
+.rail{display:block;position:fixed;left:max(28px,calc(50% - 560px));top:0;bottom:0;width:204px;padding:46px 0;overflow-y:auto;font-size:14.5px;line-height:1.5;opacity:0;visibility:hidden;transition:opacity .2s}.rail.on{opacity:1;visibility:visible}
+.rail>div{margin-bottom:6px}.rail>div>a{display:block;padding:5px 0;font-weight:700;color:var(--mut);text-decoration:none}.rail em{margin-right:7px;font-style:normal}
+.rail ul{display:none;margin:2px 0 10px;padding-left:1.15em}.rail li a{display:block;padding:3px 0;color:var(--mut);text-decoration:none}
+.rail .cur>a{color:var(--ink)}.rail .cur em{color:var(--hot)}.rail .cur ul{display:block}.rail li .cur{color:var(--hot);font-weight:700}
+}
+
+/* the six parts */
+.part{display:grid;grid-template-columns:238px 1fr;gap:34px;align-items:center;margin:120px 0 0;padding:26px;border-radius:16px;background:repeating-linear-gradient(0deg,#00000006 0 1px,#0000 1px 4px),linear-gradient(100deg,#e6e6e0,#f5f5f1 46%,#dfdfd8);box-shadow:inset 0 0 0 1px #00000014,inset 0 2px 0 #fff}
+.part svg{display:block;width:100%;height:auto;border-radius:10px;background:#fbfbf8;box-shadow:inset 0 0 0 1px #0000001a}
+.part h1{margin:0;font-size:36px;line-height:1.3;font-weight:800;text-wrap:balance}.part p{margin:8px 0 0;font-size:18px;line-height:1.7;color:var(--soft)}
+.intro+.toc+.part{margin-top:80px}
+
+/* chapters */
+h2{margin:104px 0 18px;padding-top:26px;border-top:1.5px solid var(--ink);font-size:31px;line-height:1.35;font-weight:800;text-wrap:balance;scroll-margin-top:10px}
+.part+h2{margin-top:52px;padding-top:0;border:0}
+h3{margin:58px 0 14px;font-size:22px;line-height:1.45;font-weight:800;text-wrap:balance}
+.duo{display:grid;grid-template-columns:1fr 1fr;margin:0 0 30px;border-radius:12px;background:var(--silver)}
+.duo .r{display:block;padding:16px 22px 18px;font-size:16px;line-height:1.7;color:var(--soft)}.duo .r+.r{border-left:1px solid #dadad3}
+.duo strong{display:table;margin-bottom:7px;padding:1px 9px;border-radius:4px;background:var(--hot);color:#fff;font-size:13px;line-height:1.7}.duo .r+.r strong{background:var(--ink)}.duo br{display:none}
+
+/* pictures */
+.fig{margin:26px 0 14px}.fig img,.fig video{width:100%;height:auto;border-radius:12px}.fig video{cursor:pointer}
+.fig small{display:block;margin-top:8px;font-size:14.5px;color:var(--mut)}
+.movs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.movs video{border-radius:8px}
+.cap{margin:-4px 0 26px;font-size:14.5px;line-height:1.7;color:var(--mut)}.cap p{margin:0}
+.fig+p{margin-top:22px}
+.side{display:grid;grid-template-columns:1.12fr 1fr;gap:34px;align-items:center;margin:28px 0 30px}.side.flip .pic{order:2}.side.flip{grid-template-columns:1fr 1.12fr}
+.side .fig{margin:0}.side .cap{margin:8px 0 0}.side .txt>:last-child{margin-bottom:0}
+
+/* lists, cards, advice */
+ul,ol{margin:0 0 18px;padding-left:1.4em}li{margin:0 0 9px}li::marker{color:var(--hot);font-weight:700}li p{margin:0}
+.cards{margin:26px 0 32px}.cards>ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 28px;margin:0;padding:0;list-style:none;counter-reset:n}
+.cards>ul:has(>li:nth-child(4):last-child),.cards>ul:has(>li:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.cards li{margin:0;padding-top:13px;border-top:1.5px solid var(--ink);font-size:16px;line-height:1.75;color:var(--soft);counter-increment:n}
+.cards li>strong:first-child{display:block;margin-bottom:4px;font-size:18px;line-height:1.5;color:var(--ink)}
+.num li>strong:first-child::before{content:counter(n);margin-right:9px;color:var(--hot)}
+.slim>ul{grid-template-columns:repeat(4,1fr);gap:22px 22px}.slim li{font-size:15px;line-height:1.65}.slim li>strong:first-child{font-size:16.5px}
+.tip{margin:40px 0 8px;padding:24px 28px 20px;border-radius:14px;background:var(--warm)}.tip>p:first-child{margin-bottom:12px;font-size:18px;color:#b32f03}.tip>:last-child{margin-bottom:0}.tip ul,.tip ol{font-size:16.5px}
+.end{margin:96px 0 0;padding-top:30px;border-top:1.5px solid var(--ink);font-size:19px}
+
+/* tables; .line draws them as a timeline */
+.tw{overflow-x:auto;margin:22px 0 26px}table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.65}
+th{text-align:left;font-size:14.5px;font-weight:400;color:var(--mut);border-bottom:1.5px solid var(--ink)}th,td{padding:11px 16px 11px 0;vertical-align:top}td{border-bottom:1px solid var(--line)}td:first-child{font-weight:700}
+#backup~.tw td:first-child,#after~.tw td:first-child,#list~.tw td:first-child{white-space:nowrap;padding-right:22px}
+.line{margin:26px 0 32px}.line .tw{margin:0;overflow:visible}.line table,.line tbody,.line thead{display:block}
+.line tr{position:relative;display:grid;grid-template-columns:var(--c,6em 9.5em 1fr);gap:0 22px;padding:0 0 20px 30px}.line td,.line th{padding:0;border:0}.line thead tr{padding-bottom:16px}
+.line tbody tr::before{content:"";position:absolute;left:5px;top:14px;bottom:-14px;width:1.5px;background:var(--line)}.line tbody tr:last-child::before{display:none}
+.line tbody tr::after{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--hot)}
+.line td:first-child{font-variant-numeric:tabular-nums}.line td:last-child{color:var(--soft)}.line tbody tr:last-child{padding-bottom:0}
+.agenda td:nth-child(2){font-weight:700}.plan{--c:11.6em 1fr 1fr}.notice{--c:9.4em 10.6em 1fr}.three,.day{--c:7em 1fr 1.25fr}
+
+/* charts */
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin:22px 0 26px;padding:0}.flow li{position:relative;margin:0;padding:14px 13px 15px;background:var(--silver);border-radius:10px;line-height:1.5}.flow b{display:block;font-size:16px}.flow span{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
+.flow li+li::before{content:"";position:absolute;left:-15px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--hot);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.bars{margin:22px 0 16px}.bars>div{display:grid;grid-template-columns:12.6em 1fr 1.6em 10.4em;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45}.bars b{font-weight:700;font-size:16.5px}.bars i{height:16px;width:calc(var(--v)/var(--m,18)*100%);background:var(--hot);border-radius:0 4px 4px 0}.bars em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.bars span{font-size:15px;color:var(--soft)}
+.bars.two>div{grid-template-columns:6.4em 1fr 2.8em}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0 24px}.sw i{display:block;height:92px;border-radius:10px;background:var(--c);box-shadow:inset 0 0 0 1px #0000001f}.sw b{display:block;margin-top:10px;font-size:16px}.sw span{display:block;font-size:14px;line-height:1.6;color:var(--soft)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:24px 0 16px}.cal>b{font-size:14px;font-weight:400;text-align:center;color:var(--mut)}.cal>div{min-height:96px;padding:7px 7px 8px;background:var(--silver);border-radius:8px;line-height:1.35}.cal>.o{background:#f8f8f5}.cal em{display:block;margin-bottom:4px;font-style:normal;font-size:14.5px;font-variant-numeric:tabular-nums;color:var(--soft)}.cal span{display:block;word-break:keep-all;margin-top:3px;padding:3px 6px;border-radius:4px;font-size:13.5px;color:#fff}.cal .a{background:#c93505}.cal .b{background:#2a6f9e}.cal .c{background:var(--ink)}
+.days{margin:22px 0 16px}.days p{margin:0 0 4px;font-size:14.5px;color:var(--soft)}.days p i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}.days p i+i,.days p .b{margin-left:18px}.days ol{display:grid;grid-template-columns:repeat(13,1fr);gap:8px;margin:0;padding:0;list-style:none}.days li{display:flex;flex-direction:column;justify-content:flex-end;height:200px;margin:0;text-align:center;line-height:1.4}.days li i{height:calc(var(--v)*1.62px);margin:0 auto;width:min(100%,36px)}.days li i+i{margin-top:2px}.days li i:first-child{border-radius:4px 4px 0 0}.days .a{background:var(--hot)}.days .b{background:#2a6f9e}.days span{margin-top:4px;padding-top:4px;border-top:1px solid #cfcfc8;font-size:14px;color:var(--mut)}
+.bag{list-style:none;margin:22px 0 24px;padding:22px 26px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}.bag li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;margin:0;line-height:1.75}.bag b{display:grid;grid-template-columns:repeat(16,1fr);font:400 20px/1.7 ui-monospace,Menlo,monospace;text-align:center}.bag i{font-style:normal}.bag .r{background:#e9544c}.bag i:not(.r)+.r,.bag .r:first-child{border-radius:4px 0 0 4px}.bag .r:not(:has(+.r)){border-radius:0 4px 4px 0}.bag span{font-size:15.5px;color:var(--soft)}
+
+/* things to take away */
+pre{margin:6px 0 16px;padding:18px 20px;background:var(--silver);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.65}pre code{font:500 1em/1.65 ui-monospace,Menlo,"PingFang SC",monospace;overflow-wrap:normal}
+.dl a,.go a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:15px 20px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none}.dl{margin-top:26px}.dl a:hover,.go a:hover,.sk button:hover,.sk .act a:hover{border-color:var(--hot);color:var(--hot)}.dl span,.go span,.sk span,.code span{font-size:14px;color:var(--mut);white-space:nowrap}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 14px}
+.sk{margin:0 0 30px}.sk details,.code{border-bottom:1px solid var(--line)}.code{margin:34px 0 0;border-top:1px solid var(--line)}
+.sk summary,.code summary{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none}.code summary{padding:16px 0}summary::-webkit-details-marker{display:none}summary:hover b{color:var(--hot)}details[open] summary span{font-size:0}details[open] summary span::after{content:"收起";font-size:14px}
+.sk .act{display:flex;gap:10px;padding:2px 20px 14px}.sk button,.sk .act a{font:inherit;font-size:15px;padding:8px 16px;border:1px solid #b9b9b2;border-radius:6px;background:none;color:inherit;text-decoration:none;cursor:pointer}.sk button{border-color:var(--ink)}.sk .act a b{font-weight:inherit;margin-right:8px}.sk p{margin:0;padding:0 20px 12px;font-size:15px;color:var(--mut)}.sk pre{max-height:420px;overflow:auto;font:14px/1.75 "Noto Sans SC","PingFang SC",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.cols{columns:2;column-gap:44px}.cols>*{break-inside:avoid}.cols p{break-after:avoid;margin:0 0 8px}.cols ul{margin-bottom:26px}
+.task-list{list-style:none;padding-left:0}.task-list label{display:block;padding-left:30px;position:relative}.task-list input{position:absolute;left:0;top:.42em;width:17px;height:17px;margin:0;accent-color:var(--hot)}
+
+@media(max-width:700px){
+body{font-size:16.5px}main{padding-top:26px}.title{font-size:33px;margin-top:26px}.sub{font-size:16.5px;margin-bottom:22px}.hero{border-radius:8px}.intro p:first-child{font-size:18px}
+.toc{grid-template-columns:1fr 1fr;gap:26px 18px}.toc>div>a{font-size:16.5px}.toc li{font-size:15px}
+.part{grid-template-columns:1fr;gap:18px;margin-top:84px;padding:18px}.part svg{width:62%}.part h1{font-size:28px}.part p{font-size:16.5px}
+h2{margin-top:76px;padding-top:22px;font-size:26px}.part+h2{margin-top:40px}h3{margin-top:44px;font-size:20px}
+.duo{grid-template-columns:1fr}.duo .r{padding:14px 18px}.duo .r+.r{border-left:0;border-top:1px solid #dadad3}
+.side,.side.flip{grid-template-columns:1fr;gap:16px}.side.flip .pic{order:0}.fig img,.fig video{border-radius:8px}
+.cards>ul,.cards>ul:has(>li:nth-child(4):last-child),.cards>ul:has(>li:nth-child(2):last-child){grid-template-columns:1fr;gap:20px}.slim>ul{grid-template-columns:1fr 1fr!important;gap:18px}
+.tip{padding:20px 20px 16px;margin-left:-6px;margin-right:-6px}
+.movs{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:20px}.flow li+li::before{left:20px;top:-14px;transform:rotate(135deg)}
+table{font-size:15px}th,td{padding-right:10px}
+.line thead{display:none}.line tr{grid-template-columns:1fr;gap:1px;padding:0 0 18px 26px;font-size:16px}.line td:nth-child(2){font-weight:400}.line td:first-child{color:var(--hot)}.agenda td:nth-child(2),.notice td:nth-child(2),.plan td:nth-child(2),.day td:nth-child(2){font-weight:700}
+.three td+td{padding-left:7em;text-indent:-7em}.three td+td::before{content:attr(data-l);display:inline-block;width:7em;text-indent:0;color:var(--mut)}
+.tw:not(.line .tw) table:has(td[data-l]) :is(tbody,tr,td){display:block}.tw:not(.line .tw) table:has(td[data-l]) thead{display:none}.tw:not(.line .tw) table:has(td[data-l]){display:block;border-top:1.5px solid var(--ink)}
+.tw:not(.line .tw) table:has(td[data-l]) tr{padding:13px 0 14px;border-bottom:1px solid var(--line)}.tw:not(.line .tw) td[data-l]{padding:0;border:0;white-space:normal!important;font-size:16px}.tw:not(.line .tw) td[data-l]:first-child{margin-bottom:3px;font-size:17px}.tw:not(.line .tw) td[data-l]+td::before{content:attr(data-l);display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.bars>div{grid-template-columns:1fr 1.8em;gap:3px 10px}.bars b{grid-column:1/-1}.bars i,.bars em{grid-row:2}.bars span{grid-column:1/-1}.bars.two>div{grid-template-columns:1fr 2.8em}
+.sw{grid-template-columns:1fr 1fr}.cal{gap:3px}.cal>div{min-height:74px;padding:4px 2px}.cal em{padding-left:3px;font-size:12.5px}.cal span{padding:2px;font-size:11px;text-align:center}.days ol{gap:3px}.days span{font-size:13px}
+.bag{padding:12px}.bag li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.bag b{font-size:13.5px}.bag span{font-size:12.5px;line-height:1.35}
+pre{font-size:11.5px;padding:13px}.go,.cols{grid-template-columns:1fr;columns:1}.tw:has(+.go) td:last-child{font-size:13px;white-space:nowrap;vertical-align:middle}.end{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.rail{transition:none}}
+
+@page{size:A4;margin:15mm 17mm 16mm;@bottom-center{content:counter(page);font:400 9pt "PingFang SC",sans-serif;color:#77776f}}
+@media print{
+body{font-size:10.2pt;line-height:1.7}main{width:auto;transform:none;padding:0}p{margin-bottom:7.5pt;orphans:2;widows:2}.rail{display:none}
+.logos img{height:24pt}.logos .amd{height:14pt}.title{margin-top:16pt;font-size:28pt}.sub{margin:6pt 0 12pt;font-size:11pt}.hero{border-radius:6pt}.intro{margin:14pt 0 16pt}.intro p:first-child{font-size:12pt}
+.toc{gap:14pt 16pt;padding-top:12pt}.toc>div{break-inside:avoid}.toc>div>a{margin-bottom:3pt;font-size:11pt}.toc li{font-size:9.6pt}.toc li a{padding:1.5pt 0}
+.part{break-before:page;break-after:avoid;break-inside:avoid;margin:0!important;padding:14pt;gap:18pt;grid-template-columns:128pt 1fr;border-radius:9pt}.part h1{font-size:21pt}.part p{margin-top:3pt;font-size:11pt}.part svg{border-radius:6pt}
+h2{margin:34pt 0 9pt;padding-top:13pt;font-size:17pt;border-width:1pt}.part+h2{margin-top:20pt}h3{margin:20pt 0 6pt;font-size:12.6pt}h2,h3,.duo{break-after:avoid;break-inside:avoid}
+.duo{margin-bottom:12pt;border-radius:7pt}.duo .r{padding:8pt 11pt 9pt;font-size:9.6pt;line-height:1.6}.duo strong{margin-bottom:3pt;font-size:8pt;padding:.5pt 5pt}
+.fig{margin:11pt 0 7pt;break-inside:avoid}.fig img{max-height:86mm;object-fit:contain;border-radius:6pt}.ph img{object-fit:cover}.fig:has(+.cap){break-after:avoid}.cap{margin:-1pt 0 11pt;font-size:8.8pt;break-before:avoid}
+.side{gap:16pt;margin:12pt 0 13pt;break-inside:avoid}.side .cap{margin-top:3pt}
+ul,ol{margin-bottom:8pt}li{margin-bottom:3.6pt;break-inside:avoid}.cards{margin:12pt 0 14pt}.cards>ul{gap:13pt 15pt}.cards li{padding-top:6pt;border-width:1pt;font-size:9.6pt;line-height:1.62}.cards li>strong:first-child{margin-bottom:1pt;font-size:10.8pt}.slim li{font-size:9pt}.slim li>strong:first-child{font-size:10pt}
+.tip{margin:16pt 0 4pt;padding:11pt 15pt 9pt;border-radius:8pt;break-inside:avoid}.tip>p:first-child{margin-bottom:5pt;font-size:10.8pt}.tip ul,.tip ol{font-size:10pt}
+table{font-size:9.6pt}.tw{overflow:visible;margin:10pt 0 12pt}th{font-size:8.8pt}th,td{padding:5pt 9pt 5pt 0}tr{break-inside:avoid}.line{margin:12pt 0 14pt}.line tr{padding:0 0 8pt 16pt;gap:0 12pt}.line thead tr{padding-bottom:6pt}.line tbody tr::before{left:2.6pt;top:7pt;bottom:-7pt;width:1pt}.line tbody tr::after{top:4.4pt;width:6.4pt;height:6.4pt}
+.flow{margin:10pt 0 12pt;gap:15pt}.flow li{padding:7pt}.flow b{font-size:9.8pt}.flow span{font-size:8.6pt}.flow li+li::before{left:-11pt}
+.bars>div{padding:4.5pt 0;break-inside:avoid}.bars b{font-size:10pt}.bars i{height:9pt}.bars span{font-size:9pt}.sw,.cal,.days,.bars,.bag{break-inside:avoid}.sw{margin:10pt 0}.sw i{height:44pt}.sw b{margin-top:4pt;font-size:9.8pt}.sw span{font-size:8.6pt}
+.cal{margin:10pt 0 8pt}.cal>div{min-height:48pt}.cal span{font-size:8.2pt}.cal em,.cal>b{font-size:9pt}.days li{height:122pt}.days li i{height:calc(var(--v)*1.02pt)}.days span,.days p{font-size:9pt}
+.bag{margin:10pt 0 12pt;padding:9pt 14pt}.bag li{line-height:1.5}.bag b{font-size:11pt;line-height:1.55}.bag span{font-size:9.4pt}
+pre{font-size:7.3pt;line-height:1.55;padding:10pt 12pt;white-space:pre-wrap}.code{margin-top:14pt}.code summary{padding:6pt 0}.code summary span{display:none}.go{margin:9pt 0 7pt}.go a{padding:7pt 11pt;border-width:1pt}.go span{font-size:8.6pt}
+.cols{column-gap:22pt}.cols ul{margin-bottom:11pt}.task-list input{width:10.5pt;height:10.5pt}.task-list label{padding-left:18pt}.end{margin-top:26pt;padding-top:12pt;font-size:11pt;break-inside:avoid}
+}
+.wx{margin:12px 0 0;font-size:15px;color:var(--mut)}.off{margin-top:34px;font-size:14px;color:var(--mut)}
+</style>
+</head><body><main>
+<header><div class="logos"><img src="/events/2026-12-27-shanghai/behind/cherry-studio.svg" alt="Cherry Studio"><i></i><img src="/events/2026-12-27-shanghai/behind/amd.svg" alt="AMD" class="amd"></div>
+<p class="title">一场开发者开放日，<wbr>是怎么办出来的</p><p class="sub">12 月 27 日，Cherry Studio 和 AMD 在上海办了一场端侧 AI 开发者开放日。流程、字幕、设计和周边是怎么准备的，都写在这里了，还有六套 skill 可以直接拿去用。</p><video preload="metadata" class="hero" muted loop playsinline webkit-playsinline x5-playsinline aria-label="点阵画的上海夜景，12.27 散开，变成雪落在楼顶上" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-snow.webp" src="/events/2026-12-27-shanghai/behind/clip-snow.mp4"></video></header>
+<div class="intro"><p>年底的周日下午，大家还愿意出门，真的很感谢。那天实际到场接近 300 人。</p>
+<p>活动结束以后，有朋友来问，流程是怎么排的，字幕是怎么弄的，那一套设计又是从哪里来的。所以我们按准备的先后，从头到尾写了一遍。中间走过哪些弯路，当天又有哪些小意外，也都写进来了。</p>
+<p>内容有点长，一共六个部分，大家可以从感兴趣的那一部分开始看。</p>
+<p>如果是第一次听说我们，Cherry Studio 是一个开源的 AI 桌面软件，云上的模型和装在自己电脑里的模型，都可以用。</p>
+<p>那天大屏上放的 deck 和现场的照片，也都放到网上了：</p>
+<div class="go">
+<a href="/events/2026-12-27-shanghai/deck" target="_blank" rel="noopener"><b>看现场的 deck</b><span>76 页</span></a><a href="/events/2026-12-27-shanghai/photos" target="_blank" rel="noopener"><b>看现场的照片</b><span>64 张</span></a>
+</div>
+</div>
+<nav class="toc" aria-label="目录"><div><a href="#p1"><em>1</em>先想清楚讲什么</a><ul><li><a href="#who">从大家的问题开始</a></li><li><a href="#agenda">这个下午是怎么排的</a></li><li><a href="#round">圆桌那 55 分钟</a></li><li><a href="#plan">开场之前的四周</a></li></ul>
+</div>
+<div><a href="#p2"><em>2</em>把样子画出来</a><ul><li><a href="#look">这一套设计是怎么来的</a></li><li><a href="#online">大家先在手机上看到的图</a></li><li><a href="#print">印出来的牌子</a></li><li><a href="#gift">礼包和周边</a></li></ul>
+</div>
+<div><a href="#p3"><em>3</em>通知到每个人</a><ul><li><a href="#signup">十八天的报名</a></li><li><a href="#notice">报了名以后，我们说了四次</a></li><li><a href="#guest">发给嘉宾的那条消息</a></li></ul>
+</div>
+<div><a href="#p4"><em>4</em>到了现场</a><ul><li><a href="#space">11 点半，我们进场了</a></li><li><a href="#screen">台上那块长屏</a></li><li><a href="#motion">开场前的半个小时</a></li><li><a href="#caption">大屏右边的实时字幕</a></li><li><a href="#phone">冰箱贴碰一下手机</a></li><li><a href="#tea">茶歇</a></li><li><a href="#team">那天在忙的人</a></li><li><a href="#backup">希望用不上的准备</a></li></ul>
+</div>
+<div><a href="#p5"><em>5</em>散场以后</a><ul><li><a href="#after">散场以后的五件事</a></li><li><a href="#ai">AI 也帮了很多忙</a></li><li><a href="#details">大家可能没注意到的细节</a></li><li><a href="#next">有点遗憾的地方</a></li></ul>
+</div>
+<div><a href="#p6"><em>6</em>可以直接拿去用的</a><ul><li><a href="#list">给也想办活动的朋友</a></li><li><a href="#skill">六套 skill，可以直接下载</a></li></ul>
+</div>
+</nav>
+<section class="part" id="p1"><svg viewBox="0 0 33 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width=".78"><path stroke="#e6e6e0" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M17.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M21.5 2.5h0M22.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M30.5 2.5h0M31.5 2.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M17.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M21.5 3.5h0M22.5 3.5h0M23.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M27.5 3.5h0M28.5 3.5h0M29.5 3.5h0M30.5 3.5h0M31.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M22.5 4.5h0M23.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M27.5 4.5h0M28.5 4.5h0M29.5 4.5h0M30.5 4.5h0M31.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M23.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M27.5 5.5h0M28.5 5.5h0M29.5 5.5h0M30.5 5.5h0M31.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M21.5 6.5h0M22.5 6.5h0M23.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M27.5 6.5h0M28.5 6.5h0M29.5 6.5h0M30.5 6.5h0M31.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M21.5 9.5h0M22.5 9.5h0M23.5 9.5h0M24.5 9.5h0M25.5 9.5h0M26.5 9.5h0M27.5 9.5h0M28.5 9.5h0M29.5 9.5h0M30.5 9.5h0M31.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M7.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M17.5 10.5h0M18.5 10.5h0M19.5 10.5h0M20.5 10.5h0M21.5 10.5h0M22.5 10.5h0M23.5 10.5h0M24.5 10.5h0M25.5 10.5h0M26.5 10.5h0M27.5 10.5h0M28.5 10.5h0M29.5 10.5h0M30.5 10.5h0M31.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M7.5 11.5h0M8.5 11.5h0M9.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M16.5 11.5h0M17.5 11.5h0M18.5 11.5h0M19.5 11.5h0M20.5 11.5h0M21.5 11.5h0M22.5 11.5h0M23.5 11.5h0M24.5 11.5h0M25.5 11.5h0M26.5 11.5h0M27.5 11.5h0M28.5 11.5h0M29.5 11.5h0M30.5 11.5h0M31.5 11.5h0M1.5 12.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M7.5 12.5h0M8.5 12.5h0M9.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M15.5 12.5h0M16.5 12.5h0M17.5 12.5h0M18.5 12.5h0M19.5 12.5h0M20.5 12.5h0M21.5 12.5h0M22.5 12.5h0M23.5 12.5h0M24.5 12.5h0M25.5 12.5h0M26.5 12.5h0M27.5 12.5h0M28.5 12.5h0M29.5 12.5h0M30.5 12.5h0M31.5 12.5h0M1.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M16.5 13.5h0M17.5 13.5h0M18.5 13.5h0M19.5 13.5h0M20.5 13.5h0M21.5 13.5h0M22.5 13.5h0M23.5 13.5h0M24.5 13.5h0M25.5 13.5h0M26.5 13.5h0M27.5 13.5h0M28.5 13.5h0M29.5 13.5h0M30.5 13.5h0M31.5 13.5h0M1.5 14.5h0M2.5 14.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0M16.5 14.5h0M17.5 14.5h0M18.5 14.5h0M19.5 14.5h0M20.5 14.5h0M21.5 14.5h0M22.5 14.5h0M23.5 14.5h0M24.5 14.5h0M25.5 14.5h0M26.5 14.5h0M27.5 14.5h0M28.5 14.5h0M29.5 14.5h0M30.5 14.5h0M31.5 14.5h0M1.5 15.5h0M2.5 15.5h0M3.5 15.5h0M4.5 15.5h0M5.5 15.5h0M6.5 15.5h0M7.5 15.5h0M8.5 15.5h0M9.5 15.5h0M10.5 15.5h0M11.5 15.5h0M12.5 15.5h0M13.5 15.5h0M14.5 15.5h0M15.5 15.5h0M16.5 15.5h0M17.5 15.5h0M18.5 15.5h0M19.5 15.5h0M20.5 15.5h0M21.5 15.5h0M22.5 15.5h0M23.5 15.5h0M24.5 15.5h0M25.5 15.5h0M26.5 15.5h0M27.5 15.5h0M28.5 15.5h0M29.5 15.5h0M30.5 15.5h0M31.5 15.5h0M1.5 16.5h0M2.5 16.5h0M3.5 16.5h0M4.5 16.5h0M5.5 16.5h0M6.5 16.5h0M7.5 16.5h0M8.5 16.5h0M9.5 16.5h0M10.5 16.5h0M11.5 16.5h0M12.5 16.5h0M13.5 16.5h0M14.5 16.5h0M15.5 16.5h0M16.5 16.5h0M17.5 16.5h0M18.5 16.5h0M19.5 16.5h0M20.5 16.5h0M21.5 16.5h0M22.5 16.5h0M23.5 16.5h0M24.5 16.5h0M25.5 16.5h0M26.5 16.5h0M27.5 16.5h0M28.5 16.5h0M29.5 16.5h0M30.5 16.5h0M31.5 16.5h0M1.5 17.5h0M2.5 17.5h0M3.5 17.5h0M4.5 17.5h0M5.5 17.5h0M6.5 17.5h0M7.5 17.5h0M8.5 17.5h0M9.5 17.5h0M10.5 17.5h0M11.5 17.5h0M12.5 17.5h0M13.5 17.5h0M14.5 17.5h0M15.5 17.5h0M16.5 17.5h0M17.5 17.5h0M18.5 17.5h0M19.5 17.5h0M20.5 17.5h0M21.5 17.5h0M22.5 17.5h0M23.5 17.5h0M24.5 17.5h0M25.5 17.5h0M26.5 17.5h0M27.5 17.5h0M28.5 17.5h0M29.5 17.5h0M30.5 17.5h0M31.5 17.5h0M1.5 18.5h0M2.5 18.5h0M3.5 18.5h0M4.5 18.5h0M5.5 18.5h0M6.5 18.5h0M7.5 18.5h0M8.5 18.5h0M9.5 18.5h0M10.5 18.5h0M11.5 18.5h0M12.5 18.5h0M13.5 18.5h0M14.5 18.5h0M15.5 18.5h0M16.5 18.5h0M17.5 18.5h0M18.5 18.5h0M19.5 18.5h0M20.5 18.5h0M21.5 18.5h0M22.5 18.5h0M23.5 18.5h0M24.5 18.5h0M25.5 18.5h0M26.5 18.5h0M27.5 18.5h0M28.5 18.5h0M29.5 18.5h0M30.5 18.5h0M31.5 18.5h0"/><path stroke="#1a1a18" d="M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M4.5 4.5h0M14.5 4.5h0M3.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M15.5 5.5h0M3.5 6.5h0M7.5 6.5h0M11.5 6.5h0M15.5 6.5h0M3.5 7.5h0M11.5 7.5h0M15.5 7.5h0M3.5 8.5h0M10.5 8.5h0M15.5 8.5h0M3.5 9.5h0M9.5 9.5h0M15.5 9.5h0M3.5 10.5h0M15.5 10.5h0M3.5 11.5h0M9.5 11.5h0M15.5 11.5h0M4.5 12.5h0M14.5 12.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M7.5 14.5h0M8.5 14.5h0M7.5 15.5h0"/><path stroke="#f0400e" d="M24.5 3.5h0M24.5 4.5h0M25.5 3.5h0M25.5 4.5h0M22.5 5.5h0M22.5 6.5h0M23.5 5.5h0M23.5 6.5h0M24.5 5.5h0M24.5 6.5h0M25.5 5.5h0M25.5 6.5h0M24.5 7.5h0M24.5 8.5h0M25.5 7.5h0M25.5 8.5h0M24.5 9.5h0M24.5 10.5h0M25.5 9.5h0M25.5 10.5h0M24.5 11.5h0M24.5 12.5h0M25.5 11.5h0M25.5 12.5h0M24.5 13.5h0M24.5 14.5h0M25.5 13.5h0M25.5 14.5h0M22.5 15.5h0M22.5 16.5h0M23.5 15.5h0M23.5 16.5h0M24.5 15.5h0M24.5 16.5h0M25.5 15.5h0M25.5 16.5h0M26.5 15.5h0M26.5 16.5h0M27.5 15.5h0M27.5 16.5h0"/></svg><div><h1>先想清楚讲什么</h1><p>来的是谁，他们想听什么，一个下午放得下几件事。</p></div>
+</section>
+<h2 id="who">从大家的问题开始</h2>
+<div class="duo"><span class="r"><strong>台前</strong>报名表里多了一题：「你最想问嘉宾什么？」</span> <span class="r"><strong>幕后</strong>有三分之一多的朋友认真写了，圆桌的话题就是从里面挑的。</span></div>
+<p>我们把收到的问题粗略分了一下，大概是六类。</p>
+<div class="bars" role="table" aria-label="报名问题分类">
+<div role="row" style="--v:18">
+<b role="cell">本地和云端差多少</b><i></i><em role="cell">18</em><span role="cell">圆桌第二个话题</span>
+</div>
+<div role="row" style="--v:16">
+<b role="cell">买什么电脑，配多大内存</b><i></i><em role="cell">16</em><span role="cell">第一场、第二场分享</span>
+</div>
+<div role="row" style="--v:15">
+<b role="cell">公司里怎么用起来</b><i></i><em role="cell">15</em><span role="cell">下半场两场分享</span>
+</div>
+<div role="row" style="--v:13">
+<b role="cell">Agent 能做什么</b><i></i><em role="cell">13</em><span role="cell">第二场、第三场分享</span>
+</div>
+<div role="row" style="--v:12">
+<b role="cell">趋势，和我有什么关系</b><i></i><em role="cell">12</em><span role="cell">圆桌的开头和结尾</span>
+</div>
+<div role="row" style="--v:10">
+<b role="cell">产品怎么做、怎么收费</b><i></i><em role="cell">10</em><span role="cell">圆桌的后半段</span>
+</div>
+</div>
+<div class="cap">
+<p>数字是问题的条数，粗分的，可能会有一点出入。右边写的是放在哪个环节来聊。</p>
+</div>
+<p>问得最多的是，本地模型和云端旗舰的真实差距有多大，所以我们把它放在了圆桌的第二个话题。圆桌后面聊的几件事，也都是从大家的问题里挑的。</p>
+<p>还有朋友说自己是小白，希望多讲案例，少讲概念。第二场分享就放了一段从头到尾的演示。</p>
+<h2 id="agenda">这个下午是怎么排的</h2>
+<div class="duo"><span class="r"><strong>台前</strong>五场分享，一场圆桌，中间有两次茶歇。</span> <span class="r"><strong>幕后</strong>哪一段放在哪里，都有一点小原因。</span></div>
+<p>那天的顺序是从小到大排的。上半场先讲一个人怎么用，有硬件、玩法，还有 Personal Agent。下半场讲团队和公司怎么用。最后大家坐到一起，聊一聊。</p>
+<div class="line agenda">
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>环节</th>
+<th>我们当时在想什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="时间">13:30</td>
+<td data-l="环节">签到、暖场</td>
+<td data-l="我们当时在想什么">大屏放短片和倒计时，体验区先开</td>
+</tr>
+<tr>
+<td data-l="时间">14:00</td>
+<td data-l="环节">开场</td>
+<td data-l="我们当时在想什么">5 分钟，说清楚今天有什么</td>
+</tr>
+<tr>
+<td data-l="时间">14:05</td>
+<td data-l="环节">三场分享</td>
+<td data-l="我们当时在想什么">15 到 20 分钟一场，讲个人怎么用</td>
+</tr>
+<tr>
+<td data-l="时间">15:10</td>
+<td data-l="环节">大合影</td>
+<td data-l="我们当时在想什么">这时候人最齐</td>
+</tr>
+<tr>
+<td data-l="时间">15:15</td>
+<td data-l="环节">茶歇一</td>
+<td data-l="我们当时在想什么">去体验区动手，找嘉宾聊</td>
+</tr>
+<tr>
+<td data-l="时间">15:35</td>
+<td data-l="环节">两场分享</td>
+<td data-l="我们当时在想什么">讲团队和公司怎么用</td>
+</tr>
+<tr>
+<td data-l="时间">16:20</td>
+<td data-l="环节">茶歇二</td>
+<td data-l="我们当时在想什么">顺便在台上摆圆桌的椅子</td>
+</tr>
+<tr>
+<td data-l="时间">16:40</td>
+<td data-l="环节">圆桌</td>
+<td data-l="我们当时在想什么">55 分钟，最后留给观众提问</td>
+</tr>
+<tr>
+<td data-l="时间">17:35</td>
+<td data-l="环节">抽奖、问卷、散场</td>
+<td data-l="我们当时在想什么">问卷礼品放在抽奖以后说</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3 id="有几件事当时在台上没有说">有几件事，当时在台上没有说</h3>
+<div class="cards">
+<ul>
+<li><strong>合影放在中间</strong> 怕有朋友提前走。如果等到散场再拍，可能人就不齐了。</li>
+<li><strong>合影没有请大家上台</strong> 坐在原位就可以，摄影师站到台上来拍，前排拉一条横幅，也不用排队形。</li>
+<li><strong>口号换了一句</strong> 喊的是「Cherry 甜不甜」「AMD 快不快」，就没有让大家喊茄子了。</li>
+<li><strong>第二次茶歇在换台</strong> 六把椅子是趁这段时间摆上去的，这样主持人就不用站在台上硬撑着讲冷笑话了。</li>
+<li><strong>问卷有礼品，忍到最后才说</strong> 数量有限，说早了怕不够分，也怕大家都提前去排队，台上的嘉宾老师会有点孤单。</li>
+</ul>
+</div>
+<p class="fig "><img width="1600" height="587" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/group.webp" alt="大家坐在原位拍合影"></p>
+<h3 id="那天上台的几位">那天上台的几位</h3>
+<p class="fig "><img width="1400" height="628" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/opening.webp" alt="开场时的大屏，写着端侧 AI 开发者开放日"></p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>谁</th>
+<th>讲什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>昝仲阳，AMD 大中华区 AI 市场营销负责人</td>
+<td>携手创新，共赢智能体 AI 新时代</td>
+</tr>
+<tr>
+<td>Siin，Cherry Studio 产品工程师</td>
+<td>Local Agent：Cherry Studio 的新玩法</td>
+</tr>
+<tr>
+<td>高策，Personal Agent 创业公司 CTO</td>
+<td>Personal Agent 与本地模型结合的机会</td>
+</tr>
+<tr>
+<td>Yinsen，Cherry Studio 创始人兼 CEO</td>
+<td>本地模型在 Cherry Studio 企业版中的应用</td>
+</tr>
+<tr>
+<td>延君晨，Ateve AI 联合创始人、原 Dify 联合创始人</td>
+<td>本地模型在企业的落地</td>
+</tr>
+<tr>
+<td>圆桌：王瑞馨主持，昝仲阳、高策、延君晨、Michael、胡学文</td>
+<td>本地模型的机遇与挑战</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每一场具体讲了什么，我们另外整理了一份分享文稿。</p>
+<p>时间表排得很细，不过那天还是走得比计划快，下半场大约早了十几分钟开始。所以可以请嘉宾早一点过来候场，屏幕上的倒计时，最好也能随时改。</p>
+<h2 id="round">圆桌那 55 分钟</h2>
+<div class="duo"><span class="r"><strong>台前</strong>六个人坐在台上聊天。</span> <span class="r"><strong>幕后</strong>话题挑过，提纲提前发过，台下还有同事在掐时间。</span></div>
+<p class="fig "><img width="1400" height="633" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/round-table.webp" alt="圆桌现场，六位坐在台上，身后是话题和头像"></p>
+<p>六个人一起聊，很容易聊散，或者变成只有两个人在说。所以上台之前，我们先做了几件事：</p>
+<div class="cards">
+<ul>
+<li><strong>话题从问题里挑</strong> 有 2027 年会不会是普及的元年、能力边界、落地门槛、经济账、信任和复核、产品机会，最后是观众举手提问，再请每个人用一句话收尾。</li>
+<li><strong>提纲提前发</strong> 没有请嘉宾背稿子，知道大概会问到什么就可以。</li>
+<li><strong>有人掐时间</strong> 每个话题大约 8 分钟，主持人就可以专心听，专心接话。</li>
+<li><strong>话筒站好位置</strong> 传话筒的同事提前站好，有人举手，走几步就能送到。</li>
+</ul>
+</div>
+<h3 id="大屏也帮了一点忙">大屏也帮了一点忙</h3>
+<p class="fig "><img width="1530" height="426" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/round-table-screen.webp" alt="圆桌用的四张大屏页面"></p>
+<div class="cap">
+<p>左边是正在聊的话题，中间是六位的头像，底下是进度条。</p>
+</div>
+<div class="cards">
+<ul>
+<li><strong>头像按座位排</strong> 从左到右，就是台上坐的顺序。坐在后排的朋友可能看不清脸，对着屏幕也能知道是谁在说话。</li>
+<li><strong>进度条按时间画</strong> 每一段的长短就是要聊多久，聊到哪里就亮到哪里。</li>
+<li><strong>话题写成问句</strong> 中途走开的朋友，回来看一眼就能接上。</li>
+</ul>
+</div>
+<p>有一个地方我们没有想到，人一坐下来，正好把进度条挡住了一截。下次要把它搬到屏幕上面去。</p>
+<h2 id="plan">开场之前的四周</h2>
+<div class="duo"><span class="r"><strong>台前</strong>12 月 27 日下午两点，活动开始。</span> <span class="r"><strong>幕后</strong>我们从 11 月 30 日开始准备，前后一共四周。</span></div>
+<p>想清楚讲什么以后，剩下的就是排时间了。</p>
+<div class="line plan">
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>时间</th>
+<th>我们在忙什么</th>
+<th>这几天做出来的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="时间">11 月 30 日到 12 月 3 日</td>
+<td data-l="我们在忙什么">定日期、场地和主题</td>
+<td data-l="这几天做出来的东西">要开模的周边先下单</td>
+</tr>
+<tr>
+<td data-l="时间">12 月 4 日到 9 日</td>
+<td data-l="我们在忙什么">请嘉宾，9 日开放报名</td>
+<td data-l="这几天做出来的东西">主视觉、报名页封面、第一批印刷品</td>
+</tr>
+<tr>
+<td data-l="时间">12 月 10 日到 13 日</td>
+<td data-l="我们在忙什么">发第一篇公众号，活动行和 Luma 也开放报名</td>
+<td data-l="这几天做出来的东西">公众号配图、三折页</td>
+</tr>
+<tr>
+<td data-l="时间">12 月 14 日到 20 日</td>
+<td data-l="我们在忙什么">建群，收大家的问题，收 PPT 初稿</td>
+<td data-l="这几天做出来的东西">周边陆续到货，大屏页面一版一版地改</td>
+</tr>
+<tr>
+<td data-l="时间">12 月 21 日到 24 日</td>
+<td data-l="我们在忙什么">装礼包，上大屏彩排，测设备和字幕</td>
+<td data-l="这几天做出来的东西">字幕程序、手机活动页</td>
+</tr>
+<tr>
+<td data-l="时间">12 月 25 日到 26 日</td>
+<td data-l="我们在忙什么">截止报名，排每个人的岗位</td>
+<td data-l="这几天做出来的东西">暖场片剪好，指路牌、餐牌、签到表打印，装箱</td>
+</tr>
+<tr>
+<td data-l="时间">12 月 27 日</td>
+<td data-l="我们在忙什么">11:30 进场，13:30 签到，14:00 开场，17:40 散场</td>
+<td data-l="这几天做出来的东西"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="tip">
+<p><strong>回头看，有三件事如果能再早一点，会更从容</strong></p>
+<ol type="1">
+<li>要开模、要印刷的东西。冰箱贴、帆布袋和马克杯都要先打样，改完再打样，每一轮都要等。</li>
+<li>大屏的尺寸和接法。后面每一页都是照着它画的，如果问晚了，前面画的就要重来。</li>
+<li>嘉宾的 PPT。活动当天中午，我们还换过一份新的。最好提前想好，临时要换的时候怎么换。</li>
+</ol>
+</div>
+<section class="part" id="p2"><svg viewBox="0 0 33 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width=".78"><path stroke="#e6e6e0" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M17.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M21.5 2.5h0M22.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M30.5 2.5h0M31.5 2.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M17.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M21.5 3.5h0M22.5 3.5h0M23.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M27.5 3.5h0M28.5 3.5h0M29.5 3.5h0M30.5 3.5h0M31.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M22.5 4.5h0M23.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M27.5 4.5h0M28.5 4.5h0M29.5 4.5h0M30.5 4.5h0M31.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M23.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M27.5 5.5h0M28.5 5.5h0M29.5 5.5h0M30.5 5.5h0M31.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M21.5 6.5h0M22.5 6.5h0M23.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M27.5 6.5h0M28.5 6.5h0M29.5 6.5h0M30.5 6.5h0M31.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M21.5 9.5h0M22.5 9.5h0M23.5 9.5h0M24.5 9.5h0M25.5 9.5h0M26.5 9.5h0M27.5 9.5h0M28.5 9.5h0M29.5 9.5h0M30.5 9.5h0M31.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M7.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M17.5 10.5h0M18.5 10.5h0M19.5 10.5h0M20.5 10.5h0M21.5 10.5h0M22.5 10.5h0M23.5 10.5h0M24.5 10.5h0M25.5 10.5h0M26.5 10.5h0M27.5 10.5h0M28.5 10.5h0M29.5 10.5h0M30.5 10.5h0M31.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M7.5 11.5h0M8.5 11.5h0M9.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M16.5 11.5h0M17.5 11.5h0M18.5 11.5h0M19.5 11.5h0M20.5 11.5h0M21.5 11.5h0M22.5 11.5h0M23.5 11.5h0M24.5 11.5h0M25.5 11.5h0M26.5 11.5h0M27.5 11.5h0M28.5 11.5h0M29.5 11.5h0M30.5 11.5h0M31.5 11.5h0M1.5 12.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M7.5 12.5h0M8.5 12.5h0M9.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M15.5 12.5h0M16.5 12.5h0M17.5 12.5h0M18.5 12.5h0M19.5 12.5h0M20.5 12.5h0M21.5 12.5h0M22.5 12.5h0M23.5 12.5h0M24.5 12.5h0M25.5 12.5h0M26.5 12.5h0M27.5 12.5h0M28.5 12.5h0M29.5 12.5h0M30.5 12.5h0M31.5 12.5h0M1.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M16.5 13.5h0M17.5 13.5h0M18.5 13.5h0M19.5 13.5h0M20.5 13.5h0M21.5 13.5h0M22.5 13.5h0M23.5 13.5h0M24.5 13.5h0M25.5 13.5h0M26.5 13.5h0M27.5 13.5h0M28.5 13.5h0M29.5 13.5h0M30.5 13.5h0M31.5 13.5h0M1.5 14.5h0M2.5 14.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0M16.5 14.5h0M17.5 14.5h0M18.5 14.5h0M19.5 14.5h0M20.5 14.5h0M21.5 14.5h0M22.5 14.5h0M23.5 14.5h0M24.5 14.5h0M25.5 14.5h0M26.5 14.5h0M27.5 14.5h0M28.5 14.5h0M29.5 14.5h0M30.5 14.5h0M31.5 14.5h0M1.5 15.5h0M2.5 15.5h0M3.5 15.5h0M4.5 15.5h0M5.5 15.5h0M6.5 15.5h0M7.5 15.5h0M8.5 15.5h0M9.5 15.5h0M10.5 15.5h0M11.5 15.5h0M12.5 15.5h0M13.5 15.5h0M14.5 15.5h0M15.5 15.5h0M16.5 15.5h0M17.5 15.5h0M18.5 15.5h0M19.5 15.5h0M20.5 15.5h0M21.5 15.5h0M22.5 15.5h0M23.5 15.5h0M24.5 15.5h0M25.5 15.5h0M26.5 15.5h0M27.5 15.5h0M28.5 15.5h0M29.5 15.5h0M30.5 15.5h0M31.5 15.5h0M1.5 16.5h0M2.5 16.5h0M3.5 16.5h0M4.5 16.5h0M5.5 16.5h0M6.5 16.5h0M7.5 16.5h0M8.5 16.5h0M9.5 16.5h0M10.5 16.5h0M11.5 16.5h0M12.5 16.5h0M13.5 16.5h0M14.5 16.5h0M15.5 16.5h0M16.5 16.5h0M17.5 16.5h0M18.5 16.5h0M19.5 16.5h0M20.5 16.5h0M21.5 16.5h0M22.5 16.5h0M23.5 16.5h0M24.5 16.5h0M25.5 16.5h0M26.5 16.5h0M27.5 16.5h0M28.5 16.5h0M29.5 16.5h0M30.5 16.5h0M31.5 16.5h0M1.5 17.5h0M2.5 17.5h0M3.5 17.5h0M4.5 17.5h0M5.5 17.5h0M6.5 17.5h0M7.5 17.5h0M8.5 17.5h0M9.5 17.5h0M10.5 17.5h0M11.5 17.5h0M12.5 17.5h0M13.5 17.5h0M14.5 17.5h0M15.5 17.5h0M16.5 17.5h0M17.5 17.5h0M18.5 17.5h0M19.5 17.5h0M20.5 17.5h0M21.5 17.5h0M22.5 17.5h0M23.5 17.5h0M24.5 17.5h0M25.5 17.5h0M26.5 17.5h0M27.5 17.5h0M28.5 17.5h0M29.5 17.5h0M30.5 17.5h0M31.5 17.5h0M1.5 18.5h0M2.5 18.5h0M3.5 18.5h0M4.5 18.5h0M5.5 18.5h0M6.5 18.5h0M7.5 18.5h0M8.5 18.5h0M9.5 18.5h0M10.5 18.5h0M11.5 18.5h0M12.5 18.5h0M13.5 18.5h0M14.5 18.5h0M15.5 18.5h0M16.5 18.5h0M17.5 18.5h0M18.5 18.5h0M19.5 18.5h0M20.5 18.5h0M21.5 18.5h0M22.5 18.5h0M23.5 18.5h0M24.5 18.5h0M25.5 18.5h0M26.5 18.5h0M27.5 18.5h0M28.5 18.5h0M29.5 18.5h0M30.5 18.5h0M31.5 18.5h0"/><path stroke="#1a1a18" d="M13.5 3.5h0M14.5 3.5h0M12.5 4.5h0M15.5 4.5h0M11.5 5.5h0M14.5 5.5h0M10.5 6.5h0M13.5 6.5h0M9.5 7.5h0M12.5 7.5h0M8.5 8.5h0M11.5 8.5h0M7.5 9.5h0M10.5 9.5h0M6.5 10.5h0M9.5 10.5h0M5.5 11.5h0M6.5 11.5h0M8.5 11.5h0M5.5 12.5h0M7.5 12.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M4.5 14.5h0"/><path stroke="#f0400e" d="M22.5 3.5h0M22.5 4.5h0M23.5 3.5h0M23.5 4.5h0M24.5 3.5h0M24.5 4.5h0M25.5 3.5h0M25.5 4.5h0M26.5 3.5h0M26.5 4.5h0M27.5 3.5h0M27.5 4.5h0M20.5 5.5h0M20.5 6.5h0M21.5 5.5h0M21.5 6.5h0M28.5 5.5h0M28.5 6.5h0M29.5 5.5h0M29.5 6.5h0M28.5 7.5h0M28.5 8.5h0M29.5 7.5h0M29.5 8.5h0M26.5 9.5h0M26.5 10.5h0M27.5 9.5h0M27.5 10.5h0M24.5 11.5h0M24.5 12.5h0M25.5 11.5h0M25.5 12.5h0M22.5 13.5h0M22.5 14.5h0M23.5 13.5h0M23.5 14.5h0M20.5 15.5h0M20.5 16.5h0M21.5 15.5h0M21.5 16.5h0M22.5 15.5h0M22.5 16.5h0M23.5 15.5h0M23.5 16.5h0M24.5 15.5h0M24.5 16.5h0M25.5 15.5h0M25.5 16.5h0M26.5 15.5h0M26.5 16.5h0M27.5 15.5h0M27.5 16.5h0M28.5 15.5h0M28.5 16.5h0M29.5 15.5h0M29.5 16.5h0"/></svg><div><h1>把样子画出来</h1><p>先画出一台机器，再把它用到每一张图、每一块牌子上。</p></div>
+</section>
+<h2 id="look">这一套设计是怎么来的</h2>
+<div class="duo"><span class="r"><strong>台前</strong>易拉宝、指路牌、大屏和餐牌，看起来是一套的。</span> <span class="r"><strong>幕后</strong>定下来之前，同一张封面我们画了 45 种。</span></div>
+<p class="fig p60"><img width="1400" height="830" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/key-visual.webp" alt="活动主视觉，银色面板上一块黑色点阵屏"></p>
+<div class="cap">
+<p>定下来的主视觉。后面的报名页、公众号和印刷品，都是从这一张开始画的。</p>
+</div>
+<p>这次的主题是本地 AI，所以我们把它画成了一台放在桌上的机器。外壳是拉丝银的，有四颗螺丝和一块黑色的点阵屏，亮起来的地方用黄色。我们还给它起了一个型号，叫 CS-01。</p>
+<p>不过这台机器，也不是一开始就想出来的。</p>
+<h3 id="先画了-45-种">先画了 45 种</h3>
+<p class="fig "><img width="1548" height="912" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/style-wall.webp" alt="二十四种大屏封面"></p>
+<div class="cap">
+<p>同一句话，同样的内容，换不同的样子。这里放了 24 种。</p>
+</div>
+<p>找方向的时候，我们让 AI 把同一张封面画了 45 种样子，有地铁线路图、购物小票、安装说明书、黑胶唱片，还有自动贩卖机、高速路牌和信号旗。</p>
+<p>内容都是一样的，只有样子不同，所以比较起来很方便。一种一种看下来，就知道哪些只是好玩，哪些可以用一整个下午。</p>
+<h3 id="后来把四种合成了一台机器">后来把四种合成了一台机器</h3>
+<p class="fig "><img width="1540" height="667" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/four-in-one.webp" alt="四种风格合成一台机器"></p>
+<div class="cap">
+<p>当时的草稿，上面的名字和数字还没有定。</p>
+</div>
+<p>最后留下来四种，每一种都有一样东西舍不得丢，有面板的外壳和旋钮、点阵屏的字、翻牌的时间，还有键盘的按键。所以我们就把它们装到了同一台机器上。</p>
+<p>再往后又拿掉了两样。键帽放大到整面墙上有点花，就没有再用。大片的黑色在会场里会有点闷，就换成了浅色的拉丝银。</p>
+<h3 id="颜色和字">颜色和字</h3>
+<div class="sw">
+<div style="--c:#e9e9e4">
+<i></i><b>拉丝银</b><span>#E9E9E4<br>外壳和底色</span>
+</div>
+<div style="--c:#0a0a0a">
+<i></i><b>黑</b><span>#0A0A0A<br>屏幕和文字</span>
+</div>
+<div style="--c:#ffd400">
+<i></i><b>黄</b><span>#FFD400<br>印刷品和短片里亮的地方</span>
+</div>
+<div style="--c:#f0400e">
+<i></i><b>橙红</b><span>#F0400E<br>现场页面里的重点</span>
+</div>
+</div>
+<ul>
+<li>大标题和名字用的是点阵字，一格一格亮起来，比较像机器。</li>
+<li>正文用的是思源黑体，免费可以商用，中文字全，粗一点的在远处也看得清。</li>
+<li>时间和倒计时用的是数码管的样子，小字和编号用等宽字体。</li>
+</ul>
+<p>黄色在黑底上很亮，到了浅底上就看不见了，所以浅色的页面我们换成了橙红。这两种颜色，不会放在同一个画面里。</p>
+<div class="tip">
+<p><strong>改了这么多版，有几件事想提醒大家</strong></p>
+<ol type="1">
+<li>先把主视觉定下来，再去做别的。后面拿不准的时候，就跟它放在一起看一看。</li>
+<li>每一套只用一个强调色，一页尽量只强调一个地方。</li>
+<li>一页放一句话，配一张图。句子短一点，后排的朋友不用眯着眼睛看。</li>
+<li>说过的就不用再说了。比如暖场片里已经放过议程，开场的时候就没有再放一遍。</li>
+<li>改完以后，要把新旧两版的字对一遍。我们有一次改得很开心，回头发现时间不见了。</li>
+<li>先看小样，觉得可以了再做全套。不然整套做完再推翻，会有点心疼。</li>
+</ol>
+</div>
+<h2 id="online">大家先在手机上看到的图</h2>
+<div class="duo"><span class="r"><strong>台前</strong>从开放报名到活动当天，大家应该在手机上见过我们好几次。</span> <span class="r"><strong>幕后</strong>样子都是现成的，每次只换一句话，只说一件事。</span></div>
+<h3 id="邀请函做了五个版本">邀请函做了五个版本</h3>
+<p class="fig "><img width="1596" height="699" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/invitations.webp" alt="五款邀请函：分享嘉宾、受邀嘉宾、AMD、媒体、开发者"></p>
+<div class="cap">
+<p>从左到右：分享嘉宾，受邀嘉宾，AMD，媒体，开发者。图里的名字、公司和题目是示例。</p>
+</div>
+<p>这五张用的是同一套版面，换的是强调色和正文。我们把名单填进表格，就可以一个人导出一张，抬头写的是对方自己的名字。</p>
+<p>分享嘉宾那张，会把自己上台的时间标亮。给媒体的是一整块深色的面板。开发者那张没有写抬头，右下角放的是报名二维码。</p>
+<h3 id="还做了一套英文的">还做了一套英文的</h3>
+<p class="fig p78"><img width="1534" height="599" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/poster-en.webp" alt="英文长图的三段：主视觉、议程、常见问题"></p>
+<div class="cap">
+<p>英文长图，截了其中三段。</p>
+</div>
+<p>「从云端，到指尖。」我们翻成了 From Cloud, to Fingertips. 议程画得像机场的出发牌，每一场后面都写着 ON TIME。不过那天下半场早了十几分钟，也算是提前起飞了。</p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1530" height="598" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/notice-en.webp" alt="英文通知，写着 You&#39;re in. See you there!"></p>
+<div class="cap">
+<p>这一张是发给 Luma 上报名的朋友的。二维码和 Wi-Fi 没有截进来。</p>
+</div>
+</div>
+<div class="txt">
+<p>通知的第一句是 You're in. See you there! 右边第四条，是想请大家带一个问题来，最好能难倒本地模型。</p>
+</div>
+</div>
+<p>因为分享和圆桌都是讲中文的，所以我们在议程上面先跟大家说明了。到了现场，大屏右边有英文字幕，餐牌上也有英文名。</p>
+<h3 id="小红书的图和倒计时">小红书的图和倒计时</h3>
+<div class="side flip">
+<div class="pic">
+<p class="fig "><img width="1520" height="1006" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/countdown.webp" alt="小红书图片，上排是活动介绍，下排是倒计时"></p>
+<div class="cap">
+<p>上排是活动介绍，这里放了四张。下排是倒计时。</p>
+</div>
+</div>
+<div class="txt">
+<p>倒计时一共四张，还有 10 天、7 天、3 天和 1 天。上面一块点阵屏放大字，中间一句话，底下是时间和地点。样子定下来以后，后面每一张换个数字、换一句话就可以了。</p>
+</div>
+</div>
+<h3 id="公众号的封面每次画三款">公众号的封面，每次画三款</h3>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1589" height="740" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/wechat-covers.webp" alt="两篇推文的封面，每篇三款"></p>
+<div class="cap">
+<p>左边是「审核结果已发邮箱」，右边是直播预约。每款都有长的和方的两个尺寸。</p>
+</div>
+</div>
+<div class="txt">
+<p>只画一款的时候，只说得出好看，或者不好看。三款放在一起，才能说清楚想要哪一种。</p>
+<p>左上角那张看着是一堆字母，大家可以把涂黄的连起来读，是 CHECK YOUR INBOX，提醒大家去看看邮箱。</p>
+</div>
+</div>
+<h3 id="给相机换电池也画了一张">给相机换电池也画了一张</h3>
+<p class="fig p60"><img width="1520" height="310" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/livestream.webp" alt="三张直播图：开播、中场休息、相机换电池"></p>
+<p>直播我们准备了三张图，开播一张，中场休息一张，还有一张是给相机换电池的时候用的。提前画好，到时候就不用临时跟大家解释了。</p>
+<h2 id="print">印出来的牌子</h2>
+<div class="duo"><span class="r"><strong>台前</strong>从大门到签到台，再到体验区，一路都有牌子。</span> <span class="r"><strong>幕后</strong>光是议程易拉宝，就画过八个样子。</span></div>
+<p>有了那台机器，后面的东西就比较好画了。易拉宝是它的屏幕，指路牌是它的箭头，倒计时是它的数码管，茶歇的餐牌也像一张小零件卡。</p>
+<h3 id="易拉宝最后印了四个">易拉宝，最后印了四个</h3>
+<p class="fig p80"><img width="1540" height="936" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/rollups.webp" alt="四个易拉宝"></p>
+<div class="cap">
+<p>最后印出来的四个易拉宝：大门、议程、指引、签到。Wi-Fi 信息打了码。</p>
+</div>
+<p>议程那一张改得最多，前后有八个版本。</p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1560" height="1928" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/rollup-drafts.webp" alt="议程易拉宝的八个版本"></p>
+</div>
+<div class="txt">
+<p>购物小票那一版，合计写的是 ¥0.00，因为活动是免费的。最后印出来的是右下角这一版，每位嘉宾讲什么都写在上面了。</p>
+</div>
+</div>
+<h3 id="指路牌一张只回答一个问题">指路牌，一张只回答一个问题</h3>
+<p>我们做了十几张 A3 指路牌，比如 1 号厅往哪里走，在哪里签到，可以坐哪里。</p>
+<p class="fig p84"><img width="1520" height="744" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/signs.webp" alt="六张指路牌"></p>
+<p>大字只写一个地名，旁边配一个大图标，远远地就能认出来。箭头有向左、向右和直行三种，到了现场再按实际的位置贴。洗手间和 Wi-Fi 也单独有一张。</p>
+<p>图标是一个点一个点拼出来的。远看是图案，走近了看，像一块亮着的小屏幕。</p>
+<p class="fig "><img width="1560" height="300" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/sign-icons.webp" alt="十个点阵图标"></p>
+<p>最后那个放大镜，是给忘了编号的朋友准备的，扫一下就能查到。</p>
+<h3 id="体验区的桌上放了三张小卡片">体验区的桌上，放了三张小卡片</h3>
+<p class="fig "><img width="1520" height="713" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/table-cards.webp" alt="三张桌面台卡"></p>
+<div class="cap">
+<p>放在桌上的小卡片：周边怎么领，体验区有什么，坐下来可以试哪几句。</p>
+</div>
+<p>刚坐到电脑前面，大家可能一下子想不出来要问什么，所以我们把问题写在了卡片上，照着试一遍就可以。</p>
+<h2 id="gift">礼包和周边</h2>
+<div class="duo"><span class="r"><strong>台前</strong>签到的时候领一个帆布袋，填完问卷，还可以来领娃娃或者马克杯。</span> <span class="r"><strong>幕后</strong>近三百个娃娃，怀里的 logo 是同事一个一个粘上去的。</span></div>
+<p class="fig "><img width="1080" height="717" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/merch.webp" alt="周边合集"></p>
+<div class="cap">
+<p>设计阶段的效果图，实物的颜色和细节会有一点不同。</p>
+</div>
+<p>帆布袋里装的是冰箱贴和一张三折页。每一样上面，我们都放了一点小心思，手边有的话，大家可以拿出来对着看。</p>
+<h3 id="袋子背面的字母可以拆开读">袋子背面的字母，可以拆开读</h3>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1100" height="835" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/tote.webp" alt="签到台后面的帆布袋"></p>
+</div>
+<div class="txt">
+<p>背面一共有十二行字母，每行十六个，中间没有空格。如果把它们拆开，每一行都是一句话。</p>
+</div>
+</div>
+<ol class="bag">
+<li>
+<b aria-hidden="true"><i>S</i><i>T</i><i>A</i><i>Y</i><i>T</i><i>R</i><i>U</i><i>E</i><i>S</i><i>T</i><i>A</i><i>Y</i><i>F</i><i>R</i><i>E</i><i>E</i></b><span>Stay true, stay free.</span>
+</li>
+<li>
+<b aria-hidden="true"><i class=r>C</i><i class=r>H</i><i class=r>E</i><i class=r>R</i><i class=r>R</i><i class=r>Y</i><i>O</i><i>P</i><i>E</i><i>N</i><i>S</i><i>D</i><i>O</i><i>O</i><i>R</i><i>S</i></b><span>Cherry opens doors.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>Y</i><i>O</i><i>U</i><i>O</i><i>W</i><i>N</i><i>Y</i><i>O</i><i>U</i><i>R</i><i>F</i><i>U</i><i>T</i><i>U</i><i>R</i><i>E</i></b><span>You own your future.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>A</i><i class=r>S</i><i class=r>T</i><i class=r>U</i><i class=r>D</i><i class=r>I</i><i class=r>O</i><i>O</i><i>F</i><i>Y</i><i>O</i><i>U</i><i>R</i><i>O</i><i>W</i><i>N</i></b><span>A studio of your own.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>T</i><i>H</i><i>I</i><i>N</i><i>K</i><i>F</i><i>O</i><i>R</i><i>Y</i><i>O</i><i>U</i><i>R</i><i>S</i><i>E</i><i>L</i><i>F</i></b><span>Think for yourself.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>T</i><i>H</i><i>E</i><i>F</i><i>U</i><i>T</i><i>U</i><i>R</i><i>E</i><i>I</i><i>S</i><i class=r>L</i><i class=r>O</i><i class=r>C</i><i class=r>A</i><i class=r>L</i></b><span>The future is local.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>F</i><i>I</i><i>N</i><i>D</i><i>Y</i><i>O</i><i>U</i><i>R</i><i>O</i><i>W</i><i>N</i><i>V</i><i>O</i><i>I</i><i>C</i><i>E</i></b><span>Find your own voice.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>M</i><i>A</i><i>K</i><i>E</i><i class=r>A</i><i class=r>I</i><i>W</i><i>O</i><i>R</i><i>K</i><i>F</i><i>O</i><i>R</i><i>Y</i><i>O</i><i>U</i></b><span>Make AI work for you.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>M</i><i>A</i><i>K</i><i>E</i><i>Y</i><i>O</i><i>U</i><i>R</i><i>O</i><i>W</i><i>N</i><i>W</i><i>O</i><i>R</i><i>L</i><i>D</i></b><span>Make your own world.</span>
+</li>
+<li>
+<b aria-hidden="true"><i class=r>R</i><i class=r>U</i><i class=r>N</i><i>A</i><i>T</i><i>Y</i><i>O</i><i>U</i><i>R</i><i>O</i><i>W</i><i>N</i><i>P</i><i>A</i><i>C</i><i>E</i></b><span>Run at your own pace.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>I</i><i>D</i><i>E</i><i>A</i><i>S</i><i>B</i><i>E</i><i>L</i><i>O</i><i>N</i><i>G</i><i>T</i><i>O</i><i>Y</i><i>O</i><i>U</i></b><span>Ideas belong to you.</span>
+</li>
+<li>
+<b aria-hidden="true"><i>L</i><i>E</i><i>T</i><i class=r>W</i><i class=r>I</i><i class=r>L</i><i class=r>D</i><i>I</i><i>D</i><i>E</i><i>A</i><i>S</i><i>G</i><i>R</i><i>O</i><i>W</i></b><span>Let wild ideas grow.</span>
+</li>
+</ol>
+<p>涂红的几个词本来就在这些句子里，从上往下连起来，是 CHERRY STUDIO，LOCAL AI，RUN WILD。</p>
+<h3 id="袋子正面是一个光标">袋子正面是一个光标</h3>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1200" height="807" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/tote-front.webp" alt="黑色和米白两款帆布袋的正面"></p>
+<div class="cap">
+<p>效果图。袋子有黑色和浅色两种。</p>
+</div>
+</div>
+<div class="txt">
+<p><code>~/</code> 是电脑里你自己的那个文件夹，常用命令行的朋友应该一看就认识。后面的红色方块是光标，停在那里等你输入。下面还有一行小字，写的是 Home is local.</p>
+<p>袋子上没有印活动的名字和日期，这样大家平时背出门也合适。</p>
+</div>
+</div>
+<h3 id="马克杯有一个圆圆的把手">马克杯有一个圆圆的把手</h3>
+<div class="side flip">
+<div class="pic">
+<p class="fig "><img width="1300" height="569" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/mug.webp" alt="两只马克杯，一只是光标，一只是十二行字母"></p>
+<div class="cap">
+<p>效果图。</p>
+</div>
+</div>
+<div class="txt">
+<p>一面是光标，另一面是袋子上的那十二行字。如果把两只杯子并排放，把手都朝外，看着有点像一对耳朵。</p>
+</div>
+</div>
+<h3 id="近三百个娃娃每一个都不一样">近三百个娃娃，每一个都不一样</h3>
+<p class="fig "><img width="1400" height="662" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/dolls.webp" alt="草地上坐了三排毛绒娃娃，帽子和衣服都不一样，怀里抱着礼物盒样子的刺绣贴"></p>
+<div class="cap">
+<p>效果图，放了二十只。</p>
+</div>
+<p>娃娃是厂家手工做的，刺绣贴也是。我们一共订了近三百个，没有两个是完全一样的，所以大家领到的那一只，就只有那一只。</p>
+<p class="fig "><img width="1440" height="841" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/dolls-close.webp" alt="娃娃的帽子和刺绣贴特写"></p>
+<div class="cap">
+<p>也是效果图。前面七张看头上，最后一张看怀里。</p>
+</div>
+<p>大家可以看看那顶小睡帽，尖上挂着一颗星星。怀里的刺绣贴是一个礼物盒，logo 旁边还绣了几颗小爱心和小星星。</p>
+<p>娃娃怀里的 logo，是工作人员自己一个一个粘上去的，近三百个粘下来，也不算少。要是哪一只粘得有点歪，请大家多包涵。</p>
+<h3 id="冰箱贴做成了一个小播放器">冰箱贴做成了一个小播放器</h3>
+<p class="fig "><img width="1400" height="508" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/magnet.webp" alt="两款冰箱贴，像一个播放器，旁边露出半张黑胶唱片"></p>
+<div class="cap">
+<p>效果图，米白和黑色两款。</p>
+</div>
+<p>右边露出来的是半张唱片，边上有一圈小字，写的是 THE FUTURE IS LOCAL，和袋子上的第六行是同一句。</p>
+<p>下面那排小按钮也是齐的，有随机、上一首、播放和下一首，最右边是一颗爱心。</p>
+<p>芯片里其实只写了一个网址。活动那天打开是议程和问卷，活动结束以后，还可以放别的内容。</p>
+<div class="tip">
+<p><strong>如果大家也想做带芯片的冰箱贴</strong></p>
+<ol type="1">
+<li>芯片贴在金属后面会读不出来，要请厂家加一层隔磁的。</li>
+<li>拿到样品以后，最好多找几台手机试一试。</li>
+</ol>
+</div>
+<h3 id="三折页是一台小笔记本">三折页是一台小笔记本</h3>
+<p class="fig "><img width="1520" height="543" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/brochure.webp" alt="三折页打开的三步"></p>
+<div class="cap">
+<p>一张纸折三折。Wi-Fi 信息打了码。</p>
+</div>
+<p>合上的时候，它是一台小笔记本。掀开屏幕，里面是当天的议程和一块键盘，上面写着：你的数据存放在云端服务器，每次提问按量计费，掀开键盘看看。</p>
+<p>再掀开键盘，就变成了：你的电脑，每次提问 0 元，已切换到本机。</p>
+<p>它的背面是电脑的底壳。</p>
+<p class="fig p80"><img width="1500" height="715" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/brochure-back.webp" alt="三折页背面，像笔记本电脑的底壳"></p>
+<p>上面有散热孔，有四个脚垫，中间还贴着一张铭牌。保修条款一共四条，最后一条写的是，解释权归你自己。右下角本来应该写额定功率的地方，我们写的是 0 元 / 次。</p>
+<p>我们想讲的事情，大家用手翻一下就明白了，可能比写三段介绍还管用。不过折法有点绕，正式印之前，最好先用 A4 纸打印出来，自己折一遍。</p>
+<section class="part" id="p3"><svg viewBox="0 0 33 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width=".78"><path stroke="#e6e6e0" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M17.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M21.5 2.5h0M22.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M30.5 2.5h0M31.5 2.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M17.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M21.5 3.5h0M22.5 3.5h0M23.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M27.5 3.5h0M28.5 3.5h0M29.5 3.5h0M30.5 3.5h0M31.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M22.5 4.5h0M23.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M27.5 4.5h0M28.5 4.5h0M29.5 4.5h0M30.5 4.5h0M31.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M23.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M27.5 5.5h0M28.5 5.5h0M29.5 5.5h0M30.5 5.5h0M31.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M21.5 6.5h0M22.5 6.5h0M23.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M27.5 6.5h0M28.5 6.5h0M29.5 6.5h0M30.5 6.5h0M31.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M21.5 9.5h0M22.5 9.5h0M23.5 9.5h0M24.5 9.5h0M25.5 9.5h0M26.5 9.5h0M27.5 9.5h0M28.5 9.5h0M29.5 9.5h0M30.5 9.5h0M31.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M7.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M17.5 10.5h0M18.5 10.5h0M19.5 10.5h0M20.5 10.5h0M21.5 10.5h0M22.5 10.5h0M23.5 10.5h0M24.5 10.5h0M25.5 10.5h0M26.5 10.5h0M27.5 10.5h0M28.5 10.5h0M29.5 10.5h0M30.5 10.5h0M31.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M7.5 11.5h0M8.5 11.5h0M9.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M16.5 11.5h0M17.5 11.5h0M18.5 11.5h0M19.5 11.5h0M20.5 11.5h0M21.5 11.5h0M22.5 11.5h0M23.5 11.5h0M24.5 11.5h0M25.5 11.5h0M26.5 11.5h0M27.5 11.5h0M28.5 11.5h0M29.5 11.5h0M30.5 11.5h0M31.5 11.5h0M1.5 12.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M7.5 12.5h0M8.5 12.5h0M9.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M15.5 12.5h0M16.5 12.5h0M17.5 12.5h0M18.5 12.5h0M19.5 12.5h0M20.5 12.5h0M21.5 12.5h0M22.5 12.5h0M23.5 12.5h0M24.5 12.5h0M25.5 12.5h0M26.5 12.5h0M27.5 12.5h0M28.5 12.5h0M29.5 12.5h0M30.5 12.5h0M31.5 12.5h0M1.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M16.5 13.5h0M17.5 13.5h0M18.5 13.5h0M19.5 13.5h0M20.5 13.5h0M21.5 13.5h0M22.5 13.5h0M23.5 13.5h0M24.5 13.5h0M25.5 13.5h0M26.5 13.5h0M27.5 13.5h0M28.5 13.5h0M29.5 13.5h0M30.5 13.5h0M31.5 13.5h0M1.5 14.5h0M2.5 14.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0M16.5 14.5h0M17.5 14.5h0M18.5 14.5h0M19.5 14.5h0M20.5 14.5h0M21.5 14.5h0M22.5 14.5h0M23.5 14.5h0M24.5 14.5h0M25.5 14.5h0M26.5 14.5h0M27.5 14.5h0M28.5 14.5h0M29.5 14.5h0M30.5 14.5h0M31.5 14.5h0M1.5 15.5h0M2.5 15.5h0M3.5 15.5h0M4.5 15.5h0M5.5 15.5h0M6.5 15.5h0M7.5 15.5h0M8.5 15.5h0M9.5 15.5h0M10.5 15.5h0M11.5 15.5h0M12.5 15.5h0M13.5 15.5h0M14.5 15.5h0M15.5 15.5h0M16.5 15.5h0M17.5 15.5h0M18.5 15.5h0M19.5 15.5h0M20.5 15.5h0M21.5 15.5h0M22.5 15.5h0M23.5 15.5h0M24.5 15.5h0M25.5 15.5h0M26.5 15.5h0M27.5 15.5h0M28.5 15.5h0M29.5 15.5h0M30.5 15.5h0M31.5 15.5h0M1.5 16.5h0M2.5 16.5h0M3.5 16.5h0M4.5 16.5h0M5.5 16.5h0M6.5 16.5h0M7.5 16.5h0M8.5 16.5h0M9.5 16.5h0M10.5 16.5h0M11.5 16.5h0M12.5 16.5h0M13.5 16.5h0M14.5 16.5h0M15.5 16.5h0M16.5 16.5h0M17.5 16.5h0M18.5 16.5h0M19.5 16.5h0M20.5 16.5h0M21.5 16.5h0M22.5 16.5h0M23.5 16.5h0M24.5 16.5h0M25.5 16.5h0M26.5 16.5h0M27.5 16.5h0M28.5 16.5h0M29.5 16.5h0M30.5 16.5h0M31.5 16.5h0M1.5 17.5h0M2.5 17.5h0M3.5 17.5h0M4.5 17.5h0M5.5 17.5h0M6.5 17.5h0M7.5 17.5h0M8.5 17.5h0M9.5 17.5h0M10.5 17.5h0M11.5 17.5h0M12.5 17.5h0M13.5 17.5h0M14.5 17.5h0M15.5 17.5h0M16.5 17.5h0M17.5 17.5h0M18.5 17.5h0M19.5 17.5h0M20.5 17.5h0M21.5 17.5h0M22.5 17.5h0M23.5 17.5h0M24.5 17.5h0M25.5 17.5h0M26.5 17.5h0M27.5 17.5h0M28.5 17.5h0M29.5 17.5h0M30.5 17.5h0M31.5 17.5h0M1.5 18.5h0M2.5 18.5h0M3.5 18.5h0M4.5 18.5h0M5.5 18.5h0M6.5 18.5h0M7.5 18.5h0M8.5 18.5h0M9.5 18.5h0M10.5 18.5h0M11.5 18.5h0M12.5 18.5h0M13.5 18.5h0M14.5 18.5h0M15.5 18.5h0M16.5 18.5h0M17.5 18.5h0M18.5 18.5h0M19.5 18.5h0M20.5 18.5h0M21.5 18.5h0M22.5 18.5h0M23.5 18.5h0M24.5 18.5h0M25.5 18.5h0M26.5 18.5h0M27.5 18.5h0M28.5 18.5h0M29.5 18.5h0M30.5 18.5h0M31.5 18.5h0"/><path stroke="#1a1a18" d="M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M3.5 5.5h0M4.5 5.5h0M14.5 5.5h0M15.5 5.5h0M3.5 6.5h0M5.5 6.5h0M13.5 6.5h0M15.5 6.5h0M3.5 7.5h0M6.5 7.5h0M12.5 7.5h0M15.5 7.5h0M3.5 8.5h0M7.5 8.5h0M11.5 8.5h0M15.5 8.5h0M3.5 9.5h0M8.5 9.5h0M10.5 9.5h0M15.5 9.5h0M3.5 10.5h0M9.5 10.5h0M15.5 10.5h0M3.5 11.5h0M15.5 11.5h0M3.5 12.5h0M15.5 12.5h0M3.5 13.5h0M15.5 13.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0"/><path stroke="#f0400e" d="M20.5 3.5h0M20.5 4.5h0M21.5 3.5h0M21.5 4.5h0M22.5 3.5h0M22.5 4.5h0M23.5 3.5h0M23.5 4.5h0M24.5 3.5h0M24.5 4.5h0M25.5 3.5h0M25.5 4.5h0M26.5 3.5h0M26.5 4.5h0M27.5 3.5h0M27.5 4.5h0M28.5 3.5h0M28.5 4.5h0M29.5 3.5h0M29.5 4.5h0M26.5 5.5h0M26.5 6.5h0M27.5 5.5h0M27.5 6.5h0M24.5 7.5h0M24.5 8.5h0M25.5 7.5h0M25.5 8.5h0M26.5 9.5h0M26.5 10.5h0M27.5 9.5h0M27.5 10.5h0M28.5 11.5h0M28.5 12.5h0M29.5 11.5h0M29.5 12.5h0M20.5 13.5h0M20.5 14.5h0M21.5 13.5h0M21.5 14.5h0M28.5 13.5h0M28.5 14.5h0M29.5 13.5h0M29.5 14.5h0M22.5 15.5h0M22.5 16.5h0M23.5 15.5h0M23.5 16.5h0M24.5 15.5h0M24.5 16.5h0M25.5 15.5h0M25.5 16.5h0M26.5 15.5h0M26.5 16.5h0M27.5 15.5h0M27.5 16.5h0"/></svg><div><h1>通知到每个人</h1><p>名单怎么合，什么时候说，嘉宾那边又怎么讲。</p></div>
+</section>
+<h2 id="signup">十八天的报名</h2>
+<div class="duo"><span class="r"><strong>台前</strong>大家填一张报名表就可以。</span> <span class="r"><strong>幕后</strong>名单一共有三份，要合成一张表，一个人一个编号。</span></div>
+<p>从开放报名到活动当天，一共十八天。前面主要是想让更多人知道这场活动，到了最后一周，主要是跟报了名的朋友说清楚，审核通过了，怎么走，坐哪里。</p>
+<div class="cal">
+<b>一</b><b>二</b><b>三</b><b>四</b><b>五</b><b>六</b><b>日</b>
+<div class="o">
+<em>7</em>
+</div>
+<div class="o">
+<em>8</em>
+</div>
+<div>
+<em>9</em><span class="a">报名页<wbr>上线</span>
+</div>
+<div>
+<em>10</em><span class="a">第一篇<wbr>公众号</span><span class="a">Luma <wbr>上线</span>
+</div>
+<div class="o">
+<em>11</em>
+</div>
+<div>
+<em>12</em><span class="a">活动行<wbr>上线</span>
+</div>
+<div class="o">
+<em>13</em>
+</div>
+<div class="o">
+<em>14</em>
+</div>
+<div class="o">
+<em>15</em>
+</div>
+<div class="o">
+<em>16</em>
+</div>
+<div class="o">
+<em>17</em>
+</div>
+<div>
+<em>18</em><span class="a">开始<wbr>倒计时</span>
+</div>
+<div class="o">
+<em>19</em>
+</div>
+<div class="o">
+<em>20</em>
+</div>
+<div>
+<em>21</em><span class="a">第二篇<wbr>公众号</span><span class="b">确认<wbr>邮件</span>
+</div>
+<div>
+<em>22</em><span class="b">确认<wbr>邮件</span>
+</div>
+<div class="o">
+<em>23</em>
+</div>
+<div>
+<em>24</em><span class="b">第三篇<wbr>公众号</span><span class="b">查询页</span><span class="b">短信</span>
+</div>
+<div>
+<em>25</em><span class="a">零点<wbr>截止</span>
+</div>
+<div>
+<em>26</em><span class="b">明天见<wbr>邮件</span>
+</div>
+<div>
+<em>27</em><span class="b">群里<wbr>提醒</span><span class="c">见面</span>
+</div>
+</div>
+<div class="cap">
+<p>橙色是对外说的，蓝色是发给报了名的朋友的。</p>
+</div>
+<p>报名比原计划早开了四天。不过越往后事情越挤，24 日那天我们发了短信，发了公众号，又上线了查询页，夜里零点还要截止报名。如果能分成两天来做，会从容一些。</p>
+<h3 id="三份名单合成一张表">三份名单合成一张表</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>从哪里报名</th>
+<th>名单怎么来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公众号里的报名页</td>
+<td>自己做的页面，填完直接进表</td>
+</tr>
+<tr>
+<td>活动行</td>
+<td>从后台导出来，再合进表里</td>
+</tr>
+<tr>
+<td>Luma</td>
+<td>也要导出来合并。有些朋友留的是海外号码，信就写成中英双语</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>最后都合到了同一张飞书表里，一个人一行，配一个四位数的纪念编号。表里还留了几个小格子，已发邮件、已发短信、已进群、确认到场，这样还有谁没通知到，看一眼就知道了。</p>
+<p>合表的时候我们发现，有几位朋友在两个地方都报了名，看来是真的很想来。</p>
+<h3 id="朋友推荐来的最多">朋友推荐来的最多</h3>
+<div class="bars two" role="table" aria-label="从哪里知道这场活动">
+<div role="row" style="--v:46;--m:46">
+<b role="cell">朋友推荐</b><i></i><em role="cell">46%</em>
+</div>
+<div role="row" style="--v:27;--m:46">
+<b role="cell">公众号</b><i></i><em role="cell">27%</em>
+</div>
+<div role="row" style="--v:17;--m:46">
+<b role="cell">X</b><i></i><em role="cell">17%</em>
+</div>
+<div role="row" style="--v:10;--m:46">
+<b role="cell">开发者社群</b><i></i><em role="cell">10%</em>
+</div>
+<div role="row" style="--v:3;--m:46">
+<b role="cell">小红书</b><i></i><em role="cell">3%</em>
+</div>
+<div role="row" style="--v:6;--m:46">
+<b role="cell">其他</b><i></i><em role="cell">6%</em>
+</div>
+</div>
+<div class="cap">
+<p>在报名页上统计的，可以多选，所以加起来会超过 100%。</p>
+</div>
+<p>比从公众号来的还要多，谢谢每一位帮我们转发的朋友。</p>
+<h3 id="中间有一个星期报名的人很少">中间有一个星期，报名的人很少</h3>
+<div class="days">
+<p>
+<i class="a"></i>报名页<i class="b"></i>活动行
+</p>
+<ol>
+<li>
+<i class="a" style="--v:35"></i><span>9</span>
+</li>
+<li>
+<i class="a" style="--v:100"></i><span>10</span>
+</li>
+<li>
+<i class="a" style="--v:10"></i><span>11</span>
+</li>
+<li>
+<i class="b" style="--v:2"></i><i class="a" style="--v:7"></i><span>12</span>
+</li>
+<li>
+<i class="b" style="--v:5"></i><i class="a" style="--v:2"></i><span>13</span>
+</li>
+<li>
+<i class="b" style="--v:2"></i><i class="a" style="--v:2"></i><span>14</span>
+</li>
+<li>
+<i class="b" style="--v:2"></i><span>15</span>
+</li>
+<li>
+<i class="b" style="--v:12"></i><i class="a" style="--v:5"></i><span>16</span>
+</li>
+<li>
+<i class="b" style="--v:13"></i><i class="a" style="--v:5"></i><span>17</span>
+</li>
+<li>
+<i class="b" style="--v:38"></i><i class="a" style="--v:20"></i><span>18</span>
+</li>
+<li>
+<i class="b" style="--v:13"></i><i class="a" style="--v:5"></i><span>19</span>
+</li>
+<li>
+<i class="b" style="--v:28"></i><i class="a" style="--v:2"></i><span>20</span>
+</li>
+<li>
+<i class="b" style="--v:52"></i><i class="a" style="--v:37"></i><span>21</span>
+</li>
+</ol>
+</div>
+<div class="cap">
+<p>每天新报名的多少，9 日到 21 日，看高低就好。Luma 的名单只留了导入的日期，没有画进来。</p>
+</div>
+<p>刚开放的那两天，报名的人最多，后来就慢慢安静了。18 日我们开始发倒计时，21 日又发了一篇公众号，这两天人又多了起来。</p>
+<p>有三分之一多的朋友，是 21 日以后才来报名的。所以大家办活动的时候，如果中间有几天没什么人报名，也不要太担心。</p>
+<h2 id="notice">报了名以后，我们说了四次</h2>
+<div class="duo"><span class="r"><strong>台前</strong>大家收到一封邮件，到了门口报上名字就可以。</span> <span class="r"><strong>幕后</strong>邮件一封一封地发。没收到的朋友，还可以自己查。</span></div>
+<div class="line notice">
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>什么时候</th>
+<th>在哪里说</th>
+<th>说什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="什么时候">21 日晚上开始</td>
+<td data-l="在哪里说">邮件，审核好一批发一批</td>
+<td data-l="说什么">报名成功。时间、地点、地铁、议程，还有群二维码</td>
+</tr>
+<tr>
+<td data-l="什么时候">24 日</td>
+<td data-l="在哪里说">公众号，加一个查询页</td>
+<td data-l="说什么">结果已经发到邮箱，没收到可以自己查。零点截止，当天按名单签到</td>
+</tr>
+<tr>
+<td data-l="什么时候">26 日上午</td>
+<td data-l="在哪里说">邮件，一人一封</td>
+<td data-l="说什么">明天见。你的编号、去哪个签到台、怎么走、从第几排开始坐</td>
+</tr>
+<tr>
+<td data-l="什么时候">27 日上午</td>
+<td data-l="在哪里说">微信群</td>
+<td data-l="说什么">今天下午见。再说一遍时间和地点</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h3 id="明天见那封邮件">「明天见」那封邮件</h3>
+<p class="fig "><img width="1530" height="644" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/mail.webp" alt="前一天的提醒邮件，三种写法"></p>
+<div class="cap">
+<p>前一天的「明天见」，写了三种。图里的名字和编号是示例。</p>
+</div>
+<p>「明天见」这封邮件，我们把编号和签到台放在了最上面，大家到了门口，打开手机就能看到。几百封邮件是一封一封发的，从 11 点多发到了 12 点。</p>
+<p>有几封退了回来，还有几位朋友没有留邮箱，这些就要在微信上一位一位地通知了。</p>
+<h3 id="平安夜查询页下雪了">平安夜，查询页下雪了</h3>
+<p class="fig p84"><img width="1520" height="804" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/lookup.webp" alt="查报名结果的页面，下着雪"></p>
+<div class="cap">
+<p>查询页。图里的名字和编号是示例。</p>
+</div>
+<p>查询页上线的那天正好是平安夜，所以我们让它下了雪。大家查的时候，按钮上写的是「在找你」。如果没有查到，会写「雪里没找到你」。查到了，编号上会积一点雪，底下还可以推雪球，堆一个雪人。</p>
+<h3 id="签到台的名字和邮件里写的一样">签到台的名字，和邮件里写的一样</h3>
+<p class="fig p72"><img width="1530" height="379" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/checkin-cards.webp" alt="三张签到台卡：嘉宾、公众号、活动行和 Luma"></p>
+<div class="cap">
+<p>签到台分三列：嘉宾，公众号，活动行和 Luma。</p>
+</div>
+<p>邮件里写的是哪个签到台，桌上的牌子就写什么，签到表也是按这三组打印的。大家到了门口，照着找就可以了。</p>
+<h3 id="短信大部分没有送到">短信大部分没有送到</h3>
+<p>24 日我们发过一轮短信，有七成没有送到。主要是因为短信签名还没有在运营商那里备案，这个要提前好几个工作日去办。后来我们改了内容再发，大部分还是没有送到。</p>
+<p>还好邮件前两天就开始发了，没有耽误大家。</p>
+<div class="tip">
+<p><strong>重要的事情，用两种方式来说</strong></p>
+<p>短信可能送不到，邮件可能会退回来，也有朋友没有留邮箱。多一种方式，会放心一些。</p>
+</div>
+<h2 id="guest">发给嘉宾的那条消息</h2>
+<div class="duo"><span class="r"><strong>台前</strong>嘉宾老师走上台，拿起翻页笔就可以开始讲。</span> <span class="r"><strong>幕后</strong>要交代的事情有六件，我们攒成一条，在群里一次说完。</span></div>
+<p>跟观众要多说几次，跟嘉宾正好反过来。嘉宾老师都很忙，如果今天发一句，明天再补一句，就很容易看漏。所以我们只发了一条完整的：</p>
+<div class="cards num">
+<ul>
+<li><strong>几点来</strong> 13:20 前到，先试一下 PPT。</li>
+<li><strong>讲多久</strong> 自己是几点上台，一共讲几分钟。</li>
+<li><strong>翻页笔怎么用</strong> 按哪个键翻页，屏幕上能看到什么。</li>
+<li><strong>举牌提醒</strong> 剩 5 分钟、剩 1 分钟、时间到，台下会有同事举牌。</li>
+<li><strong>两三份小礼物</strong> 可以送给台下互动的朋友，怎么送由嘉宾自己定。</li>
+<li><strong>一个网页链接</strong> 提前看看自己的 PPT 放到大屏上是什么样子。</li>
+</ul>
+</div>
+<p>最后那个链接，是想请嘉宾老师先看一眼。放到长屏上，哪一页的字太小，一看就知道了。</p>
+<h3 id="举牌上还有一行小字">举牌上还有一行小字</h3>
+<p class="fig "><img width="1520" height="382" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/time-cards.webp" alt="三张计时举牌，大字下面各有一行小字"></p>
+<p>剩 5 分钟的时候，写的是「还在生成，请准备收尾」。剩 1 分钟，写的是「最后几个 token，请收尾」。时间到了，就是「生成完毕，谢谢分享」。</p>
+<p>右上角的小灯和底下的进度条，也会跟着时间一起变。</p>
+<section class="part" id="p4"><svg viewBox="0 0 33 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width=".78"><path stroke="#e6e6e0" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M17.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M21.5 2.5h0M22.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M30.5 2.5h0M31.5 2.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M17.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M21.5 3.5h0M22.5 3.5h0M23.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M27.5 3.5h0M28.5 3.5h0M29.5 3.5h0M30.5 3.5h0M31.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M22.5 4.5h0M23.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M27.5 4.5h0M28.5 4.5h0M29.5 4.5h0M30.5 4.5h0M31.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M23.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M27.5 5.5h0M28.5 5.5h0M29.5 5.5h0M30.5 5.5h0M31.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M21.5 6.5h0M22.5 6.5h0M23.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M27.5 6.5h0M28.5 6.5h0M29.5 6.5h0M30.5 6.5h0M31.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M21.5 9.5h0M22.5 9.5h0M23.5 9.5h0M24.5 9.5h0M25.5 9.5h0M26.5 9.5h0M27.5 9.5h0M28.5 9.5h0M29.5 9.5h0M30.5 9.5h0M31.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M7.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M17.5 10.5h0M18.5 10.5h0M19.5 10.5h0M20.5 10.5h0M21.5 10.5h0M22.5 10.5h0M23.5 10.5h0M24.5 10.5h0M25.5 10.5h0M26.5 10.5h0M27.5 10.5h0M28.5 10.5h0M29.5 10.5h0M30.5 10.5h0M31.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M7.5 11.5h0M8.5 11.5h0M9.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M16.5 11.5h0M17.5 11.5h0M18.5 11.5h0M19.5 11.5h0M20.5 11.5h0M21.5 11.5h0M22.5 11.5h0M23.5 11.5h0M24.5 11.5h0M25.5 11.5h0M26.5 11.5h0M27.5 11.5h0M28.5 11.5h0M29.5 11.5h0M30.5 11.5h0M31.5 11.5h0M1.5 12.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M7.5 12.5h0M8.5 12.5h0M9.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M15.5 12.5h0M16.5 12.5h0M17.5 12.5h0M18.5 12.5h0M19.5 12.5h0M20.5 12.5h0M21.5 12.5h0M22.5 12.5h0M23.5 12.5h0M24.5 12.5h0M25.5 12.5h0M26.5 12.5h0M27.5 12.5h0M28.5 12.5h0M29.5 12.5h0M30.5 12.5h0M31.5 12.5h0M1.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M16.5 13.5h0M17.5 13.5h0M18.5 13.5h0M19.5 13.5h0M20.5 13.5h0M21.5 13.5h0M22.5 13.5h0M23.5 13.5h0M24.5 13.5h0M25.5 13.5h0M26.5 13.5h0M27.5 13.5h0M28.5 13.5h0M29.5 13.5h0M30.5 13.5h0M31.5 13.5h0M1.5 14.5h0M2.5 14.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0M16.5 14.5h0M17.5 14.5h0M18.5 14.5h0M19.5 14.5h0M20.5 14.5h0M21.5 14.5h0M22.5 14.5h0M23.5 14.5h0M24.5 14.5h0M25.5 14.5h0M26.5 14.5h0M27.5 14.5h0M28.5 14.5h0M29.5 14.5h0M30.5 14.5h0M31.5 14.5h0M1.5 15.5h0M2.5 15.5h0M3.5 15.5h0M4.5 15.5h0M5.5 15.5h0M6.5 15.5h0M7.5 15.5h0M8.5 15.5h0M9.5 15.5h0M10.5 15.5h0M11.5 15.5h0M12.5 15.5h0M13.5 15.5h0M14.5 15.5h0M15.5 15.5h0M16.5 15.5h0M17.5 15.5h0M18.5 15.5h0M19.5 15.5h0M20.5 15.5h0M21.5 15.5h0M22.5 15.5h0M23.5 15.5h0M24.5 15.5h0M25.5 15.5h0M26.5 15.5h0M27.5 15.5h0M28.5 15.5h0M29.5 15.5h0M30.5 15.5h0M31.5 15.5h0M1.5 16.5h0M2.5 16.5h0M3.5 16.5h0M4.5 16.5h0M5.5 16.5h0M6.5 16.5h0M7.5 16.5h0M8.5 16.5h0M9.5 16.5h0M10.5 16.5h0M11.5 16.5h0M12.5 16.5h0M13.5 16.5h0M14.5 16.5h0M15.5 16.5h0M16.5 16.5h0M17.5 16.5h0M18.5 16.5h0M19.5 16.5h0M20.5 16.5h0M21.5 16.5h0M22.5 16.5h0M23.5 16.5h0M24.5 16.5h0M25.5 16.5h0M26.5 16.5h0M27.5 16.5h0M28.5 16.5h0M29.5 16.5h0M30.5 16.5h0M31.5 16.5h0M1.5 17.5h0M2.5 17.5h0M3.5 17.5h0M4.5 17.5h0M5.5 17.5h0M6.5 17.5h0M7.5 17.5h0M8.5 17.5h0M9.5 17.5h0M10.5 17.5h0M11.5 17.5h0M12.5 17.5h0M13.5 17.5h0M14.5 17.5h0M15.5 17.5h0M16.5 17.5h0M17.5 17.5h0M18.5 17.5h0M19.5 17.5h0M20.5 17.5h0M21.5 17.5h0M22.5 17.5h0M23.5 17.5h0M24.5 17.5h0M25.5 17.5h0M26.5 17.5h0M27.5 17.5h0M28.5 17.5h0M29.5 17.5h0M30.5 17.5h0M31.5 17.5h0M1.5 18.5h0M2.5 18.5h0M3.5 18.5h0M4.5 18.5h0M5.5 18.5h0M6.5 18.5h0M7.5 18.5h0M8.5 18.5h0M9.5 18.5h0M10.5 18.5h0M11.5 18.5h0M12.5 18.5h0M13.5 18.5h0M14.5 18.5h0M15.5 18.5h0M16.5 18.5h0M17.5 18.5h0M18.5 18.5h0M19.5 18.5h0M20.5 18.5h0M21.5 18.5h0M22.5 18.5h0M23.5 18.5h0M24.5 18.5h0M25.5 18.5h0M26.5 18.5h0M27.5 18.5h0M28.5 18.5h0M29.5 18.5h0M30.5 18.5h0M31.5 18.5h0"/><path stroke="#1a1a18" d="M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M3.5 4.5h0M15.5 4.5h0M3.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M15.5 5.5h0M3.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M15.5 6.5h0M3.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M15.5 7.5h0M3.5 8.5h0M15.5 8.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M4.5 11.5h0M5.5 11.5h0M9.5 11.5h0M10.5 11.5h0M13.5 11.5h0M14.5 11.5h0M4.5 12.5h0M5.5 12.5h0M9.5 12.5h0M10.5 12.5h0M13.5 12.5h0M14.5 12.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0"/><path stroke="#f0400e" d="M26.5 3.5h0M26.5 4.5h0M27.5 3.5h0M27.5 4.5h0M24.5 5.5h0M24.5 6.5h0M25.5 5.5h0M25.5 6.5h0M26.5 5.5h0M26.5 6.5h0M27.5 5.5h0M27.5 6.5h0M22.5 7.5h0M22.5 8.5h0M23.5 7.5h0M23.5 8.5h0M26.5 7.5h0M26.5 8.5h0M27.5 7.5h0M27.5 8.5h0M20.5 9.5h0M20.5 10.5h0M21.5 9.5h0M21.5 10.5h0M26.5 9.5h0M26.5 10.5h0M27.5 9.5h0M27.5 10.5h0M20.5 11.5h0M20.5 12.5h0M21.5 11.5h0M21.5 12.5h0M22.5 11.5h0M22.5 12.5h0M23.5 11.5h0M23.5 12.5h0M24.5 11.5h0M24.5 12.5h0M25.5 11.5h0M25.5 12.5h0M26.5 11.5h0M26.5 12.5h0M27.5 11.5h0M27.5 12.5h0M28.5 11.5h0M28.5 12.5h0M29.5 11.5h0M29.5 12.5h0M26.5 13.5h0M26.5 14.5h0M27.5 13.5h0M27.5 14.5h0M26.5 15.5h0M26.5 16.5h0M27.5 15.5h0M27.5 16.5h0"/></svg><div><h1>到了现场</h1><p>从 11 点半进场，到 17:40 散场，都发生了什么。</p></div>
+</section>
+<h2 id="space">11 点半，我们进场了</h2>
+<div class="duo"><span class="r"><strong>台前</strong>大家跟着牌子走进来，签到，领礼包，然后找位子坐下。</span> <span class="r"><strong>幕后</strong>从进场到签到只有两个小时，牌子、桌子和电脑都要摆好。</span></div>
+<h3 id="zones">三百多平方米，分成了四块</h3>
+<div class="cards">
+<ul>
+<li><strong>签到台</strong> 放在门口。按报名渠道分列排队，核对姓名，发姓名贴和开场礼包。</li>
+<li><strong>主厅</strong> 前三排留给嘉宾、媒体和开源贡献者，观众从第四排坐起。开场前后面坐满了，又请大家往前坐。</li>
+<li><strong>体验区</strong> 三台锐龙 AI PC，模型提前装好，断网也能用。</li>
+<li><strong>茶歇台</strong> 一张长台，请大家从两侧取。</li>
+</ul>
+</div>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1400" height="923" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/seat-cards.webp" alt="椅背上的座位牌"></p>
+</div>
+<div class="txt">
+<p>椅背上也贴了座位牌。嘉宾席和开源贡献者的位置，走过去一眼就能认出来。</p>
+</div>
+</div>
+<h3 id="点就有朋友到了">12 点就有朋友到了</h3>
+<p>签到写的是 13:30 开始，不过最早的朋友 12 点就到了。那时候我们进场才半个小时，还在贴牌子、接线。</p>
+<p>后来一直有朋友进来，络绎不绝。我们准备了 280 把椅子，前前后后都坐了人。</p>
+<h3 id="体验区一直围着人">体验区一直围着人</h3>
+<p class="fig p84"><img width="1400" height="917" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/demo-area.webp" alt="体验区围满了人"></p>
+<p>三台电脑都被围住了，连屏幕后面都站了人。旁边安排了同事，遇到问题随时可以问。</p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1100" height="668" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/mini-pc.webp" alt="体验区桌上的小主机"></p>
+<div class="cap">
+<p>模型就装在这样的小主机里。</p>
+</div>
+</div>
+<div class="txt">
+<p>我们准备的都是坐下来就能试的：</p>
+<ul>
+<li>把 Wi-Fi 关掉，再问它一个问题，看看它还答不答</li>
+<li>拖一份 PDF 进知识库，问它「讲了什么」。答案会带上出处，点开能看到原文</li>
+<li>截一张图给它，把里面的字认出来</li>
+<li>对着话筒说一句话，变成文字</li>
+<li>打开「设置 → 本地模型」，看看这台电脑适合跑哪一个</li>
+</ul>
+</div>
+</div>
+<div class="tip">
+<p><strong>布置场地的时候</strong></p>
+<ol type="1">
+<li>先把签到台和门口的指路牌弄好。其他东西还没摆好也没关系，可以先请一位同事站在门口，告诉早到的朋友坐哪里，几点开始。</li>
+<li>牌子要压稳一点。那天开场之前，1 号厅门口的引导牌就倒了。</li>
+</ol>
+</div>
+<h2 id="screen">台上那块长屏</h2>
+<div class="duo"><span class="r"><strong>台前</strong>左边是讲者，中间是 PPT，右边是字幕，拼成一整块。</span> <span class="r"><strong>幕后</strong>样子换过四套，彩排那天还黑过一次。</span></div>
+<p class="fig "><img width="1500" height="934" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/full-house.webp" alt="全场坐满，大屏分成三栏"></p>
+<p>现场的大屏是 4:1，像是把四个正方形排成一行。普通的 PPT 是 16:9，如果直接放上去，两边会空出一大片。</p>
+<p>所以我们分成了三栏，这样嘉宾老师不用改比例，两边也不会空着。</p>
+<h3 id="大屏的样子改得最多">大屏的样子改得最多</h3>
+<p class="fig p80"><img width="1500" height="1140" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/screen-drafts.webp" alt="大屏页面的四套设计"></p>
+<p>有的太花，有的又太素，和门口的易拉宝放在一起，也不像一套。改了一圈，最后还是回到了主视觉，去掉大片的黑色，换成浅色。</p>
+<p>定下来以后，第二场分享的页面都是用同一个办法做的，一页一句话，配一幅点阵小画。</p>
+<p class="fig "><img width="1530" height="832" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/one-line-one-drawing.webp" alt="八页分享页面，每页一句话配一幅点阵画"></p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1530" height="1476" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/speaker-panels.webp" alt="四位讲者的左边一栏，各有一幅点阵画"></p>
+<div class="cap">
+<p>讲算力的是一块芯片，讲 Personal Agent 的是会聊天的电脑，讲企业版的是几栋楼，讲落地的是一排机柜。</p>
+</div>
+</div>
+<div class="txt">
+<p>嘉宾老师的 PPT，我们没有重新设计，只是在左边那一栏，给每位老师配了一幅小画。</p>
+</div>
+</div>
+<p>五场分享和圆桌的页面，现在都可以在网上翻。用手机看的话，把手机横过来会舒服一点。</p>
+<div class="go">
+<a href="/events/2026-12-27-shanghai/deck" target="_blank" rel="noopener"><b>看现场的 deck</b><span>76 页</span></a>
+</div>
+<h3 id="彩排那天大屏黑过">彩排那天，大屏黑过</h3>
+<p>电脑默认输出的是 16:9，到了长屏上会被压扁。我们来回换设置，换着换着，大屏就黑了。还好那天只是彩排，现在可以当故事讲给大家听。</p>
+<p>办法有两种，一种是让电脑直接输出 4:1 的画面，另一种是先把页面反着拉长，到大屏上正好变回来。不管用哪一种，都要去现场试过才放心。</p>
+<h3 id="抽奖的时候号码自己先出来了">抽奖的时候，号码自己先出来了</h3>
+<p>翻到抽奖那一页以后，按一下翻页笔就会抽一个号码。那天话还没说完，号码就已经出来了，只好赶紧请同事对着大屏拍一张照，留着核对。</p>
+<p>下次要先把规则讲完，再翻到这一页，手也离按键远一点。</p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1024" height="1008" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/raffle.webp" alt="抽奖的三个画面：等着抽、正在转、停下来"></p>
+<div class="cap">
+<p>从上到下：等着抽，正在转，停下来了。图里的号码是示例。</p>
+</div>
+</div>
+<div class="txt">
+<p>抽奖这一页是这样做的：</p>
+<ul>
+<li>抽的是姓名贴左下角的四位数，填问卷用的也是它。大家不用背，贴在身上就可以。</li>
+<li>一支翻页笔就够了。按「上一页」抽一个，想抽几个就按几次，不用跑回电脑旁边。</li>
+<li>四个数字是一个一个停下来的。转的时候，屏幕上会写「屏住呼吸……」，等它停稳了再念。</li>
+<li>抽过的号码不会再抽到，抽中的会留在右边，领奖的时候可以照着核对。</li>
+<li>断网了也可以抽，因为号码已经提前放在电脑里了。</li>
+</ul>
+</div>
+</div>
+<div class="tip">
+<p><strong>做大屏的时候，可以注意一下</strong></p>
+<ul>
+<li>字要比平时大一些。电脑上看着刚刚好的字，坐到最后一排可能就看不清了。</li>
+<li>重要的字放在上半截，因为台上坐了人以后，下面会被挡住。</li>
+<li>全场都放在一套页面里，从暖场到抽奖都不用切窗口，一支翻页笔就够了。大家也就不会看到电脑的桌面。</li>
+</ul>
+</div>
+<h2 id="motion">开场前的半个小时</h2>
+<div class="duo"><span class="r"><strong>台前</strong>13:30 开门以后，大屏左边放短片，右边是倒计时。</span> <span class="r"><strong>幕后</strong>一共四段短片，都没有声音，六分钟放完一轮。</span></div>
+<p class="fig ph w"><img width="1400" height="787" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/warmup-room.webp" alt="开场前的大屏，左边短片，右边倒计时"></p>
+<p>从开门到开场有半个小时，大屏空着有点可惜，一直放 PPT 的首页又有点呆，所以我们做了几段短片，循环着放。</p>
+<p class="fig mov"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="一朵云散开，变成「从云端，到指尖。」" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-cloud-to-fingertip.webp" src="/events/2026-12-27-shanghai/behind/clip-cloud-to-fingertip.mp4"></video></p>
+<p class="fig "><img width="1512" height="1004" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/warmup-main.webp" alt="暖场主片的十个画面"></p>
+<div class="cap">
+<p>主片有三分钟。一朵云散开，变成「从云端，到指尖」，然后把当天的嘉宾、议程和注意事项讲一遍。</p>
+</div>
+<p>主片讲的都是正事，看过两遍的朋友可能会觉得无聊，所以我们在中间又加了三段一分钟的小短片。</p>
+<div class="fig movs" data-still="暖场短片"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="拔了网线的小电脑，跳过路由器，踩亮 LOCAL AI, RUN WILD." title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-short-pc.webp" src="/events/2026-12-27-shanghai/behind/clip-short-pc.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="上海夜景里，云变成「从云端，到指尖。」，再变成 12.27" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-short-night.webp" src="/events/2026-12-27-shanghai/behind/clip-short-night.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="点阵屏上的贪吃蛇、打砖块和叠方块" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-short-games.webp" src="/events/2026-12-27-shanghai/behind/clip-short-games.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="最后一分钟，请大家入座，然后倒数" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-short-seating.webp" src="/events/2026-12-27-shanghai/behind/clip-short-seating.mp4"></video></div>
+<div class="cap">
+<p>依次是：拔掉网线还在跑的小电脑，上海的夜景，点阵屏上的游戏机，还有最后一分钟，请大家入座。</p>
+</div>
+<p>晚到的朋友，随时坐下来都能看懂。到了 13:59，会自动切到最后一分钟的倒数。</p>
+<h3 id="茶歇和散场的时候也有">茶歇和散场的时候也有</h3>
+<div class="fig movs" data-still="茶歇散场片"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="倒一杯茶，TEA BREAK" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-break-tea.webp" src="/events/2026-12-27-shanghai/behind/clip-break-tea.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="三个人走过去，三台电脑亮起来" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-break-demo.webp" src="/events/2026-12-27-shanghai/behind/clip-break-demo.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="断网也能聊" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-break-offline.webp" src="/events/2026-12-27-shanghai/behind/clip-break-offline.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="咬一口饼干，REFUEL" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-break-cookie.webp" src="/events/2026-12-27-shanghai/behind/clip-break-cookie.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="点阵的手在挥，然后散开" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-bye-wave.webp" src="/events/2026-12-27-shanghai/behind/clip-bye-wave.mp4"></video><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="期待明年再见～" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-bye.webp" src="/events/2026-12-27-shanghai/behind/clip-bye.mp4"></video></div>
+<div class="cap">
+<p>两次茶歇各一段，散场一段，这里挑了六个画面。最后一句是「期待明年再见～」。</p>
+</div>
+<p>做这些短片的时候，我们主要考虑了几件事：</p>
+<ul>
+<li>右边一直留着倒计时。不管左边在放什么，大家抬头都能看到还有几分钟。</li>
+<li>不听声音也能看懂，因为开场之前会场是很吵的。</li>
+<li>茶歇的最后两分钟，屏幕会变成黄色，写着「请回座」，这样就不用在台上喊大家了。</li>
+<li>都用点阵来画，放在一起会比较像一套。</li>
+</ul>
+<h3 id="活动的-bgm">活动的 BGM</h3>
+<p>我们把活动的 BGM 也整理成了歌单，一共 9 首，三十五分钟左右。喜欢哪一首，可以带回去慢慢听。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>歌名</th>
+<th>音乐人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Take Me Back To Eden</td>
+<td>Sleep Token</td>
+</tr>
+<tr>
+<td>Euclid</td>
+<td>Sleep Token</td>
+</tr>
+<tr>
+<td>Birthday Piano Theme</td>
+<td>Victor Butzelaar</td>
+</tr>
+<tr>
+<td>The Cave Theme</td>
+<td>Victor Butzelaar</td>
+</tr>
+<tr>
+<td>Roots Main Theme</td>
+<td>Victor Butzelaar</td>
+</tr>
+<tr>
+<td>All In My Head</td>
+<td>Life Awaits</td>
+</tr>
+<tr>
+<td>今昭</td>
+<td>DemonsDreamedLoversVanishing</td>
+</tr>
+<tr>
+<td>Wish You Were Here</td>
+<td>Pink Floyd</td>
+</tr>
+<tr>
+<td>Wherever you are</td>
+<td>ONE OK ROCK</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="go">
+<a href="https://open.spotify.com/playlist/0OZMJCGQ0mzsB6HCuEpvIb" target="_blank" rel="noopener"><b>用 Spotify 听</b><span>9 首</span></a><a href="https://music.163.com/playlist?id=18785805607" target="_blank" rel="noopener"><b>用网易云音乐听</b><span>8 首</span></a>
+</div>
+<div class="cap">
+<p>网易云那边少一首 Roots Main Theme。</p>
+</div>
+<h2 id="caption">大屏右边的实时字幕</h2>
+<div class="duo"><span class="r"><strong>台前</strong>嘉宾一开口，屏幕右边就会出来中文和英文。</span> <span class="r"><strong>幕后</strong>背后是一个三百多行的小程序，那天中间断过 8 次。</span></div>
+<p class="fig p84"><img width="1500" height="445" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/three-panels.webp" alt="现场大屏，左边讲者信息，中间 PPT，右边中英文字幕"></p>
+<div class="cap">
+<p>右边那一栏就是字幕。最新一句在最上面，中文在上，英文在下。</p>
+</div>
+<p>字幕是大家问得比较多的。先跟大家说明一下，<strong>当天的字幕，识别和翻译用的都是云端模型。</strong> 在我们自己电脑上跑的，是收音、纠错和显示。</p>
+<p>我们讲了一下午的本地模型，字幕却是在云上跑的，这个还是要老实跟大家说。</p>
+<h3 id="定方案的时候只剩五天了">定方案的时候，只剩五天了</h3>
+<p>我们把三种办法放在一起比较了一下：</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>办法</th>
+<th>好处</th>
+<th>后来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="办法">OBS 加 LocalVocal 插件，全在本地跑</td>
+<td data-l="好处">断网也能用，不按量收费</td>
+<td data-l="后来">识别和翻译是两个模型，要在现场那台机器上慢慢调，五天来不及</td>
+</tr>
+<tr>
+<td data-l="办法">飞书会议自带的字幕</td>
+<td data-l="好处">开个会议就有</td>
+<td data-l="后来">只能把窗口截到大屏上，字体、大小都改不了。留着当备用</td>
+</tr>
+<tr>
+<td data-l="办法">云端同传模型，加一个自己写的小程序</td>
+<td data-l="好处">中英文一起出来，怎么显示自己定</td>
+<td data-l="后来"><strong>当天用的就是它</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>模型用的是阿里云百炼的 <code>qwen3.8-livetranslate-flash-realtime</code>，一个模型就可以同时给出中文原文和英文译文。小程序是三百多行 Python，是跟 AI 一起写的。</p>
+<p>费用的话，按官网的单价粗略算了一下，一个下午大概十几块钱。这个只是估算，实际的账单还没有核对。</p>
+<h3 id="一句话是怎么变成字幕的">一句话是怎么变成字幕的</h3>
+<ol class="flow">
+<li>
+<b>话筒</b><span>收现场的声音</span>
+</li>
+<li>
+<b>字幕程序</b><span>每 0.1 秒切一小段，送出去</span>
+</li>
+<li>
+<b>云端模型</b><span>返回中文和英文</span>
+</li>
+<li>
+<b>字幕程序</b><span>改错字，去掉「呃」「嗯」</span>
+</li>
+<li>
+<b>大屏</b><span>显示在右边一栏</span>
+</li>
+</ol>
+<p>彩排之前，我们用一段 36 秒的录音测过。中文比说话晚 1 到 2 秒，英文会再晚 1 到 3 秒。</p>
+<h3 id="它会把-radeon-听成雷龙">它会把 Radeon 听成「雷龙」</h3>
+<p>Vulkan 也会被它听成 volcan。所以我们就一点一点地改：</p>
+<ol type="1">
+<li>先给它一张词表，把产品名、人名和固定的译法都写进去。比如「锐龙」要写成 Ryzen，「端侧」要写成 on-device。</li>
+<li>词表会跟着讲者换。导入嘉宾 PPT 的时候，程序会把里面的英文术语挑出来，轮到哪位老师讲，就换成哪一份。测试的时候，harness、LoRA、SWE-bench 这几个词，换之前听错了，换之后就都对了。</li>
+<li>总是听错的词，就直接替换。像「雷龙」和 volcan，写几条规则就可以改回来。</li>
+<li>口头语也会去掉。「呃」「嗯」「其实其实」，说的时候可能没人注意，放大到屏幕上就很明显了。</li>
+</ol>
+<h3 id="字幕的样子改了三版">字幕的样子，改了三版</h3>
+<p class="fig "><img width="1500" height="882" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/caption-drafts.webp" alt="字幕的前两版位置"></p>
+<div class="cap">
+<p>前两版的效果图，字幕是写上去的示例。</p>
+</div>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1100" height="702" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/caption-close.webp" alt="现场拍到的字幕，中文大，英文小"></p>
+<div class="cap">
+<p>这是现场照片放大的。口语会原样写出来，读着可能有点绕，不过意思还跟得上。</p>
+</div>
+</div>
+<div class="txt">
+<p>第一版放在最顶上，字太小，一次又只有一句。第二版搬到了右边，字大了，也能多留几句，不过整面都是黑色，看着有点闷。第三版还是在右边，换成了浅底深字，就定下来了。</p>
+</div>
+</div>
+<p>还有几个地方，是照着现场的情况来定的：</p>
+<div class="cards">
+<ul>
+<li><strong>位置不动</strong> 字幕一直在右边，讲者信息一直在左边，大家看一次就知道往哪里看。</li>
+<li><strong>最新一句在最上面</strong> 屏幕下半截会被台上的人和前排的后脑勺挡住，大家在照片里也能看到。</li>
+<li><strong>中文大，英文小</strong> 只留最近三句，旧的会变淡。</li>
+<li><strong>合影的时候关掉</strong> 不然照片里会留下一句没说完的话。</li>
+</ul>
+</div>
+<h3 id="那天它断过-8-次">那天它断过 8 次</h3>
+<ul>
+<li>开场之前，先断过一次网。程序连着试了 98 次才连上，还好那时候活动还没有开始。</li>
+<li>从开场到散场，又断过 8 次。3 次是网络的问题，5 次是模型那边断的，有时候是太久听不出内容，有时候是一句话太长，中间没有停顿。程序 3 秒以后会自己重连，但是中间那几句就没有了。</li>
+<li>话筒用的是笔记本自带的。原来是想从调音台接一根线到电脑，但是当天没有声卡，只好让笔记本去听音箱里的声音。可以用，不过离得比较远，错字也多一些。</li>
+<li>我们忘了把字幕存成文件。会后整理文稿的时候，是从终端窗口里一点一点捞回来的。程序也分不清是谁在说话，圆桌那一段，只能看内容来判断。</li>
+</ul>
+<div class="tip">
+<p><strong>如果大家也想做一个</strong></p>
+<ol type="1">
+<li>先问一下场地，调音台能不能给一路只有人声的输出。这个比选哪个模型更重要。</li>
+<li>买一个 USB 声卡，提前插上试一试。</li>
+<li>选一个能同时返回原文和译文的实时模型，最好支持热词。</li>
+<li>把词表写好，讲者的名字、公司、产品，还有 PPT 里的英文词都放进去。</li>
+<li>字幕单独用一个网络，和观众的 Wi-Fi 分开。</li>
+<li>一边显示，一边存成文件。</li>
+<li>准备一个能马上关掉字幕的按键。</li>
+<li>找一段真实的讲话录音，从头到尾跑一遍，然后上大屏看看字号。</li>
+</ol>
+<p>如果活动内容不能上云，可能就要从第一种办法开始，至少留一周的时间，在现场那台机器上慢慢调。</p>
+</div>
+<details class="code">
+<summary>
+<b>最小的版本，四十来行就能跑</b><span>看代码</span>
+</summary>
+<p>我们整理了一个最小的版本，可以把话筒里的声音变成中英文字幕，打印出来，再存进文件。大家可以直接拿去改。</p>
+<pre class="code"><code>&quot;&quot;&quot;最小的实时双语字幕：话筒 → 云端同传模型 → 打印，并存进 字幕.txt
+先装依赖：pip install sounddevice websockets
+再设两个环境变量：DASHSCOPE_API_KEY，DASHSCOPE_BASE_HOST（百炼控制台里的服务地址）&quot;&quot;&quot;
+import asyncio, base64, json, os, queue
+import sounddevice as sd
+import websockets
+
+MODEL = &quot;qwen3.8-livetranslate-flash-realtime&quot;
+WORDS = {&quot;端侧&quot;: &quot;on-device&quot;, &quot;锐龙&quot;: &quot;Ryzen&quot;}  # 词表：换成你自己的人名和产品名
+audio = queue.Queue()
+
+async def send(ws):
+    while True:
+        chunk = await asyncio.to_thread(audio.get)
+        data = base64.b64encode(chunk).decode()
+        await ws.send(json.dumps({&quot;type&quot;: &quot;input_audio_buffer.append&quot;, &quot;audio&quot;: data}))
+
+async def main():
+    url = f&quot;wss://{os.environ[&#39;DASHSCOPE_BASE_HOST&#39;]}/api-ws/v1/realtime?model={MODEL}&quot;
+    key = {&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]}
+    async with websockets.connect(url, additional_headers=key) as ws:
+        await ws.send(json.dumps({&quot;type&quot;: &quot;session.update&quot;, &quot;session&quot;: {
+            &quot;output_modalities&quot;: [&quot;text&quot;],
+            &quot;translation&quot;: {&quot;language&quot;: &quot;en&quot;, &quot;corpus&quot;: {&quot;phrases&quot;: WORDS}}}}))
+        sender = asyncio.create_task(send(ws))
+        with open(&quot;字幕.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+            async for message in ws:
+                e = json.loads(message)
+                line = {&quot;conversation.item.input_audio_transcription.completed&quot;: e.get(&quot;transcript&quot;),
+                        &quot;response.text.done&quot;: e.get(&quot;text&quot;)}.get(e[&quot;type&quot;])
+                if line:
+                    print(line)
+                    f.write(line + &quot;\n&quot;); f.flush()
+
+# 16 kHz 单声道，每 0.1 秒一小段
+with sd.RawInputStream(samplerate=16000, channels=1, dtype=&quot;int16&quot;, blocksize=1600,
+                       callback=lambda data, *_: audio.put(bytes(data))):
+    asyncio.run(main())</code></pre>
+<div class="cap">
+<p>用一段合成的录音测过，可以跑通。放大字的页面、断线重连、改错字都没有写进来，正式用之前要补上。密钥请放在环境变量里，不要写进代码。</p>
+</div>
+</details>
+<h2 id="phone">冰箱贴碰一下手机</h2>
+<div class="duo"><span class="r"><strong>台前</strong>礼包里有一个冰箱贴，用手机碰一下，活动页就打开了。</span> <span class="r"><strong>幕后</strong>里面有一颗 NFC 芯片，打开以后看到什么，我们随时可以换。</span></div>
+<p class="fig p84"><img width="1546" height="552" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/phone-page.webp" alt="手机活动页的五个画面"></p>
+<div class="cap">
+<p>从左到右：现在进行到哪里、今日议程、等待时的小游戏、和本地模型比手速、问卷。</p>
+</div>
+<p>不用装 App，也不用注册，打开就可以用。</p>
+<div class="cards">
+<ul>
+<li><strong>第一屏看进度</strong> 正在进行的是哪个环节，下一场几点开始。</li>
+<li><strong>等待的时候玩一下</strong> 五秒钟里不停地点屏幕，看是你点得快，还是本地模型出字快。模型的速度，用的是我们在电脑上测出来的数。</li>
+<li><strong>最后填问卷</strong> 只有五题，两道打星，三道选择，不收联系方式。填一下姓名贴上的编号，就可以用来领周边。</li>
+</ul>
+</div>
+<p>问卷收上来，整体平均是 4.7 分，满分是 5 分。最受欢迎的是圆桌，然后是主题分享。还有七成的朋友说，回去会试一试本地模型。</p>
+<h3 id="领周边的时候看颜色就可以">领周边的时候，看颜色就可以</h3>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="980" height="551" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/pickup-colours.webp" alt="领周边的三个画面：绿色、黄色、黑色"></p>
+</div>
+<div class="txt">
+<p>填完问卷以后，手机上会出现一张凭证。因为散场的时候人比较多，同事可能来不及看小字，所以我们用颜色来分，绿色是可以领，黄色要再确认一次，黑色是已经领过了。这样隔着一张桌子也能看清楚。</p>
+</div>
+</div>
+<h2 id="tea">茶歇</h2>
+<div class="duo"><span class="r"><strong>台前</strong>一张长台，甜的咸的都有，高高低低地摆着。</span> <span class="r"><strong>幕后</strong>点心分两批上，三十二张餐牌照着编号来摆。</span></div>
+<p class="fig "><img width="1300" height="788" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/pastries.webp" alt="一只手正用夹子夹起一块蓝莓芝士"></p>
+<p>茶歇要单独夸一下。</p>
+<p>点心大多来自上海阿纳迪酒店，它是立鼎世（The Leading Hotels of the World）的成员酒店。个人觉得，他们家的甜点和咸点，是上海的天花板。</p>
+<h3 id="每一小块都做得很仔细">每一小块都做得很仔细</h3>
+<p class="fig "><img width="1512" height="553" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/food-sign-table.webp" alt="巧克力沙加蛋糕和意式萨拉米芝士小点"></p>
+<ul>
+<li><strong>蓝莓芝士</strong> 上面有两颗蓝莓，还斜着插了一片巧克力。</li>
+<li><strong>巧克力沙加蛋糕</strong> 切得方方正正的，上面是奶油、一角草莓和一片黄色的小圆片。</li>
+<li><strong>意式萨拉米芝士小点</strong> 从下往上是面包、芝士和萨拉米。竹签顶上弯了两个圈，看着有点像一颗心。</li>
+</ul>
+<p>酒店的菜单上，咸点有九款，甜点有十一款，另外还有水果和热饮。热饮里有一款阿育吠陀体质茶，分水、火、风三种。爱吃咸的和爱吃甜的朋友，应该都能找到喜欢的。</p>
+<h3 id="点心摆得有高有低">点心摆得有高有低</h3>
+<div class="side flip">
+<div class="pic">
+<p class="fig "><img width="1100" height="767" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/tea-table.webp" alt="木架上高低错开的点心和水果"></p>
+</div>
+<div class="txt">
+<p>盘子放在高高低低的木架上，前面的不会挡住后面的，站在后面的朋友也能看到有什么。</p>
+<p>点心分两批摆，两次茶歇各一批。每次少放一点，边吃边补。换上一盘新的，旁边的牌子也跟着换。</p>
+</div>
+</div>
+<h3 id="每样点心都有一张牌子">每样点心都有一张牌子</h3>
+<p class="fig p84"><img width="1500" height="937" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/food-sign-room.webp" alt="点心旁边立着的餐牌"></p>
+<p>牌子立在盘子旁边，写着这是什么。每样吃的喝的都有一张，还配了一幅像素画。</p>
+<p class="fig p84"><img width="1520" height="1024" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/food-sign-large.webp" alt="八张餐牌放大看"></p>
+<div class="cap">
+<p>挑了八张放大。黑色的小屏幕、螺丝、编号，都是从那台机器上搬过来的。小屏幕左上角写着咸点、甜点、水果还是热饮，最下面一行是两次茶歇的时间。</p>
+</div>
+<p>第一版其实只有名字，看着像电影散场的字幕。加上像素画以后，大家不用凑近看字，也知道盘子里是什么。</p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1500" height="800" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/food-sign-drafts.webp" alt="餐牌的第一版和最后一版"></p>
+</div>
+<div class="txt">
+<p>牌子下面多留了一截，沿虚线往后折，自己就能站住，不用另外买台卡架。底下再粘一点纳米胶，碰到了也不会倒。</p>
+</div>
+</div>
+<p class="fig p80"><img width="1500" height="1039" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/food-signs.webp" alt="三十二张餐牌全家福"></p>
+<div class="cap">
+<p>一共三十二张。编号从 01 到 32，摆的时候照着号码找，不容易漏。</p>
+</div>
+<p>还有一种小插牌，可以直接插在点心上，上面只有两个 logo。</p>
+<div class="side flip">
+<div class="pic">
+<p class="fig "><img width="900" height="723" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/food-sign-close.webp" alt="小插牌的特写"></p>
+</div>
+<div class="txt">
+<p>因为插牌很小，放不下别的字，我们就没有放。大家拍点心的时候，照片里自然会带上它。</p>
+</div>
+</div>
+<h2 id="team">那天在忙的人</h2>
+<div class="duo"><span class="r"><strong>台前</strong>台上的人在讲，台下的人在听。</span> <span class="r"><strong>幕后</strong>签到、举牌、传话筒、补点心，每件事都有同事在看着。</span></div>
+<h3 id="同一个时间大家看到的和幕后在做的">同一个时间，大家看到的和幕后在做的</h3>
+<div class="line three">
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>大家看到的</th>
+<th>幕后在做的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="时间">12:00</td>
+<td data-l="大家看到的">最早的朋友到了</td>
+<td data-l="幕后在做的">贴指路牌，调大屏和音响</td>
+</tr>
+<tr>
+<td data-l="时间">13:30</td>
+<td data-l="大家看到的">签到，看短片</td>
+<td data-l="幕后在做的">分三列核对名单，发礼包，带大家入座</td>
+</tr>
+<tr>
+<td data-l="时间">14:50</td>
+<td data-l="大家看到的">第三场分享</td>
+<td data-l="幕后在做的">台侧有人举牌计时，茶歇台开始摆点心</td>
+</tr>
+<tr>
+<td data-l="时间">15:15</td>
+<td data-l="大家看到的">茶歇，去体验区</td>
+<td data-l="幕后在做的">补点心，收盘子，擦地</td>
+</tr>
+<tr>
+<td data-l="时间">16:20</td>
+<td data-l="大家看到的">第二次茶歇</td>
+<td data-l="幕后在做的">上台摆六把椅子，补第二波点心</td>
+</tr>
+<tr>
+<td data-l="时间">16:40</td>
+<td data-l="大家看到的">圆桌</td>
+<td data-l="幕后在做的">有人掐时间，有人拿着话筒等提问</td>
+</tr>
+<tr>
+<td data-l="时间">17:35</td>
+<td data-l="大家看到的">抽奖</td>
+<td data-l="幕后在做的">签到台换成领奖和领周边的地方</td>
+</tr>
+<tr>
+<td data-l="时间">17:40</td>
+<td data-l="大家看到的">散场</td>
+<td data-l="幕后在做的">撕牌子，清点东西，收电脑</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cap">
+<p>幕后这一列，是会前排的安排。</p>
+</div>
+<p>台上的人能安心讲话，是因为台下每件事都有同事在看着。谢谢各位同事，大家辛苦了。</p>
+<h3 id="几个瞬间">几个瞬间</h3>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1200" height="740" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/on-stage.webp" alt="圆桌上，几位嘉宾笑了起来"></p>
+</div>
+<div class="txt">
+<p>圆桌聊到「未来一两年，最值得做的产品机会在哪里」的时候，台上几位自己先笑了。这一段，提纲里是没有写的。</p>
+</div>
+</div>
+<p class="fig "><img width="1496" height="604" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/backstage.webp" alt="签到、摆点心、发礼物的三个瞬间"></p>
+<div class="cap">
+<p>从左到右：签到，摆点心，发礼物。</p>
+</div>
+<p>大家可以找一找，签到台的紫色条纹毛衣，在茶歇台也有。茶歇台的灰帽子，散场的时候又在发礼物。</p>
+<p>因为我们人不多，所以一个人要做好几样事情。</p>
+<p>更多的照片在这里，喜欢的可以存下来：</p>
+<div class="go">
+<a href="/events/2026-12-27-shanghai/photos" target="_blank" rel="noopener"><b>看现场的照片</b><span>64 张</span></a>
+</div>
+<h3 id="大家的分工">大家的分工</h3>
+<div class="cards slim">
+<ul>
+<li><strong>主持和总控</strong> 如果出了状况，由一个人来决定</li>
+<li><strong>接嘉宾</strong> 提前 10 分钟带去候场，试一下话筒</li>
+<li><strong>签到</strong> 发礼包，带大家入座</li>
+<li><strong>看设备</strong> 演示的时候站在电脑旁边</li>
+<li><strong>拍照</strong> 手里有一张要拍的清单</li>
+<li><strong>计时</strong> 在台侧举牌</li>
+<li><strong>传话筒</strong> 圆桌提问的时候跑一跑</li>
+<li><strong>茶歇</strong> 补货，擦地，因为水洒了容易滑</li>
+</ul>
+</div>
+<p>工牌是透明的，讲者是紫色，团队是蓝色，工作人员是绿色，这样远远地看一眼颜色，就知道该找谁。</p>
+<h3 id="oneday">举牌的同事，这一天是这样安排的</h3>
+<p>每位同事都有一张自己的时间表，这一张是活动前给举牌的同事排的：</p>
+<div class="line day">
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>在哪里</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="时间">12:00</td>
+<td data-l="在哪里">门口、走廊</td>
+<td data-l="做什么">贴指路牌，摆嘉宾席牌</td>
+</tr>
+<tr>
+<td data-l="时间">13:15</td>
+<td data-l="在哪里">签到台</td>
+<td data-l="做什么">领举牌，试对讲机</td>
+</tr>
+<tr>
+<td data-l="时间">13:30</td>
+<td data-l="在哪里">主厅</td>
+<td data-l="做什么">带大家入座，先往中间坐</td>
+</tr>
+<tr>
+<td data-l="时间">14:15、14:19</td>
+<td data-l="在哪里">台前侧面</td>
+<td data-l="做什么">第一场，剩 5 分钟、剩 1 分钟各举一次</td>
+</tr>
+<tr>
+<td data-l="时间">14:40、14:44</td>
+<td data-l="在哪里">台前侧面</td>
+<td data-l="做什么">第二场，同上</td>
+</tr>
+<tr>
+<td data-l="时间">14:50</td>
+<td data-l="在哪里">茶歇台</td>
+<td data-l="做什么">摆点心，插餐牌</td>
+</tr>
+<tr>
+<td data-l="时间">15:15</td>
+<td data-l="在哪里">茶歇台</td>
+<td data-l="做什么">补货、收盘子、擦地</td>
+</tr>
+<tr>
+<td data-l="时间">16:40</td>
+<td data-l="在哪里">台前侧面</td>
+<td data-l="做什么">圆桌，每个话题约 8 分钟</td>
+</tr>
+<tr>
+<td data-l="时间">17:40</td>
+<td data-l="在哪里">全场</td>
+<td data-l="做什么">撕掉贴过的牌子，恢复原样</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>写得细一点，当天就不用一直问「我现在该干嘛」，忙起来的时候低头看一眼就可以。</p>
+<p>台上的老师讲得正高兴，看见牌子举起来，就知道可以准备收尾了。</p>
+<h2 id="backup">希望用不上的准备</h2>
+<div class="duo"><span class="r"><strong>台前</strong>这些东西，最好大家都没有看到。</span> <span class="r"><strong>幕后</strong>我们准备了一个备用文件夹，一份网页版，还有一页「请稍候」。</span></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>怕出的事</th>
+<th>我们准备了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网断了</td>
+<td>大屏页面全在本地，不联网也能翻</td>
+</tr>
+<tr>
+<td>电脑坏了</td>
+<td>桌面上有一个备用文件夹：PPT、PDF、视频、离线抽奖页</td>
+</tr>
+<tr>
+<td>要换一台电脑</td>
+<td>还有一份网页版，打开就能放</td>
+</tr>
+<tr>
+<td>现场演示失败</td>
+<td>提前录好演示视频</td>
+</tr>
+<tr>
+<td>字幕停了</td>
+<td>自动重连，再不行就换成飞书会议的字幕</td>
+</tr>
+<tr>
+<td>突然要停一下</td>
+<td>按一个键，大屏显示「请稍候」</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="fig p72"><img width="1400" height="350" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/please-wait.webp" alt="大屏上的「技术故障，请稍候」页面"></p>
+<div class="cap">
+<p>按一个键就会出来的页面。底下那句写着：趁这会儿，伸个懒腰，和邻座聊聊。</p>
+</div>
+<p>那天真的用上的有两样。一样是字幕的自动重连，还有一样是提前录好的视频，第二场分享的演示放的就是它。二十分钟里要讲完一件事，还是稳一点比较好。</p>
+<section class="part" id="p5"><svg viewBox="0 0 33 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width=".78"><path stroke="#e6e6e0" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M17.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M21.5 2.5h0M22.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M30.5 2.5h0M31.5 2.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M17.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M21.5 3.5h0M22.5 3.5h0M23.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M27.5 3.5h0M28.5 3.5h0M29.5 3.5h0M30.5 3.5h0M31.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M22.5 4.5h0M23.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M27.5 4.5h0M28.5 4.5h0M29.5 4.5h0M30.5 4.5h0M31.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M23.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M27.5 5.5h0M28.5 5.5h0M29.5 5.5h0M30.5 5.5h0M31.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M21.5 6.5h0M22.5 6.5h0M23.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M27.5 6.5h0M28.5 6.5h0M29.5 6.5h0M30.5 6.5h0M31.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M21.5 9.5h0M22.5 9.5h0M23.5 9.5h0M24.5 9.5h0M25.5 9.5h0M26.5 9.5h0M27.5 9.5h0M28.5 9.5h0M29.5 9.5h0M30.5 9.5h0M31.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M7.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M17.5 10.5h0M18.5 10.5h0M19.5 10.5h0M20.5 10.5h0M21.5 10.5h0M22.5 10.5h0M23.5 10.5h0M24.5 10.5h0M25.5 10.5h0M26.5 10.5h0M27.5 10.5h0M28.5 10.5h0M29.5 10.5h0M30.5 10.5h0M31.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M7.5 11.5h0M8.5 11.5h0M9.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M16.5 11.5h0M17.5 11.5h0M18.5 11.5h0M19.5 11.5h0M20.5 11.5h0M21.5 11.5h0M22.5 11.5h0M23.5 11.5h0M24.5 11.5h0M25.5 11.5h0M26.5 11.5h0M27.5 11.5h0M28.5 11.5h0M29.5 11.5h0M30.5 11.5h0M31.5 11.5h0M1.5 12.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M7.5 12.5h0M8.5 12.5h0M9.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M15.5 12.5h0M16.5 12.5h0M17.5 12.5h0M18.5 12.5h0M19.5 12.5h0M20.5 12.5h0M21.5 12.5h0M22.5 12.5h0M23.5 12.5h0M24.5 12.5h0M25.5 12.5h0M26.5 12.5h0M27.5 12.5h0M28.5 12.5h0M29.5 12.5h0M30.5 12.5h0M31.5 12.5h0M1.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M16.5 13.5h0M17.5 13.5h0M18.5 13.5h0M19.5 13.5h0M20.5 13.5h0M21.5 13.5h0M22.5 13.5h0M23.5 13.5h0M24.5 13.5h0M25.5 13.5h0M26.5 13.5h0M27.5 13.5h0M28.5 13.5h0M29.5 13.5h0M30.5 13.5h0M31.5 13.5h0M1.5 14.5h0M2.5 14.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0M16.5 14.5h0M17.5 14.5h0M18.5 14.5h0M19.5 14.5h0M20.5 14.5h0M21.5 14.5h0M22.5 14.5h0M23.5 14.5h0M24.5 14.5h0M25.5 14.5h0M26.5 14.5h0M27.5 14.5h0M28.5 14.5h0M29.5 14.5h0M30.5 14.5h0M31.5 14.5h0M1.5 15.5h0M2.5 15.5h0M3.5 15.5h0M4.5 15.5h0M5.5 15.5h0M6.5 15.5h0M7.5 15.5h0M8.5 15.5h0M9.5 15.5h0M10.5 15.5h0M11.5 15.5h0M12.5 15.5h0M13.5 15.5h0M14.5 15.5h0M15.5 15.5h0M16.5 15.5h0M17.5 15.5h0M18.5 15.5h0M19.5 15.5h0M20.5 15.5h0M21.5 15.5h0M22.5 15.5h0M23.5 15.5h0M24.5 15.5h0M25.5 15.5h0M26.5 15.5h0M27.5 15.5h0M28.5 15.5h0M29.5 15.5h0M30.5 15.5h0M31.5 15.5h0M1.5 16.5h0M2.5 16.5h0M3.5 16.5h0M4.5 16.5h0M5.5 16.5h0M6.5 16.5h0M7.5 16.5h0M8.5 16.5h0M9.5 16.5h0M10.5 16.5h0M11.5 16.5h0M12.5 16.5h0M13.5 16.5h0M14.5 16.5h0M15.5 16.5h0M16.5 16.5h0M17.5 16.5h0M18.5 16.5h0M19.5 16.5h0M20.5 16.5h0M21.5 16.5h0M22.5 16.5h0M23.5 16.5h0M24.5 16.5h0M25.5 16.5h0M26.5 16.5h0M27.5 16.5h0M28.5 16.5h0M29.5 16.5h0M30.5 16.5h0M31.5 16.5h0M1.5 17.5h0M2.5 17.5h0M3.5 17.5h0M4.5 17.5h0M5.5 17.5h0M6.5 17.5h0M7.5 17.5h0M8.5 17.5h0M9.5 17.5h0M10.5 17.5h0M11.5 17.5h0M12.5 17.5h0M13.5 17.5h0M14.5 17.5h0M15.5 17.5h0M16.5 17.5h0M17.5 17.5h0M18.5 17.5h0M19.5 17.5h0M20.5 17.5h0M21.5 17.5h0M22.5 17.5h0M23.5 17.5h0M24.5 17.5h0M25.5 17.5h0M26.5 17.5h0M27.5 17.5h0M28.5 17.5h0M29.5 17.5h0M30.5 17.5h0M31.5 17.5h0M1.5 18.5h0M2.5 18.5h0M3.5 18.5h0M4.5 18.5h0M5.5 18.5h0M6.5 18.5h0M7.5 18.5h0M8.5 18.5h0M9.5 18.5h0M10.5 18.5h0M11.5 18.5h0M12.5 18.5h0M13.5 18.5h0M14.5 18.5h0M15.5 18.5h0M16.5 18.5h0M17.5 18.5h0M18.5 18.5h0M19.5 18.5h0M20.5 18.5h0M21.5 18.5h0M22.5 18.5h0M23.5 18.5h0M24.5 18.5h0M25.5 18.5h0M26.5 18.5h0M27.5 18.5h0M28.5 18.5h0M29.5 18.5h0M30.5 18.5h0M31.5 18.5h0"/><path stroke="#1a1a18" d="M9.5 3.5h0M7.5 4.5h0M9.5 4.5h0M11.5 4.5h0M5.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M13.5 5.5h0M6.5 6.5h0M9.5 6.5h0M12.5 6.5h0M4.5 7.5h0M7.5 7.5h0M9.5 7.5h0M11.5 7.5h0M14.5 7.5h0M5.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M13.5 8.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M5.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M13.5 10.5h0M4.5 11.5h0M7.5 11.5h0M9.5 11.5h0M11.5 11.5h0M14.5 11.5h0M6.5 12.5h0M9.5 12.5h0M12.5 12.5h0M5.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M13.5 13.5h0M7.5 14.5h0M9.5 14.5h0M11.5 14.5h0M9.5 15.5h0"/><path stroke="#f0400e" d="M20.5 3.5h0M20.5 4.5h0M21.5 3.5h0M21.5 4.5h0M22.5 3.5h0M22.5 4.5h0M23.5 3.5h0M23.5 4.5h0M24.5 3.5h0M24.5 4.5h0M25.5 3.5h0M25.5 4.5h0M26.5 3.5h0M26.5 4.5h0M27.5 3.5h0M27.5 4.5h0M28.5 3.5h0M28.5 4.5h0M29.5 3.5h0M29.5 4.5h0M20.5 5.5h0M20.5 6.5h0M21.5 5.5h0M21.5 6.5h0M20.5 7.5h0M20.5 8.5h0M21.5 7.5h0M21.5 8.5h0M22.5 7.5h0M22.5 8.5h0M23.5 7.5h0M23.5 8.5h0M24.5 7.5h0M24.5 8.5h0M25.5 7.5h0M25.5 8.5h0M26.5 7.5h0M26.5 8.5h0M27.5 7.5h0M27.5 8.5h0M28.5 9.5h0M28.5 10.5h0M29.5 9.5h0M29.5 10.5h0M28.5 11.5h0M28.5 12.5h0M29.5 11.5h0M29.5 12.5h0M20.5 13.5h0M20.5 14.5h0M21.5 13.5h0M21.5 14.5h0M28.5 13.5h0M28.5 14.5h0M29.5 13.5h0M29.5 14.5h0M22.5 15.5h0M22.5 16.5h0M23.5 15.5h0M23.5 16.5h0M24.5 15.5h0M24.5 16.5h0M25.5 15.5h0M25.5 16.5h0M26.5 15.5h0M26.5 16.5h0M27.5 15.5h0M27.5 16.5h0"/></svg><div><h1>散场以后</h1><p>发出去的，忘了发的，还有一些大家可能没注意到的。</p></div>
+</section>
+<h2 id="after">散场以后的五件事</h2>
+<div class="duo"><span class="r"><strong>台前</strong>17:40 活动结束，大家陆续离场。</span> <span class="r"><strong>幕后</strong>撕牌子，清点东西，然后还有五件事要做。</span></div>
+<div class="cards num">
+<ul>
+<li><strong>看问卷</strong> 第二天上午就可以看结果了，趁大家还记得，把想改的地方记下来。</li>
+<li><strong>挑照片</strong> 先挑一遍，把颜色调好，再发出去。</li>
+<li><strong>整理文稿</strong> 从字幕里整理出五场分享和圆桌，发之前，请每位嘉宾看一眼自己的那一段。</li>
+<li><strong>发 PPT</strong> 先问过嘉宾，再发到群里。答应过大家的，要记得真的发。</li>
+<li><strong>写公众号</strong> 写一篇回顾，每位嘉宾记一两件事就好，让没有来的朋友也能看懂。</li>
+</ul>
+</div>
+<h3 id="有三样东西画好了但是忘了发">有三样东西画好了，但是忘了发</h3>
+<p class="fig "><img width="1741" height="660" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/ticket-certificate-thanks.webp" alt="入场券、参与证书和嘉宾感谢卡"></p>
+<div class="cap">
+<p>从左到右：入场券，参与证书，嘉宾感谢卡。图里的名字、公司和题目是示例。</p>
+</div>
+<p>这三样都画好了，也可以一个人导出一张，结果我们忘了发。写这篇文章的时候翻文件夹，才又看到它们。</p>
+<p>证书上写的是「本地 AI 玩家」，在这里补给每一位来过的朋友。</p>
+<p>感谢卡上写的是：「那个下午的笔记、提问和讨论，很多都从你的分享开始。期待下次再一起聊。」在这里补给每一位嘉宾老师。</p>
+<h2 id="ai">AI 也帮了很多忙</h2>
+<div class="duo"><span class="r"><strong>台前</strong>大屏、短片、活动页、字幕和餐牌。</span> <span class="r"><strong>幕后</strong>这些都是我们跟 AI 一起做的。</span></div>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>做什么</th>
+<th>AI 做的</th>
+<th>人做的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="做什么">主视觉</td>
+<td data-l="AI 做的">同一张封面，画出 45 种样子</td>
+<td data-l="人做的">挑，合并，定下规则</td>
+</tr>
+<tr>
+<td data-l="做什么">大屏、活动页、查询页</td>
+<td data-l="AI 做的">写页面，自己截图检查</td>
+<td data-l="人做的">说想要什么，去现场看合不合适</td>
+</tr>
+<tr>
+<td data-l="做什么">暖场短片</td>
+<td data-l="AI 做的">用代码一帧一帧画出来</td>
+<td data-l="人做的">想故事，挑画面</td>
+</tr>
+<tr>
+<td data-l="做什么">易拉宝、指路牌、餐牌</td>
+<td data-l="AI 做的">排版，拼到大纸上，导出能印的文件</td>
+<td data-l="人做的">折一个样品，核对每个字</td>
+</tr>
+<tr>
+<td data-l="做什么">报名名单</td>
+<td data-l="AI 做的">几张表合成一张，排出姓名贴和签到表</td>
+<td data-l="人做的">审核，发之前再看一遍</td>
+</tr>
+<tr>
+<td data-l="做什么">实时字幕</td>
+<td data-l="AI 做的">写程序，整理词表</td>
+<td data-l="人做的">拿真的录音去试，记下哪里会听错</td>
+</tr>
+<tr>
+<td data-l="做什么">分享文稿</td>
+<td data-l="AI 做的">从字幕里整理出初稿</td>
+<td data-l="人做的">一段一段核实</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="丑和不好看说了二十来次">「丑」和「不好看」，说了二十来次</h3>
+<p>这个数是翻聊天记录数出来的。后来发现，如果只说「太丑了」，它不知道要改哪里。如果说「字太小」「黑色太多」「这两块没对齐」，它就改得快很多。</p>
+<div class="tip">
+<p><strong>跟 AI 一起做设计，可以试试这样</strong></p>
+<ul>
+<li>先看小样，再做全套。不然一套都做完了再说不喜欢，两边都累。</li>
+<li>让它自己先看一遍。每改一版，都请它把页面截成图，自己找一找哪里挡住了，哪里没对齐，再拿给人看。</li>
+<li>名字、时间和数字，还是要人来对。写这篇文章的时候，它把袋子上涂红的词抄错了，多写了一个 IDEAS，漏掉的那个，偏偏是 AI。</li>
+</ul>
+</div>
+<h2 id="details">大家可能没注意到的细节</h2>
+<div class="duo"><span class="r"><strong>台前</strong>短片、活动页和问卷，那天大家应该都见过。</span> <span class="r"><strong>幕后</strong>有一些小东西做的时候花了一点心思，藏得比较深，当天可能没有几个人看到。</span></div>
+<h3 id="小电脑一共跑了-619-米">小电脑一共跑了 619 米</h3>
+<p class="fig mov"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="小电脑拔掉网线，长出腿来开始跑" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-pc-run.webp" src="/events/2026-12-27-shanghai/behind/clip-pc-run.mp4"></video></p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1530" height="887" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/running-pc.webp" alt="暖场短片里，小电脑一路跑到终点"></p>
+</div>
+<div class="txt">
+<p>暖场片里有一台拔了网线的小电脑，它自己长出两条腿，就跑起来了。跳过路由器的时候，路由器的信号会断掉。云飘得很低，它就合上盖子，从底下钻过去。</p>
+<p>最后它会踩着 LOCAL AI, RUN WILD. 往前走，踩到哪个字母，哪个字母就亮起来。右上角一直在记路程，到终点是 619 米。</p>
+</div>
+</div>
+<h3 id="夜景的最后会下雪">夜景的最后会下雪</h3>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1530" height="598" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/snow-night.webp" alt="上海夜景短片的四个画面"></p>
+</div>
+<div class="txt">
+<p>东方明珠、金茂大厦、环球金融中心和上海中心，这四栋大家应该都能认出来。江上还有一艘船，开过去，过一会儿又开回来。</p>
+<p>片尾的 12.27 会散开，变成雪，慢慢积在楼顶上，文章最上面放的就是这一段。在现场，雪只下最后十几秒，如果那时候正好在看手机，可能就错过了。</p>
+</div>
+</div>
+<h3 id="三个小游戏最后都会出现一句话">三个小游戏，最后都会出现一句话</h3>
+<p class="fig mov"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="打砖块，砖块后面露出 RUN WILD." title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-breakout.webp" src="/events/2026-12-27-shanghai/behind/clip-breakout.mp4"></video></p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1512" height="695" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/three-games.webp" alt="贪吃蛇、打砖块、叠方块，各自的过程和结尾"></p>
+</div>
+<div class="txt">
+<p>贪吃蛇吃的是字母，七个字母吃完，就是 LOCAL AI。砖块打光以后，后面是 RUN WILD。方块叠好了，是 12.27。</p>
+<p>右上角的分数也是真的在算，一个字母 10 分，吃完正好 70 分。</p>
+</div>
+</div>
+<h3 id="最后一分钟每秒坐下一位">最后一分钟，每秒坐下一位</h3>
+<p class="fig mov"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="倒数一秒坐下一位，这里放成了四倍速" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-seating.webp" src="/events/2026-12-27-shanghai/behind/clip-seating.mp4"></video><small>为了看得完，这里放成了四倍速。</small></p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1524" height="625" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/seating.webp" alt="倒数时屏幕上的座位，慢慢坐满"></p>
+</div>
+<div class="txt">
+<p>屏幕上画了六十个空座位，倒数一秒，就坐下一位。刚坐下的是黄色，等下一位来了，再变回白色。</p>
+<p>放大看的话，有短头发、波波头，有扎丸子头的，也有戴帽子的，偶尔还会有人点一下头。</p>
+</div>
+</div>
+<h3 id="有人走过去电脑才会亮">有人走过去，电脑才会亮</h3>
+<p class="fig mov"><video preload="none" muted loop playsinline webkit-playsinline x5-playsinline aria-label="三个人走过去，三台电脑一台一台亮起来" title="点一下暂停" width="1440" height="360" poster="/events/2026-12-27-shanghai/behind/clip-light-up.webp" src="/events/2026-12-27-shanghai/behind/clip-light-up.mp4"></video></p>
+<div class="side">
+<div class="pic">
+<p class="fig "><img width="1534" height="308" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/light-up.webp" alt="茶歇短片里，三个人依次走到三台电脑前"></p>
+</div>
+<div class="txt">
+<p>茶歇的那段短片里，三台电脑一开始都是暗的，走过来一个人，就亮一台。等三个人都到了，三台就都亮了。</p>
+</div>
+</div>
+<h3 id="问卷里的小人会看你打几颗星">问卷里的小人，会看你打几颗星</h3>
+<p class="fig p72"><img width="1560" height="322" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/survey-faces.webp" alt="问卷里的六种表情"></p>
+<p>打一颗星，它的嘴角会往下。打五颗星，它会咧开嘴笑，隔几秒还会眨一次眼。那天平均是 4.7 分，所以它笑的时候应该比较多。</p>
+<h3 id="活动页上还有两个小动画">活动页上还有两个小动画</h3>
+<p class="fig p84"><img width="1524" height="519" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/phone-animations.webp" alt="云变成手机，内存条一颗一颗亮"></p>
+<p>打开活动页，最底下有一朵云。它会先下几滴雨，然后散开，变成一台手机，就像大家手上正拿着的那台。</p>
+<p>如果想知道自己的电脑能跑哪个模型，可以选一下内存大小，上面的内存条会跟着亮起来。不到 16 GB 的话，它会说「先别急着装」。</p>
+<h3 id="还有几个更小的">还有几个更小的</h3>
+<ul>
+<li>很多东西都有编号，S/N 后面跟着活动的日期。比如第七张餐牌，就是 2026-1227-TEA-07。</li>
+<li>还有 7 天的那张倒计时，写的是「下周日，把 AI 请回你的电脑」。</li>
+<li>暖场片里有一句话是，「信号一般？问题不大，今天的主角，本来就不靠网。」</li>
+<li>第二次茶歇的那段短片叫 REFUEL，加油的意思，画的是一块咬过一口的饼干。</li>
+<li>和本地模型比手速的时候，它写的那段话，最后一句要到第五秒才会亮：「要是你还在点，我就再多写一句：谢谢你今天来。」</li>
+<li>要是点得比它还快，页面会说「你赢了，这手速不一般」。不过它五秒能写 125 个 token，要赢可能不太容易。</li>
+<li>直播的「中场休息」，画的是两节电池，并排站着，刚好是一个暂停键。</li>
+<li>抽奖的大数字里，0 其实是字母 O。因为原来的 0 中间有一道斜线，坐在后排看，很像 8。</li>
+<li>散场片里「再见」后面的波浪号会左右摇，像在挥手。</li>
+</ul>
+<h2 id="next">有点遗憾的地方</h2>
+<p>这次还有一些地方没有做好，先记在这里，下次补上。</p>
+<ol type="1">
+<li>字幕要从调音台收音，提前一天就接好。</li>
+<li>字幕要自动存成文件，这样会后整理能省半天。</li>
+<li>请一位同事专门看着字幕和网络。</li>
+<li>圆桌的进度条要搬到屏幕上面，不让人挡住。</li>
+<li>视觉早一点定稿，把省下来的时间拿去彩排。</li>
+<li>留够时间，认真试一次全本地的字幕。</li>
+<li>短信签名早一点去备案，或者就只用邮件和群。</li>
+<li>画好的入场券、证书和感谢卡，要记得发出去。</li>
+</ol>
+<section class="part" id="p6"><svg viewBox="0 0 33 20" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width=".78"><path stroke="#e6e6e0" d="M1.5 1.5h0M2.5 1.5h0M3.5 1.5h0M4.5 1.5h0M5.5 1.5h0M6.5 1.5h0M7.5 1.5h0M8.5 1.5h0M9.5 1.5h0M10.5 1.5h0M11.5 1.5h0M12.5 1.5h0M13.5 1.5h0M14.5 1.5h0M15.5 1.5h0M16.5 1.5h0M17.5 1.5h0M18.5 1.5h0M19.5 1.5h0M20.5 1.5h0M21.5 1.5h0M22.5 1.5h0M23.5 1.5h0M24.5 1.5h0M25.5 1.5h0M26.5 1.5h0M27.5 1.5h0M28.5 1.5h0M29.5 1.5h0M30.5 1.5h0M31.5 1.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M7.5 2.5h0M8.5 2.5h0M9.5 2.5h0M10.5 2.5h0M11.5 2.5h0M12.5 2.5h0M13.5 2.5h0M14.5 2.5h0M15.5 2.5h0M16.5 2.5h0M17.5 2.5h0M18.5 2.5h0M19.5 2.5h0M20.5 2.5h0M21.5 2.5h0M22.5 2.5h0M23.5 2.5h0M24.5 2.5h0M25.5 2.5h0M26.5 2.5h0M27.5 2.5h0M28.5 2.5h0M29.5 2.5h0M30.5 2.5h0M31.5 2.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M6.5 3.5h0M7.5 3.5h0M8.5 3.5h0M9.5 3.5h0M10.5 3.5h0M11.5 3.5h0M12.5 3.5h0M13.5 3.5h0M14.5 3.5h0M15.5 3.5h0M16.5 3.5h0M17.5 3.5h0M18.5 3.5h0M19.5 3.5h0M20.5 3.5h0M21.5 3.5h0M22.5 3.5h0M23.5 3.5h0M24.5 3.5h0M25.5 3.5h0M26.5 3.5h0M27.5 3.5h0M28.5 3.5h0M29.5 3.5h0M30.5 3.5h0M31.5 3.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M5.5 4.5h0M6.5 4.5h0M7.5 4.5h0M8.5 4.5h0M9.5 4.5h0M10.5 4.5h0M11.5 4.5h0M12.5 4.5h0M13.5 4.5h0M14.5 4.5h0M15.5 4.5h0M16.5 4.5h0M17.5 4.5h0M18.5 4.5h0M19.5 4.5h0M20.5 4.5h0M21.5 4.5h0M22.5 4.5h0M23.5 4.5h0M24.5 4.5h0M25.5 4.5h0M26.5 4.5h0M27.5 4.5h0M28.5 4.5h0M29.5 4.5h0M30.5 4.5h0M31.5 4.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M5.5 5.5h0M6.5 5.5h0M7.5 5.5h0M8.5 5.5h0M9.5 5.5h0M10.5 5.5h0M11.5 5.5h0M12.5 5.5h0M13.5 5.5h0M14.5 5.5h0M15.5 5.5h0M16.5 5.5h0M17.5 5.5h0M18.5 5.5h0M19.5 5.5h0M20.5 5.5h0M21.5 5.5h0M22.5 5.5h0M23.5 5.5h0M24.5 5.5h0M25.5 5.5h0M26.5 5.5h0M27.5 5.5h0M28.5 5.5h0M29.5 5.5h0M30.5 5.5h0M31.5 5.5h0M1.5 6.5h0M2.5 6.5h0M3.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0M7.5 6.5h0M8.5 6.5h0M9.5 6.5h0M10.5 6.5h0M11.5 6.5h0M12.5 6.5h0M13.5 6.5h0M14.5 6.5h0M15.5 6.5h0M16.5 6.5h0M17.5 6.5h0M18.5 6.5h0M19.5 6.5h0M20.5 6.5h0M21.5 6.5h0M22.5 6.5h0M23.5 6.5h0M24.5 6.5h0M25.5 6.5h0M26.5 6.5h0M27.5 6.5h0M28.5 6.5h0M29.5 6.5h0M30.5 6.5h0M31.5 6.5h0M1.5 7.5h0M2.5 7.5h0M3.5 7.5h0M4.5 7.5h0M5.5 7.5h0M6.5 7.5h0M7.5 7.5h0M8.5 7.5h0M9.5 7.5h0M10.5 7.5h0M11.5 7.5h0M12.5 7.5h0M13.5 7.5h0M14.5 7.5h0M15.5 7.5h0M16.5 7.5h0M17.5 7.5h0M18.5 7.5h0M19.5 7.5h0M20.5 7.5h0M21.5 7.5h0M22.5 7.5h0M23.5 7.5h0M24.5 7.5h0M25.5 7.5h0M26.5 7.5h0M27.5 7.5h0M28.5 7.5h0M29.5 7.5h0M30.5 7.5h0M31.5 7.5h0M1.5 8.5h0M2.5 8.5h0M3.5 8.5h0M4.5 8.5h0M5.5 8.5h0M6.5 8.5h0M7.5 8.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M11.5 8.5h0M12.5 8.5h0M13.5 8.5h0M14.5 8.5h0M15.5 8.5h0M16.5 8.5h0M17.5 8.5h0M18.5 8.5h0M19.5 8.5h0M20.5 8.5h0M21.5 8.5h0M22.5 8.5h0M23.5 8.5h0M24.5 8.5h0M25.5 8.5h0M26.5 8.5h0M27.5 8.5h0M28.5 8.5h0M29.5 8.5h0M30.5 8.5h0M31.5 8.5h0M1.5 9.5h0M2.5 9.5h0M3.5 9.5h0M4.5 9.5h0M5.5 9.5h0M6.5 9.5h0M7.5 9.5h0M8.5 9.5h0M9.5 9.5h0M10.5 9.5h0M11.5 9.5h0M12.5 9.5h0M13.5 9.5h0M14.5 9.5h0M15.5 9.5h0M16.5 9.5h0M17.5 9.5h0M18.5 9.5h0M19.5 9.5h0M20.5 9.5h0M21.5 9.5h0M22.5 9.5h0M23.5 9.5h0M24.5 9.5h0M25.5 9.5h0M26.5 9.5h0M27.5 9.5h0M28.5 9.5h0M29.5 9.5h0M30.5 9.5h0M31.5 9.5h0M1.5 10.5h0M2.5 10.5h0M3.5 10.5h0M4.5 10.5h0M5.5 10.5h0M6.5 10.5h0M7.5 10.5h0M8.5 10.5h0M9.5 10.5h0M10.5 10.5h0M11.5 10.5h0M12.5 10.5h0M13.5 10.5h0M14.5 10.5h0M15.5 10.5h0M16.5 10.5h0M17.5 10.5h0M18.5 10.5h0M19.5 10.5h0M20.5 10.5h0M21.5 10.5h0M22.5 10.5h0M23.5 10.5h0M24.5 10.5h0M25.5 10.5h0M26.5 10.5h0M27.5 10.5h0M28.5 10.5h0M29.5 10.5h0M30.5 10.5h0M31.5 10.5h0M1.5 11.5h0M2.5 11.5h0M3.5 11.5h0M4.5 11.5h0M5.5 11.5h0M6.5 11.5h0M7.5 11.5h0M8.5 11.5h0M9.5 11.5h0M10.5 11.5h0M11.5 11.5h0M12.5 11.5h0M13.5 11.5h0M14.5 11.5h0M15.5 11.5h0M16.5 11.5h0M17.5 11.5h0M18.5 11.5h0M19.5 11.5h0M20.5 11.5h0M21.5 11.5h0M22.5 11.5h0M23.5 11.5h0M24.5 11.5h0M25.5 11.5h0M26.5 11.5h0M27.5 11.5h0M28.5 11.5h0M29.5 11.5h0M30.5 11.5h0M31.5 11.5h0M1.5 12.5h0M2.5 12.5h0M3.5 12.5h0M4.5 12.5h0M5.5 12.5h0M6.5 12.5h0M7.5 12.5h0M8.5 12.5h0M9.5 12.5h0M10.5 12.5h0M11.5 12.5h0M12.5 12.5h0M13.5 12.5h0M14.5 12.5h0M15.5 12.5h0M16.5 12.5h0M17.5 12.5h0M18.5 12.5h0M19.5 12.5h0M20.5 12.5h0M21.5 12.5h0M22.5 12.5h0M23.5 12.5h0M24.5 12.5h0M25.5 12.5h0M26.5 12.5h0M27.5 12.5h0M28.5 12.5h0M29.5 12.5h0M30.5 12.5h0M31.5 12.5h0M1.5 13.5h0M2.5 13.5h0M3.5 13.5h0M4.5 13.5h0M5.5 13.5h0M6.5 13.5h0M7.5 13.5h0M8.5 13.5h0M9.5 13.5h0M10.5 13.5h0M11.5 13.5h0M12.5 13.5h0M13.5 13.5h0M14.5 13.5h0M15.5 13.5h0M16.5 13.5h0M17.5 13.5h0M18.5 13.5h0M19.5 13.5h0M20.5 13.5h0M21.5 13.5h0M22.5 13.5h0M23.5 13.5h0M24.5 13.5h0M25.5 13.5h0M26.5 13.5h0M27.5 13.5h0M28.5 13.5h0M29.5 13.5h0M30.5 13.5h0M31.5 13.5h0M1.5 14.5h0M2.5 14.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0M16.5 14.5h0M17.5 14.5h0M18.5 14.5h0M19.5 14.5h0M20.5 14.5h0M21.5 14.5h0M22.5 14.5h0M23.5 14.5h0M24.5 14.5h0M25.5 14.5h0M26.5 14.5h0M27.5 14.5h0M28.5 14.5h0M29.5 14.5h0M30.5 14.5h0M31.5 14.5h0M1.5 15.5h0M2.5 15.5h0M3.5 15.5h0M4.5 15.5h0M5.5 15.5h0M6.5 15.5h0M7.5 15.5h0M8.5 15.5h0M9.5 15.5h0M10.5 15.5h0M11.5 15.5h0M12.5 15.5h0M13.5 15.5h0M14.5 15.5h0M15.5 15.5h0M16.5 15.5h0M17.5 15.5h0M18.5 15.5h0M19.5 15.5h0M20.5 15.5h0M21.5 15.5h0M22.5 15.5h0M23.5 15.5h0M24.5 15.5h0M25.5 15.5h0M26.5 15.5h0M27.5 15.5h0M28.5 15.5h0M29.5 15.5h0M30.5 15.5h0M31.5 15.5h0M1.5 16.5h0M2.5 16.5h0M3.5 16.5h0M4.5 16.5h0M5.5 16.5h0M6.5 16.5h0M7.5 16.5h0M8.5 16.5h0M9.5 16.5h0M10.5 16.5h0M11.5 16.5h0M12.5 16.5h0M13.5 16.5h0M14.5 16.5h0M15.5 16.5h0M16.5 16.5h0M17.5 16.5h0M18.5 16.5h0M19.5 16.5h0M20.5 16.5h0M21.5 16.5h0M22.5 16.5h0M23.5 16.5h0M24.5 16.5h0M25.5 16.5h0M26.5 16.5h0M27.5 16.5h0M28.5 16.5h0M29.5 16.5h0M30.5 16.5h0M31.5 16.5h0M1.5 17.5h0M2.5 17.5h0M3.5 17.5h0M4.5 17.5h0M5.5 17.5h0M6.5 17.5h0M7.5 17.5h0M8.5 17.5h0M9.5 17.5h0M10.5 17.5h0M11.5 17.5h0M12.5 17.5h0M13.5 17.5h0M14.5 17.5h0M15.5 17.5h0M16.5 17.5h0M17.5 17.5h0M18.5 17.5h0M19.5 17.5h0M20.5 17.5h0M21.5 17.5h0M22.5 17.5h0M23.5 17.5h0M24.5 17.5h0M25.5 17.5h0M26.5 17.5h0M27.5 17.5h0M28.5 17.5h0M29.5 17.5h0M30.5 17.5h0M31.5 17.5h0M1.5 18.5h0M2.5 18.5h0M3.5 18.5h0M4.5 18.5h0M5.5 18.5h0M6.5 18.5h0M7.5 18.5h0M8.5 18.5h0M9.5 18.5h0M10.5 18.5h0M11.5 18.5h0M12.5 18.5h0M13.5 18.5h0M14.5 18.5h0M15.5 18.5h0M16.5 18.5h0M17.5 18.5h0M18.5 18.5h0M19.5 18.5h0M20.5 18.5h0M21.5 18.5h0M22.5 18.5h0M23.5 18.5h0M24.5 18.5h0M25.5 18.5h0M26.5 18.5h0M27.5 18.5h0M28.5 18.5h0M29.5 18.5h0M30.5 18.5h0M31.5 18.5h0"/><path stroke="#1a1a18" d="M9.5 3.5h0M9.5 4.5h0M9.5 5.5h0M6.5 6.5h0M9.5 6.5h0M12.5 6.5h0M7.5 7.5h0M9.5 7.5h0M11.5 7.5h0M8.5 8.5h0M9.5 8.5h0M10.5 8.5h0M9.5 9.5h0M3.5 10.5h0M15.5 10.5h0M3.5 11.5h0M15.5 11.5h0M3.5 12.5h0M15.5 12.5h0M3.5 13.5h0M15.5 13.5h0M3.5 14.5h0M4.5 14.5h0M5.5 14.5h0M6.5 14.5h0M7.5 14.5h0M8.5 14.5h0M9.5 14.5h0M10.5 14.5h0M11.5 14.5h0M12.5 14.5h0M13.5 14.5h0M14.5 14.5h0M15.5 14.5h0"/><path stroke="#f0400e" d="M24.5 3.5h0M24.5 4.5h0M25.5 3.5h0M25.5 4.5h0M26.5 3.5h0M26.5 4.5h0M27.5 3.5h0M27.5 4.5h0M22.5 5.5h0M22.5 6.5h0M23.5 5.5h0M23.5 6.5h0M20.5 7.5h0M20.5 8.5h0M21.5 7.5h0M21.5 8.5h0M20.5 9.5h0M20.5 10.5h0M21.5 9.5h0M21.5 10.5h0M22.5 9.5h0M22.5 10.5h0M23.5 9.5h0M23.5 10.5h0M24.5 9.5h0M24.5 10.5h0M25.5 9.5h0M25.5 10.5h0M26.5 9.5h0M26.5 10.5h0M27.5 9.5h0M27.5 10.5h0M20.5 11.5h0M20.5 12.5h0M21.5 11.5h0M21.5 12.5h0M28.5 11.5h0M28.5 12.5h0M29.5 11.5h0M29.5 12.5h0M20.5 13.5h0M20.5 14.5h0M21.5 13.5h0M21.5 14.5h0M28.5 13.5h0M28.5 14.5h0M29.5 13.5h0M29.5 14.5h0M22.5 15.5h0M22.5 16.5h0M23.5 15.5h0M23.5 16.5h0M24.5 15.5h0M24.5 16.5h0M25.5 15.5h0M25.5 16.5h0M26.5 15.5h0M26.5 16.5h0M27.5 15.5h0M27.5 16.5h0"/></svg><div><h1>可以直接拿去用的</h1><p>一份从头到尾的清单，还有六套 skill。</p></div>
+</section>
+<h2 id="list">给也想办活动的朋友</h2>
+<p>最后有一份清单，大家可以直接拿去用，做完一项就打个勾。</p>
+<div class="cols">
+<p><strong>提前四周</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" disabled />一句话写清楚：谁来，来了能带走什么</label></li>
+<li><label><input type="checkbox" disabled />场地：人数、大屏尺寸和接法、电源、几点能进场</label></li>
+<li><label><input type="checkbox" disabled />要开模和印刷的东西先下单</label></li>
+</ul>
+<p><strong>提前两周</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" disabled />报名表里加一个问题：最想问嘉宾什么</label></li>
+<li><label><input type="checkbox" disabled />主视觉定稿，易拉宝、指路牌、餐牌一起做</label></li>
+<li><label><input type="checkbox" disabled />建群，把活动时间和路线发出去</label></li>
+<li><label><input type="checkbox" disabled />几个渠道的名单合到一张表里，每人一个编号</label></li>
+<li><label><input type="checkbox" disabled />要发短信的话，先去备案签名</label></li>
+</ul>
+<p><strong>提前三天</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" disabled />收齐 PPT，在大屏上放一遍，坐到最后一排看</label></li>
+<li><label><input type="checkbox" disabled />字幕、话筒、翻页笔、视频声音，各试一次</label></li>
+<li><label><input type="checkbox" disabled />每个人一张自己的时间表</label></li>
+<li><label><input type="checkbox" disabled />备用文件夹拷进 U 盘，换一台电脑打开试试</label></li>
+<li><label><input type="checkbox" disabled />前一天上午发「明天见」：编号、签到台、怎么走</label></li>
+</ul>
+<p><strong>当天进场</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" disabled />先贴指路牌，再摆签到台，门口留一个人</label></li>
+<li><label><input type="checkbox" disabled />插座、线缆贴好胶带，易拉宝和引导牌压稳</label></li>
+<li><label><input type="checkbox" disabled />嘉宾提前到，每人上台翻两页</label></li>
+<li><label><input type="checkbox" disabled />放倒计时，开体验区</label></li>
+</ul>
+<p><strong>散场以后</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" disabled />收问卷，清点设备</label></li>
+<li><label><input type="checkbox" disabled />关掉字幕程序和录音</label></li>
+<li><label><input type="checkbox" disabled />照片、PPT、文稿发到群里，PPT 先问过嘉宾</label></li>
+<li><label><input type="checkbox" disabled />感谢卡和参与证书发出去</label></li>
+</ul>
+</div>
+<h3 id="装箱的时候可以对一遍">装箱的时候可以对一遍</h3>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>类别</th>
+<th>带什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>签到</td>
+<td>签到表、姓名贴、工牌、签字笔、马克笔、空白贴纸</td>
+</tr>
+<tr>
+<td>牌子</td>
+<td>易拉宝、指路牌、座位牌、桌面台卡、餐牌、举牌、主持手卡</td>
+</tr>
+<tr>
+<td>设备</td>
+<td>演示电脑、备用电脑、电源、翻页笔和电池、排插、转接头、视频线、U 盘、备用热点、充电宝</td>
+</tr>
+<tr>
+<td>布场</td>
+<td>纳米胶、胶带、剪刀、美工刀</td>
+</tr>
+<tr>
+<td>茶歇</td>
+<td>餐盘、叉子、杯子、纸巾、湿巾、垃圾袋</td>
+</tr>
+<tr>
+<td>应急</td>
+<td>应急包、创可贴、一份打印好的时间表</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="skill">六套 skill，可以直接下载</h2>
+<p>有朋友想要活动方案，所以我们把这次用到的办法，整理成了六套 skill。里面是公式、模板和小程序，没有名单，也没有这次活动的数据，换成别的活动也可以用。</p>
+<div class="tw"><table>
+
+<thead>
+<tr>
+<th>skill</th>
+<th>能帮忙做什么</th>
+<th>可以这样跟它说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="skill">活动策划</td>
+<td data-l="能帮忙做什么">把一个想法排成方案</td>
+<td data-l="可以这样跟它说">我想办一场六十个人的读书分享会，下午半天，帮我排个方案</td>
+</tr>
+<tr>
+<td data-l="skill">报名和通知</td>
+<td data-l="能帮忙做什么">合并几个平台的名单，写通知</td>
+<td data-l="可以这样跟它说">这是两个平台导出来的报名表，帮我合到一起，再写一封明天见的邮件</td>
+</tr>
+<tr>
+<td data-l="skill">活动视觉</td>
+<td data-l="能帮忙做什么">主视觉、海报、大屏、指路牌</td>
+<td data-l="可以这样跟它说">主题是城市里的鸟，帮我想想主视觉，先给我看小样</td>
+</tr>
+<tr>
+<td data-l="skill">现场执行</td>
+<td data-l="能帮忙做什么">排分工、手卡、圆桌和备用方案</td>
+<td data-l="可以这样跟它说">当天一共五个人帮忙，帮我把分工和主持手卡写出来</td>
+</tr>
+<tr>
+<td data-l="skill">实时字幕</td>
+<td data-l="能帮忙做什么">现场放中英字幕</td>
+<td data-l="可以这样跟它说">有外国朋友来，想放中英字幕，还有一周，来得及吗</td>
+</tr>
+<tr>
+<td data-l="skill">会后整理</td>
+<td data-l="能帮忙做什么">整理文稿、写回顾，发布前查一遍隐私</td>
+<td data-l="可以这样跟它说">这是现场的字幕，帮我整理成能发出去的文稿</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>六套是分开的，只装一套也可以。</p>
+<div class="dl"><a download="办活动的六套skill-全部.zip" href="/events/2026-12-27-shanghai/behind/event-skills.zip"><b>六套一起下载</b><span>ZIP，41 KB</span></a></div>
+<p class="wx">如果是在微信里打开的，点右上角，选「在浏览器打开」，就可以下载了。</p>
+<div class="sk"><details><summary><b>活动策划</b><span>看全文</span></summary><div class="act"><button type="button">复制全文</button><a download="event-plan.zip" href="/events/2026-12-27-shanghai/behind/event-plan.zip"><b>下载</b><span>ZIP，4 KB</span></a></div>
+<pre tabindex="0">---
+name: event-plan
+description: 把一场线下活动从一个想法排成能执行的方案，包括一句话定位、议程、倒排时间表、嘉宾通知和待办清单。用户说想办沙龙、开放日、分享会、发布会、工作坊、讲座、见面会，或者问「流程怎么排」「要提前多久准备」「嘉宾要提醒什么」「帮我做个活动方案」时，都用这个 skill，哪怕用户没有说「策划」两个字。报名和通知用 event-signup，当天执行用 event-onsite。
+---
+
+# 活动策划
+
+## 公式
+
+&gt; **议程 = 听众想问的问题 × 从小到大的顺序 × 动手和聊天的时间**
+&gt;
+&gt; **开始日 = 活动日 −（制作 + 运输 + 返工一次 + 3 天富余）**
+
+先弄清楚给谁看，再排流程，最后倒着排时间。顺序反过来，很容易排出一份自己满意、听众用不上的流程。
+
+## 先问清楚
+
+缺哪项就问哪项，一次问完，别让用户来回答好几轮。用户说不知道的，写「待定」，不要替用户编。
+
+- 哪天、几点到几点，大概多少人，场地定了没有
+- 来的是谁，他们现在卡在哪里
+- 希望他们带走什么：一个方法、一次体验、几个新朋友
+- 已经定了的嘉宾、合作方、预算上限
+- 有没有必须放进去的环节
+- 有没有动手、吃的、孩子、动物、户外或者要用电用火的部分
+
+## 怎么做
+
+### 1. 写一句话
+
+「**〔谁〕来了以后，能带走〔什么〕。**」
+
+写不出来，先别往下排。后面每个环节都拿这句话去对，对不上的就拿掉。
+
+### 2. 从问题里长出内容
+
+报名表里加一个问题：**「你最想问嘉宾什么？」** 收到以后：
+
+1. 分成 5 到 7 类，数一数每类多少条。
+2. 每一类对应到议程里的一格，写在旁边。
+3. 有问题没有环节的，放进圆桌。有环节没人问的，想想还要不要留。
+
+还没开始报名，就先找五位目标听众问这一句，或者先写出你猜的问题，标上「待验证」。
+
+### 3. 排议程
+
+**先算能放几场：**
+
+能讲的时间 = 总时长 − 开场 − 动手和茶歇 − 圆桌 − 收尾 − 一成机动
+
+场次 =（能讲的时间 + 换场 3 分钟）÷（单场时长 + 换场 3 分钟），向下取整
+
+比如一共 210 分钟，开场 10、动手和茶歇 60、圆桌 45、收尾 10、机动 21，能讲的是 64 分钟。每场 30 分钟，(64 + 3) ÷ 33 = 2.03，放 2 场。
+
+讲者已经定了，就反过来算每场多长：单场时长 =（能讲的时间 + 3）÷ 场数 − 3。
+
+**再按这几条排：**
+
+- **从小到大。** 先讲一个人回去就能用上的，再讲更大、更难的。听众先有了感觉，后面的才听得进去。
+- **坐满一小时就让人站起来。** 茶歇和动手都算，提问不算，大家还坐着。
+- **合影放中间。** 等到散场再拍，有的朋友已经走了。
+- **换台藏在茶歇里。** 摆椅子、换电脑的时候，台上不用硬聊。
+- **礼品最后再说。** 说早了，大家会提前去排队。
+- **下一位嘉宾提前 10 分钟候场。** 活动可能拖，也可能走得比计划快。
+
+**有动手环节，再算一遍每个人能摸到多久：**
+
+每人动手的时间 = 一轮时长 ÷ 一个台子上的人数
+
+轮数 = 总人数 ÷（台子数 × 每台人数），向上取整
+
+一个人分不到三分钟，就加台子，或者分组轮着来：一组动手，一组喝茶，一组跟讲者聊。每个台子要有一个懂的人守着。
+
+讲稿长度可以这样估：中文每分钟约 200 到 240 字，20 分钟大约 4000 到 4800 字，有演示就再减。
+
+议程表一定带第三列「为什么放这里」。写不出理由的环节，多半可以删。
+
+### 4. 倒着排时间
+
+拿活动日往前减。下面是起步用的默认值，按实际报价和工期改：
+
+| 提前多久 | 做什么 | 为什么这么早 |
+|---|---|---|
+| 28 天 | 定日期、场地、主题；要开模的周边下单 | 打样、修改、再打样，最花时间 |
+| 21 天 | 定嘉宾；主视觉定稿；开放报名 | 后面的物料都从主视觉来 |
+| 14 天 | 印刷品下单；建群；收大家的问题 | 给返工留一次机会 |
+| 7 天 | 收 PPT 初稿；排每个人的岗位 | 有问题还来得及改 |
+| 3 天 | 上大屏彩排；试声音、字幕、翻页笔 | 坐到最后一排看一遍 |
+| 1 天 | 发「明天见」；装箱；打印签到表 | 当天早上不再打印东西 |
+| 当天 | 提前两三个小时进场 | 先贴指路牌，再摆签到台 |
+
+时间不够 28 天：
+
+- 表里已经过了的日期不要照抄。日期、场地、讲者这几件还没定的，写成「今天就办」，排在最前面。
+- 先砍掉要开模的东西，再砍印刷。内容和彩排留到最后都不要砍。
+- 明确告诉用户砍了什么。
+
+### 5. 想一遍安全
+
+有动手、吃的、孩子、动物、户外、用电用火的，一项写一行：可能出什么事，提前怎么防，当天谁管。
+
+- 吃的：过敏提醒写在餐牌和通知里
+- 动手：谁不适合参加，提前说，要不要签字
+- 场地要不要报备，要不要买保险，问场地和主办方
+
+专业上的判断（用药、动物、设备安全）找懂的人确认，方案里标「要请〔谁〕确认」，不要自己下结论。
+
+### 6. 给嘉宾写一条消息
+
+嘉宾都忙，今天一句明天一句容易看漏。要说的写成一条，用不上的行删掉：
+
+```
+〔称呼〕，〔活动名〕的安排都在这一条里：
+
+1. 时间地点：〔日期〕〔到场时间〕到，〔地址〕，〔怎么走〕
+2. 您的分享：〔几点到几点〕，讲〔几〕分钟，题目是〔题目〕
+3. 试 PPT：请在〔时间〕前来台上翻两页，看看字够不够大
+4. 提醒：剩 5 分钟、剩 1 分钟、时间到，台前会有人举牌
+5. 现场：〔屏幕比例〕的大屏，翻页笔我们准备，〔能不能放视频和声音〕
+6. 预览：〔链接，能提前看到 PPT 放上大屏的样子〕
+
+PPT 麻烦在〔日期〕前发我。有要改的，直接跟我说就好。
+```
+
+## 交付
+
+写成一个文件 `活动方案.md`，按这个顺序：
+
+1. 一句话
+2. 基本信息（待定的标出来）
+3. 问题分类和对应环节
+4. 议程表：时间、环节、谁、为什么放这里
+5. 倒排时间表：日期写成具体的几月几日，并写负责人
+6. 安全：可能出的事、怎么防、谁管
+7. 要花钱的地方：项目、报价从哪来、谁付。没有报价写「待定」，别忘了工作人员的饭
+8. 给嘉宾的消息
+9. 还没定的事，按着急程度排
+
+## 交之前看一遍
+
+- 议程每一格的时长加起来，等于总时长吗
+- 时间表里的日期，是从活动日算出来的真实日期吗，有没有落在今天之前
+- 没有编嘉宾、数字、场地信息
+- 每一件待办都有负责人，没有就写「待定」</pre></details>
+<details><summary><b>报名和通知</b><span>看全文</span></summary><div class="act"><button type="button">复制全文</button><a download="event-signup.zip" href="/events/2026-12-27-shanghai/behind/event-signup.zip"><b>下载</b><span>ZIP，9 KB</span></a></div>
+<p>这一套还带了小程序，下载 ZIP 会更完整。</p><pre tabindex="0">---
+name: event-signup
+description: 管一场活动从开放报名到进门的全过程，包括多个报名渠道的名单合并去重、给每个人发编号、排通知节奏、写确认邮件和「明天见」提醒、准备签到表和签到台。用户说「几个平台的报名怎么合到一起」「帮我去重」「怎么通知大家」「写个报名成功的邮件」「活动前一天发什么」「签到表怎么做」「短信发不出去」时使用，哪怕只提到其中一件事。
+---
+
+# 报名和通知
+
+## 公式
+
+&gt; **几个渠道 → 一张表 → 一人一个编号 → 四次通知 → 对应的签到台**
+
+渠道可以多，表只能有一张。通知、签到、抽奖都从这张表里出来，就不会有人漏掉，也不会有人收到两遍。
+
+## 整体节奏
+
+分两段。前一段对外说，让更多人知道；最后一周对报了名的人说，让他们顺利走到门口。
+
+| 时间 | 对外 | 对报了名的人 |
+|---|---|---|
+| 前 21 到 14 天 | 开放报名，发第一篇 | |
+| 前 10 天、7 天、3 天 | 倒计时，每次只说一件事 | |
+| 前 7 天起 | 提醒截止日期 | **第一次**：审核一批，发一批确认 |
+| 前 4 天 | 截止报名 | |
+| 前 3 天 | | **第二次**：结果都发了，没收到的来问 |
+| 前 1 天上午 | | **第三次**：明天见 |
+| 当天上午 | | **第四次**：群里说一声 |
+
+报名是一阵一阵来的：刚开放、每次发内容、快截止，这几个时候最多。中间安静几天很正常，不用急着加推广。
+
+截止报名、发结果、开查询，尽量不要挤在同一天。日期从活动日往前推，离得近就等比例压缩，四次通知一次都不少。
+
+## 怎么做
+
+### 1. 设计报名表
+
+几个渠道尽量问一样的问题，合起来才省事：姓名、手机、邮箱、单位、身份、**从哪里知道的**（多选）、**最想问嘉宾什么**。用不上的信息不要收。
+
+### 2. 合成一张表
+
+各平台导出 CSV（只能导出 Excel 的，打开后另存为 CSV，先把手机那一列设成文本），运行：
+
+```bash
+python3 scripts/merge_signups.py 官网=官网.csv 平台A=a.csv 平台B=b.csv -o 名单 \
+  --desk 平台A=二号台 --desk 平台B=二号台
+```
+
+它会统一手机和邮箱的写法，名字相同、手机或邮箱也相同，就算同一个人，配一个随机的四位编号，再生成：
+
+- `总表.csv`：每人一行，带「审核、已发确认、已发提醒、已进群、已到场」几个格子，各平台问的其他问题也都留在后面
+- `签到表-〔台名〕.csv`：只有编号、姓名、手机尾号，打印前加个标题、调一下列宽
+- `需要人工看.csv`：同名但联系方式不同、联系方式一样但名字不同（可能是帮朋友报的）、没有邮箱的
+
+先看它打印的人数对不对，有没有 `!` 开头的提醒，再往下做。
+
+之后有新报名，把新导出的文件再跑一遍，**总表里老的编号和打过的勾都会保留**。签到表每次重新生成，所以勾要打在总表里。确认是重复的、没通过的、说不来了的，在总表的「审核」写 `重复`、`不通过` 或 `取消`，不要删掉那一行，不然下次又会回来。空着的，都会出现在签到表里。
+
+电脑上没有 Python，就按同样的规则手工合并。
+
+编号是随机的，也不从 0 开头。按顺序编会让人看出先来后到，0 开头用表格软件打开会丢掉一位。
+
+### 3. 定通过多少人
+
+通过人数 = 座位数 ÷ 预计到场率
+
+到场率用主办方自己以前的数据，没有就问，不要替用户猜。同时想好万一都来了，站的地方够不够。
+
+### 4. 四次通知
+
+模板在 `references/messages.md`，写之前先读。每次只办一件事：
+
+1. **确认**：你报上了，时间、地点、怎么走、进群。
+2. **结果**：都发完了，没收到的怎么查，截止时间，当天按名单签到。
+3. **明天见**：把**编号和签到台放在最上面**，到了门口打开手机就能看到。
+4. **今天见**：时间地点再说一遍，坐哪里，要不要带电脑。
+
+发之前：
+
+- **先发给自己。** 手机上点开看一遍，链接点一遍，二维码扫一遍。
+- **一人一封。** 不要把所有人放进收件人或抄送，那样大家能看到彼此的邮箱。
+- **算一下要多久。** 用时 = 封数 ÷ 每分钟能发几封。先试发 10 封掐个表。几百封可能要大半个小时，中间还可能停，所以上午就开始。
+- **退信和没留邮箱的，单独列出来**，用模板里的私信一位一位说。
+- 有海外朋友，写成双语，短信多半也收不到。
+
+### 5. 短信别当唯一的路
+
+短信签名要先在运营商那里备案，常常要好几个工作日。没备案好就群发，大部分会送不到，改措辞也没有用。想用短信，开放报名那周就去办。来不及，就用邮件加群。
+
+重要的事，至少走两条路。
+
+### 6. 签到台
+
+台数 = 高峰时段到的人数 × 每人用时（秒）÷ 高峰时长（秒），向上取整
+
+找个人演一遍签到，掐表得到每人用时。
+
+- 按渠道分列，一个台对一份签到表。算出来的台数比渠道少，就把几个渠道并到一个台，牌子上把名字都写上。
+- **邮件里写的台名，和桌上立的牌子，用同一个名字。**
+- 签到表按姓名排。同名的朋友，再对一下手机尾号。
+- 准备几张空白姓名贴，给名字写错的朋友。
+- 嘉宾单独一列。
+
+## 名单的安全
+
+- 名单只放在负责人的电脑或公司自己的表里。不发到大群，不贴进公开的文档。
+- 签到表只留尾号。活动结束后按报名时说好的时间删掉。
+- 做查询页的话，名单放在服务器上查。**写进网页代码里，谁都能翻出来。** 查到了也只显示「通过」和编号。
+- 统计可以公开，个人不可以。人数特别少的分组也不要写。
+
+## 交付
+
+按用户需要给：合并后的表、写好的通知（填好真实信息，缺的标「待定」）、一张写明具体日期的通知时间表、签到台安排。发送这个动作交给用户，或者在用户明确说可以发以后再做，因为发出去就收不回来了。
+
+
+【references/messages.md】
+
+# 通知模板
+
+〔〕里的换成真实信息。没定的写「待定」并提醒用户，不要编。语气平实一点，像跟朋友说话，不喊口号。
+
+## 第一次：确认
+
+标题：报名成功，〔日期〕见｜〔活动名〕
+
+```
+〔姓名〕，您好：
+
+您报名的〔活动名〕已经通过了，〔星期几〕见。
+
+时间　〔日期〕〔星期〕，〔签到时间〕签到，〔开始〕开始，〔结束〕结束
+地点　〔场地名〕，〔详细地址〕
+地铁　〔几号线〕〔站名〕〔几号口〕，步行约〔几〕分钟
+议程　〔一行一场，写时间和题目〕
+
+现场的安排会在群里说，扫码进群：〔群二维码〕
+
+临时来不了的话，回复这封邮件说一声就好，我们把座位留给其他朋友。
+
+〔署名〕
+```
+
+## 第二次：结果都发了
+
+适合公众号、社群、报名平台公告。
+
+```
+报名审核结果已经发到大家的邮箱，标题是「〔邮件标题〕」。
+
+没有找到的话：
+1. 看一下垃圾邮件
+2. 在这里查：〔查询链接〕
+3. 还是没有，在这里跟我们说：〔这条消息的评论区、客服微信或者邮箱〕
+
+报名已经在〔几月几日几点〕截止，当天按名单签到。
+```
+
+没报名的人当天能不能来，是主办方定的事，先问再写，不要自己加上「不接待」。没收到邮件的人多半也不在群里，所以别写「去群里问」。
+
+## 没有邮箱的，发私信
+
+确认和明天见可以合成一条，发之前先说自己是谁。
+
+```
+〔姓名〕您好，我是〔活动名〕的〔谁〕。您的报名通过了，报名时没有留邮箱，所以在这里跟您说一声。
+
+〔日期〕〔签到时间〕签到，〔场地名〕，〔怎么走〕。
+您的编号是〔编号〕，到「〔台名〕」报姓名就好。
+```
+
+## 第三次：明天见
+
+前一天上午发，一人一封。最上面先放编号和签到台。
+
+标题：明天见｜您的编号 〔编号〕
+
+```
+〔姓名〕，您好：
+活动就在明天，到场要用的信息都在这里。
+
+您的编号　〔编号〕
+您的签到台　〔台名〕
+
+时间　〔签到〕签到，〔开始〕开始，〔结束〕结束
+地点　〔场地名〕，〔详细地址〕
+地铁　〔怎么走〕
+自驾　〔停车和费用〕
+
+到了以后
+1. 到「〔台名〕」报姓名，领〔姓名贴、礼包〕
+2. 〔几点〕以后人会比较多，建议早一点来
+3. 〔前几排〕是嘉宾席，请从第〔几〕排开始坐
+4. 〔要不要带电脑〕
+
+临时来不了，回复这封邮件说一声就好。
+
+〔署名〕
+```
+
+嘉宾的那份改两处：签到台写「嘉宾」，座位写留好的位置。
+
+有海外朋友，英文放前面，中文放后面：
+
+```
+Hi 〔Name〕,
+The event is tomorrow. Here is what you need for the day.
+
+Your number　〔编号〕
+Your check-in desk　〔台名，保留和牌子一样的写法〕
+Time　〔Sunday, March 1. Check-in 13:30, talks 14:00 to 17:30〕
+Venue　〔英文名〕 / 〔中文名，方便给司机看〕
+Metro　〔Line, station, exit, minutes on foot〕
+Language　〔The talks are in Mandarin.〕
+
+If you can no longer come, please reply so we can offer your seat to someone else.
+```
+
+## 第四次：今天见
+
+发在群里，短一点。
+
+```
+今天下午见～
+
+⏰ 〔签到时间〕签到，〔开始〕开始
+📍 〔场地名〕，〔地铁站和出口〕
+🔢 到签到台报姓名就行，编号在昨天的邮件里
+💺 〔前几排〕留给嘉宾，请从第〔几〕排开始坐
+
+路上慢一点，到了找不到门，在群里喊一声。
+```
+
+## 短信
+
+签名备案好了再用。一条说完，少放链接。
+
+```
+【〔签名〕】〔姓名〕您好，〔活动名〕〔日期〕〔签到时间〕签到，〔场地名〕。详情见邮件「〔邮件标题〕」。
+```</pre></details>
+<details><summary><b>活动视觉</b><span>看全文</span></summary><div class="act"><button type="button">复制全文</button><a download="event-visual.zip" href="/events/2026-12-27-shanghai/behind/event-visual.zip"><b>下载</b><span>ZIP，5 KB</span></a></div>
+<pre tabindex="0">---
+name: event-visual
+description: 给一场活动定一套完整的视觉，从主题找到一件实物，画很多张小样，挑零件合成一个方向，再铺到海报、大屏、易拉宝、指路牌、餐牌、倒计时上。用户说「活动主视觉怎么做」「海报太普通了」「风格不统一」「给我几个方向」「大屏上的字多大」「物料怎么设计得像一家人」，或者嫌现在的设计丑、花、没有设计感时，都用这个 skill。
+---
+
+# 活动视觉
+
+## 公式
+
+&gt; **主题 → 一件摸得到的东西 → 画很多张小样 → 拆下舍不得的零件 → 合成一件 → 铺到每样物料上**
+
+「科技感」「高级感」每个人想的都不一样，没法画。换成一件具体的东西，外壳是什么材质、字写在哪里、时间怎么显示，就都有了答案。
+
+## 先问清楚
+
+- 活动主题、标题、日期、地点，主办方和合作方的 logo 原文件
+- 要做哪些东西，每样的尺寸，大屏的比例和分辨率
+- 有没有喜欢的参考，有没有明确不要的
+- 已经在用的颜色、字体
+
+用户不在，没有的信息写「待定」留好位置，不要编。
+
+## 怎么做
+
+### 1. 找到那件东西
+
+列 10 件跟主题有关、摸得到的东西，每件写出它的零件：外壳、写字的地方、显示时间的地方、按钮、材质。
+
+选的时候看两点：**标题写上去自然吗？指路牌、餐牌、倒计时能从它身上长出来吗？** 只能做一张海报的，先放下。
+
+### 2. 同样的内容，画很多张
+
+固定标题、日期、地点，一个字都不改，只换样子，画 20 到 40 张小样。内容不变，比的就只有样子。
+
+写给画图模型的公式：
+
+```
+〔画幅〕的活动主视觉。画成一件〔实物〕，〔材质〕，〔光线和角度〕。
+上面写着「〔标题〕」，小字「〔日期 · 地点〕」。
+底色〔颜色〕，只用一个强调色〔颜色〕。
+留出〔位置〕放 logo。字要清楚能读，不要多余的文字和装饰。
+```
+
+实物的灵感在 `references/directions.md`，有三十个，按需要读。能写代码的话，用网页画小样更好，字不会错，改起来也快。
+
+### 3. 留四张，拆零件
+
+摆在一起看，留下四张。每张只问一句：**这一张最舍不得丢的是什么？** 可能是一种材质，一种写字的方式，一个显示时间的办法。
+
+把这四个零件装到同一件东西上。装好以后，**再拿掉一两样**。零件好看，放在一起多半会挤。从主视觉上拿掉的，可以留给别的物料用。
+
+### 4. 定下规则
+
+| 项 | 怎么定 |
+|---|---|
+| 底色 | 两个：一浅一深，再加那件东西自己的材质色 |
+| 强调色 | 一个画面只用一个，一页尽量只点一处。浅底和深底可以各配一个 |
+| 字体 | 三种以内：标题一种有特点的，正文一种好读的，数字一种等宽的。要能免费商用，比如思源黑体、思源宋体、霞鹜文楷、JetBrains Mono，下载时看一眼授权说明。系统自带的字体不一定能拿来印刷 |
+| 材质 | 一种，处处用它 |
+| logo | 用原文件。不改颜色，不改形状，不做成像素或手绘版 |
+
+大屏、投影和打印出来的颜色都会变，定稿前各试一次。
+
+### 5. 先出一张，再铺开
+
+先把主视觉这一张做到满意，给用户看过，再做别的。整套做完再推翻，很费时间。用户说了一次做完，就自己拿最后那张检查表对一遍，再往下做。
+
+铺开的时候，从那件东西身上找对应的零件：
+
+| 要做的 | 问自己 |
+|---|---|
+| 易拉宝 | 它的正面长什么样 |
+| 指路牌 | 它用什么指方向 |
+| 倒计时 | 它怎么显示时间 |
+| 餐牌、桌卡 | 它的小零件、小标签长什么样 |
+| 大屏内页 | 屏幕上一页一句话，配一幅同样画法的小图 |
+| 社媒图 | 版式固定，换内容的时候只改字 |
+
+### 6. 算一下字够不够大
+
+字高 = 最远的座位到屏幕的距离 ÷ 120
+
+换成像素：字高 ÷ 屏幕实际高度 × 画面高度的像素
+
+比如最后一排 18 米，屏幕高 3 米，画面高 1080：18 ÷ 120 = 0.15 米，0.15 ÷ 3 × 1080 = **54 像素**，这是正文的下限，标题再大一倍。这是经验值，最后要坐到最后一排看一眼。
+
+字高说的是汉字本身的高度，英文按大写字母算。
+
+指路牌反过来算：能看清的距离 = 字高 × 120。A3 竖着放，一行三个字，字高大约 8 厘米，10 米左右看得清。要更远，就靠箭头和图标，或者换更大的牌子，不要硬把字塞大。
+
+另外，屏幕下面那一截会被台上的人和前排挡住，重要的字放上半截。
+
+## 用户说「不好看」的时候
+
+别急着换方向，先问是哪一种，再动手：
+
+- **太花**：拿掉一种颜色、一种字体或一个零件，先别加东西
+- **太素**：把主角放大，别的不动
+- **太像模板**：回到第 1 步，看看那件东西的特点是不是画没了
+- **不统一**：跟主视觉放在一起对，材质、强调色、字体，哪一样跑了
+
+两次还不对，就拿三张差别很大的小样给用户挑，比继续猜快。
+
+## 交之前看一遍
+
+- 标题、日期、地点、名字，和给的信息一字不差
+- **改版以后，把新旧两版的文字对一遍**，很容易丢掉时间或者地址
+- 同一条信息，在同一个地方只出现一次
+- 缩到手机大小看一遍，站到三米外看一遍
+- 印刷品留了出血，二维码自己扫过
+
+## 交付
+
+1. 选中的那件东西，一句话说明为什么
+2. 小样总览图，标出留下的四张和各自的零件
+3. 主视觉一张
+4. 规则表：颜色（写色号）、字体、材质、logo 用法
+5. 物料清单：每一样的尺寸，和从哪个零件长出来
+
+画不了图的时候，把每一张写成能直接拿去生成的描述，交给用户。
+
+
+【references/directions.md】
+
+# 三十个可以借的东西
+
+每一行是一件实物，和它能拿来用的零件。挑跟主题说得通的，不用全画。
+
+| 实物 | 写字的地方 | 能借的零件 |
+|---|---|---|
+| 地铁线路图 | 站名 | 线路颜色、换乘点当议程 |
+| 登机牌 | 目的地一栏 | 座位号当编号，撕线当副券 |
+| 购物小票 | 每一行商品 | 合计、条形码、锯齿边 |
+| 安装说明书 | 步骤标题 | 线稿、零件编号、箭头 |
+| 黑胶唱片 | 圆形标签 | 纹路、唱针、封套 |
+| 自动贩卖机 | 商品格 | 按键编号、出货口 |
+| 高速路牌 | 牌面 | 箭头、出口编号、公里数 |
+| 信号旗 | 旗面 | 几何色块，一面旗一个字 |
+| 机械键盘 | 键帽 | 按下去的样子、空格键当横幅 |
+| 硬件面板 | 丝印小字 | 旋钮、螺丝、指示灯 |
+| 点阵屏 | 整面屏 | 一格一格亮起来 |
+| 翻牌时刻表 | 每一格 | 翻动、车次当议程 |
+| 数码管时钟 | 数字 | 没亮的笔画也留着淡影 |
+| 打字机稿纸 | 正文 | 深浅不一的字、修改痕迹 |
+| 图书馆借书卡 | 登记行 | 日期章、手写栏 |
+| 报纸头版 | 头条 | 分栏、报头、期号 |
+| 电影票 | 片名 | 场次、排座、打孔 |
+| 演出海报墙 | 大字 | 层层贴住、撕开的边 |
+| 实验室标签 | 瓶身 | 刻度、批号、手写日期 |
+| 施工图纸 | 图签栏 | 尺寸线、网格、图章 |
+| 天气图 | 地名 | 等压线、气旋、图例 |
+| 棋盘 | 格子 | 走子路线当流程 |
+| 扑克牌 | 角标 | 上下对称、花色当分类 |
+| 邮票和信封 | 邮票面值 | 邮戳、齿边、航空条纹 |
+| 磁带 | 标签条 | 两个转轮、A 面和 B 面当上下半场 |
+| 菜单 | 菜名 | 价格栏、今日推荐 |
+| 种子袋 | 袋面 | 种植说明、发芽时间 |
+| 霓虹灯牌 | 灯管字 | 灯座、电线、没亮的那一段 |
+| 收音机 | 刻度盘 | 频率当时间，指针当进度 |
+| 积木说明 | 步骤 | 零件清单、凸点纹理 |
+
+## 用主题去找
+
+- 主题讲**速度**：想想仪表、计时器、跑道
+- 主题讲**连接**：线路图、交换机、邮路
+- 主题讲**成长**：种子、年轮、身高尺
+- 主题讲**工具**：面板、工具箱、说明书
+- 主题讲**社区**：公告栏、门牌、拼布
+
+都不合适，就去看看听众每天摸得到的东西，通常比上面的更好。</pre></details>
+<details><summary><b>现场执行</b><span>看全文</span></summary><div class="act"><button type="button">复制全文</button><a download="event-onsite.zip" href="/events/2026-12-27-shanghai/behind/event-onsite.zip"><b>下载</b><span>ZIP，6 KB</span></a></div>
+<pre tabindex="0">---
+name: event-onsite
+description: 把活动当天排到每个人都知道自己几点在哪里做什么，包括总流程表、个人时间表、主持手卡、圆桌提纲、大屏和指路牌、装箱清单、出状况时的备用方案。用户说「当天怎么安排」「人怎么分工」「主持词」「串场」「圆桌怎么主持」「要带什么东西」「万一断网怎么办」「写个执行手册」时使用，活动前一周到当天的准备都适合。
+---
+
+# 现场执行
+
+## 公式
+
+&gt; **一件事 = 几点 + 在哪里 + 谁 + 做什么 + 坏了怎么办**
+
+前四样每件事都要写齐，当天就不会有人跑来问「我现在该干嘛」。最后一样只写给「坏了活动就得停」的事，比如大屏、声音、讲者没到。每一行都硬写一个备用，反而找不到重点。
+
+## 先问清楚
+
+- 议程，每一场几点到几点
+- 一共几个人能帮忙，各自擅长什么，几点能到
+- 场地几点能进、几点要还，有哪些设备，有没有技术员
+- 大屏的比例和接口，能不能带自己的电脑
+- 预计多少人，有没有茶歇、体验区、抽奖
+
+场地要问的事列在 `references/checklists.md` 里，还没问过就让用户拿去问。
+
+## 怎么做
+
+### 1. 总流程表
+
+从进场写到还场，每一行五列：时间、地点、谁、做什么、坏了怎么办（没有就留空）。
+
+- 开场前倒着排：签到开始前 30 分钟，牌子贴好、设备试完；更早是搬东西、贴路线。
+- 换场的那几分钟也要写，谁上去换麦，谁切屏幕。
+- **定一个人拍板。** 出了状况只听一个人的。
+- 工作人员什么时候吃饭，也写进去。
+
+### 2. 每个人一张自己的表
+
+把总表按人拆开，一人一张，只留自己的事。检查两件：**同一时间有没有一个人在两个地方，有没有事情没人做。**
+
+要有人管的事：总控、主持、接嘉宾、签到、看设备、拍照、计时举牌、传话筒、茶歇和地面，有动手环节再加守台子的人。
+
+人不够，就按时间错开来合并：
+
+- 签到的人，开场以后去管茶歇
+- 接嘉宾的人，开讲以后负责举牌，提问时传话筒
+- 拍照交给坐在前排、手上没事的人，再给一张要拍的清单
+
+**总控和看设备的人，台上有人讲的时候不要离开自己的位置。** 只有五个人，大致是：总控、主持、设备、签到转茶歇、嘉宾转举牌。排不开就告诉用户还缺几个人、缺在哪个时段，不要硬排。
+
+计时举牌三次：剩 5 分钟、剩 1 分钟、时间到。
+
+### 3. 主持手卡和圆桌
+
+写之前读 `references/host-and-panel.md`。要点：
+
+- 一张卡一件事，最上面写几点、哪一页屏幕。
+- 串场就三句：谢谢上一位，下一位是谁、讲什么，有请。
+- 圆桌话题数 =（总时长 − 开场热身 5 分钟 − 观众提问 − 收尾 4 分钟）÷ 8 分钟，向下取整。
+
+### 4. 大屏
+
+- 比例跟电脑不一样的话，先问清楚屏幕接受什么分辨率，再带自己的电脑去现场接一次。这件事一定在活动前做。
+- 普通投影照平时放就行。很宽的屏幕才分三栏：左边讲者和题目，中间 PPT，右边字幕或时间。嘉宾不用改比例。
+- 从暖场到结束放在一套文件里，不切窗口，一支翻页笔走到底。
+- 开场前放没有声音也看得懂的短片，旁边一直留着倒计时。
+- 提前做一页「请稍候」，按一个键就能出来。
+
+### 5. 指路
+
+从地铁口开始自己走一遍，每到一个会犹豫的地方，就放一块牌子。**一块牌子只回答一个问题**：往哪走，在哪签到，坐哪里。箭头到了现场按实际方向贴。
+
+### 6. 多准备一份
+
+每一样问三句：坏了，观众看到什么？30 秒里谁做什么？拿什么顶上？
+
+| 可能出的事 | 起步的备用方案 |
+|---|---|
+| 网断了 | 文件全部存在本地，另备一个手机热点 |
+| 电脑坏了 | 第二台电脑已经打开同样的文件，U 盘里还有一份 |
+| 大屏黑了 | 切「请稍候」，主持人接话，技术员处理 |
+| 现场演示失败 | 放提前录好的视频 |
+| 视频没声音 | 主持人或讲者照着字幕讲 |
+| 嘉宾迟到 | 后面一场或圆桌的一个话题先上 |
+| 讲得比计划快或慢 | 茶歇和提问可长可短，下一位提前 10 分钟候场 |
+| 人比座位多 | 提前想好站的地方，前排空位开场前放开 |
+| 有人受伤或不舒服 | 急救包放在哪、谁陪着、最近的医院怎么走，都写在纸上 |
+
+备用的东西，**都真的打开试过一次**，才算数。
+
+### 7. 装箱
+
+清单在 `references/checklists.md`，是按类别列的。装的时候，一到场就要用的指路牌、胶带、剪刀和转接头单独放一个箱子，最先打开。每个箱子外面写上放到哪里。
+
+## 交付
+
+按用户要的给，全套是：
+
+1. `总流程表.md`
+2. `个人时间表.md`，一人一节，可以单独截图发给本人
+3. `主持手卡.md`，一张卡一节
+4. `备用方案.md`，一页纸，打印出来放在控台
+5. `装箱清单.md`，带勾选框
+
+## 交之前看一遍
+
+- 所有时间跟议程对得上，前后没有重叠
+- 没有一个人同时在两个地方
+- 每一件事都有名字，没有就写「待定」，不要写「大家一起」
+- 手卡上的名字、头衔、题目，跟嘉宾确认的一字不差，不确定读音的标出来
+- 没有把 Wi-Fi 密码、手机号写进会公开的文件
+
+
+【references/checklists.md】
+
+# 清单
+
+## 问场地的事
+
+- [ ] 几点能进场，几点要还，超时怎么算
+- [ ] 能坐多少人，椅子能不能移动，站的地方有多大
+- [ ] 大屏：实际宽和高，接受的分辨率，接口，线在哪一侧
+- [ ] 能不能提前来接一次自己的电脑
+- [ ] 声音：几支麦克风，电脑声音怎么接进音响，**调音台能不能给一路只有人声的输出**（录音和字幕要用）
+- [ ] 灯光能不能单独关台上或台下
+- [ ] 电源插座的位置和够不够用
+- [ ] 网络：现场人多的时候还能不能用，手机信号怎么样
+- [ ] 当天有没有技术员，几点到几点在
+- [ ] 能不能贴墙、挂横幅，用什么胶
+- [ ] 吃的喝的能不能自己带，垃圾怎么处理
+- [ ] 停车、货梯、无障碍通道、洗手间
+
+## 装箱
+
+**签到**
+- [ ] 签到表、姓名贴、工牌和挂绳
+- [ ] 签字笔、马克笔、空白贴纸
+- [ ] 礼包、周边、抽奖要用的东西
+
+**牌子**
+- [ ] 易拉宝、指路牌、座位牌、桌面卡、餐牌
+- [ ] 计时举牌、主持手卡两套
+
+**设备**
+- [ ] 演示电脑、备用电脑、电源
+- [ ] 翻页笔和电池、转接头、视频线两根、排插
+- [ ] U 盘（全部文件一份）、备用热点、充电宝
+- [ ] 相机、存储卡、三脚架
+- [ ] 录音的设备。要做字幕的话，再带 USB 声卡和音频线
+
+**布场**
+- [ ] 胶带、纳米胶、剪刀、美工刀
+
+**茶歇**
+- [ ] 嘉宾和工作人员的水
+- [ ] 盘子、叉子、杯子、纸巾、湿巾、大垃圾袋
+
+**应急**
+- [ ] 急救包（创可贴、消毒棉片、纱布、冰袋）
+- [ ] 一份打印好的总流程表和联系方式
+
+## 进场以后，按这个顺序
+
+1. [ ] 从入口开始贴指路牌
+2. [ ] 接大屏，每个文件翻两页，每段视频听一下声音
+3. [ ] 摆签到台、座位牌
+4. [ ] 线缆贴平，易拉宝压稳
+5. [ ] 嘉宾上台试麦、试翻页笔
+6. [ ] 坐到最后一排看一眼
+7. [ ] 放暖场和倒计时，打开录音，开门
+
+## 散场以后
+
+- [ ] 关掉录音和字幕程序，文件存好
+- [ ] 清点设备，对着装箱清单收
+- [ ] 撕掉贴过的牌子和胶
+- [ ] 签到表收好带走，不要留在场地
+- [ ] 当天在群里说一声谢谢
+
+
+【references/host-and-panel.md】
+
+# 主持手卡和圆桌
+
+## 手卡
+
+一张卡一件事，字要大，低头一眼能看完。
+
+```
+〔几点〕　〔这张卡叫什么〕　　　　　　　〔第几张〕
+屏幕：〔这时候大屏放哪一页〕
+
+〔要说的话，三到六行，照着念也自然〕
+
+下一张：〔几点〕〔什么〕
+```
+
+用颜色分四种，全场统一：
+
+- **红**：人名和题目，不能念错
+- **蓝**：时间和数字
+- **黄底**：一定要说到的
+- **紫**：可以笑一下的地方，来不及就跳过
+
+文件里没法上色的时候，用【名】【时】【必】【笑】标在前面，排版打印再换成颜色。
+
+话写成平时说话的样子，短句。名字的读音不确定，先去问本人，在旁边写上拼音。
+
+### 每场都差不多的串场
+
+```
+谢谢〔上一位〕。〔用一句话接住刚才讲的内容，现场改〕
+下一位是〔姓名〕，〔头衔〕，要讲的是「〔题目〕」。
+有请〔姓名〕。
+```
+
+### 一定要有的几张
+
+- 开场：谢谢来的人，今天大概怎么过，几点结束
+- 须知：手机静音、洗手间、Wi-Fi 在哪里看，现场会拍照和录音
+- 合影：在座位上拍还是上台拍，看哪里，喊什么
+- 茶歇：多久，几点回来，回来第一场是谁
+- 结束：怎么领东西，问卷在哪，感谢
+
+### 救场卡
+
+单独一张，放在口袋里：
+
+- 设备出问题：「给我们一分钟，趁这会儿可以跟旁边的朋友打个招呼。」
+- 时间多出来：准备两个可以现场举手的问题
+- 时间不够：先砍哪一段，提前想好
+
+## 圆桌
+
+### 话题从哪来
+
+从报名时大家问的问题里挑。每个话题写成一个问句，普通人一听就懂。
+
+顺序：开场热身，每人一句话就能答 → 观点会不一样的 → 跟花钱、动手做有关的 → 往后看 → 观众提问 → 每人一句收尾。话题数不够就从中间减。
+
+### 每个话题写四行
+
+```
+〔几点到几点〕　〔问句〕
+先请：〔谁，为什么先请这位〕
+再请：〔可能有不同看法的那位〕
+追问：〔答得太笼统时用，比如「能举个例子吗」〕
+过渡：〔怎么接到下一个话题〕
+```
+
+### 让每个人都说到话
+
+- 座位顺序和大屏上的名字顺序一样，从左到右。
+- 话少的那位，点名问一件这位最熟的事。
+- 话长的那位，等换气的时候接一句「这一点我想听听〔别人〕怎么看」。
+- 提纲提前三天发给嘉宾，说清楚不用背稿。
+- 台下请人计时，主持人只管听和接话。
+- 大屏上的话题和进度放在画面上半部，人坐下以后下面会被挡住。</pre></details>
+<details><summary><b>实时字幕</b><span>看全文</span></summary><div class="act"><button type="button">复制全文</button><a download="live-captions.zip" href="/events/2026-12-27-shanghai/behind/live-captions.zip"><b>下载</b><span>ZIP，11 KB</span></a></div>
+<p>这一套还带了小程序，下载 ZIP 会更完整。</p><pre tabindex="0">---
+name: live-captions
+description: 给线下活动做实时字幕和中英同传字幕，包括选方案、接声音、写词表、放到大屏上、彩排和救场，附一个能直接跑的字幕程序。用户说「现场实时字幕怎么做」「同声传译太贵」「有外国观众」「字幕总听错」「字幕延迟大」「大屏上放字幕」「给直播加双语字幕」时使用。已经录好的视频加字幕不用这个。
+---
+
+# 现场实时字幕
+
+## 公式
+
+&gt; **看得懂的字幕 = 干净的声音 × 一张词表 × 看得见的位置**
+
+三样是相乘的，一样是零，结果就是零。花力气的顺序也照这个来：先把声音接好，再写词表，最后才比较哪个模型更准。
+
+## 先问清楚
+
+- 说什么语言，要翻成什么语言
+- 讲的内容能不能传到云上。**不能，就只能选本地方案**
+- 场地的调音台，能不能给一路只有人声的输出
+- 大屏的比例，字幕能占哪一块
+- 离活动还有几天，谁来盯着字幕
+- 需要字幕的有几位
+
+用户不在，就按最稳妥的做，把没定的写成「待定」列在最后。
+
+## 怎么做
+
+### 1. 选方案
+
+| 办法 | 适合 | 要注意 |
+|---|---|---|
+| 云端同传模型 + 自己的小程序 | 要双语、要自己定样子，网络靠得住 | 声音会传到服务商那里，要告诉现场的人 |
+| 会议软件自带的字幕 | 时间很紧，或者当备用 | 字体和大小多半改不了，只能截窗口上屏 |
+| 全部在本地跑 | 内容不能出门，或者现场没有网 | 识别和翻译常常是两个模型，至少留一周在现场那台机器上调 |
+
+推荐一主一备。时间不到一周，就当天把云端方案跑通，跑不通马上换会议软件，别从零开始搭本地方案。
+
+只有一两位朋友需要，不一定要上大屏。在他们旁边放一台笔记本，开着字幕页就行。
+
+### 2. 接声音
+
+从好到差：
+
+1. 调音台单独给一路人声 → USB 声卡 → 电脑
+2. 领夹麦的接收器直接接电脑
+3. 场地只有一支话筒直接插在音箱上：讲者再别一支自己带的领夹麦，单独接电脑
+4. 电脑自带话筒听音箱。能用，但错字会多很多，只当备用
+
+声卡要自己带，提前一天去现场接一次。说话的时候看电平有没有动。
+
+### 3. 写词表
+
+三种，写进一个文件，例子在 `scripts/words.example.json`：
+
+- `phrases` 固定译法：产品名、公司名、术语，连同它的英文
+- `replace` 听错就改：彩排时记下总是听错的词，左边写它听成了什么（可以用正则），右边写对的。它只改屏幕上的字，译文也跟着错的话，把词加进 `phrases`
+- `fillers` 口头语，直接去掉；`stutters` 是容易说重的词，「其实其实」会改成「其实」
+
+从每位嘉宾的 PPT 里挑出英文词和专有名词，效果最明显。换讲者的时候最好也换词表：按 `Ctrl+C` 停掉，用新的 `--words` 再开一次，几秒钟就好。人名就算写进词表也可能听错，所以名字放在屏幕固定的位置，不靠字幕。
+
+### 4. 跑起来
+
+先看版式，不用装东西也不用密钥：
+
+```bash
+python3 scripts/captions.py --demo
+```
+
+浏览器打开它打印的地址。`P` 暂停或继续，`H` 只把字藏起来，`+` `-` 调字号，`D` 换深色底，`E` 让译文变成大的那一行。
+
+要跟 PPT 一起放：把浏览器窗口拉窄，摆在 PPT 窗口旁边；或者在 OBS 里加一个浏览器源，地址后面写 `?clear`（透明底）。
+
+正式用（默认接阿里云百炼的实时同传模型，别的服务要改 `translate` 这个函数）：
+
+```bash
+python3 -m pip install sounddevice websockets          # 装不上，就先建一个虚拟环境
+python3 scripts/captions.py --list                       # 看话筒编号
+python3 scripts/captions.py --device 2 --words words.json
+python3 scripts/captions.py --file 录音.wav --words words.json   # 用录音彩排
+```
+
+密钥放在环境变量 `DASHSCOPE_API_KEY` 里，服务地址放在 `DASHSCOPE_BASE_HOST` 里，写法是 `业务空间ID.cn-beijing.maas.aliyuncs.com`，都从百炼控制台拿，要同一个地域的。**让用户自己在终端里设，不要把密钥发进对话，也不要写进代码和词表。** 模型名会更新，连不上时去控制台看现在的名字，用 `--model` 换。
+
+程序会断线自动重连，边显示边存进 `字幕.txt`，会后整理文稿要用。结束时在终端按 `Ctrl+C`。
+
+### 5. 放到大屏上
+
+- 位置固定，一整天不换。放右边一栏或者画面上半部，**下面会被台上的人和前排挡住**。
+- 最新一句放最上面，最多留三句，旧的变淡。
+- 谁要靠它听懂，就把谁的语言放大。大家都懂中文、字幕是给外国朋友看的，就按 `E` 把英文放大。
+- 字高 = 最远座位的距离 ÷ 120，坐到最后一排看一遍。小的那一行也要看得清。
+- 合影、抽奖、私下聊天的时候按 `P` 暂停。
+
+### 6. 彩排
+
+用一段真人讲话的录音，至少十分钟，从头跑到尾，再上大屏：
+
+- [ ] 记下听错的词，写进 `replace`
+- [ ] 数一数从说完到出字要几秒
+- [ ] 拔掉网线再插上，看它会不会自己接回来
+- [ ] 换备用方案试一次
+- [ ] 确认 `字幕.txt` 里真的有字
+- [ ] 确认暂停的那个键谁来按
+
+### 7. 当天
+
+- 字幕用单独的网络，不跟观众的 Wi-Fi 挤在一起。
+- 请一个人专门盯着，不要让主持人兼着。
+- 茶歇和散场按 `P` 暂停。**不然台下的聊天和工作人员说的话，也会被传上去、存下来。** `H` 只是藏起来，收音没有停。暂停超过一分钟，服务会先断开，再按 `P` 要等一两秒才出字，所以开讲前就按。
+
+| 出了什么事 | 怎么办 |
+|---|---|
+| 没有字 | 先看话筒电平，再看网络，最后看程序 |
+| 错字突然变多 | 多半是声音变了：换话筒了，或者有人离话筒太远 |
+| 断线 | 等它自己重连，一分钟没回来就切备用 |
+| 出现不合适的字 | 按 `H` 藏起来，过一会儿再打开 |
+
+## 要跟现场说一声
+
+开场的时候说清楚：有实时字幕，由机器生成，可能会有错，声音会传到哪里、存不存。要是活动讲的是隐私或者本地运行，这句话更要说在前面。
+
+## 交付
+
+1. 选了哪个方案，为什么，备用是什么
+2. 接线说明：从哪根线到哪个口
+3. `words.json`
+4. 彩排清单，带勾选框
+5. 当天谁盯着，出事了按哪一步来</pre></details>
+<details><summary><b>会后整理</b><span>看全文</span></summary><div class="act"><button type="button">复制全文</button><a download="event-recap.zip" href="/events/2026-12-27-shanghai/behind/event-recap.zip"><b>下载</b><span>ZIP，5 KB</span></a></div>
+<p>这一套还带了小程序，下载 ZIP 会更完整。</p><pre tabindex="0">---
+name: event-recap
+description: 活动结束以后，把录音、字幕、照片、问卷整理成能发出去的东西，包括分享文稿、回顾文章、办活动的经验总结、感谢消息，并在发布前检查有没有带出隐私。用户说「帮我把字幕整理成文稿」「写个活动回顾」「写收官公众号」「总结一下这次活动」「问卷结果怎么写」「发之前帮我看看能不能公开」时使用。
+---
+
+# 会后整理
+
+## 公式
+
+&gt; **原始记录 → 按人切开 → 去口水、留意思 → 逐条核实 → 本人点头 → 查一遍隐私 → 再发**
+
+最容易省掉的是中间那三步：核实、本人点头、查隐私。偏偏是它们出了错最难收回。
+
+## 先问清楚
+
+- 手上有什么：字幕、录音、PPT、照片、问卷
+- 要给谁看，发在哪里
+- 哪些嘉宾同意公开，哪些内容说过不能写
+- 有没有现成的文章可以参考语气
+
+## 整理分享文稿
+
+1. **先对时间表。** 按议程把字幕切成一场一场的。活动可能拖，也可能走得快，用串场的话来认边界。
+2. **标出听错的词。** 拿嘉宾的 PPT 对术语、数字、人名。PPT 上有的，以 PPT 为准。
+3. **改成能读的话。** 去掉口头语和重复，把说了一半的句子接上。**不添观点，不替讲者下结论，不把「可能」改成「一定」。** 有意思的原话留着。
+4. **看看有没有漏。** 正常说话一分钟两百来字，字幕少得多，就是断过，去找录音补。没有录音，标上「〔这里可能有缺〕」请讲者本人补。
+5. **听不清的标出来。** 写「〔这里没听清〕」，不要猜。圆桌分不清是谁说的，写「〔待确认是谁〕」。
+6. **逐条核实。** 数字、产品名、引用、链接，一条条列成表：原话、出处、对不对。自己先查，查不到的再问。
+7. **发给本人看。** 每个人只发自己那一段，附上「这几处请帮忙看一下」，写明哪天之前。
+
+删掉不该出现的：上台前后的闲聊、工作人员说的话、没公开的计划和价格。这些常常会一起被录进字幕里。
+
+## 写回顾文章
+
+给没来的朋友看，短一点，按这个顺序：
+
+1. 一句话说清楚是什么活动，哪天，在哪里
+2. 一张人多的照片，再写一个现场真的发生过的小场面
+3. 每场分享一两句：讲了什么，哪一句最值得记住（引原话，先给本人看过）
+4. 谢谢来的人和帮忙的人
+5. 东西在哪里拿，下次怎么来
+
+只有一场的材料，就只写这一场，别的标「待补」，不要替没看到的部分编内容。
+
+## 写经验总结
+
+每一段按这三句来，读的人才用得上：
+
+&gt; **我们怎么做的 → 为什么这么做 → 哪里没想到，下次怎么改**
+
+- 只写真的发生过的，有照片、文件或者记录能对上。没有依据的感受不要替作者写。
+- 弯路跟办法一起写，弯路往往更有用。
+- 多放图，图注写清楚是实拍还是效果图，名字和编号是不是示例。
+- 找几个大家可能没注意到的小地方，单独写一节。
+- 最后给一张能直接照着做的清单。
+
+## 写问卷和数据
+
+- 只写总数、比例和平均分。写清楚截至哪天，满分多少，能不能多选。
+- 具体人数要不要公开，先问主办方。不想写，就用比例或者「三分之一多」。
+- 一组只有几个人的，不要单独写，容易认出是谁。
+- 引用留言要先问本人，或者改写到认不出是谁。
+
+## 写感谢消息
+
+短一点，三件事：谢谢你来，东西在哪里拿（照片、PPT、文稿），下次怎么找到我们。PPT 要嘉宾同意了再发。
+
+## 发之前
+
+**先跑一遍检查：**
+
+```bash
+python3 scripts/check_private.py 文稿.md 网页.html 文件夹/
+```
+
+它会找手机号、微信号、邮箱、身份证号、密钥、密码、群链接和内部文档链接，只告诉你在第几行，内容打码。它看不懂图片，也认不出人名，所以下面这些要自己看：
+
+- [ ] **图片放大看一遍**：姓名贴、签到表、电脑屏幕、二维码、Wi-Fi 牌子、车牌
+- [ ] 正脸特写的观众，问过没有
+- [ ] 有没有写到价格、合同、供应商、没公开的计划
+- [ ] 工作人员的名字，本人愿不愿意
+- [ ] 嘉宾的头衔和名字，一字不差
+- [ ] 合作方的 logo 用法对不对，要不要先给他们看
+- [ ] 音乐、字体、图片能不能用
+- [ ] 手机上从头读到尾
+
+照片只做裁切、调亮度和颜色，不改人的脸和身体。
+
+## 交付
+
+1. 正文（可以改的格式）
+2. 需要确认的清单：第几段、问什么、问谁
+3. 隐私检查的结果：找到几处，怎么处理的</pre></details>
+</div>
+<p>每一套的核心，其实就是一个公式。先写在这里，不装 skill 也可以照着用：</p>
+<ul>
+<li><strong>活动策划</strong>：议程 = 听众想问的问题 × 从小到大的顺序 × 动手和聊天的时间</li>
+<li><strong>报名和通知</strong>：几个渠道 → 一张表 → 一人一个编号 → 四次通知 → 对应的签到台</li>
+<li><strong>活动视觉</strong>：主题 → 一件摸得到的东西 → 很多张小样 → 拆零件 → 合成一件 → 铺开</li>
+<li><strong>现场执行</strong>：一件事 = 几点 + 在哪里 + 谁 + 做什么 + 坏了怎么办</li>
+<li><strong>实时字幕</strong>：看得懂的字幕 = 干净的声音 × 一张词表 × 看得见的位置</li>
+<li><strong>会后整理</strong>：原始记录 → 按人切开 → 去口水、留意思 → 逐条核实 → 本人点头 → 查一遍隐私 → 再发</li>
+</ul>
+<h3 id="use">skill 怎么用</h3>
+<ol type="1">
+<li><strong>选一套。</strong> 网页版里可以下载 ZIP，也可以展开看全文，活动群里也会发一份。想用哪套就拿哪套，不用解压。</li>
+<li><strong>装进 Cherry Studio。</strong> 打开「设置 → 技能 → 添加技能 → 本地导入」，把 ZIP 拖进去，一次装一套。</li>
+<li><strong>给智能体打开。</strong> 到智能体的设置里，找到「技能」那一栏，把它打开。</li>
+<li><strong>告诉它你想办什么活动。</strong> 照着上面表格最右边那样说就可以。</li>
+</ol>
+<p>如果用的是 Claude Code，可以把 ZIP 解压到 <code>~/.claude/skills/</code>，下次打开就能用了。如果什么都不想装，也可以点「复制全文」，贴给平时用的 AI，然后告诉它你想办什么活动。</p>
+<p>我们编了一个活动，用「活动视觉」这一套试了一次。</p>
+<p class="fig p84"><img width="2015" height="760" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/skill-trial.webp" alt="用活动视觉做出来的八张小样、一张海报和一张指路牌"></p>
+<div class="cap">
+<p>城市养蜂社团的开放日，活动是编的。左边先画八张小样，绿框是留下的四张，右边是最后的海报和指路牌。</p>
+</div>
+<p>有几件事先跟大家说一下：</p>
+<ul>
+<li>合并名单和查隐私的小程序，要用 Python 3.9 以上，只在自己电脑上跑，不联网。</li>
+<li>实时字幕要自己去开通云服务，声音会传到云上。可以先用 <code>--demo</code> 看看效果，不花钱。</li>
+<li>发邮件、发文章之前，还是要请大家自己再看一遍。</li>
+</ul>
+
+<div class="end">
+<p>幕后的事情就讲到这里。谢谢那天来的每一位朋友，谢谢各位嘉宾老师，也谢谢一起忙了四周的同事。</p>
+<p>如果你也在准备活动，欢迎到群里来聊一聊。等你们办的时候，记得也叫上我们。</p>
+<p class="off">不想出现在某张照片里？在活动群里说一声，我们把它撤下来。</p>
+</div>
+</main>
+<nav class="rail" aria-label="侧边目录"><div><a href="#p1"><em>1</em>先想清楚讲什么</a><ul><li><a href="#who">从大家的问题开始</a></li><li><a href="#agenda">这个下午是怎么排的</a></li><li><a href="#round">圆桌那 55 分钟</a></li><li><a href="#plan">开场之前的四周</a></li></ul>
+</div>
+<div><a href="#p2"><em>2</em>把样子画出来</a><ul><li><a href="#look">这一套设计是怎么来的</a></li><li><a href="#online">大家先在手机上看到的图</a></li><li><a href="#print">印出来的牌子</a></li><li><a href="#gift">礼包和周边</a></li></ul>
+</div>
+<div><a href="#p3"><em>3</em>通知到每个人</a><ul><li><a href="#signup">十八天的报名</a></li><li><a href="#notice">报了名以后，我们说了四次</a></li><li><a href="#guest">发给嘉宾的那条消息</a></li></ul>
+</div>
+<div><a href="#p4"><em>4</em>到了现场</a><ul><li><a href="#space">11 点半，我们进场了</a></li><li><a href="#screen">台上那块长屏</a></li><li><a href="#motion">开场前的半个小时</a></li><li><a href="#caption">大屏右边的实时字幕</a></li><li><a href="#phone">冰箱贴碰一下手机</a></li><li><a href="#tea">茶歇</a></li><li><a href="#team">那天在忙的人</a></li><li><a href="#backup">希望用不上的准备</a></li></ul>
+</div>
+<div><a href="#p5"><em>5</em>散场以后</a><ul><li><a href="#after">散场以后的五件事</a></li><li><a href="#ai">AI 也帮了很多忙</a></li><li><a href="#details">大家可能没注意到的细节</a></li><li><a href="#next">有点遗憾的地方</a></li></ul>
+</div>
+<div><a href="#p6"><em>6</em>可以直接拿去用的</a><ul><li><a href="#list">给也想办活动的朋友</a></li><li><a href="#skill">六套 skill，可以直接下载</a></li></ul>
+</div>
+</nav>
+<script>const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,io=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>on&&!v.dataset.off?v.play().catch(()=>{}):v.pause()));document.querySelectorAll('video').forEach(v=>{if(calm){v.autoplay=false;v.dataset.off=1;v.pause()}io.observe(v);v.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
+const rail=document.querySelector('.rail'),marks=[...document.querySelectorAll('.part,h2[id]')],link=i=>rail.querySelector(`a[href="#${i}"]`);let was;
+const follow=()=>{const y=innerHeight*.35,m=marks.filter(e=>e.getBoundingClientRect().top<y).pop();rail.classList.toggle('on',!!m);if(m===was)return;was=m;rail.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));if(m){const a=link(m.id);a.closest('div').classList.add('cur');if(a.closest('li'))a.classList.add('cur')}};addEventListener('scroll',follow,{passive:true});follow()</script>
+<script>document.querySelectorAll('.sk button').forEach(k=>k.onclick=()=>{const t=k.closest('details').querySelector('pre').textContent;let ok=false;const f=e=>{e.clipboardData.setData('text/plain',t);e.preventDefault();ok=true};document.addEventListener('copy',f);document.execCommand('copy');document.removeEventListener('copy',f);k.textContent=ok?'已复制':'没有复制成功，可以手动选中';setTimeout(()=>k.textContent='复制全文',2000)})</script>
+</body></html>

@@ -49,6 +49,8 @@ Event pages are standalone static pages, not app routes: each page is its own Vi
 
 The 12.27 photo wall (`events/2026-12-27-shanghai/photos/index.html`) is one hand-editable HTML file without a React entry, like the status page. Its photos are in `public/events/2026-12-27-shanghai/photos/` and keep their names and full size: `DSC….webp` is the full size, `DSC…-s.webp` the preview and `DSC…-m.webp` the middle size of the three widest ones. To take a photo down, delete its line in the page and its files.
 
+The behind-the-scenes article (`events/2026-12-27-shanghai/behind/index.html`) is also one hand-editable HTML file. Its pictures, clips (H.264, so that every phone plays them) and skill ZIPs are in `public/events/2026-12-27-shanghai/behind/`. The full text of each skill is repeated in the page for copying: change it together with its ZIP and with `event-skills.zip`, which holds all six.
+
 ### Internationalization (i18n)
 
 The project uses i18next with domain-based language selection:
