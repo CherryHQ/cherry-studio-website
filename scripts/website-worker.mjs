@@ -24,7 +24,9 @@ const eventRedirects = new Map([
   ['/1227', '/events/2026-12-27-shanghai/go'],
   ['/events/1227/go', '/events/2026-12-27-shanghai/go'],
   // Short link for the signup lookup, shared in the event groups.
-  ['/events/1227/status', '/events/2026-12-27-shanghai/status']
+  ['/events/1227/status', '/events/2026-12-27-shanghai/status'],
+  // Short link for the deck shown on the day.
+  ['/events/1227/deck', '/events/2026-12-27-shanghai/deck']
 ])
 // Event signups and on-site surveys go to Ops like the other public routes: /api/events/<slug>/register|survey.
 const eventSignup = /^\/api\/events\/[a-z0-9-]+\/(register|survey)$/

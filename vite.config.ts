@@ -31,11 +31,14 @@ const eventPages = [
   'events/2026-12-27-shanghai/status',
   'events/2026-12-27-shanghai/nfc'
 ]
+// Prebuilt event pages under public/: copied as they are, not Vite entries.
+const staticEventPages = ['events/2026-12-27-shanghai/deck']
 
 function serveEventPage(request: IncomingMessage, _response: ServerResponse, next: () => void) {
   const [pathname, query] = (request.url || '/').split('?')
   const page = pathname.replace(/^\/|\/$/g, '')
-  if (eventPages.includes(page)) request.url = `/${page}/index.html${query ? `?${query}` : ''}`
+  if ([...eventPages, ...staticEventPages].includes(page))
+    request.url = `/${page}/index.html${query ? `?${query}` : ''}`
   next()
 }
 
