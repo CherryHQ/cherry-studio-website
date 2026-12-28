@@ -53,6 +53,10 @@ curl --fail --silent --show-error --head "$base/events/2026-12-27-shanghai/behin
   tr -d '\r' | grep -qi '^Content-Type: video/mp4$'
 curl --silent --show-error --head "$base/events/1227/behind" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/behind$'
+curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/talks" -o /tmp/website-event.html
+grep -q '<title>端侧 AI 开发者开放日 · 分享文稿' /tmp/website-event.html
+curl --silent --show-error --head "$base/events/1227/talks" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/talks$'
 curl --silent --show-error --head "$base/events/1227" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'
 curl --silent --show-error --head "$base/events/1227/status" |

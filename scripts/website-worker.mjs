@@ -24,6 +24,8 @@ const eventRedirects = new Map([
   ['/events/1227/photos', '/events/2026-12-27-shanghai/photos'],
   // Short link for the behind-the-scenes article.
   ['/events/1227/behind', '/events/2026-12-27-shanghai/behind'],
+  // Short link for the written talks.
+  ['/events/1227/talks', '/events/2026-12-27-shanghai/talks'],
   // Short links for the approval SMS.
   ['/1227', '/events/2026-12-27-shanghai/go'],
   ['/events/1227/go', '/events/2026-12-27-shanghai/go'],
