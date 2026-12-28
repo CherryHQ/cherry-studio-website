@@ -104,6 +104,7 @@
       * [火山引擎](pre-basic/providers/doubao.md)
     * **网关与自定义服务**
       * [OpenRouter](pre-basic/providers/openrouter.md)
+      * [APIMODELS](pre-basic/providers/apimodels.md)
       * [NewAPI](pre-basic/providers/newapi.md)
       * [OneAPI](pre-basic/providers/oneapi.md)
       * [自定义服务商](pre-basic/providers/zi-ding-yi-fu-wu-shang.md)
