@@ -41,6 +41,12 @@ for event_page in 'join:报名 · Cherry Studio' 'me:我报名了 · Cherry Stud
   curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/${event_page%%:*}" -o /tmp/website-event.html
   grep -q "<title>${event_page#*:}" /tmp/website-event.html
 done
+curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/photos" -o /tmp/website-event.html
+grep -q '<title>现场照片 · Cherry Studio' /tmp/website-event.html
+curl --fail --silent --show-error --head "$base/events/2026-12-27-shanghai/photos/DSC90002.webp" |
+  tr -d '\r' | grep -qi '^Content-Type: image/webp$'
+curl --silent --show-error --head "$base/events/1227/photos" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/photos$'
 curl --silent --show-error --head "$base/events/1227" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'
 curl --silent --show-error --head "$base/events/1227/status" |
