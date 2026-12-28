@@ -16,9 +16,10 @@
 html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.9 "Noto Sans SC","PingFang SC",system-ui,sans-serif}
 main{width:min(760px,100% - 40px);margin:0 auto;padding:44px 0 110px}
-p{margin:0 0 16px;text-wrap:pretty}
+p{margin:0 0 16px}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
+no-break{white-space:nowrap}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 time{font-variant-numeric:tabular-nums}
 
@@ -54,10 +55,17 @@ footer{margin:96px 0 0;padding-top:30px;border-top:1.5px solid var(--ink)}footer
 .up{position:fixed;right:max(20px,calc(50% - 560px));bottom:calc(24px + env(safe-area-inset-bottom));padding:9px 16px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;line-height:1.5;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.up.on{opacity:1;visibility:visible}
 
 @media(max-width:700px){
+p,li,td{text-align:justify}.title,.sub{text-align:left}
+/* titles and names break after a comma or a space, not inside a word */
+h1,h2,h1+p,nav li,.who li,.stack td:first-child{text-align:left;word-break:keep-all;overflow-wrap:anywhere}nav b{text-wrap:balance}
+.who li{grid-template-columns:2.4em 4.2em 1fr;gap:0 8px}
 body{font-size:16.5px}main{padding-top:26px}.title{font-size:31px;margin-top:26px}.sub{font-size:16.5px;margin-bottom:22px}.hero,.pic img{border-radius:8px}
 nav a{grid-template-columns:3.4em 1fr}nav span{grid-column:2}
 h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding:18px 20px 10px}
 .go{grid-template-columns:1fr}
+.stack :is(table,tbody,tr,td){display:block}.stack thead{display:none}.stack table{border-top:1.5px solid var(--ink)}.stack tr{padding:12px 0 13px;border-bottom:1px solid var(--line)}.stack td{padding:0;border:0}.stack td+td{color:var(--soft)}.stack td[data-l]::before{content:attr(data-l);display:inline-block;width:4em;color:var(--mut)}
+/* on a phone the button would cover the text, so it only comes while scrolling back */
+.up.down{opacity:0;visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){.up{transition:none}}
 @media print{.up{display:none}}
@@ -69,16 +77,16 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 <header>
   <div class="logos"><img src="/events/2026-12-27-shanghai/talks/cherry-studio.svg" alt="Cherry Studio" /><i></i><img src="/events/2026-12-27-shanghai/talks/amd.svg" alt="AMD" class="amd" /></div>
   <p class="title">那天下午，台上都讲了什么</p>
-  <p class="sub">端侧 AI 开发者开放日的分享文稿，<span>2026 年 12 月 27 日，上海</span></p>
+  <p class="sub"><span>端侧 AI 开发者开放日的分享文稿，</span><span>2026 年 12 月 27 日，上海</span></p>
   <img class="hero" src="/events/2026-12-27-shanghai/talks/group.webp" width="1640" height="601" alt="全场大合影" />
   <p>五场分享和一场圆桌，都整理成了文字。没听全的，或者想再看一遍的，可以从下面挑一场开始。</p>
   <nav aria-label="目录">
     <ol>
       <li><a href="#open"><time>14:00</time><b>开场</b><span>Siin</span></a></li>
       <li><a href="#zan"><time>14:05</time><b>携手创新，共赢智能体 AI 新时代</b><span>昝仲阳 · AMD</span></a></li>
-      <li><a href="#siin"><time>14:25</time><b>Local Agent：Cherry Studio 的新玩法</b><span>Siin · Cherry Studio</span></a></li>
+      <li><a href="#siin"><time>14:25</time><b>Local Agent：Cherry&nbsp;Studio 的新玩法</b><span>Siin · Cherry Studio</span></a></li>
       <li><a href="#gaoce"><time>14:50</time><b>Personal Agent 与本地模型结合的机会</b><span>高策 · Personal Agent 创业公司</span></a></li>
-      <li><a href="#yinsen"><time>15:35</time><b>本地模型在 Cherry Studio 企业版中的应用</b><span>Yinsen · Cherry Studio</span></a></li>
+      <li><a href="#yinsen"><time>15:35</time><b>本地模型在 Cherry&nbsp;Studio 企业版中的应用</b><span>Yinsen · Cherry Studio</span></a></li>
       <li><a href="#yan"><time>16:00</time><b>本地模型在企业的落地</b><span>延君晨 · Ateve AI</span></a></li>
       <li><a href="#panel"><time>16:40</time><b>圆桌：本地模型的机遇与挑战</b><span>王瑞馨主持，五位嘉宾</span></a></li>
     </ol>
@@ -146,7 +154,7 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 </ul>
 <p>相信未来每个人都会有自己的智能体挡在前面，把那些高频、重复，或者没有时间回答的事情处理掉。</p>
 <p>大家看到的这些，就是一个端侧模型，加一个智能体，再加一个应用。既然今天都来了，不妨去体验区真的试一下。希望大家都有收获，我们一起迎接 2027 年，谢谢大家。</p>
-<h1 id="siin"><time>14:25</time>Local Agent：Cherry Studio 的新玩法</h1>
+<h1 id="siin"><time>14:25</time>Local Agent：Cherry&nbsp;Studio 的新玩法</h1>
 <p><strong>Siin</strong> · Cherry Studio 产品工程师</p>
 <p class="pic"><img src="/events/2026-12-27-shanghai/talks/siin.webp" width="1640" height="1155" alt="Siin 在台上分享" loading="lazy" decoding="async" /></p>
 <div class="key">
@@ -267,7 +275,7 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 <p>常驻以后，成本变成了新问题。公司有预算，可以负担 7×24 小时的云端算力。个人很难长期为一直空转的云端 Token 付费，而且数据本来就在自己的设备上。</p>
 <p>以 OpenClaw 为例，它默认每 15 到 30 分钟唤醒一次，一天 48 到 96 次。每次输入包含系统规则、记忆文件和工具说明，大约 8,000 到 15,000 个 Token。光是后台巡检，一天就要消耗 40 万到 140 万个输入 Token。如果直接用云端旗舰模型，用户还没有主动发消息，一个月就可能花掉几十到上百美元。</p>
 <h2>常驻的工作，放在哪里做</h2>
-<div class="tw"><table>
+<div class="tw stack"><table>
 <thead>
 <tr>
 <th>工作</th>
@@ -319,7 +327,7 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 <p>本地模型的机会，短期不在于替代云端模型，而在于把更多和隐私相关的能力聚焦在本地。本地模型可以充当一个前台，决定哪些任务是复杂的，交出去，简单的就自己做。</p>
 <p>统一内存带来的想象空间很大，它让 MoE 模型可以很好地跑在本地。短时间内，云端的 Agent 还是会存在。</p>
 <p>今天的分享可能偏技术一点，希望对大家平时的工作有点帮助，谢谢。</p>
-<h1 id="yinsen"><time>15:35</time>本地模型在 Cherry Studio 企业版中的应用</h1>
+<h1 id="yinsen"><time>15:35</time>本地模型在 Cherry&nbsp;Studio 企业版中的应用</h1>
 <p><strong>Yinsen</strong> · Cherry Studio 创始人兼 CEO</p>
 <p class="pic"><img src="/events/2026-12-27-shanghai/talks/yinsen.webp" width="1640" height="1086" alt="Yinsen 在台上分享" loading="lazy" decoding="async" /></p>
 <div class="key">
@@ -401,7 +409,7 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 </div>
 <h2>从一份合同讲起</h2>
 <p>一份合同，该让 Agent 在哪儿审？先看资料能不能出门，再看活有多长。</p>
-<div class="tw"><table>
+<div class="tw stack"><table>
 <thead>
 <tr>
 <th>这件活</th>
@@ -412,18 +420,18 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 <tbody>
 <tr>
 <td>资料不能出门，活短</td>
-<td>抽条款，几分钟</td>
-<td>员工电脑</td>
+<td data-l="比如">抽条款，几分钟</td>
+<td data-l="放哪儿">员工电脑</td>
 </tr>
 <tr>
 <td>资料不能出门，活长</td>
-<td>对历史合同，几小时</td>
-<td>自己的机房</td>
+<td data-l="比如">对历史合同，几小时</td>
+<td data-l="放哪儿">自己的机房</td>
 </tr>
 <tr>
 <td>资料能出门</td>
-<td>市场研究、公开资料</td>
-<td>公有云</td>
+<td data-l="比如">市场研究、公开资料</td>
+<td data-l="放哪儿">公有云</td>
 </tr>
 </tbody>
 </table></div>
@@ -590,7 +598,25 @@ h1{margin-top:84px;font-size:27px}h2{margin-top:44px;font-size:21px}.key{padding
 <script>
 // The link back to the contents shows once the contents are out of sight.
 const up = document.querySelector('.up')
+let last = scrollY
 new IntersectionObserver(([e]) => up.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector('header'))
+addEventListener('scroll', () => { up.classList.toggle('down', scrollY > last); last = scrollY }, { passive: true })
+
+// Chinese breaks between any two characters: keep the end of a paragraph, a number with its unit and short names like Wi-Fi in one piece.
+const keep = /\b(?:[\w.]{1,6}-[\w.]{1,3}|[\w.]{1,3}-[\w.]{1,6})\b(?!-)|(?:[\u4e00-\u9fff] ?[\w.%]{1,2}|(?:[\u4e00-\u9fff]|\w+ ?)[\u4e00-\u9fff])[^\w\u4e00-\u9fff]*$/g
+const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
+const texts = []
+while (walk.nextNode()) if (walk.currentNode.parentElement.closest('p,li,td,h1,h2,h3,.r') && !walk.currentNode.parentElement.closest('nav,.go')) texts.push(walk.currentNode)
+for (const text of texts) {
+  text.data = text.data.replace(/\b(\d{1,3}) (?=[\u4e00-\u9fff]|[A-Z]{1,2}\b)/g, '$1\u00a0')
+  for (const m of [...text.data.trimEnd().matchAll(keep)].reverse()) {
+    text.splitText(m.index + m[0].length)
+    const piece = document.createElement('no-break')
+    const part = text.splitText(m.index)
+    part.replaceWith(piece)
+    piece.append(part)
+  }
+}
 </script>
 </body>
 

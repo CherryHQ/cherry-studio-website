@@ -13,12 +13,13 @@
   <style>
 *{box-sizing:border-box}
 :root{--ink:#1a1a18;--mut:#66665f;--soft:#4a4a44;--line:#d8d8d2;--silver:#f1f1ec;--hot:#d93a06;--warm:#fff1ea}
-html{color-scheme:light}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.85 "Noto Sans SC","PingFang SC",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 main{width:min(820px,100% - 40px);margin:0 auto;padding:44px 0 110px}
-p{margin:0 0 16px;text-wrap:pretty}
+p{margin:0 0 16px}
 img,video{display:block;max-width:100%}
 a{color:inherit}
+no-break{white-space:nowrap}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 code{font:500 .9em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 
@@ -109,24 +110,27 @@ pre{margin:6px 0 16px;padding:18px 20px;background:var(--silver);border-radius:1
 .task-list{list-style:none;padding-left:0}.task-list label{display:block;padding-left:30px;position:relative}.task-list input{position:absolute;left:0;top:.42em;width:17px;height:17px;margin:0;accent-color:var(--hot)}
 
 @media(max-width:700px){
+p,li,td{text-align:justify}.title,.toc li,.flow li,.bag li,.three td{text-align:left}
+/* titles and names break after a comma or a space, not inside a word */
+h1,h2,h3,.tip>p:first-child,.cards strong:first-child,.line td:nth-child(2),.tw:not(.line .tw) td:first-child{text-align:left;word-break:keep-all;overflow-wrap:anywhere}
 body{font-size:16.5px}main{padding-top:26px}.title{font-size:33px;margin-top:26px}.sub{font-size:16.5px;margin-bottom:22px}.hero{border-radius:8px}.intro p:first-child{font-size:18px}
-.toc{grid-template-columns:1fr 1fr;gap:26px 18px}.toc>div>a{font-size:16.5px}.toc li{font-size:15px}
+.toc{grid-template-columns:1fr;gap:0;padding-top:0}.toc>div{padding:16px 0 12px;border-bottom:1px solid var(--line)}.toc>div>a{margin-bottom:4px;font-size:17px}.toc ul{padding-left:19px}
 .part{grid-template-columns:1fr;gap:18px;margin-top:84px;padding:18px}.part svg{width:62%}.part h1{font-size:28px}.part p{font-size:16.5px}
 h2{margin-top:76px;padding-top:22px;font-size:26px}.part+h2{margin-top:40px}h3{margin-top:44px;font-size:20px}
 .duo{grid-template-columns:1fr}.duo .r{padding:14px 18px}.duo .r+.r{border-left:0;border-top:1px solid #dadad3}
 .side,.side.flip{grid-template-columns:1fr;gap:16px}.side.flip .pic{order:0}.fig img,.fig video{border-radius:8px}
-.cards>ul,.cards>ul:has(>li:nth-child(4):last-child),.cards>ul:has(>li:nth-child(2):last-child){grid-template-columns:1fr;gap:20px}.slim>ul{grid-template-columns:1fr 1fr!important;gap:18px}
-.tip{padding:20px 20px 16px;margin-left:-6px;margin-right:-6px}
+.cards>ul,.cards>ul:has(>li:nth-child(4):last-child),.cards>ul:has(>li:nth-child(2):last-child){grid-template-columns:1fr;gap:20px}
+.tip{padding:20px 20px 16px}
 .movs{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:20px}.flow li+li::before{left:20px;top:-14px;transform:rotate(135deg)}
 table{font-size:15px}th,td{padding-right:10px}
 .line thead{display:none}.line tr{grid-template-columns:1fr;gap:1px;padding:0 0 18px 26px;font-size:16px}.line td:nth-child(2){font-weight:400}.line td:first-child{color:var(--hot)}.agenda td:nth-child(2),.notice td:nth-child(2),.plan td:nth-child(2),.day td:nth-child(2){font-weight:700}
 .three td+td{padding-left:7em;text-indent:-7em}.three td+td::before{content:attr(data-l);display:inline-block;width:7em;text-indent:0;color:var(--mut)}
-.tw:not(.line .tw) table:has(td[data-l]) :is(tbody,tr,td){display:block}.tw:not(.line .tw) table:has(td[data-l]) thead{display:none}.tw:not(.line .tw) table:has(td[data-l]){display:block;border-top:1.5px solid var(--ink)}
-.tw:not(.line .tw) table:has(td[data-l]) tr{padding:13px 0 14px;border-bottom:1px solid var(--line)}.tw:not(.line .tw) td[data-l]{padding:0;border:0;white-space:normal!important;font-size:16px}.tw:not(.line .tw) td[data-l]:first-child{margin-bottom:3px;font-size:17px}.tw:not(.line .tw) td[data-l]+td::before{content:attr(data-l);display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.tw:not(.line .tw) :is(table,tbody,tr,td){display:block}.tw:not(.line .tw) thead{display:none}.tw:not(.line .tw) table{border-top:1.5px solid var(--ink)}
+.tw:not(.line .tw) tr{padding:13px 0 14px;border-bottom:1px solid var(--line)}.tw:not(.line .tw) td{padding:0;border:0;white-space:normal!important;font-size:16px}.tw:not(.line .tw) td:first-child{margin-bottom:3px;font-size:17px}.tw:not(.line .tw) td[data-l]+td::before{content:attr(data-l);display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--mut)}
 .bars>div{grid-template-columns:1fr 1.8em;gap:3px 10px}.bars b{grid-column:1/-1}.bars i,.bars em{grid-row:2}.bars span{grid-column:1/-1}.bars.two>div{grid-template-columns:1fr 2.8em}
 .sw{grid-template-columns:1fr 1fr}.cal{gap:3px}.cal>div{min-height:74px;padding:4px 2px}.cal em{padding-left:3px;font-size:12.5px}.cal span{padding:2px;font-size:11px;text-align:center}.days ol{gap:3px}.days span{font-size:13px}
 .bag{padding:12px}.bag li{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}.bag b{font-size:13.5px}.bag span{font-size:12.5px;line-height:1.35}
-pre{font-size:11.5px;padding:13px}.go,.cols{grid-template-columns:1fr;columns:1}.tw:has(+.go) td:last-child{font-size:13px;white-space:nowrap;vertical-align:middle}.end{font-size:17px}
+pre{font-size:11.5px;padding:13px}.go,.cols{grid-template-columns:1fr;columns:1}.end{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.rail{transition:none}}
 
@@ -2929,6 +2933,23 @@ python3 scripts/check_private.py 文稿.md 网页.html 文件夹/
 <div><a href="#p6"><em>6</em>可以直接拿去用的</a><ul><li><a href="#list">给也想办活动的朋友</a></li><li><a href="#skill">六套 skill，可以直接下载</a></li></ul>
 </div>
 </nav>
+<script>
+// Chinese breaks between any two characters: keep the end of a paragraph, a number with its unit and short names like Wi-Fi in one piece.
+const keep = /\b(?:[\w.]{1,6}-[\w.]{1,3}|[\w.]{1,3}-[\w.]{1,6})\b(?!-)|(?:[\u4e00-\u9fff] ?[\w.%]{1,2}|(?:[\u4e00-\u9fff]|\w+ ?)[\u4e00-\u9fff])[^\w\u4e00-\u9fff]*$/g
+const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
+const texts = []
+while (walk.nextNode()) if (walk.currentNode.parentElement.closest('p,li,td,h1,h2,h3,.r') && !walk.currentNode.parentElement.closest('nav,.bag,.days')) texts.push(walk.currentNode)
+for (const text of texts) {
+  text.data = text.data.replace(/\b(\d{1,3}) (?=[\u4e00-\u9fff]|[A-Z]{1,2}\b)/g, '$1\u00a0')
+  for (const m of [...text.data.trimEnd().matchAll(keep)].reverse()) {
+    text.splitText(m.index + m[0].length)
+    const piece = document.createElement('no-break')
+    const part = text.splitText(m.index)
+    part.replaceWith(piece)
+    piece.append(part)
+  }
+}
+</script>
 <script>const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,io=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>on&&!v.dataset.off?v.play().catch(()=>{}):v.pause()));document.querySelectorAll('video').forEach(v=>{if(calm){v.autoplay=false;v.dataset.off=1;v.pause()}io.observe(v);v.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
 const rail=document.querySelector('.rail'),marks=[...document.querySelectorAll('.part,h2[id]')],link=i=>rail.querySelector(`a[href="#${i}"]`);let was;
 const follow=()=>{const y=innerHeight*.35,m=marks.filter(e=>e.getBoundingClientRect().top<y).pop();rail.classList.toggle('on',!!m);if(m===was)return;was=m;rail.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));if(m){const a=link(m.id);a.closest('div').classList.add('cur');if(a.closest('li'))a.classList.add('cur')}};addEventListener('scroll',follow,{passive:true});follow()</script>
