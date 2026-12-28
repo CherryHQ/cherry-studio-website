@@ -603,11 +603,12 @@ new IntersectionObserver(([e]) => up.classList.toggle('on', !e.isIntersecting &&
 addEventListener('scroll', () => { up.classList.toggle('down', scrollY > last); last = scrollY }, { passive: true })
 
 // Chinese breaks between any two characters: keep the end of a paragraph, a number with its unit and short names like Wi-Fi in one piece.
-const keep = /\b\d{1,3}\s?(?:分钟|小时|[\u4e00-\u9fff]|[A-Z]{1,2}\b)(?:[\u4e00-\u9fff]?[^\w\u4e00-\u9fff]*$)?|\b(?:[\w.]{1,6}-[\w.]{1,3}|[\w.]{1,3}-[\w.]{1,6})\b(?!-)|(?:[\u4e00-\u9fff]\s?[\w.%]{1,2}|(?:[\u4e00-\u9fff]|\w+\s?)[\u4e00-\u9fff])[^\w\u4e00-\u9fff]*$/g
+const keep = /\b(?:[\w.]{1,6}-[\w.]{1,3}|[\w.]{1,3}-[\w.]{1,6})\b(?!-)|(?:[\u4e00-\u9fff] ?[\w.%]{1,2}|(?:[\u4e00-\u9fff]|\w+ ?)[\u4e00-\u9fff])[^\w\u4e00-\u9fff]*$/g
 const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT)
 const texts = []
 while (walk.nextNode()) if (walk.currentNode.parentElement.closest('p,li,td,h1,h2,h3,.r') && !walk.currentNode.parentElement.closest('nav,.go')) texts.push(walk.currentNode)
-for (const text of texts)
+for (const text of texts) {
+  text.data = text.data.replace(/\b(\d{1,3}) (?=[\u4e00-\u9fff]|[A-Z]{1,2}\b)/g, '$1\u00a0')
   for (const m of [...text.data.trimEnd().matchAll(keep)].reverse()) {
     text.splitText(m.index + m[0].length)
     const piece = document.createElement('no-break')
@@ -615,6 +616,7 @@ for (const text of texts)
     part.replaceWith(piece)
     piece.append(part)
   }
+}
 </script>
 </body>
 
