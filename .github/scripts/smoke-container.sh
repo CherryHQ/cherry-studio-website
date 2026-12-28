@@ -47,6 +47,12 @@ curl --fail --silent --show-error --head "$base/events/2026-12-27-shanghai/photo
   tr -d '\r' | grep -qi '^Content-Type: image/webp$'
 curl --silent --show-error --head "$base/events/1227/photos" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/photos$'
+curl --fail --silent --show-error "$base/events/2026-12-27-shanghai/behind" -o /tmp/website-event.html
+grep -q '<title>一场开发者开放日' /tmp/website-event.html
+curl --fail --silent --show-error --head "$base/events/2026-12-27-shanghai/behind/clip-snow.mp4" |
+  tr -d '\r' | grep -qi '^Content-Type: video/mp4$'
+curl --silent --show-error --head "$base/events/1227/behind" |
+  tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/behind$'
 curl --silent --show-error --head "$base/events/1227" |
   tr -d '\r' | grep -qi '^Location: /events/2026-12-27-shanghai/join$'
 curl --silent --show-error --head "$base/events/1227/status" |
