@@ -51,6 +51,8 @@ The 12.27 photo wall (`events/2026-12-27-shanghai/photos/index.html`) is one han
 
 The behind-the-scenes article (`events/2026-12-27-shanghai/behind/index.html`) is also one hand-editable HTML file. Its pictures, clips (H.264, so that every phone plays them) and skill ZIPs are in `public/events/2026-12-27-shanghai/behind/`. The full text of each skill is repeated in the page for copying: change it together with its ZIP and with `event-skills.zip`, which holds all six.
 
+The written talks (`events/2026-12-27-shanghai/talks/index.html`) are one hand-editable HTML file as well, with their pictures in `public/events/2026-12-27-shanghai/talks/`.
+
 ### Internationalization (i18n)
 
 The project uses i18next with domain-based language selection:

@@ -101,7 +101,7 @@ th{text-align:left;font-size:14.5px;font-weight:400;color:var(--mut);border-bott
 /* things to take away */
 pre{margin:6px 0 16px;padding:18px 20px;background:var(--silver);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.65}pre code{font:500 1em/1.65 ui-monospace,Menlo,"PingFang SC",monospace;overflow-wrap:normal}
 .dl a,.go a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:15px 20px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none}.dl{margin-top:26px}.dl a:hover,.go a:hover,.sk button:hover,.sk .act a:hover{border-color:var(--hot);color:var(--hot)}.dl span,.go span,.sk span,.code span{font-size:14px;color:var(--mut);white-space:nowrap}
-.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 14px}
+.go{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:12px;margin:22px 0 14px}.go:has(>:nth-child(3)){--n:3}.go:has(>:nth-child(3)) a{padding:15px 16px}
 .sk{margin:0 0 30px}.sk details,.code{border-bottom:1px solid var(--line)}.code{margin:34px 0 0;border-top:1px solid var(--line)}
 .sk summary,.code summary{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;cursor:pointer;list-style:none}.code summary{padding:16px 0}summary::-webkit-details-marker{display:none}summary:hover b{color:var(--hot)}details[open] summary span{font-size:0}details[open] summary span::after{content:"收起";font-size:14px}
 .sk .act{display:flex;gap:10px;padding:2px 20px 14px}.sk button,.sk .act a{font:inherit;font-size:15px;padding:8px 16px;border:1px solid #b9b9b2;border-radius:6px;background:none;color:inherit;text-decoration:none;cursor:pointer}.sk button{border-color:var(--ink)}.sk .act a b{font-weight:inherit;margin-right:8px}.sk p{margin:0;padding:0 20px 12px;font-size:15px;color:var(--mut)}.sk pre{max-height:420px;overflow:auto;font:14px/1.75 "Noto Sans SC","PingFang SC",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -159,9 +159,9 @@ pre{font-size:7.3pt;line-height:1.55;padding:10pt 12pt;white-space:pre-wrap}.cod
 <p>活动结束以后，有朋友来问，流程是怎么排的，字幕是怎么弄的，那一套设计又是从哪里来的。所以我们按准备的先后，从头到尾写了一遍。中间走过哪些弯路，当天又有哪些小意外，也都写进来了。</p>
 <p>内容有点长，一共六个部分，大家可以从感兴趣的那一部分开始看。</p>
 <p>如果是第一次听说我们，Cherry Studio 是一个开源的 AI 桌面软件，云上的模型和装在自己电脑里的模型，都可以用。</p>
-<p>那天大屏上放的 deck 和现场的照片，也都放到网上了：</p>
+<p>那天大屏上放的 deck、每一场的文稿，还有现场的照片，也都放到网上了：</p>
 <div class="go">
-<a href="/events/2026-12-27-shanghai/deck" target="_blank" rel="noopener"><b>看现场的 deck</b><span>76 页</span></a><a href="/events/2026-12-27-shanghai/photos" target="_blank" rel="noopener"><b>看现场的照片</b><span>64 张</span></a>
+<a href="/events/2026-12-27-shanghai/deck" target="_blank" rel="noopener"><b>看现场的 deck</b><span>76 页</span></a><a href="/events/2026-12-27-shanghai/talks" target="_blank" rel="noopener"><b>看分享文稿</b><span>6 篇</span></a><a href="/events/2026-12-27-shanghai/photos" target="_blank" rel="noopener"><b>看现场的照片</b><span>63 张</span></a>
 </div>
 </div>
 <nav class="toc" aria-label="目录"><div><a href="#p1"><em>1</em>先想清楚讲什么</a><ul><li><a href="#who">从大家的问题开始</a></li><li><a href="#agenda">这个下午是怎么排的</a></li><li><a href="#round">圆桌那 55 分钟</a></li><li><a href="#plan">开场之前的四周</a></li></ul>
@@ -318,7 +318,10 @@ pre{font-size:7.3pt;line-height:1.55;padding:10pt 12pt;white-space:pre-wrap}.cod
 </tbody>
 </table>
 </div>
-<p>每一场具体讲了什么，我们另外整理了一份分享文稿。</p>
+<p>每一场具体讲了什么，我们另外整理了一份文稿：</p>
+<div class="go">
+<a href="/events/2026-12-27-shanghai/talks" target="_blank" rel="noopener"><b>看分享文稿</b><span>6 篇</span></a>
+</div>
 <p>时间表排得很细，不过那天还是走得比计划快，下半场大约早了十几分钟开始。所以可以请嘉宾早一点过来候场，屏幕上的倒计时，最好也能随时改。</p>
 <h2 id="round">圆桌那 55 分钟</h2>
 <div class="duo"><span class="r"><strong>台前</strong>六个人坐在台上聊天。</span> <span class="r"><strong>幕后</strong>话题挑过，提纲提前发过，台下还有同事在掐时间。</span></div>
@@ -548,7 +551,7 @@ pre{font-size:7.3pt;line-height:1.55;padding:10pt 12pt;white-space:pre-wrap}.cod
 </div>
 <p>刚坐到电脑前面，大家可能一下子想不出来要问什么，所以我们把问题写在了卡片上，照着试一遍就可以。</p>
 <h2 id="gift">礼包和周边</h2>
-<div class="duo"><span class="r"><strong>台前</strong>签到的时候领一个帆布袋，填完问卷，还可以来领娃娃或者马克杯。</span> <span class="r"><strong>幕后</strong>近三百个娃娃，怀里的 logo 是同事一个一个粘上去的。</span></div>
+<div class="duo"><span class="r"><strong>台前</strong>签到的时候领一个帆布袋，填完问卷，散场的时候再领一个马克杯和一个小玩偶。</span> <span class="r"><strong>幕后</strong>近三百个娃娃，怀里的 logo 是同事一个一个粘上去的。</span></div>
 <p class="fig "><img width="1080" height="717" loading="lazy" decoding="async" src="/events/2026-12-27-shanghai/behind/merch.webp" alt="周边合集"></p>
 <div class="cap">
 <p>设计阶段的效果图，实物的颜色和细节会有一点不同。</p>
@@ -1429,7 +1432,7 @@ with sd.RawInputStream(samplerate=16000, channels=1, dtype=&quot;int16&quot;, bl
 <p>因为我们人不多，所以一个人要做好几样事情。</p>
 <p>更多的照片在这里，喜欢的可以存下来：</p>
 <div class="go">
-<a href="/events/2026-12-27-shanghai/photos" target="_blank" rel="noopener"><b>看现场的照片</b><span>64 张</span></a>
+<a href="/events/2026-12-27-shanghai/photos" target="_blank" rel="noopener"><b>看现场的照片</b><span>63 张</span></a>
 </div>
 <h3 id="大家的分工">大家的分工</h3>
 <div class="cards slim">
