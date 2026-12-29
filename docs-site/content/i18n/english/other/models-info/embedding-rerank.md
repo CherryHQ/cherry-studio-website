@@ -4,7 +4,7 @@ Data comes from the model catalog bundled with Cherry Studio ([provider-registry
 
 Context length and max output are abbreviated with K / M and rounded (1K is roughly 1,000–1,024 tokens, 1M roughly one million), e.g. 131,072 and 128,000 both read 128K. Hover a value to see the exact number; confirm limits with the model provider.
 
-> **Data updated**: 2026-12-24 15:34:04 UTC / 2026-12-24 23:34:04 CST (Beijing time)
+> **Data updated**: 2026-12-29 16:21:25 UTC / 2026-12-30 00:21:25 CST (Beijing time)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:Image recognition,Speech recognition,Video understanding,File input,Embedding,Rerank;in:5:Image input=Image,Audio input=Audio,Video input=Video;out:6:Text output=Text,Vector output=Vector">
 
@@ -16,6 +16,7 @@ Context length and max output are abbreviated with K / M and rounded (1K is roug
 | Qwen3 Reranker 0.6B<br><code>qwen3-reranker-0-6b</code> | alibaba | <span title="32,768">32K</span> | - | Rerank | Text | - |
 | Qwen3 Reranker 4B<br><code>qwen3-reranker-4b</code> | alibaba | <span title="32,768">32K</span> | - | Rerank | Text | - |
 | Qwen3 Reranker 8B<br><code>qwen3-reranker-8b</code> | alibaba | <span title="32,768">32K</span> | - | Rerank | Text | - |
+| Qwen3 VL Reranker 8B<br><code>qwen3-vl-reranker-8b</code> | alibaba | <span title="32,768">32K</span> | - | Rerank | Text, Image, Video | - |
 | Titan Text Embeddings V2<br><code>titan-embed-text-v2</code> | amazon | <span title="8,192">8K</span> | <span title="1,024">1K</span> | Embedding | Text | Vector |
 | BGE Base EN v1.5<br><code>bge-base-en-v1-5</code> | baai | 512 | - | Embedding | Text | Vector |
 | BGE Base ZH v1.5<br><code>bge-base-zh-v1-5</code> | baai | 512 | - | Embedding | Text | Vector |

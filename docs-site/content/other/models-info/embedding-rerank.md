@@ -4,7 +4,7 @@
 
 上下文长度与最大输出以 K / M 缩写并四舍五入（1K 约为 1,000～1,024 tokens，1M 约为 100 万 tokens），例如 131,072 与 128,000 均写作 128K。悬停可查看完整数值，精确限制请以模型服务商为准。
 
-> **数据更新时间**: 2026-12-24 15:34:04 UTC / 2026-12-24 23:34:04 CST (北京时间)
+> **数据更新时间**: 2026-12-29 16:21:25 UTC / 2026-12-30 00:21:25 CST (北京时间)
 
 <div data-models-table="num:2,3;sort:1;search:0,1;cap:4:识图,语音识别,视频理解,文件输入,嵌入,重排;in:5:图片输入=图片,音频输入=音频,视频输入=视频;out:6:文本输出=文本,向量输出=向量">
 
@@ -16,6 +16,7 @@
 | Qwen3 Reranker 0.6B<br><code>qwen3-reranker-0-6b</code> | alibaba | <span title="32,768">32K</span> | - | 重排 | 文本 | - |
 | Qwen3 Reranker 4B<br><code>qwen3-reranker-4b</code> | alibaba | <span title="32,768">32K</span> | - | 重排 | 文本 | - |
 | Qwen3 Reranker 8B<br><code>qwen3-reranker-8b</code> | alibaba | <span title="32,768">32K</span> | - | 重排 | 文本 | - |
+| Qwen3 VL Reranker 8B<br><code>qwen3-vl-reranker-8b</code> | alibaba | <span title="32,768">32K</span> | - | 重排 | 文本、图片、视频 | - |
 | Titan Text Embeddings V2<br><code>titan-embed-text-v2</code> | amazon | <span title="8,192">8K</span> | <span title="1,024">1K</span> | 嵌入 | 文本 | 向量 |
 | BGE Base EN v1.5<br><code>bge-base-en-v1-5</code> | baai | 512 | - | 嵌入 | 文本 | 向量 |
 | BGE Base ZH v1.5<br><code>bge-base-zh-v1-5</code> | baai | 512 | - | 嵌入 | 文本 | 向量 |

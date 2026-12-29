@@ -2,7 +2,7 @@
 
 本页数据来自 Cherry Studio 内置模型目录（[provider-registry](https://github.com/CherryHQ/cherry-studio/tree/main/packages/provider-registry)），随应用仓库自动同步；信息仅供参考，实际上下文长度、能力与价格请以模型服务商为准。表中 `-` 表示数据源未提供该字段。
 
-> **数据更新时间**: 2026-12-24 15:34:04 UTC / 2026-12-24 23:34:04 CST (北京时间)（数据版本 `46c86ea26ec57129`）
+> **数据更新时间**: 2026-12-29 16:21:25 UTC / 2026-12-30 00:21:25 CST (北京时间)（数据版本 `17b85a8b45b583e6`）
 
 ## 分类目录
 
@@ -11,7 +11,7 @@
 * [图像生成](image-generation.md)：159 个图像生成模型。
 * [视频生成](video-generation.md)：62 个视频生成模型。
 * [语音](audio.md)：67 个语音识别或语音生成模型。
-* [嵌入与重排](embedding-rerank.md)：112 个向量嵌入与重排模型。
+* [嵌入与重排](embedding-rerank.md)：113 个向量嵌入与重排模型。
 
 ***
 

@@ -4,7 +4,7 @@
 
 本榜单是 Arena AI 最核心的文本对战榜单，根据人类盲投对战估算模型相对实力。
 
-> **数据更新时间**: 2026-12-28 18:47:29 UTC / 2026-12-29 02:47:29 CST (北京时间)
+> **数据更新时间**: 2026-12-29 16:20:39 UTC / 2026-12-30 00:20:39 CST (北京时间)
 
 {% hint style="info" %}
 排行榜反映特定评测和用户投票偏好，不等同于模型在你的任务中一定更好。选择模型时还要考虑价格、速度、上下文、工具调用、隐私和地区可用性。
@@ -14,36 +14,36 @@
 
 |   排名 | 排名区间   | 模型                                                                                                                                               | 分数                     |      票数 | 价格 $/百万Token   | 上下文   |
 |-----:|:-------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------|--------:|:---------------|:------|
-|    1 | 1-1    | GPT-6.3 Astra (Max)                                                                                                                              | 1552 (±10)             |   5,330 | $8 / $40       | 1M    |
-|    2 | 2-4    | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)      | 1529 (±6)              |  14,039 | $2 / $10       | N/A   |
-|    3 | 2-5    | Gemini 4 Argon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)                    | 1523 (±5)              |  44,244 | $2 / $10       | 1M    |
-|    4 | 2-6    | Gemini 4 Neon (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)         | 1518 (±6)              |  16,030 | $1.5 / $7.5    | 1M    |
-|    5 | 3-6    | Muse Wonder (Max) [<sup>1</sup>](https://research.meta.ai/blog/muse-wonder)                                                                      | 1515 (±5)              |  26,825 | $4 / $20       | 1M    |
-|    6 | 4-19   | Claude Fable 5.2 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-2)                                                     | 1505 (±7)              |  11,116 | $8 / $40       | 1M    |
-|    7 | 6-17   | Claude Fable 5 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-fable-5-mythos-5)                                                     | 1504 (±4)              |  44,919 | $10 / $50      | 1M    |
-|    8 | 6-17   | Claude Opus 4.6 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-6)                                                            | 1503 (±3)              |  83,631 | $5 / $25       | 1M    |
-|    9 | 6-20   | Claude Opus 5.5 (High) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                 | 1503 (±5)              |  25,067 | $4 / $20       | 1M    |
-|   10 | 6-20   | Claude Fable 5.1 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-1)                                                     | 1501 (±5)              |  27,829 | $10 / $50      | 1M    |
-|   11 | 6-20   | Claude Opus 4.7 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-7)                                                            | 1501 (±4)              |  63,679 | $5 / $25       | 1M    |
-|   12 | 6-23   | Gemini 3.8 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/)   | 1498 (±4)              | 126,343 | $0.75 / $3.75  | 1M    |
-|   13 | 6-25   | Muse Spark 1.3 (Max) [<sup>1</sup>](https://developer.meta.com/ai/models/muse-spark/)                                                            | 1497 (±4)              |  40,757 | $1.25 / $4.25  | 1M    |
-|   14 | 6-32   | Gemini Helium (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)         | 1497 (±10) Preliminary |   5,512 | $1.5 / $7.5    | N/A   |
-|   15 | 8-25   | Claude Opus 4.6 [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-6)                                                                   | 1496 (±3)              |  88,422 | $5 / $25       | 1M    |
-|   16 | 6-30   | Gemini 4 Hydrogen (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) | 1495 (±6)              |  15,203 | $1.5 / $7.5    | N/A   |
-|   17 | 9-27   | Claude Opus 4.7 [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-7)                                                                   | 1494 (±4)              |  64,707 | $5 / $25       | 1M    |
-|   18 | 8-31   | Muse Spark 1.2 (xHigh) [<sup>1</sup>](https://developer.meta.com/ai/models/muse-spark/)                                                          | 1494 (±5)              |  25,473 | $1.25 / $4.25  | N/A   |
-|   19 | 6-40   | Claude Opus 5.6 (Medium)                                                                                                                         | 1494 (±12)             |   3,081 | $4 / $20       | N/A   |
-|   20 | 6-42   | Claude Sonnet 5.6 (Medium)                                                                                                                       | 1492 (±12)             |   3,078 | N/A            | N/A   |
-|   21 | 12-32  | Muse Spark 1.1 [<sup>1</sup>](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)                                                   | 1491 (±4)              |  44,968 | $1.25 / $4.25  | N/A   |
-|   22 | 12-36  | Gemini 3.7 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/)    | 1490 (±5)              |  32,723 | $0.75 / $3.75  | 1M    |
-|   23 | 13-35  | Claude Opus 5 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-5)                                                                | 1490 (±4)              |  72,670 | $5 / $25       | 1M    |
-|   24 | 12-37  | Muse Spark [<sup>1</sup>](https://ai.meta.com/blog/introducing-muse-spark-msl/)                                                                  | 1490 (±6)              |  13,915 | N/A            | N/A   |
-|   25 | 13-37  | Claude Opus 5 (Max) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-5)                                                                 | 1488 (±5)              |  35,251 | $5 / $25       | 1M    |
-|   26 | 15-37  | Kimi K3 (Max) [<sup>1</sup>](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart)                                                             | 1488 (±4)              |  53,579 | N/A            | N/A   |
-|   27 | 16-37  | Gemini 3.1 Pro Preview [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)                   | 1487 (±3)              | 130,983 | $1 / $6        | 1M    |
-|   28 | 16-41  | Gemini 3 Pro [<sup>1</sup>](https://aistudio.google.com/app/prompts/new_chat?model=gemini-3-pro-preview)                                         | 1486 (±4)              |  41,700 | $2 / $12       | 1M    |
-|   29 | 16-41  | GPT-5.6 Sol (xHigh) [<sup>1</sup>](https://openai.com/index/gpt-5-6/)                                                                            | 1485 (±4)              |  43,353 | $4 / $20       | N/A   |
-|   30 | 17-42  | Qwen3.8-Max [<sup>1</sup>](https://www.qwencloud.com/models/qwen3.8-max)                                                                         | 1485 (±4)              |  50,856 | $2 / $6        | 1M    |
+|    1 | 1-1    | GPT-6.3 Astra (Max)                                                                                                                              | 1551 (±10)             |   5,463 | $8 / $40       | 1M    |
+|    2 | 2-3    | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)      | 1531 (±6)              |  15,338 | $2 / $10       | N/A   |
+|    3 | 2-4    | Gemini 4 Argon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)                    | 1523 (±5)              |  44,206 | $2 / $10       | 1M    |
+|    4 | 3-5    | Gemini 4 Neon (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)         | 1519 (±6)              |  17,384 | $1.5 / $7.5    | 1M    |
+|    5 | 4-6    | Muse Wonder (Max) [<sup>1</sup>](https://research.meta.ai/blog/muse-wonder)                                                                      | 1514 (±5)              |  28,292 | $4 / $20       | 1M    |
+|    6 | 6-17   | Claude Fable 5 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-fable-5-mythos-5)                                                     | 1504 (±4)              |  44,883 | $10 / $50      | 1M    |
+|    7 | 5-20   | Claude Fable 5.2 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-2)                                                     | 1504 (±7)              |  11,701 | $8 / $40       | 1M    |
+|    8 | 6-19   | Claude Opus 5.5 (High) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                 | 1503 (±5)              |  25,712 | $4 / $20       | 1M    |
+|    9 | 6-17   | Claude Opus 4.6 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-6)                                                            | 1503 (±3)              |  83,575 | $5 / $25       | 1M    |
+|   10 | 6-20   | Claude Opus 4.7 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-7)                                                            | 1501 (±4)              |  63,665 | $5 / $25       | 1M    |
+|   11 | 6-22   | Claude Fable 5.1 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-1)                                                     | 1500 (±5)              |  28,335 | $10 / $50      | 1M    |
+|   12 | 6-25   | Gemini 4 Hydrogen (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) | 1498 (±6)              |  16,636 | $1.5 / $7.5    | N/A   |
+|   13 | 6-23   | Gemini 3.8 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/)   | 1498 (±3)              | 137,150 | $0.75 / $3.75  | 1M    |
+|   14 | 6-23   | Muse Spark 1.3 (Max) [<sup>1</sup>](https://developer.meta.com/ai/models/muse-spark/)                                                            | 1498 (±4)              |  42,087 | $1.25 / $4.25  | 1M    |
+|   15 | 6-34   | Gemini Helium (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)         | 1496 (±10) Preliminary |   5,494 | $1.5 / $7.5    | N/A   |
+|   16 | 8-25   | Claude Opus 4.6 [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-6)                                                                   | 1496 (±3)              |  88,387 | $5 / $25       | 1M    |
+|   17 | 6-37   | Claude Opus 5.6 (Medium)                                                                                                                         | 1495 (±10)             |   4,625 | $4 / $20       | N/A   |
+|   18 | 8-29   | Muse Spark 1.2 (xHigh) [<sup>1</sup>](https://developer.meta.com/ai/models/muse-spark/)                                                          | 1494 (±5)              |  26,119 | $1.25 / $4.25  | N/A   |
+|   19 | 9-26   | Claude Opus 4.7 [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-4-7)                                                                   | 1494 (±4)              |  64,660 | $5 / $25       | 1M    |
+|   20 | 6-37   | Claude Sonnet 5.6 (Medium)                                                                                                                       | 1493 (±10)             |   4,610 | N/A            | N/A   |
+|   21 | 11-33  | Muse Spark 1.1 [<sup>1</sup>](https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/)                                                   | 1491 (±4)              |  44,911 | $1.25 / $4.25  | N/A   |
+|   22 | 12-36  | Gemini 3.7 Flash (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/)    | 1490 (±5)              |  32,702 | $0.75 / $3.75  | 1M    |
+|   23 | 14-36  | Claude Opus 5 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-5)                                                                | 1490 (±4)              |  72,615 | $5 / $25       | 1M    |
+|   24 | 11-37  | Muse Spark [<sup>1</sup>](https://ai.meta.com/blog/introducing-muse-spark-msl/)                                                                  | 1490 (±6)              |  13,898 | N/A            | N/A   |
+|   25 | 14-37  | Claude Opus 5 (Max) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-5)                                                                 | 1488 (±5)              |  35,220 | $5 / $25       | 1M    |
+|   26 | 16-37  | Kimi K3 (Max) [<sup>1</sup>](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart)                                                             | 1488 (±4)              |  54,878 | N/A            | N/A   |
+|   27 | 17-37  | Gemini 3.1 Pro Preview [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/)                   | 1487 (±3)              | 130,920 | $1 / $6        | 1M    |
+|   28 | 18-40  | Gemini 3 Pro [<sup>1</sup>](https://aistudio.google.com/app/prompts/new_chat?model=gemini-3-pro-preview)                                         | 1486 (±4)              |  41,694 | $2 / $12       | 1M    |
+|   29 | 17-41  | GPT-5.6 Sol (xHigh) [<sup>1</sup>](https://openai.com/index/gpt-5-6/)                                                                            | 1485 (±4)              |  43,319 | $4 / $20       | N/A   |
+|   30 | 18-42  | Qwen3.8-Max [<sup>1</sup>](https://www.qwencloud.com/models/qwen3.8-max)                                                                         | 1485 (±4)              |  52,192 | $2 / $6        | 1M    |
 
 ## 怎么看这张表
 

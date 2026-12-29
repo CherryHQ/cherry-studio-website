@@ -6,7 +6,7 @@
 
 本榜单评测模型在多轮工具调用 / 智能体任务上的综合表现，涵盖净改进率、确认成功率、赞踩比、可控性、Bash 恢复率、工具幻觉率等维度。
 
-> **数据更新时间**: 2026-12-28 18:47:29 UTC / 2026-12-29 02:47:29 CST (北京时间)
+> **数据更新时间**: 2026-12-29 16:20:39 UTC / 2026-12-30 00:20:39 CST (北京时间)
 
 {% hint style="info" %}
 排行榜反映特定评测和用户投票偏好，不等同于模型在你的任务中一定更好。选择模型时还要考虑价格、速度、上下文、工具调用、隐私和地区可用性。
@@ -16,36 +16,36 @@
 
 |   排名 | 排名区间   | 模型                                                                                                                                               | 净改进率         | 赞踩比           | 可控性   | 工具幻觉率   |     会话数 |
 |-----:|:-------|:-------------------------------------------------------------------------------------------------------------------------------------------------|:-------------|:--------------|:------|:--------|--------:|
-|    1 | 1-1    | Claude Fable 5.2 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-2)                                                     | 44.76%±2.41% | 80.07%±7.44%  |       |         |  15,318 |
-|    2 | 2-4    | GPT-6.3 Astra (Max)                                                                                                                              | 39.52%±2.58% | 66.57%±7.46%  |       |         |   9,094 |
-|    3 | 2-5    | Claude Opus 5.5 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                  | 38.80%±2.80% | 62.25%±8.30%  |       |         |  10,108 |
-|    4 | 2-6    | Claude Opus 5.6 (High) [<sup>1</sup>](https://platform.claude.com/docs/en/models/opus-5-6/overview)                                              | 36.75%±2.00% | 59.55%±5.69%  |       |         |  16,590 |
-|    5 | 3-9    | Claude Sonnet 5.6 (Max) [<sup>1</sup>](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)                                           | 34.41%±2.32% | 48.35%±6.63%  |       |         |  12,009 |
-|    6 | 4-9    | Gemini 4 Neon (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)         | 33.70%±1.65% | 56.07%±4.72%  |       |         |  15,677 |
-|    7 | 5-9    | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)      | 31.42%±0.80% | 51.70%±2.26%  |       |         |  61,638 |
-|    8 | 5-11   | GPT-6.3 Astra (Medium)                                                                                                                           | 31.22%±2.47% | 50.02%±6.88%  |       |         |   5,853 |
-|    9 | 5-17   | Claude Sonnet 5.5 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-sonnet-5-5)                                                              | 29.07%±3.98% | 40.44%±11.42% |       |         |   6,108 |
-|   10 | 8-14   | Claude Opus 5.5 (High) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                 | 28.77%±1.54% | 41.79%±4.36%  |       |         |  21,179 |
-|   11 | 8-15   | Gemini Helium (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)         | 28.30%±2.28% | 45.88%±6.39%  |       |         |   8,022 |
-|   12 | 9-17   | Gemini 4 Hydrogen (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) | 26.48%±1.49% | 42.71%±4.19%  |       |         |  17,736 |
-|   13 | 9-22   | GPT-6 Astra (Max) [<sup>1</sup>](https://openai.com/index/gpt-6-astra/)                                                                          | 25.68%±2.83% | 32.72%±7.68%  |       |         |  12,194 |
-|   14 | 9-22   | Claude Fable 5.1 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-1)                                                     | 25.34%±2.93% | 29.16%±8.08%  |       |         |  11,825 |
-|   15 | 10-22  | GPT-6.2 Astra (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-2-astra-sol/)                                                      | 24.59%±1.78% | 35.13%±4.79%  |       |         |  13,060 |
-|   16 | 13-22  | GPT-6.1 Terra (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-terra/)                                                          | 23.59%±1.09% | 29.72%±2.99%  |       |         |  33,903 |
-|   17 | 13-22  | GPT-6.1 Sol (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-sol/)                                                              | 23.55%±1.36% | 33.28%±3.69%  |       |         |  28,113 |
-|   18 | 11-25  | Claude Sonnet 5.5 (High) [<sup>1</sup>](https://www.anthropic.com/claude-sonnet-5-5)                                                             | 22.95%±2.80% | 31.94%±7.64%  |       |         |   9,303 |
-|   19 | 13-22  | Gemini 4 Argon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)                    | 22.61%±1.10% | 32.92%±2.95%  |       |         |  40,941 |
-|   20 | 11-26  | Kimi K3.2 Flash (Max)                                                                                                                            | 22.42%±2.75% | 29.04%±7.72%  |       |         |   6,289 |
-|   21 | 13-25  | GPT-6.2 Sol (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-2-astra-sol/)                                                        | 22.23%±1.91% | 32.00%±4.93%  |       |         |  11,920 |
-|   22 | 13-26  | MiniMax-M4 [<sup>1</sup>](https://www.minimax.io/)                                                                                               | 21.44%±1.68% | 27.22%±4.66%  |       |         |  21,263 |
-|   23 | 19-26  | GPT-6.1 Sol (Medium) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-sol/)                                                           | 20.32%±1.17% | 23.84%±3.10%  |       |         |  28,607 |
-|   24 | 19-31  | Claude Opus 5 (Max) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-5)                                                                 | 18.85%±2.23% | 21.45%±5.75%  |       |         |  17,996 |
-|   25 | 19-31  | Claude Fable 5 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-fable-5-mythos-5)                                                     | 18.46%±1.87% | 18.22%±4.74%  |       |         |  30,319 |
-|   26 | 21-33  | GPT-6 Sol (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-sol-and-luna/)                                                         | 17.64%±2.25% | 20.85%±5.88%  |       |         |  11,143 |
-|   27 | 24-32  | GPT-6.1 Terra (Medium) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-terra/)                                                       | 16.63%±0.59% | 16.64%±1.48%  |       |         | 102,738 |
-|   28 | 24-34  | Qwen4-Max (xHigh) [<sup>1</sup>](https://qwen.ai/blog?id=qwen4-max)                                                                              | 16.60%±1.49% | 19.93%±3.72%  |       |         |  15,504 |
-|   29 | 24-34  | Kimi K3.1 Pro (Max) [<sup>1</sup>](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart)                                                 | 15.58%±1.21% | 17.96%±3.03%  |       |         |  21,713 |
-|   30 | 24-35  | DeepSeek-V4.1-Flash-20261214 (Max)                                                                                                               | 15.36%±1.51% | 13.95%±3.81%  |       |         |  16,505 |
+|    1 | 1-2    | Claude Fable 5.2 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-2)                                                     | 44.09%±2.51% | 78.59%±7.71%  |       |         |  15,083 |
+|    2 | 1-5    | GPT-6.3 Astra (Max)                                                                                                                              | 39.48%±2.58% | 66.33%±7.49%  |       |         |   9,057 |
+|    3 | 2-5    | Claude Opus 5.5 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                  | 38.34%±2.90% | 60.99%±8.36%  |       |         |   9,853 |
+|    4 | 2-5    | Claude Opus 5.6 (High) [<sup>1</sup>](https://platform.claude.com/docs/en/models/opus-5-6/overview)                                              | 37.98%±1.74% | 62.45%±4.95%  |       |         |  17,495 |
+|    5 | 2-8    | Claude Sonnet 5.6 (Max) [<sup>1</sup>](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)                                           | 34.94%±2.33% | 49.21%±6.69%  |       |         |  11,357 |
+|    6 | 5-9    | Gemini 4 Neon (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)         | 33.64%±1.67% | 55.75%±4.81%  |       |         |  15,684 |
+|    7 | 6-10   | Gemini 4 Carbon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)      | 31.32%±0.81% | 51.54%±2.28%  |       |         |  61,272 |
+|    8 | 5-11   | GPT-6.3 Astra (Medium)                                                                                                                           | 30.86%±2.42% | 48.58%±6.72%  |       |         |   5,942 |
+|    9 | 5-14   | Claude Sonnet 5.5 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-sonnet-5-5)                                                              | 30.80%±4.30% | 44.40%±12.86% |       |         |   6,008 |
+|   10 | 7-15   | Gemini Helium (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)         | 28.37%±2.29% | 45.95%±6.42%  |       |         |   8,000 |
+|   11 | 8-14   | Claude Opus 5.5 (High) [<sup>1</sup>](https://www.anthropic.com/claude-opus-5-5)                                                                 | 28.21%±1.62% | 40.06%±4.59%  |       |         |  20,247 |
+|   12 | 9-17   | Gemini 4 Hydrogen (xHigh) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) | 26.53%±1.50% | 42.72%±4.22%  |       |         |  17,644 |
+|   13 | 9-22   | GPT-6 Astra (Max) [<sup>1</sup>](https://openai.com/index/gpt-6-astra/)                                                                          | 25.58%±2.84% | 32.55%±7.69%  |       |         |  12,168 |
+|   14 | 9-22   | Claude Fable 5.1 (Max) [<sup>1</sup>](https://www.anthropic.com/claude-fable-and-mythos-5-1)                                                     | 25.07%±3.04% | 27.42%±8.23%  |       |         |  11,868 |
+|   15 | 11-22  | GPT-6.2 Astra (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-2-astra-sol/)                                                      | 24.70%±1.79% | 35.33%±4.84%  |       |         |  13,114 |
+|   16 | 12-22  | GPT-6.1 Sol (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-sol/)                                                              | 23.81%±1.48% | 34.13%±4.03%  |       |         |  28,193 |
+|   17 | 13-22  | GPT-6.1 Terra (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-terra/)                                                          | 23.68%±1.11% | 29.81%±3.04%  |       |         |  33,967 |
+|   18 | 13-24  | Gemini 4 Argon (High) [<sup>1</sup>](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)                    | 22.55%±1.12% | 32.86%±3.05%  |       |         |  40,807 |
+|   19 | 12-25  | Kimi K3.2 Flash (Max)                                                                                                                            | 22.45%±2.74% | 28.92%±7.71%  |       |         |   6,159 |
+|   20 | 13-24  | MiniMax-M4 [<sup>1</sup>](https://www.minimax.io/)                                                                                               | 22.06%±1.72% | 28.48%±4.84%  |       |         |  21,069 |
+|   21 | 13-25  | GPT-6.2 Sol (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-2-astra-sol/)                                                        | 21.92%±1.94% | 31.25%±4.95%  |       |         |  12,024 |
+|   22 | 13-26  | Claude Sonnet 5.5 (High) [<sup>1</sup>](https://www.anthropic.com/claude-sonnet-5-5)                                                             | 21.77%±2.95% | 29.92%±7.80%  |       |         |   9,179 |
+|   23 | 18-26  | GPT-6.1 Sol (Medium) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-sol/)                                                           | 20.32%±1.19% | 23.89%±3.17%  |       |         |  28,728 |
+|   24 | 18-28  | Claude Opus 5 (Max) [<sup>1</sup>](https://www.anthropic.com/news/claude-opus-5)                                                                 | 19.49%±2.32% | 22.37%±6.17%  |       |         |  18,059 |
+|   25 | 20-31  | Claude Fable 5 (High) [<sup>1</sup>](https://www.anthropic.com/news/claude-fable-5-mythos-5)                                                     | 18.23%±2.01% | 18.20%±4.97%  |       |         |  30,360 |
+|   26 | 22-34  | GPT-6 Sol (Max) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-sol-and-luna/)                                                         | 17.05%±2.35% | 19.47%±5.98%  |       |         |  11,232 |
+|   27 | 24-31  | GPT-6.1 Terra (Medium) [<sup>1</sup>](https://openai.com/index/introducing-gpt-6-1-terra/)                                                       | 16.59%±0.59% | 16.51%±1.49%  |       |         | 102,598 |
+|   28 | 24-34  | Qwen4-Max (xHigh) [<sup>1</sup>](https://qwen.ai/blog?id=qwen4-max)                                                                              | 16.44%±1.49% | 19.56%±3.72%  |       |         |  15,451 |
+|   29 | 25-34  | Kimi K3.1 Pro (Max) [<sup>1</sup>](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart)                                                 | 15.56%±1.22% | 18.03%±3.05%  |       |         |  21,625 |
+|   30 | 25-34  | DeepSeek-V4.1-Flash-20261214 (Max)                                                                                                               | 15.42%±1.53% | 13.97%±3.87%  |       |         |  16,442 |
 
 ## 怎么看这张表
 

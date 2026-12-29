@@ -950,6 +950,7 @@
 {"name":"Qwen3 Reranker 0.6B","id":"qwen3-reranker-0-6b","provider":"alibaba","category":"embedding-rerank"},
 {"name":"Qwen3 Reranker 4B","id":"qwen3-reranker-4b","provider":"alibaba","category":"embedding-rerank"},
 {"name":"Qwen3 Reranker 8B","id":"qwen3-reranker-8b","provider":"alibaba","category":"embedding-rerank"},
+{"name":"Qwen3 VL Reranker 8B","id":"qwen3-vl-reranker-8b","provider":"alibaba","category":"embedding-rerank"},
 {"name":"Titan Text Embeddings V2","id":"titan-embed-text-v2","provider":"amazon","category":"embedding-rerank"},
 {"name":"BGE Base EN v1.5","id":"bge-base-en-v1-5","provider":"baai","category":"embedding-rerank"},
 {"name":"BGE Base ZH v1.5","id":"bge-base-zh-v1-5","provider":"baai","category":"embedding-rerank"},
