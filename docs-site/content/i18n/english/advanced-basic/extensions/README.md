@@ -18,7 +18,7 @@ Agents come with built-in tools for files, search, images, memory, workflows, an
 | Reading/writing current project files, generating images, or sending notifications | Agent built-in tools |
 
 {% hint style="success" %}
-The most convenient approach is to describe your goal directly in [Work] and let the Agent help you determine whether you need a skill, MCP, or knowledge base. If you need to verify sources, connection parameters, or permissions, go to [Settings] to manage them manually.
+The most convenient approach is to describe your goal directly in [Work] and let the Agent help you determine whether you need a skill, MCP, or knowledge base. If you need to verify sources, connection parameters, or permissions, go to [Extensions] to manage them manually.
 {% endhint %}
 
 ## Final Step After Installation

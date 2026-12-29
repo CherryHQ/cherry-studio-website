@@ -38,7 +38,7 @@ Clearly define the role, goals, boundaries, and output format. Instead of piling
 {% step %}
 #### 3. Select Skills
 
-Only select skills relevant to this Agent's long-term workflow. Skills can be installed via [Settings] → [Skills], or you can ask the Agent to find and install them later.
+Only select skills relevant to this Agent's long-term workflow. Skills can be installed via [Extensions] → [Skills], or you can ask the Agent to find and install them later.
 {% endstep %}
 
 {% step %}

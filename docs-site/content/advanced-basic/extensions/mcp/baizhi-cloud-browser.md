@@ -19,9 +19,9 @@ rich: true
 {% step %}
 ### 1. 添加远程服务器
 
-首次启动若停在欢迎页，点击右上角【稍后设置】。配置此 MCP 连接无需登录 CherryIN，也无需先配置模型服务。进入主界面后点击【设置】；若默认显示模型服务的登录提示，直接选择左侧【MCP】。
+首次启动若停在欢迎页，点击右上角【稍后设置】。配置此 MCP 连接无需登录 CherryIN，也无需先配置模型服务。进入主界面后打开【扩展】，选择【MCP】。
 
-打开【设置】→【MCP】→【MCP 服务器】→【添加】，选择快速创建。名称填“百智云浏览器”，类型选【可流式传输的 HTTP (streamableHttp)】，URL 填：
+在【MCP】页点击右上角【添加】→【添加自定义 MCP 服务器】，在【表单配置】中填写名称“百智云浏览器”，类型选【可流式传输的 HTTP (streamableHttp)】，URL 填：
 
 ```text
 https://capybrowser.app.baizhi.cloud/mcp
@@ -30,7 +30,7 @@ https://capybrowser.app.baizhi.cloud/mcp
 {% step %}
 ### 2. 填写请求头
 
-在【高级设置】的【请求头】中填写一行；已创建的条目也可在配置页修改：
+在【添加自定义 MCP 服务器】的【高级设置】→【请求头】中填写一行；创建后也可以在服务器详情页的【请求头】区域修改：
 
 ```text
 Authorization=Bearer <自己的浏览器 Key>
@@ -42,20 +42,20 @@ Authorization=Bearer <自己的浏览器 Key>
 Authorization=Bearer example-browser-key
 ```
 
-这个虚构值仅用于说明格式，不能用于正式服务。这里使用等号分隔名称和值，是普通文本输入区；不要分享真实 Key、含 Key 的截图或配置导出。添加后服务器初始禁用；保存并核对该条目，再明确打开顶部开关。
+这个虚构值仅用于说明格式，不能用于正式服务。这里使用等号分隔名称和值，是普通文本输入区；不要分享真实 Key、含 Key 的截图或配置导出。添加后服务器初始为禁用状态，并会自动打开它的详情页；核对名称、类型、URL 和请求头后再打开顶部开关。
 
-![快速创建远程 MCP：名称、HTTP 类型、URL 和请求头输入区，未填写凭据](../../../assets/baizhi-cloud-browser/config.webp)
+![添加自定义 MCP 服务器：HTTP 类型、URL 和展开的请求头输入区（未填写凭据）](../../../assets/baizhi-cloud-browser/config.webp)
 
-图中为真实客户端的本地合成演示，未填写凭据；正式接入请使用正文中的服务地址和自己的 Key。
+图中为真实客户端的本地合成演示，使用本地测试地址且未填写凭据；正式接入请使用正文中的服务地址和自己的 Key。
 {% endstep %}
 {% step %}
 ### 3. 检查工具并绑定智能体
 
-等待连接状态显示【已连接】，打开服务器详情的【工具】页检查工具列表和【自动批准】。对会创建运行、写入或产生费用的工具保留人工确认。认证失败时先检查地址、Key 的适用范围及请求头格式，不要反复重试可能计费的工具。
+等待连接状态显示【已连接】，打开服务器详情的【工具】页签检查工具列表和【自动批准】。对会创建运行、写入或产生费用的工具保留人工确认。认证失败时先检查地址、Key 的适用范围及请求头格式，不要反复重试可能计费的工具。
 
 打开【工作】→智能体菜单→【编辑】→【MCP】，只给需要的智能体启用该服务器。首次使用先核对身份与价格；工具可见不代表全部可调用，也不代表完整网页任务已能完成。
 
-![真实客户端显示已连接并发现一个本地合成工具，未展示请求头](../../../assets/baizhi-cloud-browser/connected.webp)
+![真实客户端显示已连接并在工具页签发现一个本地合成工具，未展示请求头](../../../assets/baizhi-cloud-browser/connected.webp)
 
 截图仅演示本地合成工具的发现，`fixture_status` 不是生产服务工具目录。
 {% endstep %}
@@ -75,11 +75,11 @@ Authorization=Bearer example-browser-key
 <details>
 <summary>停用和移除时会看到什么？</summary>
 
-![测试连接已关闭，列表中的服务器开关为关闭](../../../assets/baizhi-cloud-browser/disabled.webp)
+![测试连接已关闭，MCP 列表中该服务器的开关处于关闭状态](../../../assets/baizhi-cloud-browser/disabled.webp)
 
 关闭开关只停用本地连接，已有云端运行仍须明确结束。
 
-![删除合成测试条目后显示未配置服务器](../../../assets/baizhi-cloud-browser/removed.webp)
+![删除合成测试条目后的 MCP 页面，显示未配置服务器](../../../assets/baizhi-cloud-browser/removed.webp)
 
 删除时只选择该条目并确认；本示例使用独立测试配置，正式环境请保留其他连接。
 </details>
