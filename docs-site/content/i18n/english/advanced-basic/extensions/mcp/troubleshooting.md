@@ -13,7 +13,7 @@ When an MCP server doesn't work, check it in order: first the server on its own,
 {% step %}
 ### 1. Does the Server Start on Its Own?
 
-Open **Settings → MCP → MCP Servers** and check that the server is enabled and its status is normal. If it isn't, open the server details and read the logs before changing anything.
+Open **Extensions → MCP** and check that the server is enabled and its status is normal. If it isn't, open the server details and read the logs before changing anything.
 {% endstep %}
 
 {% step %}

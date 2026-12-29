@@ -4,7 +4,7 @@ icon: gear
 
 # 软件设置
 
-Cherry Studio 的设置面板覆盖 **模型配置、工具能力、界面偏好、效率工具与系统行为** 等所有选项。设置左侧先列出模型等常用入口，接着按 **扩展 / 工具 / 偏好 / 效率 / 其他** 分组。
+Cherry Studio 的设置面板覆盖 **模型配置、工具能力、界面偏好、效率工具与系统行为** 等所有选项。设置左侧先列出模型等常用入口，接着按 **工具 / 偏好 / 效率 / 其他** 分组；MCP、技能与插件已移至【扩展】。
 
 ### 模型
 
@@ -16,12 +16,9 @@ Cherry Studio 的设置面板覆盖 **模型配置、工具能力、界面偏好
 
 从「启动台 → [统一网关](../../advanced-basic/developer-tools/api-gateway.md)」打开本地 OpenAI 兼容 API 的配置页。
 
-### 扩展
-
-| 设置项 | 文档 | 内容 |
-| --- | --- | --- |
-| MCP | [MCP 与外部工具](../../advanced-basic/extensions/mcp/) | Model Context Protocol 工具接入 |
-| 技能 | [技能与能力库](../../advanced-basic/extensions/skills.md) | 为助手或智能体加装专项能力 |
+{% hint style="info" %}
+MCP、技能与插件不再位于设置中：从侧边栏或启动台打开【扩展】，在【我的扩展】中选择对应入口。参见[扩展智能体的能力](../../advanced-basic/extensions/README.md)。
+{% endhint %}
 
 ### 工具
 

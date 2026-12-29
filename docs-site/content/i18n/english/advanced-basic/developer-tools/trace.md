@@ -51,7 +51,7 @@ Traces may contain prompts, file contents, request headers, and tool parameters.
 
 ### User Case: MCP Tool Returns Empty Result
 
-First, confirm the server is normal on the MCP settings page, then have the Agent call only one tool. If the trace shows the request reached the server but the output is empty, the issue is likely in server-side data or parameters, rather than the Agent not being bound. If there is no MCP node at all, go back to the Agent [MCP] settings to check the binding.
+First, confirm the server is normal in **Extensions → MCP**, then have the Agent call only one tool. If the trace shows the request reached the server but the output is empty, the issue is likely in server-side data or parameters, rather than the Agent not being bound. If there is no MCP node at all, go back to the Agent [MCP] settings to check the binding.
 
 <details>
 
