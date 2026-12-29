@@ -153,8 +153,8 @@ const SITEMAP = {
     { path: '/', priority: '1.0' },
     { path: '/download', priority: '0.9' },
     { path: '/mobile', priority: '0.9' },
-    { path: '/subscription', priority: '0.9', lastmod: '2026-12-24' },
-    { path: '/subscription/usage', priority: '0.6' },
+    { path: '/subscription', priority: '0.9', lastmod: '2026-12-29' },
+    { path: '/subscription/usage', priority: '0.6', lastmod: '2026-12-29' },
     { path: '/subscription/faq', priority: '0.6', lastmod: '2026-12-24' }
   ]
 }
