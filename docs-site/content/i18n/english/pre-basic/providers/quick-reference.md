@@ -66,7 +66,7 @@ Access multiple models with one key, centralized account management.
 | **AiHubMix** | Multi-vendor aggregator | [aihubmix.com](https://aihubmix.com/) | — |
 | **Poe** | Quora's AI marketplace | [poe.com](https://poe.com/) | — |
 | **Vercel AI Gateway** | Vercel's gateway | [vercel.com/ai](https://vercel.com/ai) | — |
-| **APIMODELS** | Multi-model & multimodal gateway with native OpenAI + Anthropic endpoints and hosted MCP | [apimodels.app](https://apimodels.app/) | [→](apimodels.md) |
+| **APIMODELS** | Multi-model & multimodal gateway with native OpenAI + Anthropic endpoints and hosted MCP (added as a custom provider) | [apimodels.app](https://apimodels.app/) | [→](apimodels.md) |
 
 ## Ultra-Low Latency / High-Throughput Inference Services
 
