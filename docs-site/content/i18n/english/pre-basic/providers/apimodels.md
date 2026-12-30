@@ -20,13 +20,13 @@ APIMODELS is not one of Cherry Studio's built-in providers, so add it as a [Cust
    * **Endpoint settings → OpenAI**: `https://api.apimodels.app/v1`
    * **Endpoint settings → Anthropic**: `https://api.apimodels.app`
 4. **Choose the default chat endpoint (important)**: a new custom provider uses the OpenAI endpoint by default, and every model added through **Sync models** or the API setup wizard follows the default endpoint. Pick the default by how you mainly use it:
-   * **Mostly Claude / Cherry Agent**: under **Endpoint settings**, click **Set as default** next to Anthropic (for an existing provider, change it under **Request settings**). Models added by sync or the wizard will then use `/v1/messages`.
+   * **Mostly Claude / Cherry Agent**: under **Endpoint settings**, click **Set as default** next to Anthropic (for an existing provider, change it under **Request configuration**). Models added by sync or the wizard will then use `/v1/messages`.
    * **Mostly GPT / DeepSeek and similar models**: keep OpenAI as the default.
-   * **Claude mixed with GPT / DeepSeek**: one default cannot serve both. Set the default for the family you use most, then switch each model of the other family under **Edit Model → Model usage → Chat protocol** in the model list (the manual-add dialog in the API setup wizard does not show this option), or create two custom providers, one defaulting to OpenAI and one to Anthropic.
-5. Click **Add** to save, open the provider details page, click **Sync models**, tick only the chat models you need and add them (or click **+** to add specific model IDs manually), run **Model Check**, and toggle the provider switch on.
+   * **Claude mixed with GPT / DeepSeek**: one default cannot serve both. Set the default for the family you use most, then switch each model of the other family under **Edit Model → Model purpose → Chat protocol** in the model list (the manual-add dialog in the API setup wizard does not show this option), or create two custom providers, one defaulting to OpenAI and one to Anthropic.
+5. Click **Add** to save (if the **Choose models** wizard opens automatically, click **Skip**); on the provider details page, click **Sync models**, then click the **+** to the right of each chat model you need to add (or click the **+** next to **Sync models** to add a model ID manually). Run **Model Check**, then toggle the provider switch on.
 
 {% hint style="warning" %}
-The APIMODELS model list contains 200+ models, including video, image, audio, 3D and embedding models that are not chat models; Cherry Studio shows all of them as chat models. Tick only the chat models you need instead of adding all models, or add model IDs manually with **+**.
+The APIMODELS model list contains 200+ models, including video, image, audio, 3D and embedding models that are not chat models; Cherry Studio shows all of them as chat models. To add only the chat models you need, click the **+** to the right of each one; do not use **Add all models** in the top-right corner or **Add the whole group** on a group row. You can also click the **+** next to **Sync models** to add model IDs manually.
 {% endhint %}
 
 {% hint style="info" %}
@@ -44,7 +44,7 @@ The routing below assumes you completed step 4 above.
 
 ## Connect the Multimodal MCP Server (Optional)
 
-To invoke image generation, vector SVG, video generation (Kling / Wan / Grok), and text-to-speech tools directly inside Cherry Studio chat or Agent workspaces, open **Extensions → MCP → Add → Add Custom MCP Server** and configure either the hosted or local APIMODELS MCP server (see [MCP and External Tools](../../advanced-basic/extensions/mcp/README.md)):
+To invoke image generation, vector SVG, video generation (Kling / Wan / Grok), and text-to-speech tools directly inside Cherry Studio chat or Agent workspaces, open **Extensions → MCP → Add → Add custom MCP server** and configure either the hosted or local APIMODELS MCP server (see [MCP and External Tools](../../advanced-basic/extensions/mcp/README.md)):
 
 * **Option 1: Hosted Streamable HTTP (Zero Install)**
   * **Type**: `Streamable HTTP (streamableHttp)`
