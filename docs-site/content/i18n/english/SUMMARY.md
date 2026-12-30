@@ -97,6 +97,7 @@
       * [SiliconFlow](pre-basic/providers/siliconcloud.md)
     * **Gateways & Custom APIs**
       * [OpenRouter](pre-basic/providers/openrouter.md)
+      * [APIMODELS](pre-basic/providers/apimodels.md)
       * [Custom AI Service Provider](pre-basic/providers/zi-ding-yi-fu-wu-shang.md)
     * **Local & Developer Services**
       * [Ollama](pre-basic/providers/ollama.md)
