@@ -62,6 +62,37 @@ If configuration offers sign-in, follow its authorization page and return to Che
 
 The account section can show the identity, balance, or refresh actions supplied by the platform. Signing out and revoking a model key are not always the same operation; inspect the key list when disabling credentials. Changing devices or restoring a backup may require signing in again.
 
+## Use your own gateway with OpenID Connect
+
+**OpenAI (OIDC)** connects to an OpenAI-compatible gateway, such as LiteLLM, that accepts access tokens from your own identity provider, such as Keycloak. You sign in instead of entering an API key. This is for self-hosted or company gateways; it does not sign in to an OpenAI or ChatGPT account.
+
+Before you start, ask whoever runs the gateway to:
+
+* Create a **public client with PKCE** at the identity provider, and register `cherrystudio://oauth/callback` as its redirect URI.
+* Configure the gateway to accept access tokens from that identity provider.
+* Give you the gateway address, the issuer URL, and the client ID.
+
+Then set up the provider:
+
+1. Open **Settings → Model service**, search for **OIDC**, and open **OpenAI (OIDC)**.
+2. Enter the gateway's base address in **API address**, for example `https://gateway.example.com`.
+3. Under **Identity provider**, enter the **Issuer URL**, for example `https://auth.example.com/realms/example`, and the **Client ID**. The issuer URL must start with `https://`. Leave **Scopes** unchanged unless your administrator gives you other values.
+4. Tap **Sign in to OpenAI (OIDC)**. It becomes available once the address, issuer URL, and client ID are saved. Finish signing in on the page that opens, and you return to the app.
+5. Check that the gateway's models are listed, then select one in chat.
+
+While you are signed in, the app renews access when it can, and the identity provider settings are locked. To change them or the API address, choose **Sign out on this phone** first.
+
+Signing out removes the sign-in from this device only. It does not end the browser session at your identity provider, so the next sign-in may not ask for a password. Saved models stay in the list, but you need to sign in again to use them.
+
+If something goes wrong:
+
+* **Sign-in stays unavailable**: check that all three values are saved.
+* **No sign-in service was found**: check the issuer URL. It must match the issuer that the identity provider reports, including any path.
+* **The sign-in page reports an invalid redirect URI**: ask your administrator to register the address above exactly as shown.
+* **Chat reports that authentication failed**: sign in again. If it continues, ask whether the gateway accepts tokens for your account.
+
+Image generation is not available through this provider.
+
 ## Check the connection
 
 Select a text model in provider configuration and run the connection check. Finish any key-editing sheet and resolve saving errors first.
